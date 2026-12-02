@@ -91,8 +91,8 @@ const T = {
 
   social: d => `<style>
   #c{padding:12px 18px 14px}
-  .k{border:2.5px solid #111;background:#fff}
-  .k .ph:last-child{border-bottom:0}.ph{position:relative;height:${d.h||330}px;background:${d.bg||'#111'};${d.img?`background-image:url(${IMG(d.img)});background-size:cover;background-position:${d.pos||'center'};`:''}border-bottom:2.5px solid #111;overflow:hidden}
+  .k{border:2.5px solid #111;background:${d.hole?'transparent':'#fff'}}
+  .k .ph:last-child{border-bottom:0}.ph{position:relative;height:${d.h||330}px;background:${d.hole?'transparent':(d.bg||'#111')};${d.img&&!d.hole?`background-image:url(${IMG(d.img)});background-size:cover;background-position:${d.pos||'center'};`:''}border-bottom:2.5px solid #111;overflow:hidden}
   .lab{position:absolute;top:16px;background:#fff;border:2.5px solid #111;font-weight:800;font-size:12px;padding:5px 9px 4px}
   .ll{left:16px}.lr{right:16px}
   .st{position:absolute;right:20px;top:${d.sty||66}px;width:92px;height:92px;border-radius:50%;background:#E9F25A;border:3px solid #111;transform:rotate(-10deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:${d.sts||17}px;line-height:1.05}
@@ -196,7 +196,7 @@ const RECTS={};
     await p.evaluate(() => document.fonts.ready);
     const el = await p.$('#c');
     await el.screenshot({ path: path.join(outDir, j.f + '.png'), omitBackground: !!j.hole });
-    if(j.hole){const r=await p.evaluate(()=>{const c=document.querySelector('#c').getBoundingClientRect(),i=document.querySelector('.im').getBoundingClientRect();return {x:(i.left-c.left)*2,y:(i.top-c.top)*2,w:i.width*2,h:i.height*2,W:c.width*2,H:c.height*2}});RECTS[j.f]=r;}
+    if(j.hole){const r=await p.evaluate(()=>{const c=document.querySelector('#c').getBoundingClientRect(),i=(document.querySelector('.im')||document.querySelector('.ph')).getBoundingClientRect();return {x:(i.left-c.left)*2,y:(i.top-c.top)*2,w:i.width*2,h:i.height*2,W:c.width*2,H:c.height*2}});RECTS[j.f]=r;}
     console.log(j.f);
   }
   await b.close();
