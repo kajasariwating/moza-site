@@ -2452,22 +2452,152 @@ var t=0;(function go(){var a=inst(),b=tiles(),c=kres();if((a&&b&&c)||++t>60)retu
 </script>
 
 
+<style id="mz-404-css">
+#mz404n{--b:#1F3BD1;--y:#E9F25A;--p:#FF7AB6;--r:#FF4D2E;--k:#111;--bg:#fff;--soft:#F4F2EC;--tx:#111;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--tx);background:var(--bg);text-align:left}
+html.moza-dark #mz404n{--bg:#17181D;--soft:#1E2029;--tx:#ECECF1}
+#mz404n *{box-sizing:border-box}
+#mz404n a{text-decoration:none!important}
+#mz404n .n-streep{display:grid;grid-template-columns:repeat(3,1fr);height:8px}
+#mz404n .n-streep i:nth-child(1){background:var(--b)}#mz404n .n-streep i:nth-child(2){background:var(--y)}#mz404n .n-streep i:nth-child(3){background:var(--p)}
+#mz404n .n-hero{background:var(--b);color:#fff;border-bottom:3px solid var(--k)}
+#mz404n .n-in{max-width:1200px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+#mz404n .n-hero .n-in{padding-top:64px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+#mz404n .n-txt{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px}
+#mz404n .n-side{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:22px}
+#mz404n .n-tags{display:flex;gap:10px;flex-wrap:wrap}
+#mz404n .n-tag{background:var(--y);color:#111;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px}
+#mz404n .n-tag.r{background:var(--r)}
+#mz404n h1{margin:0;font-family:inherit;font-weight:900;font-size:clamp(46px,6vw,88px);line-height:.95;letter-spacing:-.04em;color:var(--y)!important}
+#mz404n .n-serif{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(25px,2.6vw,36px);line-height:1.15;color:var(--p)!important}
+#mz404n .n-lead{margin:0;font-size:19px;line-height:1.55;max-width:600px;color:#fff!important}
+#mz404n .n-num{font-weight:900;font-size:clamp(124px,14vw,200px);line-height:.85;letter-spacing:-.06em;color:var(--y);text-shadow:8px 8px 0 var(--p),16px 16px 0 #111;text-align:center;padding:8px 16px 8px 0}
+#mz404n .n-smoes{background:var(--bg);color:var(--tx);border:3px solid #111;box-shadow:8px 8px 0 var(--y);padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+#mz404n .n-sk{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#mz404n .n-sk span:last-child{opacity:.7}
+#mz404n .n-sz{margin:0;font-weight:800;font-size:22px;line-height:1.25;min-height:56px;color:var(--tx)!important}
+#mz404n .n-btn{align-self:flex-start;min-height:44px;background:var(--y);color:#111;border:2px solid #111;border-radius:0;box-shadow:4px 4px 0 #111;font-family:inherit;font-weight:800;font-size:15px;padding:10px 16px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+#mz404n .n-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+#mz404n .n-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+#mz404n .n-main{padding-top:60px;padding-bottom:24px;display:flex;flex-direction:column;gap:56px}
+#mz404n h2,#mz404n .n-h{margin:0 0 18px;font-family:inherit;font-weight:900;font-size:32px;letter-spacing:-.03em;line-height:1.1;color:var(--tx)!important;display:block}
+#mz404n .n-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#mz404n .n-zoek{display:flex;flex-wrap:wrap;box-shadow:8px 8px 0 var(--p)}
+#mz404n .n-zoek input{flex:1 1 300px;min-width:0;min-height:64px;border:3px solid #111;border-radius:0;padding:0 20px;font-family:inherit;font-size:19px;color:#111;background:#fff;outline:none;margin:0}
+#mz404n .n-zoek input:focus{outline:3px solid var(--y);outline-offset:-6px}
+#mz404n .n-zoek button{flex:0 0 auto;min-height:64px;background:var(--b);color:#fff;border:3px solid #111;border-left:0;border-radius:0;font-family:inherit;font-weight:800;font-size:18px;padding:0 30px;cursor:pointer;margin:0}
+#mz404n .n-zoek button:hover{background:#111}
+#mz404n .n-chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+#mz404n .n-chips b{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-right:4px}
+#mz404n .n-chips a{border:2px solid #111;padding:8px 14px;font-weight:600;font-size:15px;background:#fff;color:#111!important}
+#mz404n .n-chips a:hover{background:var(--y)}
+html.moza-dark #mz404n .n-chips a,html.moza-dark #mz404n .n-chips a:hover{border-color:#ECECF1}
+#mz404n .n-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid #111}
+html.moza-dark #mz404n .n-why{border-color:#ECECF1}
+#mz404n .n-why>div{padding:26px;display:flex;flex-direction:column;gap:10px;background:var(--soft);border-right:3px solid #111}
+html.moza-dark #mz404n .n-why>div{border-color:#ECECF1}
+#mz404n .n-why>div:last-child{border-right:0;background:var(--y);color:#111}
+#mz404n .n-why i{font-style:normal;font-weight:900;font-size:44px;line-height:1;color:var(--b)}
+html.moza-dark #mz404n .n-why>div:not(:last-child) i{color:var(--y)}
+#mz404n .n-why>div:last-child i{color:#111}
+#mz404n .n-why h3{margin:0;font-family:inherit;font-weight:800;font-size:20px;color:inherit!important}
+#mz404n .n-why p{margin:0;font-size:16px;line-height:1.5;color:inherit!important}
+#mz404n .n-why a{font-weight:800;font-size:16px;color:#111!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px;margin-top:auto;padding-top:4px}
+#mz404n .n-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#mz404n .n-c{border:3px solid #111;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:220px;transition:transform .12s;color:#111!important}
+#mz404n .n-c:hover{transform:translate(-3px,-3px)}
+#mz404n .n-c small{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#mz404n .n-c b{font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:1}
+#mz404n .n-c span{font-size:16px;line-height:1.5}
+#mz404n .n-c em{font-style:normal;margin-top:auto;font-weight:800;font-size:16px}
+#mz404n .n-c.b{background:var(--b);color:#fff!important;box-shadow:8px 8px 0 var(--y)}#mz404n .n-c.b small{color:var(--y)}
+#mz404n .n-c.y{background:var(--y);box-shadow:8px 8px 0 var(--b)}
+#mz404n .n-c.w{background:#fff;box-shadow:8px 8px 0 var(--p)}#mz404n .n-c.w small{color:var(--b)}
+#mz404n .n-c.p{background:var(--p);box-shadow:8px 8px 0 #111}
+html.moza-dark #mz404n .n-c.p{box-shadow:8px 8px 0 var(--b)}
+#mz404n .n-don{background:#111;color:#fff;border:3px solid #111;box-shadow:10px 10px 0 var(--p);padding:32px 36px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+html.moza-dark #mz404n .n-don{background:var(--b)}
+#mz404n .n-don>div{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:8px}
+#mz404n .n-don small{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
+#mz404n .n-don strong{font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--y)}
+#mz404n .n-don p{margin:0;font-size:17px;line-height:1.5;color:#fff!important}
+#mz404n .n-don a{background:var(--y);color:#111!important;border:2px solid #111;box-shadow:4px 4px 0 #fff;font-weight:800;font-size:17px;padding:14px 22px;transition:transform .1s}
+#mz404n .n-don a:hover{transform:translate(-2px,-2px)}
+#mz404n .n-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:8px 0 48px}
+#mz404n .n-foot a{font-weight:800;font-size:18px;color:var(--tx)!important;border-bottom:4px solid var(--y);padding:8px 0 2px}
+#mz404n .n-foot span{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:#C2185B}
+html.moza-dark #mz404n .n-foot span{color:var(--p)}
+@media (max-width:999px){#mz404n .n-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+#mz404n .n-hero .n-in{padding-top:36px;padding-bottom:44px;gap:24px}
+#mz404n .n-txt,#mz404n .n-side{flex-basis:100%}
+#mz404n .n-lead{font-size:17px}
+#mz404n .n-num{text-shadow:5px 5px 0 var(--p),10px 10px 0 #111}
+#mz404n .n-smoes{padding:18px;box-shadow:6px 6px 0 var(--y)}
+#mz404n .n-sz{font-size:19px;min-height:72px}
+#mz404n .n-btn{align-self:stretch;min-height:48px;font-size:16px}
+#mz404n .n-main{padding-top:36px;gap:40px}
+#mz404n h2,#mz404n .n-h{font-size:26px;margin-bottom:14px}
+#mz404n .n-zoek{flex-direction:column;box-shadow:6px 6px 0 var(--p)}
+#mz404n .n-zoek input{flex:none;width:100%;min-height:56px;font-size:17px;padding:0 16px}
+#mz404n .n-zoek button{border-left:3px solid #111;border-top:0;min-height:52px;width:100%}
+#mz404n .n-chips a{padding:10px 12px}
+#mz404n .n-why{grid-template-columns:1fr}
+#mz404n .n-why>div{border-right:0;border-bottom:3px solid #111;padding:18px;display:grid;grid-template-columns:28px 1fr;column-gap:14px;row-gap:4px}
+#mz404n .n-why>div>*{grid-column:2}#mz404n .n-why i{grid-column:1;grid-row:1/span 3;font-size:34px}
+#mz404n .n-why>div:last-child{border-bottom:0}
+#mz404n .n-cards{grid-template-columns:1fr;gap:18px;padding-right:6px}
+#mz404n .n-c{min-height:0;padding:18px;gap:6px;box-shadow:6px 6px 0 var(--y)}
+#mz404n .n-c b{font-size:24px}#mz404n .n-c span,#mz404n .n-c em{font-size:15px}
+#mz404n .n-c.y{box-shadow:6px 6px 0 var(--b)}#mz404n .n-c.w{box-shadow:6px 6px 0 var(--p)}#mz404n .n-c.p{box-shadow:6px 6px 0 #111}
+#mz404n .n-don{padding:22px 20px;box-shadow:6px 6px 0 var(--p);margin-right:6px}
+#mz404n .n-don strong{font-size:23px}#mz404n .n-don a{width:100%;text-align:center}
+#mz404n .n-foot{flex-direction:column;align-items:flex-start}
+}
+</style>
 <script id="mz-404-js">
 (function(){
-function run(){var sp=document.querySelector('#page > .system-page');if(!sp||document.getElementById('mz404'))return !!sp;if(!/niet vinden|not found/i.test(sp.textContent))return true;
+var SM=['Tante heeft hem opgeruimd. Hij ligt nu ergens “op een veilige plek”.','Hij is mee naar een kumpulan en nog niet terug.','Hij ligt onder een stapel koho-koho-recepten.','Hij zei: ik ben er over vijf minuten. Dat was gisteren.','Hij staat nog in de rij voor de sate bij de pasar malam.','Opa wist precies waar hij lag. Opa is nu even een dutje aan het doen.'];
+function run(){var sp=document.querySelector('#page > .system-page');if(!sp||document.getElementById('mz404n'))return !!sp;if(!/niet vinden|not found/i.test(sp.textContent))return true;
  if(/^\/(?:[^\/]+\/)?(?:category|tag)(?:\/|$)/i.test(location.pathname)){var to=window.mzLezenTarget&&mzLezenTarget(location.href);location.replace(to||'/lezen');return true}
  document.documentElement.classList.add('mz-404');
  document.title='Pagina niet gevonden — MOZA';
- sp.innerHTML='<div id="mz404">'+
- '<div class="e-top"><div><span class="e-k">Pagina niet gevonden</span><h1>Deze pagina bestaat niet (meer)</h1><p class="e-lead">Misschien is de link oud of zit er een typfout in. Of de pagina is verhuisd. Zoek hieronder wat je zocht of lees verder op MOZA.</p></div><div class="e-num" aria-hidden="true">404</div></div>'+
- '<form class="e-s" action="/search" method="get" role="search"><label class="e-sr" for="mz404q">Zoek op MOZA</label><input id="mz404q" name="q" type="search" placeholder="Zoek op MOZA" autocomplete="off"><button type="submit">Zoeken</button></form>'+
- '<div><p class="e-h">Of ga verder bij</p><div class="e-row">'+
- '<a class="e-t b" href="/lezen"><b>Lezen</b><span>Nieuws, achtergronden en verhalen over Molukkers in Nederland.</span><i>Naar Lezen →</i></a>'+
- '<a class="e-t y" href="/weten"><b>Kennisbank</b><span>Heldere antwoorden over geschiedenis, familie, rechten, cultuur en reizen.</span><i>Naar de Kennisbank →</i></a>'+
- '<a class="e-t" href="/podium"><b>Podium</b><span>Lees verhalen van andere Molukkers of deel je eigen verhaal.</span><i>Naar Podium →</i></a>'+
- '<a class="e-t p" href="/store"><b>Toko Buku</b><span>Boeken, prints en meer over de Molukken.</span><i>Naar de boekenwinkel →</i></a>'+
- '</div></div>'+
- '<p class="e-home"><a href="/">← Terug naar de homepage</a></p></div>';
+ var mail='mailto:info@moza.nu?subject='+encodeURIComponent('Kapotte link op MOZA')+'&body='+encodeURIComponent('Deze link werkt niet: '+location.href+'\nIk kwam via: '+(document.referrer||'onbekend'));
+ var q=function(t){return '/search?q='+encodeURIComponent(t)};
+ sp.innerHTML='<div id="mz404n">'+
+ '<div class="n-streep" aria-hidden="true"><i></i><i></i><i></i></div>'+
+ '<section class="n-hero"><div class="n-in"><div class="n-txt">'+
+ '<div class="n-tags"><span class="n-tag">Fout 404</span><span class="n-tag r">Zoekgeraakt</span></div>'+
+ '<h1>Deze pagina is zoek.</h1>'+
+ '<p class="n-serif">Tante heeft opgeruimd. Niemand weet waar het ligt.</p>'+
+ '<p class="n-lead">Misschien is de link oud of zit er een typfout in. Of de pagina is verhuisd. Geen zorgen: alles wat je zoekt staat nog op MOZA. Je moet alleen even een andere deur nemen.</p>'+
+ '</div><div class="n-side"><div class="n-num" aria-hidden="true">404</div>'+
+ '<div class="n-smoes"><div class="n-sk"><span>Waar is deze pagina?</span><span class="n-ct">Smoes 1 / '+SM.length+'</span></div>'+
+ '<p class="n-sz" aria-live="polite">'+SM[0]+'</p>'+
+ '<button type="button" class="n-btn">Geef me een andere smoes →</button></div>'+
+ '</div></div></section>'+
+ '<div class="n-in n-main">'+
+ '<form action="/search" method="get" role="search"><label class="n-h" for="mz404q">Zoek het zelf op</label>'+
+ '<div class="n-zoek"><input id="mz404q" name="q" type="search" placeholder="Bijvoorbeeld: Tanda Mata of Klub Buku" autocomplete="off"><button type="submit">Zoeken →</button></div>'+
+ '<div class="n-chips"><b>Vaak gezocht</b>'+
+ '<a href="'+q('Molukkers in Nederland')+'">Molukkers in Nederland</a><a href="'+q('familie')+'">Familie zoeken</a><a href="'+q('reizen Maluku')+'">Reizen naar Maluku</a><a href="'+q('recept')+'">Recepten</a><a href="'+q('Klub Buku')+'">Klub Buku</a></div></form>'+
+ '<section><h2>Waarom zie je dit?</h2><div class="n-why">'+
+ '<div><i>1</i><h3>Een typfout</h3><p>Kijk het adres nog eens na. Eén letter verkeerd en je staat hier.</p></div>'+
+ '<div><i>2</i><h3>Een oude link</h3><p>We hebben moza.nu vernieuwd. Sommige pagina’s hebben nu een ander adres.</p></div>'+
+ '<div><i>3</i><h3>Onze fout</h3><p>Kwam je hier via een link op MOZA zelf? Dan moeten wij iets repareren.</p><a class="n-meld" href="'+mail+'">Meld de kapotte link →</a></div>'+
+ '</div></section>'+
+ '<section><h2>Of ga verder bij</h2><div class="n-cards">'+
+ '<a class="n-c b" href="/lezen"><small>Verhalen</small><b>Lezen</b><span>Nieuws, achtergronden en verhalen over Molukkers in Nederland.</span><em>Naar Lezen →</em></a>'+
+ '<a class="n-c y" href="/weten"><small>Antwoorden</small><b>Kennisbank</b><span>Heldere antwoorden over geschiedenis, familie, rechten, cultuur en reizen.</span><em>Naar de Kennisbank →</em></a>'+
+ '<a class="n-c w" href="/podium"><small>Jouw stem</small><b>Podium</b><span>Lees verhalen van andere Molukkers of deel je eigen verhaal.</span><em>Naar Podium →</em></a>'+
+ '<a class="n-c p" href="/store"><small>Winkel</small><b>Toko Buku</b><span>Boeken, prints en meer over de Molukken.</span><em>Naar de boekenwinkel →</em></a>'+
+ '</div></section>'+
+ '<section class="n-don"><div><small>Nu je toch hier bent</small><strong>Deze pagina is weg. MOZA blijft, dankzij jou.</strong><p>MOZA is gratis te lezen. Met € 5 per maand help je nieuwe verhalen mogelijk te maken.</p></div><a href="/doneer">Word vaste donateur →</a></section>'+
+ '<div class="n-foot"><a href="/">← Terug naar de homepage</a><span>Wie zoekt, die vindt. Meestal.</span></div>'+
+ '</div></div>';
+ var i=0,sz=sp.querySelector('.n-sz'),ct=sp.querySelector('.n-ct');
+ sp.querySelector('.n-btn').addEventListener('click',function(){i=(i+1)%SM.length;sz.textContent=SM[i];ct.textContent='Smoes '+(i+1)+' / '+SM.length;try{if(window.MZ&&MZ.gc)MZ.gc('404-smoes')}catch(e){}});
+ sp.querySelector('.n-meld').addEventListener('click',function(){try{if(window.MZ&&MZ.gc)MZ.gc('404-meld')}catch(e){}});
+ sp.style.maxWidth='none';sp.style.padding='0';sp.style.margin='0';
  function pad(){var h=document.querySelector('#header');if(!h)return;var r=sp.getBoundingClientRect().top+scrollY;sp.style.paddingTop=Math.max(0,Math.round(h.getBoundingClientRect().bottom+scrollY-r))+'px'}
  pad();setTimeout(pad,600);addEventListener('resize',pad);
  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'404'+location.pathname,title:'404',event:true})}catch(e){}
