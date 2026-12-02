@@ -1,0 +1,21 @@
+[
+{"t":"head","f":"head","date":"3 december 2026"},
+{"t":"social","f":"s0","img":"buru.png","pos":"center 50%","h":330,"noband":true,"l1":"23 t/m 30 nov","l2":"Kaart van de week","sticker":"25<br>dorpen","title":"Buru staat in <em>brand</em>","fs":44,"hr":130,"credit":"Beeld: MOZA.nu"},
+{"t":"hero","f":"hero","label":"KAART VAN DE WEEK","title":"Branden op Buru: satelliet ziet vuur bij 25 dorpen, ook zondag nog","text":"Op Buru zag de satelliet deze week 167 keer vuur, vaker dan op Tanimbar of Seram. Zondag brandde het nog bij Hatawano en Waprea. Rook is er niet: in alle dorpen op Buru is de lucht helder.","link":"Lees de Kaart van de week"},
+{"t":"split","f":"x1","hole":true,"tag":"Banda","label":"PODIUM","title":"Waar de <em>kora-kora</em> vandaan komt","sub":"Jaïr Pattipeilohy maakte Ulu Kora aan de Lloydkade. Op Banda zag hij de kora-kora races van dichtbij, gedragen door een hele gemeenschap.","credit":"Beeld: Jaïr Pattipeilohy","sh":"#FF7AB6"},
+{"t":"row","f":"r0","label":"NIEUWS","title":"LIMO houdt bijeenkomst over vervolg op excuses aan Molukkers","sub":"Op 31 januari in Alphen aan den Rijn. Met een overzicht van wie wat doet."},
+{"t":"social","f":"s1","bg":"#FF7AB6","h":300,"l1":"4 t/m 6 dec","l2":"Agenda","sticker":"Dit<br>weekend","sty":60,"title":"Yopie Latul, Lekransira en <em>Maluku/Belanda</em>","fs":31,"hr":130,"sub":"Zes tips, van Ambon Jazz Rock in Assen tot de laatste dag van Maluku/Belanda in Vianen.","link":"Bekijk de tips"},
+{"t":"row","f":"r1","label":"DIT WEEKEND|TE DOEN","box":"#FF7AB6","title":"Een ode aan Yopie Latul, Lekransira en de laatste dag van Maluku/Belanda","sub":"Ook Draagkracht in Eindhoven en Maastricht."},
+{"t":"social","f":"s2","bg":"#1F3BD1","h":300,"l1":"Feestdagen","l2":"Leeswijzer","sticker":"Vijf<br>boeken","sty":60,"title":"Praat en zing mee met je <em>familie</em>","fs":36,"hr":130,"sub":"Ga je naar Ambon? Leer een paar woorden Maleis en een paar lagu-lagu, zoals Asese en Kole-kole.","link":"Lees de Leeswijzer"},
+{"t":"row","f":"r2","label":"LEESWIJZER","title":"Met de feestdagen naar Ambon: zo praat en zing je mee met familie","sub":"Met Seratus lagu-lagu, Saparua en Basudara."},
+{"t":"row","f":"r3","label":"MOZA DEZE|MAAND","box":"#E9F25A","title":"November: het meest gelezen stuk, Kabar Maluku Live en nieuwe boeken","sub":"Met de start van Vrienden van MOZA.nu."},
+{"t":"row","f":"r4","label":"PEILING","title":"Wat moet er in het onderzoek naar 75 jaar Molukkers? Laatste kans om mee te doen","sub":"De peiling sluit zondag 6 december."},
+{"t":"pop","f":"p1","n":1,"title":"Wat is LIMO, het Landelijk Integraal Moluks Overlegorgaan?"},
+{"t":"pop","f":"p2","n":2,"title":"Woordenlijst Moluks Maleis: woorden en zinnen met uitspraak"},
+{"t":"pop","f":"p3","n":3,"title":"Molukse organisaties in Nederland: waar kun je terecht?"},
+{"t":"stand","f":"stand","text":"MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. In november zijn we begonnen met Vrienden van MOZA.nu en er zijn er al 19. Dank je wel! We zoeken minimaal 100 donateurs die ons willen steunen. Maak MOZA.nu mogelijk en doneer."},
+{"t":"ev","f":"e1","day":"9","mon":"DEC","wd":"WOENSDAG","cat":"FILM","title":"Molukse verhalen in beeld","where":"19:00 · Focus Filmtheater, Arnhem"},
+{"t":"ev","f":"e2","day":"11","mon":"DEC","wd":"VRIJDAG","cat":"KUNST","title":"KILAU 030: Molukse makers uit Utrecht","where":"Galerie Lichtstraat, Utrecht"},
+{"t":"ev","f":"e3","day":"13","mon":"DEC","wd":"ZONDAG","cat":"MUZIEK","title":"Tiny Desk Maluku Jam Christmas Edition","where":"15:00 · De Babbel, Apeldoorn"},
+{"t":"kb","f":"k6","bg":"#FF7AB6","dot":"rgba(0,0,0,.16)","label":"KENNISBANK","icon":"<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>","title":"Wat is lagu-lagu?","text":"Op feesten pakt iemand een gitaar en zingt iedereen mee, in twee of drie stemmen. Over heimwee naar het dorp, de zee, de familie en de liefde.","link":"Lees het artikel"}
+]
