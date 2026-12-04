@@ -1858,3 +1858,138 @@ html.mz-boek .product-detail .mz-koop .sqs-add-to-cart-button-wrapper{min-width:
   var k=0,iv=setInterval(function(){balk();if(++k>30)clearInterval(iv);},400);
 })();
 </script>
+
+<!-- ===== mz-conversie (04-12-2026): oproep halverwege de kennisbank, passend boek in artikelen, meten van kopen op boekpagina's ===== -->
+<style id="mz-conversie-css">
+.mzc-mid,.mzc-boek{font-family:'Hanken Grotesk',system-ui,sans-serif;border:3px solid #111;margin:28px 0;color:#111}
+.mzc-mid{background:#E9F25A;box-shadow:5px 5px 0 #1F3BD1;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.mzc-mid .tx{flex:1 1 240px;min-width:0}
+.mzc-mid .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2px}
+.mzc-mid .t{display:block;font-size:17px;font-weight:800;line-height:1.3}
+.mzc-mid .bt{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.mzc-mid a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#1F3BD1;color:#fff!important;border:2px solid #111;font-weight:900;font-size:16px;text-decoration:none!important}
+.mzc-mid a.alt{font-size:14px;font-weight:800;color:#111!important;text-align:center}
+.mzc-boek{background:#F4F2EC;box-shadow:6px 6px 0 #FF7AB6;display:flex;gap:16px;padding:16px;text-decoration:none!important;color:#111!important;align-items:flex-start}
+.mzc-boek img{width:92px;height:auto;flex:none;border:2px solid #111;background:#fff}
+.mzc-boek .tx{min-width:0;flex:1}
+.mzc-boek .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.mzc-boek .t{display:block;font-size:20px;font-weight:900;line-height:1.15}
+.mzc-boek .a{display:block;font-size:15px;margin-top:2px}
+.mzc-boek .w{display:block;font-size:15px;line-height:1.4;margin-top:6px}
+.mzc-boek .r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.mzc-boek .p{font-size:18px;font-weight:900;color:#1F3BD1}
+.mzc-boek .go{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;background:#111;color:#fff;font-weight:900;font-size:15px}
+.mzc-boek:hover .go{background:#1F3BD1}
+html.moza-dark .mzc-boek{background:#111;color:#F4F2EC!important;border-color:#F4F2EC}
+html.moza-dark .mzc-boek .p{color:#E9F25A}
+html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111}
+@media (max-width:480px){.mzc-boek{padding:12px;gap:12px}.mzc-boek img{width:76px}.mzc-boek .t{font-size:18px}.mzc-mid .bt{width:100%}.mzc-mid a.go{width:100%}}
+</style>
+<script id="mz-conversie-js">
+(function(){
+  var P=location.pathname.replace(/\/+$/,'');
+  function ev(n,props){try{if(window.plausible)window.plausible(n,props?{props:props}:undefined)}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  /* 1. Boekpagina's: meten wat mensen doen. "Direct bestellen" en de koopbalk gaan meteen naar afrekenen, zonder het winkelmandje. */
+  if(/^\/store\/p\//.test(P)){
+    var boek=P.split('/').pop();
+    document.addEventListener('click',function(e){
+      var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+      if(t.closest('.mz-direct')||t.closest('.moza-sticky button')){ev('In winkelmand gelegd',{via:t.closest('.mz-direct')?'direct':'koopbalk',boek:boek});ev('Afrekenen gestart',{via:'direct'});return}
+      if(t.closest('.product-detail .sqs-add-to-cart-button')){ev('In winkelmand gelegd',{via:'knop',boek:boek})}
+    },true);
+    return;
+  }
+
+  var m=/^\/(lezen|kennisbank)\/([^\/]+)$/.exec(P);if(!m||/^(tag|category)$/.test(m[2]))return;
+  var HERE=m[1],KB=HERE==='kennisbank';
+
+  function alineas(){
+    var c=document.querySelector('.blog-item-content');if(!c)return [];
+    return [].filter.call(c.querySelectorAll('.sqs-html-content > p'),function(p){return (p.textContent||'').trim().length>60&&!p.closest('aside')});
+  }
+
+  /* 2. Kennisbank: korte oproep na de tweede alinea. Zelfde variant als het blok onderaan (mz-kbab). */
+  function midden(ps){
+    if(!KB||document.querySelector('.mzc-mid')||ps.length<5)return;
+    var v=null;try{v=localStorage.getItem('mz-kbab')}catch(e){}
+    try{if(localStorage.getItem('mz-nb-signup'))v='steun'}catch(e){}
+    if(v!=='nb')v='steun';
+    var a=document.createElement('aside');a.className='mzc-mid';
+    a.setAttribute('aria-label',v==='nb'?'Nieuwsbrief van MOZA':'Steun de Kennisbank');
+    a.innerHTML=v==='nb'
+      ?'<div class="tx"><span class="k">Nieuwsbrief</span><span class="t">Elke donderdag het belangrijkste over Molukkers in je mail. Gratis.</span></div><div class="bt"><a class="go" href="#mzf-nb">Schrijf je in</a></div>'
+      :'<div class="tx"><span class="k">Steun de Kennisbank</span><span class="t">Deze uitleg is gratis, voor iedereen. Help ons om hem actueel te houden.</span></div><div class="bt"><a class="go" href="/store/p/vriend-van-mozanu">Word vriend: € 20 per jaar</a><a class="alt" href="/doneer#mdn-doneer">of geef één keer € 3</a></div>';
+    a.addEventListener('click',function(e){
+      var x=e.target.closest('a');if(!x)return;
+      ev('Kennisbank actieblok klik',{blok:v==='nb'?'nieuwsbrief':'steun',variant:v,plek:'midden'});
+      if(v==='nb'){var f=document.getElementById('mzf-nb');if(f){e.preventDefault();f.scrollIntoView({behavior:'smooth',block:'center'});var i=f.querySelector('input[type=email],input');if(i)setTimeout(function(){try{i.focus({preventScroll:true})}catch(z){}},500)}}
+    });
+    ps[1].parentNode.insertBefore(a,ps[1].nextSibling);
+  }
+
+  /* 3. Een boek uit de Toko Buku dat bij het onderwerp past, ongeveer halverwege het stuk. Geen goede match: geen kaart. */
+  var ONDERWERP=[
+    {w:['excuses','erkenning','1951','knil','ontslag','ontslagen','militairen','woonoord','woonoorden','kamp','kampen','lager','aankomst','dienstbevel','weduwen','backpay'],b:['In Nederland gebleven','De Molukkers','Gesloten Koffers','Lain Sayang Lain','Het Koninklijk Nederlands-Indisch Leger','Kapal 7']},
+    {w:['rms','soumokil','republiek','zuid-molukken','proclamatie','manusama'],b:['De RMS-oorlog','Levenslang in Ballingsoord Nederland','Ik wil de waarheid']},
+    {w:['treinactie','kaping','kapingen','schoolkaping','punt','wijster','bovensmilde','gijzeling','acties'],b:['De afloop','Ik wil de waarheid','De Molukse acties','De Molukse schoolkaping']},
+    {w:['banda','nootmuskaat','foelie','specerij','specerijen','kruidnagel','peper','voc','coen','genocide'],b:['Banda','De vloek van de nootmuskaat','Het begon met peper','Ambon 1623','Nootmuskaat','Roofstaat compact']},
+    {w:['pattimura','saparua','1817','duurstede'],b:['Pattimura','Saparua','Saparua, meisje (paperback)']},
+    {w:['conflict','1999','bakubae','geweld','vrede','vluchtelingen','rellen'],b:['Het verdriet van Ambon','Basudara Stories of Peace in Maluku']},
+    {w:['taal','maleis','bahasa','woorden','woordenlijst','spreken','uitspraak'],b:['Oefen-doeboekje Woordenschat Moluks-Maleis','Van Dale Miniwoordenboek Indonesisch']},
+    {w:['muziek','tifa','totobuang','lagu','lagu-lagu','zingen','zanger','zangeres','band','hawaiian','gitaar'],b:['Musik Maluku','Seratus lagu-lagu','Tambahan lagu-lagu']},
+    {w:['eten','recept','recepten','keuken','koken','sambal','sagu','papeda','gerecht','gerechten','kookboek'],b:['Maluku','Sambal met een Molukse twist','Sama Sama','Stampot met sambal']},
+    {w:['generatie','identiteit','thuis','opgroeien','tweede','derde'],b:['De weg terug','Molukse Lente','Tanda Mata','Djam karet / Elastiektijd']},
+    {w:['voorouders','stamboom','genealogie','afkomst','namen'],b:['Wie zijn mijn voorouders']},
+    {w:['slavernij','slaven','keti','koloniaal','koloniale','kolonie'],b:['Slavernij herbezien','Onze koloniale erfenis','Het heden van het koloniaal verleden','De slavernij in Oost en West']},
+    {w:['tanimbar','yamdena'],b:['Tanimbar Maluku','De Tanimbar legende']},
+    {w:['monument','kora-kora','herdenking'],b:['Tanda Mata']}
+  ];
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function woorden(s){return norm(s).replace(/<[^>]+>/g,' ').split(/[^a-z0-9-]+/).filter(Boolean)}
+  function score(top,body){
+    var best=null;
+    ONDERWERP.forEach(function(o,i){
+      var s=0;o.w.forEach(function(w){var a=top.filter(function(x){return x===w}).length,b=body.filter(function(x){return x===w}).length;s+=a*3+Math.min(b,4)});
+      if(s>=4&&(!best||s>best.s))best={s:s,o:o};
+    });
+    return best;
+  }
+  function boekenlijst(){
+    try{var c=JSON.parse(sessionStorage.getItem('mzc-toko')||'null');if(c&&Date.now()-c.t<3600e3)return Promise.resolve(c.v)}catch(e){}
+    return fetch('/store?format=json').then(function(r){return r.json()}).then(function(j){
+      var v=(j.items||[]).filter(function(i){return /97[89][\d\s-]{10,14}/.test(i.excerpt||'')}).map(function(i){
+        var va=(i.variants||[])[0]||{},op=va.unlimited||(va.qtyInStock>0);
+        var au=(i.tags||[]).filter(function(t){return /^auteur:/.test(t)}).map(function(t){return t.slice(7)});
+        if(!au.length)au=(i.tags||[]).filter(function(t){return !/:/.test(t)}).slice(0,1);
+        var ex=String(i.excerpt||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),sub=ex.split(/(Nederlands|Engels|Paperback|Hardcover|Gebonden)/)[0].trim();
+        return {t:i.title,u:i.fullUrl,img:i.assetUrl||'',p:parseFloat(((va.onSale?va.salePriceMoney:va.priceMoney)||{}).value),op:op,au:au.join(' & '),sub:sub.length<120?sub:''};
+      });
+      try{sessionStorage.setItem('mzc-toko',JSON.stringify({t:Date.now(),v:v}))}catch(e){}
+      return v;
+    });
+  }
+  function eur(n){return isNaN(n)?'':'€ '+n.toFixed(2).replace('.',',')}
+  function boekkaart(ps){
+    if(document.querySelector('.mzc-boek')||ps.length<4)return;
+    var titel=(document.querySelector('.blog-item-title h1, h1.entry-title, h1')||{}).textContent||document.title;
+    var tags=[].map.call(document.querySelectorAll('.blog-item-tag, .blog-meta-item--tags a, a[href*="/tag/"]'),function(a){return a.textContent}).join(' ');
+    var body=ps.map(function(p){return p.textContent}).join(' ');
+    var hit=score(woorden(titel+' '+tags),woorden(body));if(!hit)return;
+    boekenlijst().then(function(lijst){
+      var b=null;for(var i=0;i<hit.o.b.length&&!b;i++){var t=norm(hit.o.b[i]);b=lijst.filter(function(x){return norm(x.t)===t&&x.op})[0]||null}
+      if(!b||document.querySelector('.mzc-boek'))return;
+      var a=document.createElement('a');a.className='mzc-boek';a.href=b.u+'?utm_source=moza&utm_medium=boekkaart&utm_campaign='+HERE;
+      a.innerHTML=(b.img?'<img src="'+esc(b.img.split('?')[0])+'?format=300w" alt="" loading="lazy">':'')+
+        '<span class="tx"><span class="k">Lees verder in de Toko Buku</span><span class="t">'+esc(b.t)+'</span>'+(b.au?'<span class="a">'+esc(b.au)+'</span>':'')+(b.sub?'<span class="w">'+esc(b.sub)+'</span>':'')+
+        '<span class="r"><span class="p">'+eur(b.p)+'</span><span class="go">Bekijk het boek →</span></span></span>';
+      a.addEventListener('click',function(){ev('Boekkaart klik',{boek:b.t,van:HERE})});
+      var na=ps[Math.max(KB?3:2,Math.floor(ps.length*0.55))]||ps[ps.length-1];
+      na.parentNode.insertBefore(a,na.nextSibling);
+    }).catch(function(){});
+  }
+
+  var n=0;(function wacht(){var ps=alineas();if(ps.length||++n>40){midden(ps);boekkaart(ps);return}setTimeout(wacht,250)})();
+})();
+</script>
