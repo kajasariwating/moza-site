@@ -467,6 +467,16 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
   function cacheSet(k,v){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),v:v}));}catch(e){}}
   function count(p,q){var k='mgc:'+p+(q||'');var c=cacheGet(k);if(c!==null)return Promise.resolve(c);
     return fetch(GC+'/counter/'+encodeURIComponent(p)+'.json'+(q||'')).then(function(r){return r.ok?r.json():{count:0};}).then(function(j){var n=num(j.count);cacheSet(k,n);return n;}).catch(function(){return 0;});}
+  /* Plausible via de Worker moza-stats (04-12-2026): pageviews sinds april 2024 en de toplijsten. */
+  var MW='https://moza-stats.frosty-darkness-0a9d.workers.dev';
+  function pvAll(){try{var v=JSON.parse(localStorage.getItem('mzpv:all'));if(v&&Date.now()-v.t<3600e3)return Promise.resolve(v.v);}catch(e){}
+    if(pvAll.p)return pvAll.p;return pvAll.p=fetch(MW+'/views').then(function(r){return r.ok?r.json():null;}).then(function(m){if(!m||m.error)return null;try{localStorage.setItem('mzpv:all',JSON.stringify({t:Date.now(),v:m}));}catch(e){}return m;}).catch(function(){return null;});}
+  function pv(p){return pvAll().then(function(m){return (m&&m[p])||0;});}
+  function mwTop(d){var ck='mzpv:top'+d;try{var v=JSON.parse(localStorage.getItem(ck));if(v&&Date.now()-v.t<600e3)return Promise.resolve(v.v);}catch(e){}
+    return fetch(MW+'/top?d='+d).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(l){if(!Array.isArray(l))throw 0;try{localStorage.setItem(ck,JSON.stringify({t:Date.now(),v:l}));}catch(e){}return l;});}
+  window.MZ=window.MZ||{};MZ.pvAll=pvAll;MZ.mwTop=mwTop;
+  MZ.titel=function(u){var k='mzpv:t:'+u;try{var v=localStorage.getItem(k);if(v)return Promise.resolve(v);}catch(e){}
+    return fetch(u+'?format=json').then(function(r){return r.ok?r.json():null;}).then(function(j){var t=j&&j.item&&j.item.title||'';if(t){try{localStorage.setItem(k,t);}catch(e){}}return t;}).catch(function(){return '';});};
 
   /* shares tellen: klik op WhatsApp, LinkedIn, Facebook of de deelknop */
   document.addEventListener('click',function(e){
@@ -481,7 +491,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
   function dateline(){
     var dl=document.querySelector('.moza-dateline');if(!dl||dl.querySelector('.md-pop'))return;
     var p=pathOf();
-    Promise.all([count(p,'?start=2020-01-01'),count('deel'+p,'?start=2020-01-01')]).then(function(r){
+    Promise.all([pv(p),count('deel'+p,'?start=2020-01-01')]).then(function(r){
       var v=r[0],s=r[1],out=[];
       if(v>=MIN_VIEWS||test)out.push('<span>'+EYE+fmt(v)+' keer gelezen</span>');
       if(s>=MIN_SHARES||test){var bt=dl.querySelector('.md-btns');if(bt&&!bt.querySelector('.md-shc')){var sc=document.createElement('span');sc.className='md-shc';sc.title='Zo vaak is dit artikel gedeeld via de knoppen op MOZA';sc.innerHTML=SHR+'<b>'+fmt(s)+'</b>&nbsp;keer gedeeld';bt.appendChild(sc);}}
@@ -515,12 +525,10 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
       r[0].concat(r[1]).forEach(function(i){if(!i.fullUrl)return;var u=i.fullUrl.replace(/\/+$/,'');if(!seen[u]){seen[u]=1;items.push({t:i.title,u:u});}});
       POOL.forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;items.push({t:x[1],u:x[0]});}});
       var run=function(q,min){return Promise.all(items.map(function(i){return count(i.u,q).then(function(n){return {t:i.t,u:i.u,n:n};});})).then(function(l){return l.filter(function(x){return x.n>=min||test;}).sort(function(a,b){return b.n-a.n;}).slice(0,6);});};
-      var KEY=window.MOZA_GC_KEY||'';
-      var viaApi=function(){if(!KEY)return Promise.reject();var ck='mgc:top:'+ymd();try{var cv=JSON.parse(localStorage.getItem(ck));if(cv&&Date.now()-cv.t<600e3)return Promise.resolve(cv.v);}catch(e){}
-        return fetch(GC+'/api/v0/stats/hits?start='+ymd()+'&limit=40',{headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var l=(j.hits||[]).filter(function(x){return !x.event&&/^\/(lezen|kennisbank)\/./.test(x.path||'');}).map(function(x){var u=String(x.path).replace(/\/+$/,'');var t=seen[u]?(items.filter(function(i){return i.u===u;})[0]||{}).t:'';t=t||String(x.title||u).replace(/\s+[—|-]\s+MOZA.*$/,'');return {t:t,u:u,n:num(x.count!=null?x.count:x.count_unique)};}).filter(function(x){return x.n>=2;}).sort(function(a,b){return b.n-a.n;}).slice(0,6);try{localStorage.setItem(ck,JSON.stringify({t:Date.now(),v:l}));}catch(e){}return l;});};
-      return viaApi().then(function(l){if(l.length>=3){render(l,'Meest gelezen vandaag');return 'done';}throw 0;}).catch(function(){return run('?start='+ymd(),2);}).then(function(l){if(l==='done')return;
-        if(l.length>=3){render(l,'Meest gelezen vandaag');return;}
-        return run('?start=week',5).then(function(w){if(w.length>=3)render(w,'Meest gelezen deze week');else honest();});
+      var lijst=function(d,min){return mwTop(d).then(function(l){l=l.filter(function(x){return x.n>=min&&/^\/(lezen|kennisbank)\/./.test(x.u);}).slice(0,6);
+        return Promise.all(l.map(function(x){var it=items.filter(function(i){return i.u===x.u;})[0];return (it&&it.t?Promise.resolve(it.t):MZ.titel(x.u)).then(function(t){return {t:t,u:x.u,n:x.n};});})).then(function(r){return r.filter(function(x){return x.t;});});});};
+      return lijst(1,2).then(function(l){if(l.length>=3){render(l,'Meest gelezen vandaag');return;}throw 0;}).catch(function(){
+        return lijst(7,5).then(function(w){if(w.length>=3)render(w,'Meest gelezen deze week');else honest();});
       });
     }).catch(honest);
   }
@@ -1774,12 +1782,14 @@ window.__mzoMain();
   function books(){return j('/store'+Q).then(function(d){return (d.items||[]).filter(function(p){return !/doneer/i.test(p.title||'')&&!/doneer/.test(p.urlId||'');});});}
   function ymd(off){var d=new Date(Date.now()-off*864e5);return d.toISOString().slice(0,10);}
   function kbTop(){
-    var key=window.MOZA_GC_KEY;var ck='mgc:kbtop:'+ymd(0);
+    var ck='mgc:kbtop:'+ymd(0);
     try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.length)return Promise.resolve(c);}catch(e){}
-    if(!key)return Promise.resolve(KBPOOL);
-    return fetch('https://moza.goatcounter.com/api/v0/stats/hits'+String.fromCharCode(63)+'start'+String.fromCharCode(61)+ymd(7)+String.fromCharCode(38)+'limit'+String.fromCharCode(61)+'60',{headers:{Authorization:'Bearer '+key}}).then(function(r){return r.json();}).then(function(d){
-      var out=[];(d.hits||[]).forEach(function(h){var p=(h.path||'').replace(/[?#].*$/,'').replace(/\/$/,'');if(/^\/kennisbank\/[^\/]+$/.test(p)&&!out.some(function(o){return o[0]===p;})){var t=(h.title||'').split(/\s+[—|–-]\s+MOZA/)[0].trim();if(t)out.push([p,t]);}});
-      out=out.slice(0,5);if(out.length<3)return KBPOOL;try{localStorage.setItem(ck,JSON.stringify(out));}catch(e){}return out;
+    if(!window.MZ||!MZ.mwTop)return Promise.resolve(KBPOOL);
+    return MZ.mwTop(7).then(function(l){
+      var bek={};KBPOOL.forEach(function(k){bek[k[0]]=k[1];});
+      l=l.filter(function(x){return /^\/kennisbank\/[^\/]+$/.test(x.u);}).slice(0,5);
+      return Promise.all(l.map(function(x){return (bek[x.u]?Promise.resolve(bek[x.u]):MZ.titel(x.u)).then(function(t){return [x.u,t];});})).then(function(out){
+        out=out.filter(function(o){return o[1];});if(out.length<3)return KBPOOL;try{localStorage.setItem(ck,JSON.stringify(out));}catch(e){}return out;});
     }).catch(function(){return KBPOOL;});
   }
   var B={
@@ -2737,9 +2747,8 @@ function render(){var el=document.getElementById('moza-lz');if(!el||!el.__mz2)re
  el.querySelector('.lzx-reset').style.display=filtered()?'':'none';
  [].forEach.call(el.querySelectorAll('.mzs button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===mode?'true':'false')});
  var vb=el.querySelector('.mzs button[data-m="views"]');if(vb)vb.style.display=views?'':'none'}
-function loadViews(){var key=window.MOZA_GC_KEY;if(!key)return;var ck='mzlz:views:'+ymd(0);
- try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c){views=c;render();return}}catch(e){}
- fetch('https://moza.goatcounter.com/api/v0/stats/hits?start='+ymd(180)+'&limit=100',{headers:{Authorization:'Bearer '+key}}).then(function(r){return r.json()}).then(function(d){var m={},n=0;(d.hits||[]).forEach(function(h){var pt=path(h.path);if(/^\/lezen\/[^\/]+$/.test(pt)){m[pt]=(m[pt]||0)+(h.count||0);n++}});if(n<3)return;views=m;try{localStorage.setItem(ck,JSON.stringify(m))}catch(e){}render()}).catch(function(){})}
+function loadViews(){if(!window.MZ||!MZ.pvAll)return;
+ MZ.pvAll().then(function(all){if(!all)return;var m={},n=0;Object.keys(all).forEach(function(pt){if(/^\/lezen\/[^\/]+$/.test(pt)){m[pt]=all[pt];n++}});if(n<3)return;views=m;render()})}
 function build(){
  if(p!==BLOG)return;
  var old=document.getElementById('moza-lz');if(old&&old.__mz2)return;
