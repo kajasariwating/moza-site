@@ -1,0 +1,693 @@
+<script>var SendCloud = SendCloud || {};
+
+(function () {
+
+    var ajax = {
+        x: function () {
+            var versions = [
+                'MSXML2.XmlHttp.6.0',
+                'MSXML2.XmlHttp.5.0',
+                'MSXML2.XmlHttp.4.0',
+                'MSXML2.XmlHttp.3.0',
+                'MSXML2.XmlHttp.2.0',
+                'Microsoft.XmlHttp'
+            ];
+            var xhr;
+            var i;
+
+            if (typeof XMLHttpRequest !== 'undefined') {
+                return new XMLHttpRequest();
+            }
+
+            for (i = 0; i < versions.length; i++) {
+                try {
+                    xhr = new ActiveXObject(versions[i]);
+                    break;
+                } catch (e) {
+                }
+            }
+
+            return xhr;
+
+        },
+
+        send: function (url, callback, method, data, format, async) {
+            var x = ajax.x();
+
+            if (async === undefined) {
+                async = true;
+            }
+
+            x.open(method, url, async);
+            x.onreadystatechange = function () {
+                if (x.readyState === 4) {
+                    var response = x.responseText;
+                    var status = x.status;
+
+                    if (format === 'json') {
+                        response = JSON.parse(response);
+                    }
+
+                    callback(response, status);
+                }
+            };
+
+            if (method === 'POST') {
+                x.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+            }
+
+            x.send(data);
+
+        },
+
+        post: function (url, data, callback, format, async) {
+            var query = [];
+            for (var key in data) {
+                if (data.hasOwnProperty(key)) {
+                    query.push(encodeURIComponent(key) + '=' + encodeURIComponent(data[key]));
+                }
+            }
+
+            ajax.send(url, callback, 'POST', query.join('&'), format, async);
+        },
+
+        get: function (url, data, callback, format, async) {
+            var query = [];
+            for (var key in data) {
+                if (data.hasOwnProperty(key)) {
+                    query.push(encodeURIComponent(key) + '=' + encodeURIComponent(data[key]));
+                }
+            }
+
+            ajax.send(url + (query.length ? '?' + query.join('&') : ''), callback, 'GET',
+                null, format, async);
+        }
+    };
+
+    /**
+     * Ajax component
+     *
+     * @type {{x: ajax.x, send: ajax.send, post: ajax.post, get: ajax.get}}
+     */
+    SendCloud.Ajax = ajax;
+})();
+
+var sendcloud = window.sendcloud || {};
+sendcloud.servicePoints = (function () {
+    'use strict';
+    var TranslatedMessages = {
+        'SELECT_SERVICE_POINT': {
+            'de-de': 'Wählen Sie einen Paketshop',
+            'en-us': 'Select Service Point',
+            'en-gb': 'Select Service Point',
+            'es-es': 'Seleccionar un Punto de Servicio',
+            'fr-fr': 'Sélectionner un point relais',
+            'it-it': 'Seleziona Service Point',
+            'nl-nl': 'Selecteer Afhaalpunt',
+        },
+    };
+    var baseDomain = 'https://servicepoints.sendcloud.sc';
+    var iframeDiv = null;
+    var loadingDiv = null;
+    var successCallback = null;
+    var failureCallback = null;
+
+    function _noop() {
+    }
+
+    function _callable(fn) {
+        return !fn || typeof fn !== 'function' ? _noop : fn;
+    }
+
+    function serializeParams(obj) {
+        var str = '';
+        for (var key in obj) {
+            if (str !== '') {
+                str += '&';
+            }
+            str += key + '=' + encodeURIComponent(obj[key]);
+        }
+        return str;
+    }
+
+    function removeElement(element) {
+        if (element.remove !== undefined) {
+            element.remove();
+        } else {
+            element && element.parentNode && element.parentNode.removeChild(element);
+        }
+    }
+
+    function validateLanguage(language) {
+        var allowedLanguages = [];
+        for (var language in TranslatedMessages.SELECT_SERVICE_POINT) {
+            allowedLanguages.push(language);
+            var short = language.replace(/-\w+/, '');
+            if (allowedLanguages.indexOf(short) === -1) {
+                allowedLanguages.push(short);
+            }
+        }
+        return allowedLanguages.indexOf(language) !== -1;
+    }
+
+    function validateRequired(value) {
+        return (value.length > 0 && typeof value === 'string') || value instanceof String;
+    }
+
+    function validateConfig(config) {
+        var errors = [];
+        if (!validateRequired(config.apiKey)) {
+            errors.push('Missing API key.');
+        }
+        if (!validateLanguage(config.language)) {
+            errors.push('Invalid language set: ' + config.language);
+        }
+        if (!validateRequired(config.country)) {
+            errors.push('No country set.');
+        }
+        if (errors.length > 0) {
+            failureCallback(errors);
+            return false;
+        }
+        return true;
+    }
+
+    function open(config, onSuccess, onFailure) {
+        successCallback = _callable(onSuccess);
+        failureCallback = _callable(onFailure);
+        if (!validateConfig(config)) {
+            return;
+        }
+        var language = config.language || 'en-us';
+        var params = {
+            'api-key': config.apiKey,
+            country: config.country,
+            'postal-code': config.postalCode || '',
+            city: config.city || '',
+            carrier: config.carriers || '',
+            id: config.servicePointId || '',
+            weight: config.weight || '',
+            language: language,
+            'close-button': 1,
+            'post-number': config.postNumber || '',
+            'shop-type': config.shopType || ''
+        };
+        var url = baseDomain + '/embed/v3/service-point-picker/?' + serializeParams(params);
+        iframeDiv = document.createElement('div');
+        iframeDiv.innerHTML = '<iframe src="' + url + '" width="100%" height="100%" id="sendcloudshipping_service_point_map">';
+        iframeDiv.style.cssText = 'position: fixed; top: 0; left: 0; bottom: 0; right: 0; z-index: 2147483647';
+        loadingDiv = document.createElement('div');
+        loadingDiv.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483646; background-color: black; opacity: 0.7';
+        document.body.appendChild(iframeDiv);
+        document.body.appendChild(loadingDiv);
+    }
+
+    function removeServicePointPicker() {
+        removeElement(iframeDiv);
+        removeElement(loadingDiv);
+    }
+
+    function onServicePointSelected(data) {
+        successCallback(data.point, data.postNumber || '');
+        removeServicePointPicker();
+    }
+
+    function onServicePointClose() {
+        failureCallback(['Closed']);
+        removeServicePointPicker();
+    }
+
+    function onWindowMessage(event) {
+        var origin = event.origin;
+        var messageData = event.data;
+        if (origin !== baseDomain) {
+            return;
+        }
+        var messageHandlers = {servicePointSelected: onServicePointSelected, servicePointClose: onServicePointClose};
+        if (!(messageData.type in messageHandlers)) {
+            failureCallback(['Invalid event type']);
+            return;
+        }
+        var messageFn = messageHandlers[messageData.type];
+        messageFn(messageData);
+    }
+
+    window.addEventListener('message', onWindowMessage, false);
+    return {open: open, close: removeServicePointPicker};
+})();
+
+
+(function (document, SendCloud) {
+    const translations = {
+        en: {
+            "change-service-point": "Change Service Point",
+            "confirm-service-point": "Confirm Service Point",
+            "select-service-point-message": "You have selected the service point delivery as shipping method," +
+                " please select the service point now",
+            "success-service-point-message": "You have successfully selected service point",
+            "no-service-point-selected": "No service point selected.",
+            "select-service-point": "Select Service Point"
+        },
+        fr: {
+            "change-service-point": "Changer de point relais",
+            "confirm-service-point": "Confirmer le point relais",
+            "select-service-point-message": "Vous avez sélectionné une livraison en point relais comme mode" +
+                " d’expédition, sélectionnez maintenant un point relais.",
+            "success-service-point-message": "Vous avez sélectionné avec succès le point relais.",
+            "no-service-point-selected": "Aucun point relais sélectionné.",
+            "select-service-point": "Sélectionner un point relais"
+        },
+        de: {
+            "change-service-point": "Paketshop ändern",
+            "confirm-service-point": "Paketshop bestätigen",
+            "select-service-point-message": "Lieferung an Paketshop als Versandmethode gewählt. Bitte Paketshop wählen.",
+            "success-service-point-message": "Paketshop erfolgreich ausgewählt.",
+            "no-service-point-selected": "Kein Paketshop ausgewählt.",
+            "select-service-point": "Paketshop auswählen"
+        },
+        es: {
+            "change-service-point": "Cambiar Punto de Servicio",
+            "confirm-service-point": "Confirmar Punto de Servicio",
+            "select-service-point-message": "Ha seleccionado el punto de servicio como método de envío," +
+                " por favor seleccione ahora el punto de servicio.",
+            "success-service-point-message": "Ha seleccionado el punto de servicio con éxito.",
+            "no-service-point-selected": "Ningún punto de servicio seleccionado.",
+            "select-service-point": "Seleccionar Punto de Servicio"
+        },
+        nl: {
+            "change-service-point": "Servicepunt wijzigen",
+            "confirm-service-point": "Servicepunt bevestigen",
+            "select-service-point-message": "Je hebt bezorging via een servicepunt als verzendmethode geselecteerd" +
+                " selecteer nu het gewenste servicepunt.",
+            "success-service-point-message": "Je heeft het servicepunt succesvol geselecteerd.",
+            "no-service-point-selected": "Geen servicepunt geselecteerd.",
+            "select-service-point": "Servicepunt selecteren"
+        }
+    };
+
+    function translate(key, language) {
+        language = language.toLowerCase().replace(/-\w+/, '');
+
+        return translations[language]?.[key] || translations["en"][key];
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        let servicePointConfig = {};
+        let popUpWindow;
+        let confirmButton;
+        let selectedServicePointMessage;
+        let orderId = '';
+        let servicePointGetEndpointUrl;
+        let servicePointPostEndpointUrl = 'https://squarespace.integration.sendcloud.com' + '/api/v1/servicepoint?context=' + '594623' + '&password=' + '__SENDCLOUD_WACHTWOORD__' +
+            '&XDEBUG_SESSION_START=debug&orderId=';
+
+        const observer = new MutationObserver(() => {
+            const orderElement = document.getElementById('order-number');
+            if (orderElement) {
+                orderId = getOrderNumber();
+                initializeServicePointUrls();
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        function initializeServicePointUrls() {
+            servicePointGetEndpointUrl = 'https://squarespace.integration.sendcloud.com' + '/api/v1/servicepoint/status/page?context=' +
+                '594623' + '&password=' + '__SENDCLOUD_WACHTWOORD__' +
+                '&XDEBUG_SESSION_START=debug&orderNumber=' + orderId;
+
+            /**
+             * Sets service point configuration and creates pop up window
+             */
+            setServicePointConfig().then(result => {
+                servicePointConfig = result.config;
+                if (result.ServicePointShipment === false) {
+                } else if (result.servicePointExists === false) {
+                    popUpWindow = createPopUp();
+                    document.body.appendChild(popUpWindow);
+                } else {
+                    let div = document.getElementById("order-status-page-root");
+                    let info = showServicePointInformation(null);
+                    div.after(info);
+                }
+            });
+        }
+
+        /**
+         * Fetches order number.
+         */
+        function getOrderNumber() {
+            let orderNumber = document.getElementById('order-number').textContent;
+            // Use a regular expression to extract the numerical part
+            let match = orderNumber.match(/\d+/);
+
+            if (match) {
+                return parseInt(match[0], 10);
+            }
+
+            return '';
+        }
+
+        /**
+         * Set service point configuration
+         */
+        async function setServicePointConfig() {
+            let promise = new Promise((resolve, reject) => {
+                SendCloud.Ajax.get(servicePointGetEndpointUrl, null, function (response) {
+                    if (response) {
+                        if (response['orderId']) {
+                            orderId = response['orderId'];
+                        }
+
+                        resolve(response);
+                    }
+                }, 'json', true);
+            });
+
+            return await promise;
+        }
+
+        /**
+         * Opens map with service point locations
+         */
+        function openServicePointPicker() {
+            sendcloud.servicePoints.open(
+                servicePointConfig,
+                function (servicePointObject, postNumber) {
+                    let navbar = document.getElementsByClassName('header-nav-list')[0];
+                    if (navbar) {
+                        navbar.classList.remove('disable-squarespace-link');
+                    }
+                    let title = document.getElementsByClassName('header-title-text')[0];
+                    if (title) {
+                        title.classList.remove('disable-squarespace-link');
+                    }
+                    let cart = document.getElementsByClassName('showOnDesktop')[0];
+                    if (cart) {
+                        cart.classList.remove('disable-squarespace-link');
+                    }
+
+                    if (popUpWindow !== undefined) {
+                        popUpWindow.classList.add("sc-hidden-class");
+                    }
+                    let data = {
+                        servicePointId: servicePointObject.id,
+                        orderId: orderId,
+                        toPostNumber: postNumber
+                    };
+                    let div = document.getElementById("order-status-page-root");
+                    let info = showServicePointInformation(servicePointObject);
+                    div.after(info);
+                    confirmButton.addEventListener('click', function () {
+                        SendCloud.Ajax.post(servicePointPostEndpointUrl + orderId, data, function (response) {
+                        }, 'json', true);
+                        selectedServicePointMessage.classList.remove('sc-successfully-selected-service-point-hidden');
+                    });
+                },
+                function (errors) {
+                    console.log(errors);
+                }
+            );
+        }
+
+        /**
+         * Creates pop up window with button to open map with service point locations
+         */
+        function createPopUp() {
+            let wrapper = document.createElement("div");
+            let popUp = document.createElement("div");
+            let heading = document.createElement("h2");
+            let text = document.createElement("p");
+            let buttonWrapper = document.createElement("div");
+            let button = document.createElement("button");
+            let buttonText = document.createTextNode(
+                translate("select-service-point", servicePointConfig.language).toUpperCase()
+            );
+
+            wrapper.setAttribute("class", "sc-pop-up-wrapper");
+            heading.innerText = translate("no-service-point-selected", servicePointConfig.language);
+            heading.setAttribute("class", "sc-pop-up-heading");
+            text.setAttribute("class", "sc-pop-up-text");
+            text.innerText = translate("select-service-point-message", servicePointConfig.language);
+            popUp.setAttribute("class", "sc-pop-up");
+            popUp.appendChild(heading);
+            popUp.appendChild(text);
+            buttonWrapper.classList.add('service-point-button-wrapper');
+            buttonWrapper.appendChild(button);
+            button.setAttribute("class", "sc-pop-up-button");
+            button.setAttribute("type", "button");
+            button.addEventListener("click", function () {
+                openServicePointPicker();
+            });
+            button.appendChild(buttonText);
+            popUp.appendChild(buttonWrapper);
+            wrapper.appendChild(popUp);
+            let navbar = document.getElementsByClassName('header-nav-list')[0];
+            if (navbar) {
+                navbar.classList.add('disable-squarespace-link');
+            }
+            let title = document.getElementsByClassName('header-title-text')[0];
+            if (title) {
+                title.classList.add('disable-squarespace-link');
+            }
+            let cart = document.getElementsByClassName('showOnDesktop')[0];
+            if (cart) {
+                cart.classList.add('disable-squarespace-link');
+            }
+
+            return wrapper;
+        }
+
+        /**
+         * Shows service point picker informations
+         */
+        function showServicePointInformation(servicePointObject) {
+            let wrapper = document.createElement("div");
+            wrapper.setAttribute("class", "service-point-information-wrapper");
+
+            if (servicePointObject !== null) {
+                let name = document.createElement("span");
+                name.setAttribute("class", "service-point-info");
+                let street = document.createElement("span");
+                street.setAttribute("class", "service-point-info");
+                let address = document.createElement("span");
+                address.setAttribute("class", "service-point-info");
+                name.innerHTML = servicePointObject.name;
+                street.innerHTML = servicePointObject.street + " " + servicePointObject.house_number;
+                address.innerHTML = servicePointObject.postal_code + " " + servicePointObject.country + " " + servicePointObject.city;
+                wrapper.appendChild(name);
+                wrapper.appendChild(street);
+                wrapper.appendChild(address);
+            }
+
+            let changeServicePoint = document.createElement("a");
+            changeServicePoint.innerText = translate("change-service-point", servicePointConfig.language);
+            changeServicePoint.setAttribute("class", "change-service-point");
+            wrapper.appendChild(changeServicePoint);
+            changeServicePoint.addEventListener("click", function () {
+                hidePreviousInformation();
+                openServicePointPicker();
+                selectedServicePointMessage.classList.add('sc-successfully-selected-service-point-hidden');
+            });
+            confirmButton = document.createElement("button");
+            let confirmText = document.createTextNode(
+                translate("confirm-service-point", servicePointConfig.language).toUpperCase()
+            );
+            confirmButton.setAttribute("class", "sc-confirm-button");
+            confirmButton.setAttribute("type", "button");
+            confirmButton.appendChild(confirmText);
+            wrapper.appendChild(confirmButton);
+            selectedServicePointMessage = document.createElement("span");
+            selectedServicePointMessage.innerHTML = translate("success-service-point-message", servicePointConfig.language);
+            selectedServicePointMessage.setAttribute("class", "sc-successfully-selected-service-point");
+            selectedServicePointMessage.setAttribute("class", "sc-successfully-selected-service-point-hidden");
+            selectedServicePointMessage.classList.add('sc-successfully-selected-service-point');
+            wrapper.appendChild(selectedServicePointMessage);
+            return wrapper;
+        }
+
+        /**
+         * Removes previous service point picker information
+         */
+        function hidePreviousInformation() {
+            let servicePointInformationWrapper = document.getElementsByClassName("service-point-information-wrapper")[0];
+            servicePointInformationWrapper.style.display = "none";
+        }
+
+    });
+})(document, SendCloud);</script><style>.sc-pop-up-wrapper {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.7);
+}
+
+.sc-pop-up {
+    background-color: #ffffff;
+    max-width: 520px;
+    padding: 10px 24px 10px 24px;
+    border-radius: 5px;
+}
+
+.sc-pop-up-heading {
+    font-size: 23px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    color: #7f7f7f;
+}
+
+.sc-pop-up-text {
+    font-size: 18px;
+    color: #7f7f7f;
+    font-weight: 400;
+}
+
+.service-point-button-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.sc-pop-up-button {
+    font-size: 12px;
+    color: #fff;
+    height: 50px;
+    padding: 16px 34px;
+    font-weight: 700;
+    border: none;
+    background: #ff7f7f;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.sc-hidden-class {
+    display: none;
+}
+
+.service-point-info {
+    display: block;
+}
+
+.change-service-point {
+    margin-top: 30px;
+    text-decoration: underline;
+    color: #ff7f7f;
+}
+
+.sc-confirm-button {
+    font-size: 12px;
+    color: #fff;
+    height: 50px;
+    padding: 16px 34px;
+    font-weight: 700;
+    border: none;
+    background: #ff7f7f;
+    margin: 10px auto;
+}
+
+.disable-squarespace-link {
+    pointer-events: none;
+    cursor: default;
+    text-decoration: none;
+    color: black;
+}
+
+.sc-successfully-selected-service-point {
+    display: block;
+    margin-top: 25px;
+}
+
+.sc-successfully-selected-service-point-hidden {
+    display: none;
+}
+
+.service-point-information-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-items: center;
+}</style><style id="mz-sendcloud-css">
+.sc-pop-up{background:#F4F2EC!important;border:3px solid #111!important;border-radius:0!important;box-shadow:6px 6px 0 #1F3BD1!important;font-family:'Hanken Grotesk',sans-serif!important}
+.sc-pop-up-heading{color:#111!important;font-weight:900!important;font-family:'Hanken Grotesk',sans-serif!important}
+.sc-pop-up-text{color:#111!important;font-family:'Hanken Grotesk',sans-serif!important}
+.sc-pop-up-button,.sc-confirm-button{background:#1F3BD1!important;color:#fff!important;border:2px solid #111!important;border-radius:0!important;box-shadow:4px 4px 0 #E9F25A!important;font-weight:800!important;font-family:'Hanken Grotesk',sans-serif!important;cursor:pointer}
+.change-service-point{color:#1F3BD1!important;font-weight:800!important;cursor:pointer}
+.service-point-information-wrapper{border:3px solid #111;background:#F4F2EC;color:#111;box-shadow:6px 6px 0 #1F3BD1;padding:20px;margin:24px auto;max-width:520px;font-family:'Hanken Grotesk',sans-serif}
+.service-point-info{font-weight:800}
+@media (prefers-color-scheme:dark){.sc-pop-up,.service-point-information-wrapper{background:#111!important;color:#F4F2EC!important;border-color:#F4F2EC!important}.sc-pop-up-heading,.sc-pop-up-text{color:#F4F2EC!important}.change-service-point{color:#E9F25A!important}}
+@media (max-width:480px){.sc-pop-up{margin:0 12px}.sc-pop-up-button,.sc-confirm-button{width:100%}}
+</style>
+<script id="mz-sendcloud-auto">
+(function(){
+  function fix(w){
+    if(w.dataset.mzDone)return;
+    var picked=w.querySelector('.service-point-info');
+    var root=document.getElementById('order-status-page-root');
+    if(root&&root.parentNode){root.parentNode.insertBefore(w,root);}
+    if(picked){
+      w.dataset.mzDone='1';
+      var btn=w.querySelector('.sc-confirm-button');
+      if(btn){setTimeout(function(){btn.click();btn.style.display='none';},50);}
+      var msg=w.querySelector('.sc-successfully-selected-service-point');
+      if(msg){msg.textContent='Dit pakketpunt is opgeslagen. Je krijgt een mail zodra je pakket er ligt.';}
+      var t=document.createElement('strong');t.className='mz-sp-title';t.textContent='Jouw pakketpunt';
+      w.insertBefore(t,w.firstChild);
+      setTimeout(function(){w.scrollIntoView({behavior:'smooth',block:'center'});},150);
+    }
+  }
+  new MutationObserver(function(){
+    document.querySelectorAll('.service-point-information-wrapper').forEach(function(w){if(w.style.display!=='none')fix(w);});
+  }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<style id="mz-sendcloud-auto-css">.mz-sp-title{display:block;font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:22px;margin-bottom:8px}.sc-successfully-selected-service-point{font-weight:800;color:#1F3BD1}@media (prefers-color-scheme:dark){.sc-successfully-selected-service-point{color:#E9F25A}}</style>
+<script id="mz-track-carriers">
+(function(){
+  function pc(){var t=document.body.innerText||'';var m=t.match(/\b(\d{4})\s?([A-Z]{2})\b/);return m?m[1]+m[2]:'';}
+  function build(code,label){
+    var c=code.replace(/\s+/g,''),l=(label||'').toLowerCase(),p=pc();
+    if(/postnl/.test(l)||/^3S[A-Z0-9]{8,}$/i.test(c))return{n:'PostNL',u:'https://jouw.postnl.nl/track-and-trace/'+encodeURIComponent(c)+'-NL'+(p?'-'+p:'')};
+    if(/dpd/.test(l)||/^\d{14}$/.test(c))return{n:'DPD',u:'https://www.dpdgroup.com/nl/mydpd/my-parcels/search?lang=nl&parcelNumber='+encodeURIComponent(c)};
+    if(/dhl/.test(l)||/^JV/i.test(c))return{n:'DHL',u:'https://www.dhlecommerce.nl/nl/consumer/track-and-trace?tt='+encodeURIComponent(c)+(p?'&pc='+p:'')};
+    return null;
+  }
+  function fix(){
+    document.querySelectorAll('#mzo-steps .mzo-track').forEach(function(box){
+      if(box.dataset.mzTrk)return;
+      var info=box.querySelector('.code');if(!info)return;
+      var txt=info.textContent.replace(/^Track\s*&\s*Trace/i,'');
+      var parts=txt.split('·');var code=(parts[1]||'').trim();if(!code)return;
+      var r=build(code,parts[0]);if(!r)return;
+      box.dataset.mzTrk='1';
+      var a=box.querySelector('a.mzo-btn');
+      if(!a){a=document.createElement('a');a.className='mzo-btn geel';a.target='_blank';a.rel='noopener';box.appendChild(a);}
+      a.href=r.u;
+      a.innerHTML='Volg je pakket live bij '+r.n+' &rarr;';
+      if(!box.querySelector('.mz-trk-note')){var s=document.createElement('p');s.className='mz-trk-note';s.textContent='Je ziet daar waar je pakket nu is en wanneer het wordt bezorgd.';box.appendChild(s);}
+    });
+  }
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',fix);
+})();
+</script>
+<style id="mz-track-carriers-css">.mz-trk-note{margin:8px 0 0;font-size:14px}</style>
+<script id="mz-plausible-bestelling">
+/* Plausible op de bestelpagina (04-12-2026): een nette paginaweergave /bestelling/bevestigd en het doel "Bestelling geplaatst" met bedrag. Eén keer per bestelling. */
+(function(){
+  try{if(localStorage.getItem('plausible_ignore')==='true'||/(?:^|; )mz_noc=1/.test(document.cookie))return}catch(e){}
+  window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};
+  var s=document.createElement('script');s.defer=true;s.setAttribute('data-domain','moza.nu');s.src='https://plausible.io/js/script.manual.revenue.js';document.head.appendChild(s);
+  plausible('pageview',{u:'https://www.moza.nu/bestelling/bevestigd'});
+  var id='{orderId}',c=parseInt('{orderGrandTotalCents}',10),k='mz-besteld-'+id;
+  try{if(localStorage.getItem(k))return;localStorage.setItem(k,String(Date.now()))}catch(e){}
+  var o={};if(!isNaN(c))o.revenue={currency:'EUR',amount:c/100};
+  plausible('Bestelling geplaatst',o);
+})();
+</script>

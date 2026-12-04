@@ -1,0 +1,13 @@
+<script id="mz-plausible-bestelling">
+/* Plausible op de bestelpagina (04-12-2026): een nette paginaweergave /bestelling/bevestigd en het doel "Bestelling geplaatst" met bedrag. Eén keer per bestelling. */
+(function(){
+  try{if(localStorage.getItem('plausible_ignore')==='true'||/(?:^|; )mz_noc=1/.test(document.cookie))return}catch(e){}
+  window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};
+  var s=document.createElement('script');s.defer=true;s.setAttribute('data-domain','moza.nu');s.src='https://plausible.io/js/script.manual.revenue.js';document.head.appendChild(s);
+  plausible('pageview',{u:'https://www.moza.nu/bestelling/bevestigd'});
+  var id='{orderId}',c=parseInt('{orderGrandTotalCents}',10),k='mz-besteld-'+id;
+  try{if(localStorage.getItem(k))return;localStorage.setItem(k,String(Date.now()))}catch(e){}
+  var o={};if(!isNaN(c))o.revenue={currency:'EUR',amount:c/100};
+  plausible('Bestelling geplaatst',o);
+})();
+</script>
