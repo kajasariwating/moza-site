@@ -1871,7 +1871,7 @@ html.mz-boek .product-detail .mz-koop .sqs-add-to-cart-button-wrapper{min-width:
 .sqs-html-content .mzc-mid a.go,.mzc-mid a.go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#1F3BD1!important;color:#fff!important;border:2px solid #111;font-weight:900;font-size:16px;line-height:1.2;text-decoration:none!important;text-align:center}
 .sqs-html-content .mzc-mid a.alt,.mzc-mid a.alt{font-size:14px;font-weight:800;color:#111!important;text-align:center;text-decoration:underline!important;background:none!important}
 .sqs-html-content a.mzc-boek,a.mzc-boek{background:#F4F2EC;box-shadow:6px 6px 0 #FF7AB6;display:flex;gap:16px;padding:16px;text-decoration:none!important;color:#111!important;align-items:flex-start;background-image:none!important}
-.mzc-boek img{display:block!important;width:92px!important;max-width:92px!important;height:auto!important;flex:none;border:2px solid #111;background:#fff;margin:0!important}
+.mzc-boek .cv{display:block;width:92px;aspect-ratio:2/3;flex:none;border:2px solid #111;background:#fff center/cover no-repeat}
 .mzc-boek .tx{min-width:0;flex:1;display:block}
 .mzc-boek .tx span{text-decoration:none!important}
 .mzc-boek .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:#111!important}
@@ -1886,7 +1886,7 @@ html.moza-dark .sqs-html-content a.mzc-boek,html.moza-dark a.mzc-boek{background
 html.moza-dark .mzc-boek .k,html.moza-dark .mzc-boek .t,html.moza-dark .mzc-boek .a,html.moza-dark .mzc-boek .w{color:#F4F2EC!important}
 html.moza-dark .mzc-boek .p{color:#E9F25A!important}
 html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
-@media (max-width:480px){.sqs-html-content a.mzc-boek,a.mzc-boek{padding:12px;gap:12px}.mzc-boek img{width:76px!important;max-width:76px!important}.mzc-boek .t{font-size:18px}.mzc-mid .bt{width:100%}}
+@media (max-width:480px){.sqs-html-content a.mzc-boek,a.mzc-boek{padding:12px;gap:12px}.mzc-boek .cv{width:76px}.mzc-boek .t{font-size:18px}.mzc-mid .bt{width:100%}}
 </style>
 <script id="mz-conversie-js">
 (function(){
@@ -1984,7 +1984,7 @@ html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
       var b=null;for(var i=0;i<hit.o.b.length&&!b;i++){var t=norm(hit.o.b[i]);b=lijst.filter(function(x){return norm(x.t)===t&&x.op})[0]||null}
       if(!b||document.querySelector('.mzc-boek'))return;
       var a=document.createElement('a');a.className='mzc-boek';a.href=b.u+'?utm_source=moza&utm_medium=boekkaart&utm_campaign='+HERE;
-      a.innerHTML=(b.img?'<img src="'+esc(b.img.split('?')[0])+'?format=300w" alt="" loading="lazy">':'')+
+      a.innerHTML=(b.img?'<span class="cv" aria-hidden="true" style="background-image:url(&quot;'+esc(b.img.split('?')[0])+'?format=300w&quot;)"></span>':'')+
         '<span class="tx"><span class="k">Lees verder in de Toko Buku</span><span class="t">'+esc(b.t)+'</span>'+(b.au?'<span class="a">'+esc(b.au)+'</span>':'')+(b.sub?'<span class="w">'+esc(b.sub)+'</span>':'')+
         '<span class="r"><span class="p">'+eur(b.p)+'</span><span class="go">Bekijk het boek →</span></span></span>';
       a.addEventListener('click',function(){ev('Boekkaart klik',{boek:b.t,van:HERE})});
