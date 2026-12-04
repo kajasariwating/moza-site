@@ -1861,29 +1861,32 @@ html.mz-boek .product-detail .mz-koop .sqs-add-to-cart-button-wrapper{min-width:
 
 <!-- ===== mz-conversie (04-12-2026): oproep halverwege de kennisbank, passend boek in artikelen, meten van kopen op boekpagina's ===== -->
 <style id="mz-conversie-css">
-.mzc-mid,.mzc-boek{font-family:'Hanken Grotesk',system-ui,sans-serif;border:3px solid #111;margin:28px 0;color:#111}
+.mzc-mid,.mzc-boek{font-family:'Hanken Grotesk',system-ui,sans-serif!important;border:3px solid #111;margin:28px 0!important;color:#111;box-sizing:border-box}
+.mzc-mid *,.mzc-boek *{box-sizing:border-box}
 .mzc-mid{background:#E9F25A;box-shadow:5px 5px 0 #1F3BD1;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .mzc-mid .tx{flex:1 1 240px;min-width:0}
-.mzc-mid .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2px}
-.mzc-mid .t{display:block;font-size:17px;font-weight:800;line-height:1.3}
-.mzc-mid .bt{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
-.mzc-mid a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#1F3BD1;color:#fff!important;border:2px solid #111;font-weight:900;font-size:16px;text-decoration:none!important}
-.mzc-mid a.alt{font-size:14px;font-weight:800;color:#111!important;text-align:center}
-.mzc-boek{background:#F4F2EC;box-shadow:6px 6px 0 #FF7AB6;display:flex;gap:16px;padding:16px;text-decoration:none!important;color:#111!important;align-items:flex-start}
-.mzc-boek img{width:92px;height:auto;flex:none;border:2px solid #111;background:#fff}
-.mzc-boek .tx{min-width:0;flex:1}
-.mzc-boek .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.mzc-boek .t{display:block;font-size:20px;font-weight:900;line-height:1.15}
-.mzc-boek .a{display:block;font-size:15px;margin-top:2px}
-.mzc-boek .w{display:block;font-size:15px;line-height:1.4;margin-top:6px}
+.mzc-mid .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2px;color:#111}
+.mzc-mid .t{display:block;font-size:17px;font-weight:800;line-height:1.3;color:#111}
+.mzc-mid .bt{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.sqs-html-content .mzc-mid a.go,.mzc-mid a.go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#1F3BD1!important;color:#fff!important;border:2px solid #111;font-weight:900;font-size:16px;line-height:1.2;text-decoration:none!important;text-align:center}
+.sqs-html-content .mzc-mid a.alt,.mzc-mid a.alt{font-size:14px;font-weight:800;color:#111!important;text-align:center;text-decoration:underline!important;background:none!important}
+.sqs-html-content a.mzc-boek,a.mzc-boek{background:#F4F2EC;box-shadow:6px 6px 0 #FF7AB6;display:flex;gap:16px;padding:16px;text-decoration:none!important;color:#111!important;align-items:flex-start;background-image:none!important}
+.mzc-boek img{display:block!important;width:92px!important;max-width:92px!important;height:auto!important;flex:none;border:2px solid #111;background:#fff;margin:0!important}
+.mzc-boek .tx{min-width:0;flex:1;display:block}
+.mzc-boek .tx span{text-decoration:none!important}
+.mzc-boek .k{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:#111!important}
+.mzc-boek .t{display:block;font-size:20px;font-weight:900;line-height:1.15;color:#111!important}
+.mzc-boek .a{display:block;font-size:15px;margin-top:2px;color:#111!important}
+.mzc-boek .w{display:block;font-size:15px;line-height:1.4;margin-top:6px;color:#111!important}
 .mzc-boek .r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
-.mzc-boek .p{font-size:18px;font-weight:900;color:#1F3BD1}
-.mzc-boek .go{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;background:#111;color:#fff;font-weight:900;font-size:15px}
-.mzc-boek:hover .go{background:#1F3BD1}
-html.moza-dark .mzc-boek{background:#111;color:#F4F2EC!important;border-color:#F4F2EC}
-html.moza-dark .mzc-boek .p{color:#E9F25A}
-html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111}
-@media (max-width:480px){.mzc-boek{padding:12px;gap:12px}.mzc-boek img{width:76px}.mzc-boek .t{font-size:18px}.mzc-mid .bt{width:100%}.mzc-mid a.go{width:100%}}
+.mzc-boek .p{font-size:18px;font-weight:900;color:#1F3BD1!important}
+.mzc-boek .go{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;background:#111;color:#fff!important;font-weight:900;font-size:15px}
+a.mzc-boek:hover .go{background:#1F3BD1}
+html.moza-dark .sqs-html-content a.mzc-boek,html.moza-dark a.mzc-boek{background:#111;border-color:#F4F2EC}
+html.moza-dark .mzc-boek .k,html.moza-dark .mzc-boek .t,html.moza-dark .mzc-boek .a,html.moza-dark .mzc-boek .w{color:#F4F2EC!important}
+html.moza-dark .mzc-boek .p{color:#E9F25A!important}
+html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
+@media (max-width:480px){.sqs-html-content a.mzc-boek,a.mzc-boek{padding:12px;gap:12px}.mzc-boek img{width:76px!important;max-width:76px!important}.mzc-boek .t{font-size:18px}.mzc-mid .bt{width:100%}}
 </style>
 <script id="mz-conversie-js">
 (function(){
@@ -1964,7 +1967,7 @@ html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111}
         var au=(i.tags||[]).filter(function(t){return /^auteur:/.test(t)}).map(function(t){return t.slice(7)});
         if(!au.length)au=(i.tags||[]).filter(function(t){return !/:/.test(t)}).slice(0,1);
         var ex=String(i.excerpt||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),sub=ex.split(/(Nederlands|Engels|Paperback|Hardcover|Gebonden)/)[0].trim();
-        return {t:i.title,u:i.fullUrl,img:i.assetUrl||'',p:parseFloat(((va.onSale?va.salePriceMoney:va.priceMoney)||{}).value),op:op,au:au.join(' & '),sub:sub.length<120?sub:''};
+        return {t:i.title,u:i.fullUrl,img:i.assetUrl||'',p:parseFloat(((va.onSale?va.salePriceMoney:va.priceMoney)||{}).value),op:op,au:au.join(' & '),sub:(sub.length>=20&&sub.length<120&&norm(sub)!==norm(i.title))?sub:''};
       });
       try{sessionStorage.setItem('mzc-toko',JSON.stringify({t:Date.now(),v:v}))}catch(e){}
       return v;
@@ -1974,7 +1977,7 @@ html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111}
   function boekkaart(ps){
     if(document.querySelector('.mzc-boek')||ps.length<4)return;
     var titel=(document.querySelector('.blog-item-title h1, h1.entry-title, h1')||{}).textContent||document.title;
-    var tags=[].map.call(document.querySelectorAll('.blog-item-tag, .blog-meta-item--tags a, a[href*="/tag/"]'),function(a){return a.textContent}).join(' ');
+    var sc=document.querySelector('.blog-item-wrapper, article.entry, article')||document.createElement('div');var tags=[].map.call(sc.querySelectorAll('.blog-item-tag, .blog-meta-item--tags a, .blog-item-top-wrapper a[href*="/tag/"], .blog-item-meta-wrapper a[href*="/tag/"]'),function(a){return a.textContent}).join(' ');
     var body=ps.map(function(p){return p.textContent}).join(' ');
     var hit=score(woorden(titel+' '+tags),woorden(body));if(!hit)return;
     boekenlijst().then(function(lijst){
