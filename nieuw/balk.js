@@ -9,6 +9,7 @@
     kaart:'<path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3zM9 4v13M15 7v13"/>',
     meer:'<path d="M4 6h16M4 12h16M4 18h16"/>',
     toko:'<path d="M6 8h12l-1 13H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    zoek:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',
     deel:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'
   };
   function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'+SVG[n]+'</svg>'}
@@ -65,6 +66,36 @@
     z.classList.add('on');H.classList.add('mz-deel-open');setTimeout(function(){z.querySelector('.wa').focus()},50);
   }
   function deelDicht(){var z=document.getElementById('mz-deel');if(z)z.classList.remove('on');H.classList.remove('mz-deel-open')}
+  /* Kennisbank: zoeken (knop in de balk, veld onder het artikel, ?q= op /weten) */
+  function kbArt(){return /^\/kennisbank\/[^\/]+/.test(P)&&artikel()}
+  function ev(n,pr){try{if(window.plausible)window.plausible(n,pr?{props:pr}:undefined)}catch(e){}}
+  function kbNaar(q,plek){q=(q||'').trim();ev('Kennisbank zoeken',{plek:plek});location.href='/weten'+(q?'?q='+encodeURIComponent(q):'')+'#zoek'}
+  function kbForm(plek,id){return '<form class="kbz-f" role="search" data-plek="'+plek+'"><label class="kbz-l" for="'+id+'">Zoek in de Kennisbank</label><div class="kbz-r"><input id="'+id+'" type="search" name="q" placeholder="Bijvoorbeeld: pela, KNIL of sagu" autocomplete="off" enterkeyhint="search"><button type="submit">Zoeken</button></div></form>'}
+  function kbBind(root){var f=root.querySelector('.kbz-f');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();kbNaar(f.querySelector('input').value,f.getAttribute('data-plek'))})}
+  function kbzOpen(){
+    var z=document.getElementById('mz-kbz');
+    if(!z){z=document.createElement('div');z.id='mz-kbz';z.innerHTML='<div class="dk" data-x></div><section role="dialog" aria-modal="true" aria-label="Zoek in de Kennisbank">'+
+      '<div class="kop"><h2>Zoeken</h2><button type="button" class="x" data-x aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+      kbForm('balk','mz-kbz-q')+'<a class="kbz-alles" href="/weten">Alle kennisbankartikelen bekijken</a></section>';
+      document.body.appendChild(z);kbBind(z);
+      [].forEach.call(z.querySelectorAll('[data-x]'),function(b){b.addEventListener('click',kbzDicht)});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&z.classList.contains('on'))kbzDicht()});
+    }
+    z.classList.add('on');H.classList.add('mz-deel-open');ev('Kennisbank zoekknop',{plek:'balk'});
+    var i=z.querySelector('input');i.value='';setTimeout(function(){try{i.focus()}catch(e){}},30);
+  }
+  function kbzDicht(){var z=document.getElementById('mz-kbz');if(z)z.classList.remove('on');H.classList.remove('mz-deel-open')}
+  function kbVeld(){
+    if(!kbArt()||document.querySelector('.mz-kbzoek'))return true;
+    var c=document.querySelector('.blog-item-content .sqs-html-content');if(!c)return false;
+    var hs=c.querySelectorAll('h3'),br=null;for(var i=0;i<hs.length;i++){if(/^\s*Bronnen\s*$/i.test(hs[i].textContent))br=hs[i]}
+    var d=document.createElement('div');d.className='mz-kbzoek';d.innerHTML='<span class="kbz-k">Nog een vraag?</span>'+kbForm('artikel','mz-kbzoek-q');kbBind(d);
+    if(br)br.parentNode.insertBefore(d,br);else c.appendChild(d);return true;
+  }
+  function wetenQ(){
+    if(P!=='/weten')return;var q=new URLSearchParams(location.search).get('q');if(!q)return;var n=0;
+    (function t(){var i=document.querySelector('.kb-search');if(i){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));try{i.scrollIntoView({block:'center'})}catch(e){}return}if(++n<60)setTimeout(t,200)})();
+  }
   function balk(){
     if(document.getElementById('mz-onder')||!document.body)return;
     var a=actief(),n=document.createElement('nav'),art=artikel();
@@ -72,11 +103,12 @@
     function item(k,href,lbl,inner){return '<a href="'+href+'"'+(a===k?' aria-current="page"':'')+'>'+inner+lbl+'</a>'}
     n.innerHTML=item('home','/','Voorpagina',ic('home'))+
       item('agenda','/evenementen','Agenda','<span class="ag">'+ic('agenda')+'</span>')+
-      (art?'<button type="button" class="deel" data-deel aria-label="Deel dit artikel"><span class="dl">'+ic('deel')+'</span>Deel</button>':item('toko','/store','Toko Buku',ic('toko')))+
+      (kbArt()?'<button type="button" class="deel" data-kbz aria-label="Zoek in de Kennisbank"><span class="dl">'+ic('zoek')+'</span>Zoek</button>':art?'<button type="button" class="deel" data-deel aria-label="Deel dit artikel"><span class="dl">'+ic('deel')+'</span>Deel</button>':item('toko','/store','Toko Buku',ic('toko')))+
       item('kaart','/kaarten','Kaarten',ic('kaart')+'<span class="live" aria-hidden="true"></span>')+
       '<button type="button" data-meer aria-label="Meer: menu en zoeken">'+ic('meer')+'Meer</button>';
     n.querySelector('[data-meer]').addEventListener('click',meer);
     var dk=n.querySelector('[data-deel]');if(dk)dk.addEventListener('click',deelOpen);
+    var kz=n.querySelector('[data-kbz]');if(kz)kz.addEventListener('click',kbzOpen);
     document.body.appendChild(n);
   }
 
@@ -125,5 +157,6 @@
     new MutationObserver(function(){lpPlek(p)}).observe(p,{attributes:true,attributeFilter:['class','style']});lpPlek(p);
     window.addEventListener('scroll',function(){if(p.classList.contains('on'))lpPlek(p)},{passive:true});return true}
   if(!lpWacht()){var lpo=new MutationObserver(function(){if(lpWacht())lpo.disconnect()});lpo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){lpo.disconnect()},30000)}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){balk();kop()});else{balk();kop()}
+  function kbStart(){wetenQ();var m=0;(function t(){if(kbVeld()||++m>40)return;setTimeout(t,250)})()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){balk();kop();kbStart()});else{balk();kop();kbStart()}
 })();
