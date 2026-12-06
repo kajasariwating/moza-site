@@ -72,6 +72,7 @@
   function kbNaar(q,plek){q=(q||'').trim();ev('Kennisbank zoeken',{plek:plek});location.href='/weten'+(q?'?q='+encodeURIComponent(q):'')+'#zoek'}
   function kbForm(plek,id){return '<form class="kbz-f" role="search" data-plek="'+plek+'"><label class="kbz-l" for="'+id+'">Zoek in de Kennisbank</label><div class="kbz-r"><input id="'+id+'" type="search" name="q" placeholder="Bijv. pela of KNIL" autocomplete="off" enterkeyhint="search"><button type="submit">Zoeken</button></div></form>'}
   function kbBind(root){var f=root.querySelector('.kbz-f');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();kbNaar(f.querySelector('input').value,f.getAttribute('data-plek'))})}
+  function zoekOpen(plek){ev('Kennisbank zoekknop',{plek:plek});if(!klik(['#mzmob header.hd [data-zoek]','#header .moza-toko .mt-btn']))location.href='/search'}
   function kbzOpen(){
     var z=document.getElementById('mz-kbz');
     if(!z){z=document.createElement('div');z.id='mz-kbz';z.innerHTML='<div class="dk" data-x></div><section role="dialog" aria-modal="true" aria-label="Zoek in de Kennisbank">'+
@@ -90,7 +91,8 @@
     var cs=document.querySelectorAll('.blog-item-content .sqs-html-content');if(!cs.length)return false;
     var br=null,hs=document.querySelectorAll('.blog-item-content .sqs-html-content h2,.blog-item-content .sqs-html-content h3,.blog-item-content .sqs-html-content summary');
     for(var i=0;i<hs.length;i++){if(/^\s*Bronnen/i.test(hs[i].textContent)){br=hs[i];break}}
-    var d=document.createElement('div');d.className='mz-kbzoek';d.innerHTML='<span class="kbz-k">Nog een vraag?</span>'+kbForm('artikel','mz-kbzoek-q');kbBind(d);
+    var d=document.createElement('div');d.className='mz-kbzoek';d.innerHTML='<span class="kbz-k">Nog een vraag?</span><span class="kbz-l">Zoek in de Kennisbank</span><button type="button" class="kbz-r kbz-knop" aria-label="Zoeken op MOZA"><span class="kbz-in">Bijv. pela of KNIL</span><span class="kbz-go">Zoeken</span></button>';
+    d.querySelector('.kbz-knop').addEventListener('click',function(){zoekOpen('artikel')});
     if(br){var blk=br.closest('.sqs-html-content');var t=(blk&&blk.firstElementChild&&blk.firstElementChild.contains(br))?blk:br;if(t===blk){var top=blk.closest('.sqs-block')||blk;top.parentNode.insertBefore(d,top)}else br.parentNode.insertBefore(d,br)}
     else cs[cs.length-1].appendChild(d);return true;
   }
@@ -110,7 +112,7 @@
       '<button type="button" data-meer aria-label="Meer: menu en zoeken">'+ic('meer')+'Meer</button>';
     n.querySelector('[data-meer]').addEventListener('click',meer);
     var dk=n.querySelector('[data-deel]');if(dk)dk.addEventListener('click',deelOpen);
-    var kz=n.querySelector('[data-kbz]');if(kz)kz.addEventListener('click',function(){ev('Kennisbank zoekknop',{plek:'balk'});if(!klik(['#mz-kop .zk','#mzmob header.hd [data-zoek]','#header .moza-toko .mt-btn']))location.href='/search'});
+    var kz=n.querySelector('[data-kbz]');if(kz)kz.addEventListener('click',function(){zoekOpen('balk')});
     document.body.appendChild(n);
   }
 
