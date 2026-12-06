@@ -1943,6 +1943,14 @@ html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
     var v=null;try{v=localStorage.getItem('mz-kbab')}catch(e){}
     try{if(localStorage.getItem('mz-nb-signup'))v='steun'}catch(e){}
     if(v!=='nb')v='steun';
+    /* Artikelen over festivals, pasars en feesten: het jaaroverzicht in plaats van nieuwsbrief of steun */
+    var mzT=((document.querySelector('h1')||{}).textContent||'')+' '+location.pathname;
+    if(/festival|pasar|evenement|pesta|dansa|feest/i.test(mzT)&&!/jaaroverzicht-molukse-festivals/.test(location.pathname)){
+      var fa=document.createElement('aside');fa.className='mzc-mid';fa.setAttribute('aria-label','Jaaroverzicht Molukse festivals en pasar malams');
+      fa.innerHTML='<div class="tx"><span class="k">Agenda</span><span class="t">Jaaroverzicht Molukse festivals en pasar malams: alle data op een rij.</span></div><div class="bt"><a class="go" href="/lezen/jaaroverzicht-molukse-festivals-en-pasar-malams?utm_source=moza&amp;utm_medium=kennisbank-blok">Bekijk het overzicht</a></div>';
+      fa.addEventListener('click',function(e){if(e.target.closest('a'))ev('Kennisbank actieblok klik',{blok:'festivals',variant:'festivals',plek:'midden'})});
+      ps[1].parentNode.insertBefore(fa,ps[1].nextSibling);return;
+    }
     var a=document.createElement('aside');a.className='mzc-mid';
     a.setAttribute('aria-label',v==='nb'?'Nieuwsbrief van MOZA':'Steun de Kennisbank');
     a.innerHTML=v==='nb'
