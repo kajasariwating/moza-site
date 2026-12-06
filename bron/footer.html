@@ -1910,6 +1910,18 @@ html.moza-dark .sqs-html-content a.mzc-boek,html.moza-dark a.mzc-boek{background
 html.moza-dark .mzc-boek .k,html.moza-dark .mzc-boek .t,html.moza-dark .mzc-boek .a,html.moza-dark .mzc-boek .w{color:#F4F2EC!important}
 html.moza-dark .mzc-boek .p{color:#E9F25A!important}
 html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
+.sqs-html-content a.mzc-uit,a.mzc-uit{font-family:'Hanken Grotesk',system-ui,sans-serif!important;display:block;border:3px solid #111;margin:32px 0!important;background:#fff;box-shadow:6px 6px 0 #1F3BD1;color:#111!important;text-decoration:none!important;background-image:none!important;overflow:hidden}
+.mzc-uit *{box-sizing:border-box;text-decoration:none!important}
+.mzc-uit .im{display:block;aspect-ratio:16/7;background:#111 center/cover no-repeat;border-bottom:3px solid #111}
+.mzc-uit .tx{display:block;padding:14px 16px 16px}
+.mzc-uit .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#E9F25A;padding:2px 6px;margin-bottom:8px;color:#111!important}
+.mzc-uit .t{display:block;font-size:21px;font-weight:900;line-height:1.15;color:#111!important}
+.mzc-uit .w{display:block;font-size:15px;line-height:1.45;margin-top:6px;color:#111!important}
+.mzc-uit .go{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;margin-top:12px;background:#1F3BD1;color:#fff!important;border:2px solid #111;font-weight:900;font-size:15px}
+a.mzc-uit:hover .go{background:#111}
+html.moza-dark .sqs-html-content a.mzc-uit,html.moza-dark a.mzc-uit{background:#111;border-color:#F4F2EC}
+html.moza-dark .mzc-uit .t,html.moza-dark .mzc-uit .w{color:#F4F2EC!important}
+html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
 @media (max-width:480px){.sqs-html-content a.mzc-boek,a.mzc-boek{padding:12px;gap:12px}.mzc-boek .cv{width:76px}.mzc-boek .t{font-size:18px}.mzc-mid .bt{width:100%}}
 </style>
 <script id="mz-conversie-js">
@@ -2025,6 +2037,22 @@ html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
     }).catch(function(){});
   }
 
-  var n=0;(function wacht(){var ps=alineas();if(ps.length||++n>40){midden(ps);boekkaart(ps);return}setTimeout(wacht,250)})();
+  /* 4. Uitgelicht verhaal (test 06-12-2026): een stuk uit /lezen extra onder de aandacht, onderaan artikelen. Meten: Uitgelicht getoond / Uitgelicht klik en utm_medium=uitgelicht. */
+  var UIT={id:'ulu-kora',u:'/lezen/kora-kora-banda-ulu-kora-jair-pattipeilohy',TOT:'2026-12-13',
+    img:'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1796135327592-OTTRFB1G0D18P6M1A6N8/_JLS9970+kopie.jpg',
+    t:'We filmden de kora-kora-races op Banda en ik zag waar mijn monument vandaan komt',
+    w:'Jaïr Pattipeilohy maakte Ulu Kora, de bronzen voorsteven aan de Lloydkade in Rotterdam. Op Banda zag hij de kora-kora waar het monument vandaan komt.'};
+  function uitgelicht(ps){
+    var vd;try{vd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){vd=new Date().toISOString().slice(0,10)}
+    if(vd>UIT.TOT||P===UIT.u||!ps.length||document.querySelector('.mzc-uit'))return;
+    var a=document.createElement('a');a.className='mzc-uit';a.href=UIT.u+'?utm_source=moza&utm_medium=uitgelicht&utm_campaign='+HERE;
+    a.innerHTML='<span class="im" aria-hidden="true" style="background-image:url(&quot;'+UIT.img+'?format=1000w&quot;)"></span><span class="tx"><span class="k">Uitgelicht verhaal</span><span class="t">'+esc(UIT.t)+'</span><span class="w">'+esc(UIT.w)+'</span><span class="go">Lees het verhaal →</span></span>';
+    a.addEventListener('click',function(){ev('Uitgelicht klik',{verhaal:UIT.id,van:HERE})});
+    var na=ps.length>=6?ps[Math.floor(ps.length*0.8)]:ps[ps.length-1];
+    na.parentNode.insertBefore(a,na.nextSibling);
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ev('Uitgelicht getoond',{verhaal:UIT.id,van:HERE})}},{threshold:.5});io.observe(a)}
+  }
+
+  var n=0;(function wacht(){var ps=alineas();if(ps.length||++n>40){midden(ps);boekkaart(ps);uitgelicht(ps);return}setTimeout(wacht,250)})();
 })();
 </script>
