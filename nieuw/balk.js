@@ -105,12 +105,12 @@
     function item(k,href,lbl,inner){return '<a href="'+href+'"'+(a===k?' aria-current="page"':'')+'>'+inner+lbl+'</a>'}
     n.innerHTML=item('home','/','Voorpagina',ic('home'))+
       item('agenda','/evenementen','Agenda','<span class="ag">'+ic('agenda')+'</span>')+
-      (kbArt()?'<button type="button" class="deel" data-kbz aria-label="Zoek in de Kennisbank"><span class="dl">'+ic('zoek')+'</span>Zoek</button>':art?'<button type="button" class="deel" data-deel aria-label="Deel dit artikel"><span class="dl">'+ic('deel')+'</span>Deel</button>':item('toko','/store','Toko Buku',ic('toko')))+
+      (kbArt()?'<button type="button" class="deel" data-kbz aria-label="Zoeken op MOZA"><span class="dl">'+ic('zoek')+'</span>Zoek</button>':art?'<button type="button" class="deel" data-deel aria-label="Deel dit artikel"><span class="dl">'+ic('deel')+'</span>Deel</button>':item('toko','/store','Toko Buku',ic('toko')))+
       item('kaart','/kaarten','Kaarten',ic('kaart')+'<span class="live" aria-hidden="true"></span>')+
       '<button type="button" data-meer aria-label="Meer: menu en zoeken">'+ic('meer')+'Meer</button>';
     n.querySelector('[data-meer]').addEventListener('click',meer);
     var dk=n.querySelector('[data-deel]');if(dk)dk.addEventListener('click',deelOpen);
-    var kz=n.querySelector('[data-kbz]');if(kz)kz.addEventListener('click',kbzOpen);
+    var kz=n.querySelector('[data-kbz]');if(kz)kz.addEventListener('click',function(){ev('Kennisbank zoekknop',{plek:'balk'});if(!klik(['#mz-kop .zk','#mzmob header.hd [data-zoek]','#header .moza-toko .mt-btn']))location.href='/search'});
     document.body.appendChild(n);
   }
 
