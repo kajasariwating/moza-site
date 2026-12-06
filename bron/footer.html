@@ -103,16 +103,39 @@
 
   function linkFirst(root, regex, makeEl, ok) {
     var nodes = textNodes(root);
+    var g = new RegExp(regex.source, regex.flags.indexOf('g') > -1 ? regex.flags : regex.flags + 'g');
     for (var i = 0; i < nodes.length; i++) {
-      var node = nodes[i], m = regex.exec(node.nodeValue);
-      if (!m) continue;
-      if (ok && !ok(node, m)) continue;
-      var start = m.index + (m[1] ? m[1].length : 0), word = m[2];
-      var after = node.splitText(start); after.nodeValue = after.nodeValue.slice(word.length);
-      node.parentNode.insertBefore(makeEl(word), after);
-      return true;
+      var node = nodes[i], m; g.lastIndex = 0;
+      while ((m = g.exec(node.nodeValue))) {
+        if (ok && !ok(node, m)) { g.lastIndex = m.index + (m[1] ? m[1].length : 0) + 1; continue; }
+        var start = m.index + (m[1] ? m[1].length : 0), word = m[2];
+        var after = node.splitText(start); after.nodeValue = after.nodeValue.slice(word.length);
+        node.parentNode.insertBefore(makeEl(word), after);
+        return true;
+      }
     }
     return false;
+  }
+
+  /* MOZA: een begrip of organisatienaam niet linken als er iets anders bedoeld is:
+     een titel (cursief), deel van een langere naam (Tifa Damai, Lawa Mena Hau Lala, Museum X),
+     of na woorden als berg, lied, festival (berg Saniri, festival Pesta Pora, nuri raja). */
+  var NAAM_VOOR = /(?:^|[^\p{L}])(berg|gunung|bukit|nuri|kora-kora|benang|the|of|dorp|lied|liedje|album|film|telefilm|serie|roman|voorstelling|kindervoorstelling|documentaire|festival|krant|nieuwssites? als|stichting|yayasan|vereniging|kapal|hotel|restaurant|band|grafmonument|ontwerp)\s+$/iu;
+  var EIGENNAAM = /^(ambon|seram|buru|haruku|saparua|nusalaut|nunusaku|hainuwele|wemale|alune|alifuru|siwalima|masohi|kapitan|indisch|indo|totok|proclamatie|bersiap|patasiwa|patalima|pemuda)$/i;
+  function naamOk(isOrg) {
+    return function (node, m) {
+      var t = node.nodeValue, w = m[2], s = m.index + (m[1] ? m[1].length : 0);
+      var voor = t.slice(0, s), na = t.slice(s + w.length);
+      var hoofd = /^\p{Lu}/u.test(w);
+      if (node.parentElement.closest('em,i,cite') && (isOrg || hoofd)) return false;
+      var vm = NAAM_VOOR.exec(voor);
+      if (vm && !(isOrg && /^(stichting|yayasan|vereniging|the|of)$/i.test(vm[1]))) return false;
+      var eigen = isOrg || /\s\p{Lu}/u.test(w) || /^[\p{Lu}\d\s.-]+$/u.test(w) || EIGENNAAM.test(w);
+      if (hoofd && /^\s+\p{Lu}/u.test(na) && !/^kapitan$/i.test(w)) return false;
+      if (!isOrg && hoofd && !EIGENNAAM.test(w) && /(^|[^.!?:\s])\s+\p{Lu}[\p{L}'-]*\s+$/u.test(voor)) return false;
+      if (!eigen && hoofd && voor.trim() && !/[.!?:]\s*$/.test(voor) && !/[\u2018\u201c'"(]\s*$/.test(voor)) return false;
+      return true;
+    };
   }
 
   var pop;
@@ -198,7 +221,7 @@
           var re=new RegExp('(^|[^\\p{L}\\p{N}])('+esc(c.t)+')(?![\\p{L}\\p{N}])','u');
           if(linkFirst(root,re,function(w){var btn=document.createElement('button');btn.type='button';btn.className='moza-term moza-org';btn.textContent=w;btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','moza-pop');
             btn.addEventListener('click',function(e){e.stopPropagation();btn.getAttribute('aria-expanded')==='true'?hide():showOrg(btn,c.r)});
-            btn.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)showOrg(btn,c.r)});return btn}))done[c.r[0]]=1});
+            btn.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)showOrg(btn,c.r)});return btn},naamOk(true)))done[c.r[0]]=1});
       })();
       /* MOZA: geen begrip-icoontjes op pagina's met veel eigen begrippen; begrip uit de titel niet aanklikbaar; langste begrippen eerst */
       if (/\/kennisbank\/wat-is-baju-cele/.test(location.pathname)) glossary = [];
@@ -215,7 +238,7 @@
           btn.addEventListener('click', function (e) { e.stopPropagation(); btn.getAttribute('aria-expanded') === 'true' ? hide() : show(btn, g); });
           btn.addEventListener('mouseenter', function () { if (matchMedia('(hover:hover)').matches) show(btn, g); });
           return btn;
-        });
+        }, naamOk(false));
       });
     });
   }
@@ -1961,16 +1984,16 @@ html.moza-dark .mzc-boek .go{background:#F4F2EC;color:#111!important}
     return best;
   }
   function boekenlijst(){
-    try{var c=JSON.parse(sessionStorage.getItem('mzc-toko')||'null');if(c&&Date.now()-c.t<3600e3)return Promise.resolve(c.v)}catch(e){}
+    try{var c=JSON.parse(sessionStorage.getItem('mzc-toko2')||'null');if(c&&Date.now()-c.t<3600e3)return Promise.resolve(c.v)}catch(e){}
     return fetch('/store?format=json').then(function(r){return r.json()}).then(function(j){
       var v=(j.items||[]).filter(function(i){return /97[89][\d\s-]{10,14}/.test(i.excerpt||'')}).map(function(i){
         var va=(i.variants||[])[0]||{},op=va.unlimited||(va.qtyInStock>0);
         var au=(i.tags||[]).filter(function(t){return /^auteur:/.test(t)}).map(function(t){return t.slice(7)});
         if(!au.length)au=(i.tags||[]).filter(function(t){return !/:/.test(t)}).slice(0,1);
         var ex=String(i.excerpt||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),sub=ex.split(/(Nederlands|Engels|Paperback|Hardcover|Gebonden)/)[0].trim();
-        return {t:i.title,u:i.fullUrl,img:i.assetUrl||'',p:parseFloat(((va.onSale?va.salePriceMoney:va.priceMoney)||{}).value),op:op,au:au.join(' & '),sub:(sub.length>=20&&sub.length<120&&norm(sub)!==norm(i.title))?sub:''};
+        return {t:i.title,u:i.fullUrl,img:((i.assetUrl&&!/\/$/.test(i.assetUrl))?i.assetUrl:(((i.items||[])[0]||{}).assetUrl||'')),p:parseFloat(((va.onSale?va.salePriceMoney:va.priceMoney)||{}).value),op:op,au:au.join(' & '),sub:(sub.length>=20&&sub.length<120&&norm(sub)!==norm(i.title))?sub:''};
       });
-      try{sessionStorage.setItem('mzc-toko',JSON.stringify({t:Date.now(),v:v}))}catch(e){}
+      try{sessionStorage.setItem('mzc-toko2',JSON.stringify({t:Date.now(),v:v}))}catch(e){}
       return v;
     });
   }
