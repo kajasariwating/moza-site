@@ -232,6 +232,64 @@ def nieuws_bij(d, items, dubbel=False, plekken=()):
 _LAND = {}
 
 
+# ---------------------------------------------------------------- per dorp: kennisbank en artikelen die het dorp noemen
+# Zelfde regels als de dorpslinks op moza.nu (bron/footer.html, mz-dorp-js): een plaatswoord ervoor, of de streek
+# staat in het stuk; nooit direct na een voornaam (familienaam); dubbele dorpsnamen alleen met de streek erbij.
+DORP_STOP = set('batu air baru kota desa pasar kampung ambon maluku seram buru banda saparua haruku nusalaut kei aru tanimbar '
+                'ternate tidore halmahera bacan obi sula morotai wetar kisar leti babar masohi tual namlea piru lease manusela '
+                'leihitu salahutu leitimor jakarta java papua indonesia nederland holland bali makassar merdeka nusantara '
+                'rajawali dwiwarna pattimura laha'.split())
+PLAATS_RE = re.compile(r'(?:^|[\s(])(?:in|uit|naar|bij|nabij|vanuit|rond|dorp|dorpen|het dorp|negeri|kampong|kampongs|kampung|desa|ohoi|soa)\s+$', re.I)
+
+
+def _hoofd(w):
+    return bool(w) and w[0].isupper() and any(c.islower() for c in w[1:])
+
+
+def noemt_dorp(tekst, naam, streek_ok):
+    pat = re.compile(r'(?<![\w-])' + re.escape(naam) + r'(?![\w-])')
+    for m in pat.finditer(tekst):
+        voor, na = tekst[:m.start()], tekst[m.end():]
+        plaats = bool(PLAATS_RE.search(voor))
+        vm = re.search(r'(?:^|\s)(\S+)\s+$', voor)
+        if vm and _hoofd(vm.group(1).strip('"\'(“‘')) and not plaats and not re.search(r'[.!?:]\s+\S+\s+$', voor):
+            continue  # voornaam ervoor: familienaam
+        nm = re.match(r'\s+(\S+)', na)
+        if nm and _hoofd(nm.group(1)) and not plaats:
+            continue  # gevolgd door een woord met hoofdletter: deel van een naam
+        if plaats or streek_ok:
+            return True
+    return False
+
+
+def moza_bij(d, lijsten, dubbel, plekken, al=()):
+    """Kennisbank- en lezen-artikelen die dit dorp echt noemen. Hooguit 4, kennisbank eerst."""
+    naam = d['naam']
+    if len(naam) < 4 or naam.lower() in DORP_STOP or not naam[0].isupper():
+        return []
+    streek = set()
+    for s in plekken:
+        s = re.sub(r'^(Kepulauan|Pulau-Pulau|Pulau|Kec\.?)\s+', '', (s or '').strip(), flags=re.I)
+        s = re.sub(r'-eilanden$', '', s)
+        if len(s) >= 3:
+            streek.add(s)
+    sp = [re.compile(r'(?<![\w-])' + re.escape(s) + r'(?![\w-])') for s in streek]
+    uit, gezien = [], set(al)
+    for soort, items in lijsten:
+        for it in items or []:
+            if it['url'] in gezien or naam not in it['tekst']:
+                continue
+            tekst = it['titel'] + '. ' + it['tekst']
+            streek_ok = any(p.search(tekst) for p in sp)
+            if dubbel and not streek_ok:
+                continue
+            if noemt_dorp(tekst, naam, streek_ok):
+                gezien.add(it['url'])
+                uit.append(dict(it, soort=soort, keer=tekst.count(naam)))
+    uit.sort(key=lambda x: (x['soort'] != 'kennisbank', -x['keer'], -x['t'].timestamp()))
+    return uit[:4]
+
+
 def land(kust_alle):
     """Alle eilanden als één geheel, zodat grenzen tussen kabupaten niet als kust tellen."""
     if 'eilanden' not in _LAND:
@@ -850,6 +908,10 @@ def dorp_html(d, ctx, nu):
     if nw:
         kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"])}"><span>{x["t"].astimezone(WIT).day} {T.MAANDEN[x["t"].astimezone(WIT).month - 1]} {x["t"].astimezone(WIT).year}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in nw)
         m.append(f'<section aria-labelledby="h-nieuws"><h2 id="h-nieuws">Nieuws over {e(naam)}</h2>{kaartjes}</section>')
+    if ctx.get('mz'):
+        U = '?utm_source=kabar&utm_medium=dorpspagina&utm_campaign=meer-over-dorp'
+        kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"] + U)}"><span>{"Kennisbank" if x["soort"] == "kennisbank" else "Lezen"}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in ctx['mz'])
+        m.append(f'<section aria-labelledby="h-meer"><h2 id="h-meer">Meer over {e(naam)} op MOZA</h2>{kaartjes}</section>')
 
     # ---- brand
     lijst = ''
@@ -1407,7 +1469,7 @@ def main():
     if a.zonder_live:
         punten = bev = None
         wcel = lcel = zcel = None
-        items = None
+        items = kbitems = None
     else:
         print('brand…'); punten = D.cached('branden-v2', 0.9, D.branden)
         print('  punten:', None if punten is None else len(punten))
@@ -1419,6 +1481,8 @@ def main():
         print('lucht…', len(cl)); lcel = D.cached('lucht', 2.9, lambda: D.lucht(cl))
         print('zee…'); zcel = D.cached('zee', 2.9, lambda: D.zee(cw))
         print('nieuws…'); items = D.cached('nieuws', 5.9, D.nieuws)
+        print('kennisbank…'); kbitems = D.cached('kennisbank', 23.9, D.kennisbank)
+        print('  kennisbank:', None if kbitems is None else len(kbitems))
     bosdata = {}
     bf = HIER / 'gegevens' / 'bos.json'
     if bf.exists():
@@ -1482,10 +1546,14 @@ def main():
             'nw': nieuws_bij(d, items, naam_telling[d['naam'].lower()] > 1,
                              (d['kec'], eilandnamen.get(d['code']), D.GROEPEN.get(d['groep'], ''))),
             'laatst': sorted(items or [], key=lambda x: x['t'], reverse=True)[:5],
+            'mz': [],
             'bos': bosdata.get(d['code']), 'bosjaar': int(str(bosdata.get('_versie', 'GFC-2001')).split('-')[1]),
             'buren': buren, 'kust': kust.get(d['kab'], []), 'buurlinks': buurlinks, 'zelfde_kec': zelfde_kec,
             'kust_dorp': aan_kust(d, kust, g), 'eiland': eiland_van(d, kust), 'eilandnaam': eilandnamen.get(d['code']),
         }
+        ctx['mz'] = moza_bij(d, [('kennisbank', kbitems), ('lezen', items)], naam_telling[d['naam'].lower()] > 1,
+                             (d['kec'], eilandnamen.get(d['code']), D.GROEPEN.get(d['groep'], '')),
+                             al=[x['url'] for x in ctx['nw'] or []])
         f = uit / d['slug'] / 'index.html'
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(dorp_html(d, ctx, nu))

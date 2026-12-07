@@ -2,7 +2,7 @@
 
 Elke bron mag mislukken. Dan geeft de functie None terug en laat de pagina dat blok weg.
 """
-import json, math, os, re, time, urllib.request, urllib.parse
+import html, json, math, os, re, time, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -269,6 +269,25 @@ def nieuws(paginas=10):
             items.append({'titel': it.get('title') or '', 'url': 'https://www.moza.nu' + (it.get('fullUrl') or ''),
                           't': datetime.fromtimestamp((it.get('publishOn') or 0) / 1000, timezone.utc),
                           'tekst': re.sub(r'\s+', ' ', tekst)})
+        pg = j.get('pagination') or {}
+        if not pg.get('nextPage'):
+            break
+        url = 'https://www.moza.nu' + pg['nextPageUrl'] + '&format=json'
+    return items or None
+
+
+def kennisbank(paginas=30):
+    """Alle kennisbankartikelen met platte tekst (voor 'Meer over dit dorp op MOZA')."""
+    items, url = [], 'https://www.moza.nu/kennisbank?format=json'
+    for _ in range(paginas):
+        j = get_json(url, timeout=60)
+        if not j:
+            break
+        for it in j.get('items', []):
+            tekst = re.sub(r'<[^>]+>', ' ', (it.get('body') or ''))
+            items.append({'titel': it.get('title') or '', 'url': 'https://www.moza.nu' + (it.get('fullUrl') or ''),
+                          't': datetime.fromtimestamp((it.get('publishOn') or 0) / 1000, timezone.utc),
+                          'tekst': re.sub(r'\s+', ' ', html.unescape(tekst))})
         pg = j.get('pagination') or {}
         if not pg.get('nextPage'):
             break
