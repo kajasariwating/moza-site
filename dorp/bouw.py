@@ -769,6 +769,47 @@ def kort_blok(d, kust_dorp, eiland=None):
     return (f'<section class="overdorp" aria-labelledby="h-over"><p class="label">Over het dorp</p>'
             f'<h2 id="h-over">{e(d["naam"])} in het kort</h2><div class="tegels">{t}</div>{bron}</section>')
 
+def kort_json(d, ctx, nu):
+    """Klein bestand voor het dorpskaartje op moza.nu (hover op een dorpsnaam).
+    Alleen een bijzonderheid als er echt iets is: beving, brand, zwaar weer of recent nieuws."""
+    naam = d['naam']
+    br, bv, wr, nw = ctx['br'], ctx['bv'], ctx['wr'], ctx['nw']
+    groep = D.GROEPEN.get(d['groep'], '')
+    uit = {'n': naam, 'w': ' · '.join(x for i, x in enumerate([d['kec'], groep]) if x and x not in [d['kec'], groep][:i])}
+    inw = d.get('inw')
+    if inw and inw.get('n'):
+        uit['i'] = inw['n']
+    if wr and wr.get('temp') is not None:
+        uit['t'] = round(wr['temp'])
+        uit['wt'] = T.weer_woord(wr['code']).lower() or ''
+    bz = None
+    if bv and bv['gevoeld']:
+        q = bv['gevoeld'][0]
+        if q['mmi'] >= 4 and (nu - q['t'].astimezone(WIT)) < timedelta(hours=48):
+            bz = {'s': 'beving', 'x': f'{tijd_nl(q["t"], nu)} was er een aardbeving die je in {naam} kon voelen.'}
+    if not bz:
+        vers = [x for x in br if (nu - x['t'].astimezone(WIT)) < timedelta(hours=48)]
+        if vers:
+            x = vers[0]
+            waar = 'op de grond van het dorp' if x['binnen'] else 'vlak bij het dorp'
+            bz = {'s': 'brand', 'x': f'{tijd_nl(x["t"], nu)} zag de satelliet een brand {waar}.'}
+    if not bz and wr:
+        for dg in wr['dagen'][:2]:
+            c = dg.get('code')
+            if c in (95, 96, 99) or c in (65, 82):
+                dag = 'Vandaag' if dg['t'].date() == nu.date() else 'Morgen'
+                bz = {'s': 'weer', 'x': f'{dag} {"onweer" if c in (95, 96, 99) else "zware regen"} verwacht in {naam}.'}
+                break
+    nw_echt = [x for x in (nw or []) if 'kabar-maluku-live' not in x['url']]  # stukken over de site zelf tellen niet
+    if not bz and nw_echt:
+        x = nw_echt[0]
+        if (nu - x['t'].astimezone(WIT)) < timedelta(days=31):
+            bz = {'s': 'nieuws', 'x': html.unescape(x['titel']), 'u': x['url']}
+    if bz:
+        uit['b'] = bz
+    return uit
+
+
 def dorp_html(d, ctx, nu):
     naam = d['naam']
     br, bv, wr, lu, zz, nw = (ctx[k] for k in ('br', 'bv', 'wr', 'lu', 'zz', 'nw'))
@@ -1448,6 +1489,7 @@ def main():
         f = uit / d['slug'] / 'index.html'
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(dorp_html(d, ctx, nu))
+        (f.parent / 'kort.json').write_text(json.dumps(kort_json(d, ctx, nu), ensure_ascii=False, separators=(',', ':')))
         if i % 200 == 0:
             print(' ', i, d['slug'])
 

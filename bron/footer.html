@@ -2061,6 +2061,29 @@ a.mz-dorp,html:root body a.mz-dorp{color:inherit!important;text-decoration:none!
 a.mz-dorp::after,html:root body a.mz-dorp::after{content:"";display:inline-block;width:16px;height:16px;margin-left:3px;border-radius:50%;vertical-align:-2px;background:#8EE6C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.8 1.2 7.6h2v6.6h3.6V10h2.4v4.2h3.6V7.6h2z' fill='%23111'/%3E%3C/svg%3E") center/11px 11px no-repeat!important}
 a.mz-dorp:hover,html:root body a.mz-dorp:hover{color:#1F3BD1!important}
 html:root.moza-dark body a.mz-dorp{border-bottom-color:#8EE6C4!important}html:root.moza-dark body a.mz-dorp:hover{color:#8EE6C4!important}
+
+.mz-dk{position:absolute;z-index:9999;width:330px;max-width:calc(100vw - 24px);background:#111;color:#fff;padding:16px 18px 14px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.45;box-shadow:6px 6px 0 #8EE6C4;text-align:left}
+.mz-dk[hidden]{display:none}
+.mz-dk::before{content:"";position:absolute;top:-9px;left:var(--ax,30px);border:9px solid transparent;border-top:0;border-bottom-color:#111}
+.mz-dk.boven::before{top:auto;bottom:-9px;border-bottom:0;border-top:9px solid #111}
+.mz-dk .lab{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#8EE6C4;margin:0 0 6px}
+.mz-dk .live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#fff;letter-spacing:.04em}
+.mz-dk .live i{width:7px;height:7px;border-radius:50%;background:#FF4D2E;box-shadow:0 0 0 3px rgba(255,77,46,.3)}
+.mz-dk .x{background:none!important;border:0!important;color:#fff!important;opacity:.7;font-size:20px;line-height:1;padding:0 0 0 10px!important;cursor:pointer;box-shadow:none!important}
+.mz-dk .nm{display:block;font-weight:900;font-size:24px;line-height:1.1;margin:2px 0}
+.mz-dk .mt{display:block;font-size:13px;opacity:.72;margin:0 0 12px}
+.mz-dk .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.mz-dk .c{border:1px solid rgba(255,255,255,.22);padding:8px 10px}
+.mz-dk .c b{display:block;font-size:20px;font-weight:900;line-height:1.1}.mz-dk .c small{display:block;font-size:12px;opacity:.75;line-height:1.35}
+.mz-dk .bz{display:block;background:#1C1D22;border-left:4px solid #FF4D2E;padding:8px 10px;font-size:13px;line-height:1.4;margin:0 0 10px;color:#fff!important;text-decoration:none!important}
+.mz-dk .bz b{display:block;font-size:11px;letter-spacing:.08em;color:#FF7A5C;margin-bottom:2px}
+.mz-dk .bz.beving{border-left-color:#FF7AB6}.mz-dk .bz.beving b{color:#FF7AB6}
+.mz-dk .bz.weer{border-left-color:#7FA2FF}.mz-dk .bz.weer b{color:#9DB7FF}
+.mz-dk .bz.nieuws{border-left-color:#E9F25A}.mz-dk .bz.nieuws b{color:#E9F25A}
+.mz-dk a.go{display:flex!important;justify-content:space-between;align-items:center;gap:10px;background:#8EE6C4!important;color:#111!important;font-weight:800;padding:10px 12px!important;text-decoration:none!important;font-size:15px;margin:0!important;border:0!important}
+.mz-dk a.go:hover{background:#E9F25A!important}
+.mz-dk .ft{display:block;font-size:11px;opacity:.55;margin-top:8px}
+.mz-dk .ld{display:block;opacity:.7;font-size:13px;margin:4px 0 12px}
 </style>
 <script id="mz-dorp-js">
 /* Dorpslinks: noemt een artikel een dorp op de Molukken, dan linkt de eerste keer naar de dorpspagina op live.moza.nu.
@@ -2102,14 +2125,50 @@ function go(root){
      if(voornaam||/^\s+\p{Lu}\p{Ll}/u.test(na)&&!PLAATS.test(voor)){continue}
      if(!(PLAATS.test(voor)||opStreek))continue;
      var after=node.splitText(s);after.nodeValue=after.nodeValue.slice(nm.length);
-     var a=document.createElement('a');a.className='mz-dorp';a.textContent=nm;a.href='https://live.moza.nu/'+kies.s+'/?utm_source=moza&utm_medium=dorpslink';
+     var a=document.createElement('a');a.className='mz-dorp';a.dataset.s=kies.s;a.textContent=nm;a.href='https://live.moza.nu/'+kies.s+'/?utm_source=moza&utm_medium=dorpslink';
      a.title='Hoe is het nu in '+kies.n+'? Brand, weer en aardbevingen op Kabar Maluku Live';
-     a.addEventListener('click',function(){ev(kies.n)});
+     a.addEventListener('click',function(){if(HOVER)ev(kies.n)});
      node.parentNode.insertBefore(a,after);done[kies.s]=1;n++;return}
    }
   });
  }).catch(function(){});
 }
+
+/* Dorpskaartje: hover op de computer, tik op de telefoon. Gegevens uit live.moza.nu/<slug>/kort.json (elk uur nieuw). */
+var KC={},kaart=null,huidig=null,tOpen=0,tDicht=0,HOVER=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function haal(s){if(!KC[s])KC[s]=fetch('https://live.moza.nu/'+s+'/kort.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){delete KC[s];return null});return KC[s]}
+function klok(){var nu=new Date(),wit=new Date(nu.getTime()+9*36e5),hh=('0'+wit.getUTCHours()).slice(-2)+':'+('0'+wit.getUTCMinutes()).slice(-2),v=8;
+ try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hour:'2-digit',hourCycle:'h23'}).format(nu);v=(9-((+p-nu.getUTCHours()+24)%24))}catch(e){}return [hh,v]}
+var LAB={brand:'BRAND',beving:'AARDBEVING',weer:'WEER',nieuws:'NIEUWS OP MOZA'};
+function inhoud(a,d){var nm=d?d.n:a.textContent,url=a.href,k=klok();
+ var x='<span class="lab">DORP <span class="live"><i></i>LIVE</span>'+(HOVER?'':'<button type="button" class="x" aria-label="Sluiten">×</button>')+'</span><span class="nm">'+h(nm)+'</span>';
+ if(!d)return x+'<span class="ld">Even laden…</span><a class="go" href="'+h(url)+'">Hoe is het nu in '+h(nm)+'? <span aria-hidden="true">→</span></a>';
+ var mt=[d.w];if(d.i)mt.push(String(d.i).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' inwoners');
+ x+='<span class="mt">'+h(mt.filter(Boolean).join(' · '))+'</span><div class="gr"><div class="c"><b>'+k[0]+'</b><small>in het dorp'+(HOVER?', '+k[1]+' uur later':'')+'</small></div>'+(d.t!=null?'<div class="c"><b>'+d.t+'°</b><small>'+h(d.wt||'nu')+'</small></div>':'')+'</div>';
+ var b=d.b;if(b&&b.u&&b.u.replace(/^https?:\/\/(www\.)?moza\.nu/,'').replace(/\/+$/,'')===location.pathname.replace(/\/+$/,''))b=null;
+ if(b){var tag=b.u?'a':'span';x+='<'+tag+' class="bz '+h(b.s)+'"'+(b.u?' href="'+h(b.u)+'"':'')+'><b>'+(LAB[b.s]||'')+'</b>'+h(b.x)+'</'+tag+'>'}
+ return x+'<a class="go" href="'+h(url)+'">Hoe is het nu in '+h(nm)+'? <span aria-hidden="true">→</span></a>'+(HOVER?'<span class="ft">Kabar Maluku Live · elk uur bijgewerkt</span>':'')}
+function zet(a){if(!kaart||huidig!==a)return;var r=a.getBoundingClientRect(),w=kaart.offsetWidth,vw=document.documentElement.clientWidth,sx=window.pageXOffset,sy=window.pageYOffset;
+ var l=Math.max(12,Math.min(r.left+Math.min(r.width/2,40)-30,vw-w-12)),onder=r.bottom+12,hh=kaart.offsetHeight,boven=HOVER&&onder+hh>window.innerHeight&&r.top-hh-12>0;
+ kaart.classList.toggle('boven',!!boven);kaart.style.left=(l+sx)+'px';kaart.style.top=((boven?r.top-hh-12:onder)+sy)+'px';
+ kaart.style.setProperty('--ax',Math.max(10,Math.min(r.left+Math.min(r.width/2,40)-l-9,w-30))+'px')}
+function toon(a){clearTimeout(tDicht);if(!kaart){kaart=document.createElement('div');kaart.className='mz-dk';kaart.setAttribute('role','dialog');kaart.hidden=true;document.body.appendChild(kaart);
+  kaart.addEventListener('mouseenter',function(){clearTimeout(tDicht)});kaart.addEventListener('mouseleave',function(){if(HOVER)tDicht=setTimeout(dicht,250)});
+  kaart.addEventListener('click',function(e){if(e.target.closest('.x')){dicht();return}var g=e.target.closest('a');if(g&&huidig)ev((huidig.dataset&&huidig.dataset.n)||huidig.textContent)})}
+ huidig=a;var s=a.dataset.s;kaart.innerHTML=inhoud(a,null);kaart.hidden=false;zet(a);a.setAttribute('aria-expanded','true');
+ try{if(window.plausible)window.plausible('Dorpskaartje',{props:{dorp:a.textContent}})}catch(e){}
+ haal(s).then(function(d){if(huidig!==a||!d)return;kaart.innerHTML=inhoud(a,d);zet(a)})}
+function dicht(){if(kaart)kaart.hidden=true;if(huidig)huidig.setAttribute('aria-expanded','false');huidig=null}
+if(HOVER){
+ document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.mz-dorp');if(!a)return;clearTimeout(tDicht);if(huidig===a)return;clearTimeout(tOpen);tOpen=setTimeout(function(){toon(a)},160);haal(a.dataset.s)});
+ document.addEventListener('mouseout',function(e){var a=e.target.closest&&e.target.closest('a.mz-dorp');if(!a||(e.relatedTarget&&a.contains(e.relatedTarget)))return;clearTimeout(tOpen);tDicht=setTimeout(dicht,250)});
+}else{
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mz-dorp');if(a){if(huidig===a){dicht();e.preventDefault();return}e.preventDefault();toon(a);return}
+  if(kaart&&!kaart.hidden&&!(e.target.closest&&e.target.closest('.mz-dk')))dicht()},true);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')dicht()});
+window.addEventListener('resize',function(){if(huidig)zet(huidig)});
 var t=0;(function w(){var r=document.querySelector(SEL);if(r&&(r.dataset.mozaLinked||t>20)){setTimeout(function(){go(r)},400);return}if(++t<60)setTimeout(w,200)})();
 })();
 </script>
