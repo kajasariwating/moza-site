@@ -295,6 +295,21 @@ def kennisbank(paginas=30):
     return items or None
 
 
+def begrippen():
+    """Begrippenlijst van moza.nu: {term: uitleg} (h3 met de alinea erna)."""
+    b = get('https://www.moza.nu/begrippen', timeout=60)
+    if not b:
+        return None
+    h = b.decode('utf-8', 'replace')
+    uit = {}
+    for term, tekst in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', h, re.S):
+        term = html.unescape(re.sub(r'<[^>]+>', '', term)).strip()
+        tekst = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', tekst))).strip()
+        if term and tekst and len(term) < 60 and term not in uit:
+            uit[term] = tekst
+    return uit or None
+
+
 # ---------------- cache (voor bronnen die niet elk uur hoeven) ----------------
 
 def cached(naam, maxuur, fn):

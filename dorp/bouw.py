@@ -238,7 +238,7 @@ _LAND = {}
 DORP_STOP = set('batu air baru kota desa pasar kampung ambon maluku seram buru banda saparua haruku nusalaut kei aru tanimbar '
                 'ternate tidore halmahera bacan obi sula morotai wetar kisar leti babar masohi tual namlea piru lease manusela '
                 'leihitu salahutu leitimor jakarta java papua indonesia nederland holland bali makassar merdeka nusantara '
-                'rajawali dwiwarna pattimura laha'.split())
+                'rajawali dwiwarna pattimura laha pela raja soa sopi kenari lola'.split())
 PLAATS_RE = re.compile(r'(?:^|[\s(])(?:in|uit|naar|bij|nabij|vanuit|rond|dorp|dorpen|het dorp|negeri|kampong|kampongs|kampung|desa|ohoi|soa)\s+$', re.I)
 
 
@@ -288,6 +288,73 @@ def moza_bij(d, lijsten, dubbel, plekken, al=()):
                 uit.append(dict(it, soort=soort, keer=tekst.count(naam)))
     uit.sort(key=lambda x: (x['soort'] != 'kennisbank', -x['keer'], -x['t'].timestamp()))
     return uit[:4]
+
+
+# ---------------------------------------------------------------- eilanden (voor het eilandkaartje op moza.nu)
+# naam, sleutel, groep, regex op de kecamatan (None = hele groep), hoofdplaats (slug, naam; None = grootste dorp)
+EILANDEN = [
+    ('Ambon', 'ambon', 'ambon', None, ('honipopu', 'de stad Ambon')),
+    ('Lease-eilanden', 'lease', 'lease', None, ('saparua', 'Saparua')),
+    ('Saparua', 'saparua', 'lease', r'^Saparua', ('saparua', 'Saparua')),
+    ('Haruku', 'haruku', 'lease', r'^Pulau Haruku', ('haruku', 'Haruku')),
+    ('Nusalaut', 'nusalaut', 'lease', r'^Nusa ?Laut', None),
+    ('Seram', 'seram', 'seram', None, ('namaelo', 'Masohi')),
+    ('Buru', 'buru', 'buru', None, ('namlea', 'Namlea')),
+    ('Banda', 'banda', 'banda', None, ('nusantara', 'Banda Neira')),
+    ('Banda-eilanden', 'banda-eilanden', 'banda', None, ('nusantara', 'Banda Neira')),
+    ('Kei', 'kei', 'zuidoost', r'^(Kei|Pulau Dullah|Kur|Pulau-Pulau Kur|Hoat Sorbay|Manyeuw|Tayando)', ('tual', 'Tual')),
+    ('Aru', 'aru', 'zuidoost', r'^(Aru|Pulau-Pulau Aru|Sir-Sir)', ('siwa-lima', 'Dobo')),
+    ('Tanimbar', 'tanimbar', 'zuidoost', r'^(Tanimbar|Selaru|Wermaktian|Wertamrian|Kormomolin|Nirunmas|Wuar Labobar|Fordata|Molu Maru)', ('saumlaki', 'Saumlaki')),
+    ('Ternate', 'ternate', 'noord', r'^(Kota Ternate|Pulau Ternate|Ternate Barat)', ('gamalama', 'de stad Ternate')),
+    ('Tidore', 'tidore', 'noord', r'^Tidore', None),
+    ('Halmahera', 'halmahera', 'noord', r'^(Galela|Gane|Ibu|Jailolo|Kao|Kota Maba|Loloda(?! Kepulauan)|Maba|Malifut|Oba|Patani|Sahu|Tabona|Tobelo|Wasile|Weda)', ('sofifi', 'Sofifi')),
+    ('Bacan', 'bacan', 'noord', r'^Bacan', ('labuha', 'Labuha')),
+    ('Obi', 'obi', 'noord', r'^Obi', ('laiwui', 'Laiwui')),
+    ('Morotai', 'morotai', 'noord', r'^Morotai', ('daruba', 'Daruba')),
+    ('Sula', 'sula', 'noord', r'^(Sanana|Sulabesi|Mangoli)', None),
+    ('Taliabu', 'taliabu', 'noord', r'^Taliabu', None),
+    ('Makian', 'makian', 'noord', r'Makian', None),
+    ('Wetar', 'wetar', 'zuidwest', r'^Wetar', ('ilwaki', 'Ilwaki')),
+    ('Kisar', 'kisar', 'zuidwest', r'^Kisar', ('wonreli', 'Wonreli')),
+    ('Leti', 'leti', 'zuidwest', r'^Pulau Leti', None),
+    ('Babar', 'babar', 'zuidwest', r'Babar', ('tepa', 'Tepa')),
+]
+
+
+def eiland_kort(naam, sleutel, groep, rx, hoofd, rows, kort, brand_per, nu, begrip):
+    lijst = [d for d in rows if d['groep'] == groep and (rx is None or re.search(rx, d['kec']))]
+    if not lijst:
+        return None
+    inw = sum((d.get('inw') or {}).get('n') or 0 for d in lijst)
+    if hoofd and any(d['slug'] == hoofd[0] for d in lijst):
+        hs, hn = hoofd
+    else:
+        top = max(lijst, key=lambda d: (d.get('inw') or {}).get('n') or 0)
+        hs, hn = top['slug'], top['naam']
+    k = kort.get(hs) or {}
+    streek = D.GROEPEN.get(groep, '')
+    uit = {'n': naam, 'g': groep, 'w': streek if streek != naam else '', 'd': len(lijst), 'h': hn}
+    if inw:
+        uit['i'] = inw
+    if k.get('t') is not None:
+        uit['t'], uit['wt'] = k['t'], k.get('wt', '')
+    if begrip.get(naam):
+        uit['u'] = begrip[naam]
+    bz = None
+    if (k.get('b') or {}).get('s') == 'beving':
+        bz = {'s': 'beving', 'x': k['b']['x'].replace(f"in {k.get('n', '')} kon voelen", f'op {naam} kon voelen')}
+    if not bz:
+        vers = [d['naam'] for d in lijst if any(p['binnen'] and (nu - p['t'].astimezone(WIT)) < timedelta(hours=48) for p in brand_per.get(d['code'], []))]
+        if vers:
+            namen = vers[:3]
+            tekst = ', '.join(namen[:-1]) + ' en ' + namen[-1] if len(namen) > 1 else namen[0]
+            rest = len(vers) - len(namen)
+            bz = {'s': 'brand', 'x': f'De afgelopen twee dagen zag de satelliet brand bij {tekst}' + (f' en nog {rest} andere dorpen.' if rest else '.')}
+    if not bz and (k.get('b') or {}).get('s') == 'weer':
+        bz = {'s': 'weer', 'x': k['b']['x'].replace(f"in {k.get('n', '')}.", f'op {naam}.')}
+    if bz:
+        uit['b'] = bz
+    return uit
 
 
 def land(kust_alle):
@@ -1470,6 +1537,7 @@ def main():
         punten = bev = None
         wcel = lcel = zcel = None
         items = kbitems = None
+        begrip = {}
     else:
         print('brand…'); punten = D.cached('branden-v2', 0.9, D.branden)
         print('  punten:', None if punten is None else len(punten))
@@ -1482,6 +1550,7 @@ def main():
         print('zee…'); zcel = D.cached('zee', 2.9, lambda: D.zee(cw))
         print('nieuws…'); items = D.cached('nieuws', 5.9, D.nieuws)
         print('kennisbank…'); kbitems = D.cached('kennisbank', 23.9, D.kennisbank)
+        begrip = D.cached('begrippen', 23.9, D.begrippen) or {}
         print('  kennisbank:', None if kbitems is None else len(kbitems))
     bosdata = {}
     bf = HIER / 'gegevens' / 'bos.json'
@@ -1493,6 +1562,7 @@ def main():
 
     alleen = set(x for x in a.alleen.split(',') if x)
     zoek, brandset, brandlijst = [], set(), []
+    kort_alle = {}
     # eerst brand per dorp (ook nodig voor badges bij buren)
     brand_per = {}
     for d in rows:
@@ -1557,7 +1627,9 @@ def main():
         f = uit / d['slug'] / 'index.html'
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(dorp_html(d, ctx, nu))
-        (f.parent / 'kort.json').write_text(json.dumps(kort_json(d, ctx, nu), ensure_ascii=False, separators=(',', ':')))
+        kj = kort_json(d, ctx, nu)
+        kort_alle[d['slug']] = kj
+        (f.parent / 'kort.json').write_text(json.dumps(kj, ensure_ascii=False, separators=(',', ':')))
         if i % 200 == 0:
             print(' ', i, d['slug'])
 
@@ -1567,6 +1639,12 @@ def main():
         f.write_text(eiland_html(g, [d for d in rows if d['groep'] == g], nu, brandset))
     (uit / 'index.html').write_text(start_html(D.GROEPEN, brandlijst, nu, bevlijst))
     (uit / 'zoek.json').write_text(json.dumps(zoek, ensure_ascii=False, separators=(',', ':')))
+    ek = uit / 'eilandkort'
+    ek.mkdir(parents=True, exist_ok=True)
+    for naam, sleutel, groep, rx, hoofd in EILANDEN:
+        x = eiland_kort(naam, sleutel, groep, rx, hoofd, rows, kort_alle, brand_per, nu, begrip)
+        if x:
+            (ek / f'{sleutel}.json').write_text(json.dumps(x, ensure_ascii=False, separators=(',', ':')))
     (uit / 'slugs.json').write_text(json.dumps({d['code']: d['slug'] for d in rows}, separators=(',', ':')))
     shutil.copytree(D.ATLAS, uit / 'atlas')
     shutil.copy(HIER / 'static' / 'dorp.css', uit / 'dorp.css')
