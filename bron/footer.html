@@ -84,7 +84,7 @@
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        if (n.parentElement.closest('a,h1,h2,h3,h4,h5,h6,button,script,style,figcaption,.moza-term,.moza-book'))
+        if (n.parentElement.closest('svg,a,h1,h2,h3,h4,h5,h6,button,script,style,figcaption,.moza-term,.moza-book'))
           return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -2103,7 +2103,7 @@ var PLAATS=/(?:^|[\s(])(?:in|uit|naar|bij|nabij|vanuit|rond|dorp|dorpen|het dorp
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 function norm(s){return String(s||'').replace(/^(Kepulauan|Pulau-Pulau|Pulau)\s+/i,'').replace(/-eilanden$/,'').trim()}
 function ev(n){try{if(window.plausible)window.plausible('Dorpslink',{props:{dorp:n}})}catch(e){}}
-function nodes(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(n.parentElement.closest('a,h1,h2,h3,h4,h5,h6,button,script,style,figcaption,cite,.moza-term,.moza-book,.mz-dorp,.moza-kort'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var L=[];while(w.nextNode())L.push(w.currentNode);return L}
+function nodes(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(n.parentElement.closest('svg,a,h1,h2,h3,h4,h5,h6,button,script,style,figcaption,cite,.moza-term,.moza-book,.mz-dorp,.moza-kort'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var L=[];while(w.nextNode())L.push(w.currentNode);return L}
 function go(root){
  if(root.dataset.mzDorp)return;root.dataset.mzDorp='1';
  var tekst=(document.title+' '+root.textContent);
