@@ -1599,29 +1599,54 @@ window.__mzoMain();
       if(/^h[1-4]$/i.test(e.tagName)&&/^(gebruikte\s+)?bronnen$/i.test(t)){stop=true;return;}
       if(e.closest('.moza-bronnen,figure,figcaption,.mzh-wrap,.image-caption,.sqs-block-image,.moza-dateline'))return;
       if(e.tagName==='P'&&e.closest('li'))return;
-      out.push({el:e,text:t});
+      (t.match(/[^.!?]+[.!?]+["'’”)]*\s*|[^.!?]+$/g)||[t]).reduce(function(acc,s){var l=acc[acc.length-1];if(l&&(l+s).length<220)acc[acc.length-1]=l+s;else acc.push(s);return acc;},[]).forEach(function(s){s=s.trim();if(s)out.push({el:e,text:s});});
     });
     return out;
   }
   var synth=window.speechSynthesis,queue=[],idx=0,playing=false,paused=false,voice=null;
   function pickVoice(){if(!synth)return null;var vs=synth.getVoices();return vs.find(function(v){return /^nl(-|_)NL/i.test(v.lang);})||vs.find(function(v){return /^nl/i.test(v.lang);})||null;}
   function clearHL(){[].forEach.call(document.querySelectorAll('.mzh-reading'),function(e){e.classList.remove('mzh-reading');});}
+  var tok=0,waak=0,keep=0,MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   function speakNext(){
-    clearHL();
+    clearHL();clearTimeout(waak);
     if(idx>=queue.length){stop();return;}
     var p=queue[idx];p.el.classList.add('mzh-reading');
     var r=p.el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-80)p.el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    var my=++tok,started=false;
     var u=new SpeechSynthesisUtterance(p.text);u.lang='nl-NL';if(voice)u.voice=voice;u.rate=parseFloat(rateSel&&rateSel.value||'1');
-    u.onend=function(){if(!playing)return;idx++;speakNext();};
-    u.onerror=function(){if(!playing)return;idx++;speakNext();};
+    u.onstart=function(){started=true;clearTimeout(waak);};
+    u.onend=function(){if(my!==tok||!playing)return;idx++;speakNext();};
+    u.onerror=function(ev){if(my!==tok||!playing)return;if(ev&&/not-allowed|audio-busy|synthesis-unavailable/.test(ev.error||'')){fout();return;}idx++;speakNext();};
     synth.speak(u);
+    waak=setTimeout(function(){if(my===tok&&playing&&!paused&&!started&&!synth.speaking)fout();},4000);
   }
-  function play(){if(!synth)return;voice=pickVoice();if(paused){synth.resume();paused=false;}else{synth.cancel();queue=parts();idx=0;playing=true;speakNext();}playing=true;sync();}
+  function fout(){stop();if(window.mzhSay)mzhSay('Het voorlezen start niet. Hoor je niets? Zet het geluid van je apparaat aan (ook de stilknop) en tik nog een keer op Voorlezen.');}
+  function play(){if(!synth)return;voice=pickVoice();
+    if(paused){synth.resume();paused=false;playing=true;sync();return;}
+    tok++;if(synth.speaking||synth.pending)synth.cancel();
+    queue=parts();idx=0;playing=true;sync();speakNext();
+    clearInterval(keep);if(!MOB)keep=setInterval(function(){if(playing&&!paused&&synth.speaking){synth.pause();synth.resume();}},10000);}
   function pause(){if(!synth||!playing)return;synth.pause();paused=true;sync();}
-  function stop(){if(synth)synth.cancel();playing=false;paused=false;clearHL();sync();}
+  function stop(){tok++;clearTimeout(waak);clearInterval(keep);if(synth&&(synth.speaking||synth.pending||paused))synth.cancel();playing=false;paused=false;clearHL();sync();}
   var btn,panel,player,bPlay,bPause,bStop,rateSel,speakRow;
   function sync(){if(!player)return;player.hidden=!(playing||paused);bPlay.classList.toggle('on',playing&&!paused);bPause.classList.toggle('on',paused);bPlay.textContent=paused?'Verder':'Afspelen';speakRow.querySelector('.mzh-x').textContent=playing?(paused?'gepauzeerd':'bezig…'):'';}
   function toggleClass(cls,row){var on=!document.documentElement.classList.contains(cls);document.documentElement.classList.toggle(cls,on);row.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem(cls,on?'1':'0');}catch(e){}}
+  /* Vertalen in de pagina zelf (Google Website Translator), zodat de opmaak blijft. Keuze geldt ook op volgende artikelen. */
+  var TAAL={en:'English',id:'Bahasa Indonesia',de:'Deutsch'};
+  function gtTaal(){var m=document.cookie.match(/(?:^|;\s*)googtrans=\/nl\/([a-z-]+)/i);return m&&TAAL[m[1]]?m[1]:'';}
+  function gtCookie(v,max){var d=location.hostname.replace(/^www\./,'');['', ';domain=.'+d,';domain='+location.hostname].forEach(function(x){document.cookie='googtrans='+v+';path=/'+x+(max?';max-age='+max:';expires=Thu, 01 Jan 1970 00:00:00 GMT');});}
+  function gtUit(){gtCookie('',0);location.reload();}
+  function gtZet(l){gtCookie('/nl/'+l,30*86400);if(window.google&&google.translate&&document.documentElement.classList.contains('translated-ltr')){location.reload();return;}gtLaad();}
+  function gtGeenVertaling(){['#header','header','.header','.mz-bar','.moza-toko','.mzh-panel','.mz-gtbar','.mz-dk','nav'].forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.setAttribute('translate','no');e.classList.add('notranslate');});});
+    [innerWidth*0.25,innerWidth*0.5,innerWidth*0.75].forEach(function(x){[innerHeight-4,30].forEach(function(y){(document.elementsFromPoint?document.elementsFromPoint(x,y):[]).forEach(function(el){for(var n=el;n&&n!==document.body;n=n.parentElement){var ps=getComputedStyle(n).position;if((ps==='fixed'||ps==='sticky')&&!n.querySelector('.blog-item-content')){n.setAttribute('translate','no');n.classList.add('notranslate');break;}}});});});}
+  function gtLaad(){var l=gtTaal();if(!l)return;gtGeenVertaling();
+    if(!document.getElementById('mz-gt-css')){var st=document.createElement('style');st.id='mz-gt-css';st.textContent='body{top:0!important;position:static!important}.skiptranslate>iframe,iframe.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,.VIpgJd-yAWNEb-L7lbkb,#gtx{display:none!important}font.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q{background:none!important;box-shadow:none!important}.mz-gtbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 20px;padding:10px 14px;background:#F4F2EC;border-left:4px solid #1F3BD1;font:600 14px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:#111}.mz-gtbar button{font:inherit;font-weight:800;background:none;border:0;border-bottom:2px solid #1F3BD1;padding:0;color:#1F3BD1;cursor:pointer}html.moza-dark .mz-gtbar{background:#1A1E2B;color:#F1F1EC}html.moza-dark .mz-gtbar button{color:#E9F25A;border-color:#E9F25A}';document.head.appendChild(st);}
+    var c=content();if(c&&!document.querySelector('.mz-gtbar')){var b=document.createElement('div');b.className='mz-gtbar notranslate';b.setAttribute('translate','no');b.innerHTML='<span>Vertaald naar '+TAAL[l]+' door Google. Er kunnen fouten in zitten.</span><button type="button">Terug naar Nederlands</button>';b.querySelector('button').addEventListener('click',gtUit);c.insertBefore(b,c.firstChild);}
+    if(window.google&&google.translate)return;
+    if(!document.getElementById('gtx')){var d=document.createElement('div');d.id='gtx';document.body.appendChild(d);}
+    window.mzGtInit=function(){try{new google.translate.TranslateElement({pageLanguage:'nl',includedLanguages:'en,id,de',autoDisplay:false},'gtx');}catch(e){}};
+    var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=mzGtInit';s.async=true;document.head.appendChild(s);}
+  if(gtTaal())setTimeout(gtLaad,600);
   function build(){
     if(document.querySelector('.mzh-wrap'))return true;
     var c=content();if(!c)return false;
@@ -1642,16 +1667,21 @@ window.__mzoMain();
     btn=wrap.querySelector('.mzh-btn');panel=wrap.querySelector('.mzh-panel');player=wrap.querySelector('.mzh-player');
     bPlay=player.querySelector('[data-p=play]');bPause=player.querySelector('[data-p=pause]');bStop=player.querySelector('[data-p=stop]');rateSel=player.querySelector('[data-p=rate]');speakRow=wrap.querySelector('[data-a=speak]');
     var note=wrap.querySelector('[data-note]');
-    function say(t){note.classList.remove('mzh-sum');note.textContent=t;note.hidden=!t;}
-    btn.addEventListener('click',function(e){e.preventDefault();var open=panel.hidden;kRow.style.display=kort()?'':'none';panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');if(open){var f=panel.querySelector('.mzh-row');f&&f.focus();}});
-    document.addEventListener('click',function(e){if(!wrap.contains(e.target)&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
+    function say(t){note.classList.remove('mzh-sum');note.textContent=t;note.hidden=!t;plaats();}window.mzhSay=say;
+    function plaats(){if(panel.hidden)return;if(!matchMedia('(max-width:767px)').matches){if(panel.parentNode!==wrap){wrap.appendChild(panel);panel.removeAttribute('style');}return;}
+      if(panel.parentNode!==document.body)document.body.appendChild(panel);
+      var onder=innerHeight,oud=panel.style.display;panel.style.display='none';[innerWidth*0.25,innerWidth*0.5,innerWidth*0.75].forEach(function(x){(document.elementsFromPoint?document.elementsFromPoint(x,innerHeight-4):[]).forEach(function(el){for(var n=el;n&&n!==document.body;n=n.parentElement){if(getComputedStyle(n).position==='fixed'){var r=n.getBoundingClientRect();if(r.height>0&&r.height<200)onder=Math.min(onder,r.top);break;}}});});panel.style.display=oud;
+      panel.style.cssText='position:fixed;left:12px;right:12px;top:auto;width:auto;bottom:'+(innerHeight-onder+12)+'px;max-height:'+(onder-90)+'px;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:2147482000';}
+    window.addEventListener('resize',plaats);
+    btn.addEventListener('click',function(e){e.preventDefault();var open=panel.hidden;kRow.style.display=kort()?'':'none';panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');if(open){plaats();var f=panel.querySelector('.mzh-row');f&&f.focus({preventScroll:true});}});
+    document.addEventListener('click',function(e){if(!wrap.contains(e.target)&&!panel.contains(e.target)&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
     panel.addEventListener('keydown',function(e){if(e.key==='Escape'){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}});
     speakRow.addEventListener('click',function(){if(!synth){say('Voorlezen werkt niet in deze browser.');return;}if(!pickVoice())say('Je apparaat heeft geen Nederlandse voorleesstem. Je kunt er een toevoegen in de instellingen van je telefoon of computer.');else say('');if(playing&&!paused)pause();else play();});
     bPlay.addEventListener('click',play);bPause.addEventListener('click',pause);bStop.addEventListener('click',stop);
-    rateSel.addEventListener('change',function(){if(playing&&!paused){synth.cancel();speakNext();}});
-    wrap.querySelector('[data-a=lang]').addEventListener('change',function(){var l=this.value;if(!l)return;var u='https://translate.google.com/translate?sl=nl&tl='+l+'&u='+encodeURIComponent(location.origin+location.pathname);window.open(u,'_blank','noopener');this.value='';say('De vertaling opent in een nieuw venster. Vertalen gebeurt automatisch door Google en kan fouten bevatten.');});
+    rateSel.addEventListener('change',function(){if(playing&&!paused){tok++;synth.cancel();setTimeout(speakNext,80);}});
+    var langSel=wrap.querySelector('[data-a=lang]');langSel.value=gtTaal();langSel.addEventListener('change',function(){var l=this.value;if(!l){gtUit();return;}gtZet(l);say('De pagina wordt vertaald door Google. Dat gaat automatisch en kan fouten bevatten.');});
     var kRow=wrap.querySelector('[data-a=kort]');
-    kRow.addEventListener('click',function(){var k=kort();if(!k){say('Dit artikel heeft geen korte samenvatting.');return;}var t=(k.innerText||'').replace(/^\s*(in het kort|kort antwoord)\s*/i,'').replace(/\s+/g,' ').trim();if(t.length>700)t=t.slice(0,700).replace(/\s\S*$/,'')+'…';say(t);note.classList.add('mzh-sum');});
+    kRow.addEventListener('click',function(){var k=kort();if(!k){say('Dit artikel heeft geen korte samenvatting.');return;}var t=(k.innerText||'').replace(/^\s*(in het kort|kort antwoord)\s*/i,'').replace(/\s+/g,' ').trim();if(t.length>700)t=t.slice(0,700).replace(/\s\S*$/,'')+'…';say(t);note.classList.add('mzh-sum');plaats();});
     [['big','mzh-big'],['calm','mzh-calm']].forEach(function(p){var row=wrap.querySelector('[data-a='+p[0]+']');try{if(localStorage.getItem(p[1])==='1'){document.documentElement.classList.add(p[1]);row.setAttribute('aria-pressed','true');}}catch(e){}row.addEventListener('click',function(){toggleClass(p[1],row);});});
     if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=function(){voice=pickVoice();};
     window.addEventListener('pagehide',stop);
