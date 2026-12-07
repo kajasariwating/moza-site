@@ -2056,3 +2056,60 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
   var n=0;(function wacht(){var ps=alineas();if(ps.length||++n>40){midden(ps);boekkaart(ps);uitgelicht(ps);return}setTimeout(wacht,250)})();
 })();
 </script>
+<style id="mz-dorp-css">
+a.mz-dorp{color:inherit!important;text-decoration:none!important;border-bottom:2px dotted #1F3BD1;padding-left:1.05em;position:relative;white-space:nowrap}
+a.mz-dorp::before{content:"";position:absolute;left:0;top:50%;width:.8em;height:.8em;margin-top:-.45em;background:#1F3BD1;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
+a.mz-dorp:hover{background:#E9F25A;color:#111!important}
+html.moza-dark a.mz-dorp{border-bottom-color:#E9F25A}html.moza-dark a.mz-dorp::before{background:#E9F25A}
+</style>
+<script id="mz-dorp-js">
+/* Dorpslinks: noemt een artikel een dorp op de Molukken, dan linkt de eerste keer naar de dorpspagina op live.moza.nu.
+   Regels: alleen met een plaatswoord ervoor (in, uit, naar, bij, dorp, negeri, kampong...) of als het artikel ook de streek noemt;
+   nooit direct na een voornaam (familienamen); dubbele dorpsnamen alleen als de streek in het artikel staat; hooguit 5 links. */
+(function(){
+var P=location.pathname.replace(/\/+$/,'');
+if(!/^\/(lezen|kennisbank)\/[^/]+$/.test(P)||/^\/lezen\/(tag|category)\//.test(P))return;
+var SEL='.blog-item-content, article .sqs-html-content, .blog-item-wrapper .sqs-html-content',MAX=5;
+var STOP={batu:1,air:1,baru:1,kota:1,desa:1,pasar:1,kampung:1,ambon:1,maluku:1,seram:1,buru:1,banda:1,saparua:1,haruku:1,nusalaut:1,kei:1,aru:1,tanimbar:1,ternate:1,tidore:1,halmahera:1,bacan:1,obi:1,sula:1,morotai:1,wetar:1,kisar:1,leti:1,babar:1,masohi:1,tual:1,namlea:1,piru:1,lease:1,manusela:1,leihitu:1,salahutu:1,leitimor:1,jakarta:1,java:1,papua:1,indonesia:1,nederland:1,holland:1,bali:1,makassar:1,merdeka:1,nusantara:1,rajawali:1,dwiwarna:1,pattimura:1,laha:1,hila:0};
+var PLAATS=/(?:^|[\s(])(?:in|uit|naar|bij|nabij|vanuit|rond|dorp|dorpen|het dorp|negeri|kampong|kampongs|kampung|desa|ohoi|soa)\s+$/i;
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function norm(s){return String(s||'').replace(/^(Kepulauan|Pulau-Pulau|Pulau)\s+/i,'').replace(/-eilanden$/,'').trim()}
+function ev(n){try{if(window.plausible)window.plausible('Dorpslink',{props:{dorp:n}})}catch(e){}}
+function nodes(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(n.parentElement.closest('a,h1,h2,h3,h4,h5,h6,button,script,style,figcaption,cite,.moza-term,.moza-book,.mz-dorp,.moza-kort'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var L=[];while(w.nextNode())L.push(w.currentNode);return L}
+function go(root){
+ if(root.dataset.mzDorp)return;root.dataset.mzDorp='1';
+ var tekst=(document.title+' '+root.textContent);
+ fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(L){
+  var per={};
+  L.forEach(function(x){[x.n].concat((x.o||'').split(/\s{2,}|,/)).forEach(function(nm){nm=(nm||'').trim();if(nm.length<4||STOP[nm.toLowerCase()]||!/^\p{Lu}/u.test(nm))return;(per[nm]=per[nm]||[]).push(x)})});
+  var heeft=function(s){s=norm(s);if(s.length<3)return false;return new RegExp('(^|[^\\p{L}])'+esc(s)+'(?![\\p{L}])','u').test(tekst)};
+  var namen=Object.keys(per).filter(function(nm){return tekst.indexOf(nm)>-1}).sort(function(a,b){return b.length-a.length});
+  var n=0,done={};
+  namen.forEach(function(nm){
+   if(n>=MAX)return;
+   var lijst=per[nm].filter(function(x,i,a){return a.findIndex(function(y){return y.s===x.s})===i});
+   var streek=lijst.filter(function(x){return heeft(x.c)||heeft(x.g)});
+   var kies=lijst.length===1?lijst[0]:(streek.length===1?streek[0]:null);
+   if(!kies||done[kies.s])return;
+   var opStreek=streek.indexOf(kies)>-1;
+   var re=new RegExp('(^|[^\\p{L}\\p{N}-])('+esc(nm)+')(?![\\p{L}\\p{N}-])','gu');
+   var ns=nodes(root);
+   for(var i=0;i<ns.length;i++){var node=ns[i],m;re.lastIndex=0;
+    while((m=re.exec(node.nodeValue))){
+     var s=m.index+m[1].length,voor=node.nodeValue.slice(0,s);
+     var voornaam=/(?:^|\s)\p{Lu}[\p{Ll}'’-]+\s+$/u.test(voor)&&!PLAATS.test(voor)&&!/[.!?:]\s+\p{Lu}[\p{Ll}'’-]+\s+$/u.test(voor);
+     var na=node.nodeValue.slice(s+nm.length);
+     if(voornaam||/^\s+\p{Lu}\p{Ll}/u.test(na)&&!PLAATS.test(voor)){continue}
+     if(!(PLAATS.test(voor)||opStreek))continue;
+     var after=node.splitText(s);after.nodeValue=after.nodeValue.slice(nm.length);
+     var a=document.createElement('a');a.className='mz-dorp';a.textContent=nm;a.href='https://live.moza.nu/'+kies.s+'/?utm_source=moza&utm_medium=dorpslink';
+     a.title='Hoe is het nu in '+kies.n+'? Brand, weer en aardbevingen op Kabar Maluku Live';
+     a.addEventListener('click',function(){ev(kies.n)});
+     node.parentNode.insertBefore(a,after);done[kies.s]=1;n++;return}
+   }
+  });
+ }).catch(function(){});
+}
+var t=0;(function w(){var r=document.querySelector(SEL);if(r&&(r.dataset.mozaLinked||t>20)){setTimeout(function(){go(r)},400);return}if(++t<60)setTimeout(w,200)})();
+})();
+</script>
