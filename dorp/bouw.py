@@ -204,13 +204,24 @@ def zee_bij(rz, rw, nu):
 
 # ---------------------------------------------------------------- nieuws
 
-def nieuws_bij(d, items):
+def nieuws_bij(d, items, dubbel=False, plekken=()):
+    """Stukken op moza.nu die dit dorp noemen. Hebben meer dorpen deze naam (dubbel), dan moet het stuk
+    ook de streek noemen (kecamatan, eiland of eilandgroep), zodat Waer op Banda niet bij Waer op Kei komt."""
     if not items:
         return []
     import re
     namen = {d['naam'], d['officieel']}
     pats = [re.compile(r'(?<![\w-])' + re.escape(n) + r'(?![\w-])', re.I) for n in namen if len(n) >= 3]
     uit = [it for it in items if any(p.search(it['tekst']) for p in pats)]
+    if dubbel:
+        streek = set()
+        for s in plekken:
+            s = re.sub(r'^(Kepulauan|Pulau-Pulau|Pulau|Kec\.?)\s+', '', (s or '').strip(), flags=re.I)
+            s = re.sub(r'-eilanden$', '', s)
+            if len(s) >= 3:
+                streek.add(s)
+        sp = [re.compile(r'(?<![\w-])' + re.escape(s) + r'(?![\w-])', re.I) for s in streek]
+        uit = [it for it in uit if any(p.search(it['tekst']) for p in sp)]
     uit.sort(key=lambda x: x['t'], reverse=True)
     return uit[:2]
 
@@ -794,6 +805,11 @@ def dorp_html(d, ctx, nu):
 <div class="streep"><span></span><span></span><span></span></div>''')
 
     m = [kort_blok(d, ctx.get('kust_dorp'), ctx.get('eiland'))]
+    # ---- nieuws
+    if nw:
+        kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"])}"><span>{x["t"].astimezone(WIT).day} {T.MAANDEN[x["t"].astimezone(WIT).month - 1]} {x["t"].astimezone(WIT).year}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in nw)
+        m.append(f'<section aria-labelledby="h-nieuws"><h2 id="h-nieuws">Nieuws over {e(naam)}</h2>{kaartjes}</section>')
+
     # ---- brand
     lijst = ''
     for i, p in enumerate(br[:9], 1):
@@ -949,11 +965,6 @@ def dorp_html(d, ctx, nu):
 <div class="blok warm"><p class="groot">{kop}</p>{f'<p>{e(tekst)}</p>' if tekst else ''}
 {f'<div class="staaf" role="img" aria-label="Hoeveel bos er per jaar verdween">{staaf}</div><div class="as"><span>{reeks[0]}</span><span>Hoe hoger, hoe meer bos weg</span><span>{reeks[-1]}</span></div>' if jaren and mx else ''}
 </div></section>''')
-
-    # ---- nieuws
-    if nw:
-        kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"])}"><span>{x["t"].astimezone(WIT).day} {T.MAANDEN[x["t"].astimezone(WIT).month - 1]} {x["t"].astimezone(WIT).year}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in nw)
-        m.append(f'<section aria-labelledby="h-nieuws"><h2 id="h-nieuws">Nieuws over {e(naam)}</h2>{kaartjes}</section>')
 
     # ---- buurdorpen
     if ctx['buurlinks']:
@@ -1392,6 +1403,8 @@ def main():
     bevlijst = recente_bevingen(rows, bev, nu, op_land)
 
     alle_namen = {x['naam'].lower() for x in rows}
+    from collections import Counter
+    naam_telling = Counter(x['naam'].lower() for x in rows)
     per_kec = {}
     for x in rows:
         per_kec.setdefault((x['kab'], x['kec']), []).append(x)
@@ -1425,7 +1438,8 @@ def main():
             'wr': wr,
             'lu': lucht_bij(lcel.get(per_l[d['code']]) if lcel else None, nu),
             'zz': zee_bij(zcel.get(per_w[d['code']]) if zcel else None, wr, nu),
-            'nw': nieuws_bij(d, items),
+            'nw': nieuws_bij(d, items, naam_telling[d['naam'].lower()] > 1,
+                             (d['kec'], eilandnamen.get(d['code']), D.GROEPEN.get(d['groep'], ''))),
             'laatst': sorted(items or [], key=lambda x: x['t'], reverse=True)[:5],
             'bos': bosdata.get(d['code']), 'bosjaar': int(str(bosdata.get('_versie', 'GFC-2001')).split('-')[1]),
             'buren': buren, 'kust': kust.get(d['kab'], []), 'buurlinks': buurlinks, 'zelfde_kec': zelfde_kec,
