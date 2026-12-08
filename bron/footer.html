@@ -2237,3 +2237,43 @@ var n=0;(function w(){if(!zet()&&++n<40)setTimeout(w,150);})();
 html:root body a.moza-book::before{display:none!important;content:none!important}
 html:root body a.moza-book::after{content:"";display:inline-block;width:16px;height:16px;margin-left:3px;border-radius:50%;vertical-align:-2px;background:#FF7A5C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat!important}
 </style>
+
+<style id="mz-hreis-css">
+.mzx-reis{margin:40px auto;max-width:1180px;padding:0 max(16px,env(safe-area-inset-left));font-family:"Hanken Grotesk",system-ui,sans-serif}
+.mzx-reis .in{position:relative;border:3px solid #111;background:#1F3BD1;box-shadow:8px 8px 0 #E9F25A;padding:26px 26px 24px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+.mzx-reis .k{display:inline-block;background:#fff;color:#111;border:2px solid #111;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px}
+.mzx-reis h2{color:#fff!important;font-size:clamp(28px,4.4vw,42px);font-weight:900;line-height:1.02;letter-spacing:-.02em;margin:14px 0 10px!important;text-shadow:4px 4px 0 #111}
+.mzx-reis h2 em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;color:#E9F25A}
+.mzx-reis p{color:#fff!important;font-size:16px;line-height:1.5;margin:0 0 18px!important;max-width:44ch}
+.mzx-reis .go{display:inline-flex;align-items:center;gap:8px;background:#E9F25A;color:#111!important;border:2px solid #111;font-weight:900;font-size:16px;padding:11px 16px;text-decoration:none!important;box-shadow:4px 4px 0 #111}
+.mzx-reis .go:hover{background:#fff}
+.mzx-reis ol{list-style:none;margin:56px 0 0!important;padding:0!important;display:grid;gap:10px}
+.mzx-reis li{margin:0!important;padding:0!important}.mzx-reis li::before{display:none!important}
+.mzx-reis li a{display:flex;align-items:baseline;gap:12px;background:#fff;color:#111!important;border:2px solid #111;padding:11px 14px;text-decoration:none!important;font-weight:800;font-size:16px;line-height:1.3}
+.mzx-reis li a:hover{background:#E9F25A}
+.mzx-reis li b{font-weight:900;font-size:20px;min-width:16px}
+.mzx-reis .st{position:absolute;right:-12px;top:-18px;width:96px;height:96px;border-radius:50%;background:#FF7AB6;border:3px solid #111;transform:rotate(10deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:15px;line-height:1.05;color:#111}
+@media(max-width:760px){.mzx-reis ol{margin:0!important}.mzx-reis .in{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 18px 20px;margin-right:8px}.mzx-reis .st{width:78px;height:78px;font-size:13px;right:-6px;top:-22px}.mzx-reis li a{font-size:15px}}
+</style>
+<script id="mz-hreis-js">
+/* Homepage: reisblok "Ga je naar de Molukken?" met de 4 meest gelezen reisartikelen, tot en met TOT */
+(function(){
+var TOT='2027-01-15';
+var vandaag;try{vandaag=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){vandaag=new Date().toISOString().slice(0,10)}
+if(vandaag>TOT||location.pathname!=='/')return;
+var U='?utm_source=moza&utm_medium=homepage&utm_campaign=reisblok';
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var RESERVE=[['/kennisbank/aankomst-indonesie-formulieren-all-indonesia','Aankomen in Indonesië: welke formulieren vul je in?'],['/kennisbank/hoeveel-geld-mag-ik-meenemen-naar-ambon-en-terug-naar-nederland','Hoeveel geld mag ik meenemen naar Ambon?'],['/kennisbank/hoe-kom-je-van-ambon-naar-saparua-seram-of-banda','Hoe kom je van Ambon naar Saparua, Seram of Banda?'],['/kennisbank/wat-kost-een-reis-naar-ambon-en-de-molukken','Wat kost een reis naar Ambon en de Molukken?']];
+function lijst(L){return L.map(function(x,k){return '<li><a href="'+E(x[0]+U)+'"><b>'+(k+1)+'</b><span>'+E(x[1])+'</span></a></li>'}).join('')}
+function zet(){var m=document.getElementById('mzmob'),cols=m&&m.querySelector(':scope > .cols');if(!cols)return false;if(m.querySelector('.mzx-reis'))return true;
+ var s=document.createElement('section');s.className='mzx-reis';s.setAttribute('aria-labelledby','mzx-reis-h');
+ s.innerHTML='<div class="in"><div class="st" aria-hidden="true">Pulang<br>ke<br>Maluku</div><div><span class="k">Reizen</span><h2 id="mzx-reis-h">Ga je naar de <em>Molukken?</em></h2><p>Checklist, koers van de roepia, tijd en weer, en al onze artikelen over reizen op één plek.</p><a class="go" href="/reizen'+U+'">Alles voor je reis →</a></div><ol class="mzx-reis-l">'+lijst(RESERVE)+'</ol></div>';
+ cols.parentNode.insertBefore(s,cols.nextSibling);
+ /* echte top 4 uit de reisartikelen, op aantal keer gelezen (Plausible) */
+ if(window.MZ&&MZ.pvAll){function alle(url,acc,n){return fetch(url).then(function(r){return r.json()}).then(function(j){acc=acc.concat(j.items||[]);return(j.pagination&&j.pagination.nextPageUrl&&n<4)?alle(j.pagination.nextPageUrl+'&format=json',acc,n+1):acc})}
+ Promise.all([MZ.pvAll(),alle('/kennisbank/tag/thema%3Areizen?format=json',[],1)]).then(function(r){var m=r[0],it=r[1]||[];if(!m||!it.length)return;
+  var L=it.map(function(a){return[a.fullUrl,a.title,m[a.fullUrl]||0]}).filter(function(x){return x[2]>0}).sort(function(a,b){return b[2]-a[2]}).slice(0,4);if(L.length===4)s.querySelector('.mzx-reis-l').innerHTML=lijst(L)}).catch(function(){})}
+ return true}
+var n=0;(function w(){if(!zet()&&++n<60)setTimeout(w,250)})();
+})();
+</script>
