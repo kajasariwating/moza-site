@@ -68,11 +68,11 @@ function venster(){if(d.getElementById('mz-mijnbezoeken'))return;
 (function(){
 var F=window.fetch;if(!F||window.__mzFC)return;window.__mzFC=3;window.__mzRawFetch=F;var C={};var FRESH=120000,STALE=1800000,WX=600000;
 var DB=null;function db(){if(DB)return DB;DB=new Promise(function(res){try{var r=indexedDB.open('mzfc',1);r.onupgradeneeded=function(){r.result.createObjectStore('c')};r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)};r.onblocked=function(){res(null)};setTimeout(function(){res(null)},500)}catch(e){res(null)}});return DB}
-/* Safari: IndexedDB kan blijven hangen. Na 400 ms gewoon het netwerk gebruiken (22-11-2026) */
+/* Safari: IndexedDB kan blijven hangen. Na 400 ms gewoon het netwerk gebruiken (22-11-2026). Grote feeds (lezen, ~700 kB) worden sinds 08-12-2026 ook bewaard. */
 function get(k){return db().then(function(d){if(!d)return null;return new Promise(function(res){setTimeout(function(){res(null)},400);try{var q=d.transaction('c').objectStore('c').get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}}catch(e){res(null)}})})}
 function put(k,v){db().then(function(d){if(!d)return;try{d.transaction('c','readwrite').objectStore('c').put(v,k)}catch(e){}})}
 function mk(x){return new Response(x.b,{status:200,headers:{'Content-Type':x.c||'application/json'}})}
-function net(u,k,ext){return F.call(window,u,ext?{}:{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('http');var c=r.headers.get('content-type');return r.text().then(function(b){var x={t:Date.now(),b:b,c:c};if(b.length<300000)put(k,x);return x})})}
+function net(u,k,ext){return F.call(window,u,ext?{}:{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('http');var c=r.headers.get('content-type');return r.text().then(function(b){var x={t:Date.now(),b:b,c:c};if(b.length<2500000)put(k,x);return x})})}
 window.fetch=function(i,o){try{var u=typeof i==='string'?i:(i&&i.url);var m=((o&&o.method)||(i&&typeof i!=='string'&&i.method)||'GET').toUpperCase();
  if(u&&m==='GET'&&!(o&&o.body)){var url=new URL(u,location.href);var same=url.host===location.host;
   if((same&&url.searchParams.get('format')==='json')||url.host==='api.open-meteo.com'){if(same)url.searchParams.delete('_');var k=(same?'':url.host)+url.pathname+'?'+url.searchParams.toString();var ttl=same?FRESH:WX;var e=C[k];
