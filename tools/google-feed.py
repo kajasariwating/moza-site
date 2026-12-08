@@ -32,7 +32,8 @@ def alle_producten():
 
 
 def tekst(h):
-    h = re.sub(r'</(p|li|h\d)>', '. ', h or '')
+    h = re.sub(r'<ul[^>]*>.*?</ul>', ' ', h or '', flags=re.S)  # speclijst (taal, band, ISBN) niet in de omschrijving
+    h = re.sub(r'</(p|li|h\d)>', '. ', h)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', h))
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'(\.\s*){2,}', '. ', t)
