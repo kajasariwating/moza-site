@@ -2270,7 +2270,8 @@ html body .mzx-reis{display:none!important}
 .mzx-rail li a:hover{text-decoration:underline!important;text-underline-offset:3px}
 .mzx-rail .bt{display:block;text-align:center;background:#111;color:#E9F25A!important;font-weight:900;font-size:15px;padding:12px 14px;text-decoration:none!important}
 .mzx-rail .bt:hover{background:#1F3BD1;color:#fff!important}
-.mzx-rail .pv{position:relative;height:104px;margin:12px 0 4px;background:#fff;border:2px solid #111;box-shadow:4px 4px 0 #1F3BD1;overflow:hidden}
+.mzx-rail .vl{display:block;width:100%;height:46px;margin:10px 0 0;overflow:visible}
+.mzx-rail .pv{position:relative;height:116px;margin:10px 0 4px;background:#fff;border:2px solid #111;box-shadow:4px 4px 0 #1F3BD1;overflow:hidden}
 .mzx-rail .sl{position:absolute;inset:0;padding:10px 12px;opacity:0;visibility:hidden;background:#fff;z-index:1;transition:opacity .4s ease,visibility 0s linear .4s;font-size:13px;line-height:1.35}
 .mzx-rail .sl.on{opacity:1;visibility:visible;z-index:2;transition:opacity .4s ease,visibility 0s}
 .mzx-rail .sl small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1F3BD1;margin-bottom:6px}
@@ -2283,17 +2284,17 @@ html body .mzx-reis{display:none!important}
 .mzx-rail .big{font-size:22px;font-weight:900;line-height:1.1}
 .mzx-rail .big.y{background:#E9F25A;display:inline-block;padding:0 4px}
 .mzx-rail .row{display:flex;gap:8px;margin-top:2px}.mzx-rail .row div{flex:1;border:2px solid #111;padding:4px 6px}.mzx-rail .row div.b{background:#1F3BD1;color:#fff}.mzx-rail .row b{display:block;font-size:20px;font-weight:900}.mzx-rail .row span{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.mzx-rail .zk{border:2px solid #111;padding:6px 8px;font-weight:700;display:flex;align-items:center;gap:6px}
+.mzx-rail .zk{border:2px solid #111;padding:5px 8px;font-weight:700;font-size:13px;line-height:1.2;display:flex;align-items:center;gap:6px}
 .mzx-rail .zk em{font-style:normal;display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid #111}
 .mzx-rail .sl.on .zk em{animation:mzxType 1.2s steps(5) .3s forwards}
 @keyframes mzxType{to{width:5ch}}
-.mzx-rail .zr{margin-top:6px;font-weight:800;display:flex;align-items:center;gap:6px;opacity:0}
+.mzx-rail .zr{margin-top:8px;font-size:13px;line-height:1.2;font-weight:800;display:flex;align-items:center;gap:7px;opacity:0}.mzx-rail .zr i{flex:none;width:9px;height:9px;border-radius:50%;background:#FF4D2E}
 .mzx-rail .sl.on .zr{animation:mzxFade .3s ease 1.7s forwards}
 @keyframes mzxFade{to{opacity:1}}
 .mzx-rail .dots{display:flex;gap:5px;justify-content:center;margin:8px 0 2px}.mzx-rail .dots i{width:6px;height:6px;border-radius:50%;background:rgba(17,17,17,.25)}.mzx-rail .dots i.on{background:#111}
 .mzx-rail{animation:mzxRailIn .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes mzxRailIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mzx-rail{animation:none}.mzx-rail .sl,.mzx-rail .sl *{transition:none!important;animation:none!important}.mzx-rail .zk em{width:5ch}.mzx-rail .zr{opacity:1}.mzx-rail .ck i::after{transform:rotate(45deg) scale(1)!important}}
+@media (prefers-reduced-motion:reduce){.mzx-rail{animation:none}.mzx-rail .sl,.mzx-rail .sl *{transition:none!important;animation:none!important}.mzx-rail .zk em{width:5ch}.mzx-rail .zr{opacity:1}.mzx-rail .ck i::after{transform:rotate(45deg) scale(1)!important}.mzx-rail .vl .pl{display:none}}
 }
 </style>
 <script id="mz-hreis-js">
@@ -2311,7 +2312,7 @@ function zet(){var m=document.getElementById('mzmob'),cols=m&&m.querySelector(':
  s.innerHTML='<div class="in"><div class="st" aria-hidden="true">Pulang<br>ke<br>Maluku</div><div><span class="k">Reizen</span><h2 id="mzx-reis-h">Ga je naar de <em>Molukken?</em></h2><p>Checklist, koers van de roepia, tijd en weer, en al onze artikelen over reizen op één plek.</p><a class="go" href="/reizen'+U+'">Alles voor je reis →</a></div><ol class="mzx-reis-l">'+lijst(RESERVE)+'</ol></div>';
  cols.parentNode.insertBefore(s,cols.nextSibling);
  var rl=document.createElement('aside');rl.className='mzx-rail';rl.setAttribute('aria-label','Reizen naar de Molukken');
- rl.innerHTML='<span class="lbl">Reizen</span><div class="pv" aria-hidden="true"></div><h2>Ga je naar de Molukken?</h2><p>Checklist, koers van de roepia, tijd en weer op één plek.</p><ol class="mzx-rail-l">'+RESERVE.slice(0,3).map(function(x){return '<li><a href="'+E(x[0]+U)+'">'+E(x[1])+'</a></li>'}).join('')+'</ol><a class="bt" href="/reizen'+U+'">Alles voor je reis →</a>';
+ rl.innerHTML='<span class="lbl">Reizen</span><svg class="vl" viewBox="0 0 212 46" aria-hidden="true"><path id="mzx-vlpad" d="M10 34 C 60 2, 150 2, 200 30" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="10" cy="34" r="4" fill="#111"/><circle cx="200" cy="30" r="5" fill="#FF4D2E" stroke="#111" stroke-width="2"/><text x="2" y="46" font-size="9" font-weight="800" fill="#111">NL</text><text x="182" y="46" font-size="9" font-weight="800" fill="#111">AMBON</text><g class="pl"><path d="M-7 0 L7 0 M2 -6 L5 0 L2 6 M-6 -3 L-4 0 L-6 3" stroke="#1F3BD1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#mzx-vlpad"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.76;0.8;1" dur="7s" repeatCount="indefinite"/></g></svg><div class="pv" aria-hidden="true"></div><h2>Ga je naar de Molukken?</h2><p>Checklist, koers van de roepia, tijd en weer op één plek.</p><ol class="mzx-rail-l">'+RESERVE.slice(0,3).map(function(x){return '<li><a href="'+E(x[0]+U)+'">'+E(x[1])+'</a></li>'}).join('')+'</ol><a class="bt" href="/reizen'+U+'">Alles voor je reis →</a>';
  document.body.appendChild(rl);
  (function(){var pv=rl.querySelector('.pv');if(!pv)return;
   function tijd(off){var d=new Date(Date.now()+off*36e5);return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)}
@@ -2322,7 +2323,7 @@ function zet(){var m=document.getElementById('mzmob'),cols=m&&m.querySelector(':
    '<small>Checklist</small><div class="ck"><i></i>Paspoort nog geldig</div><div class="ck"><i></i>E-visum aangevraagd</div><div class="ck"><i></i>Oleh-oleh gekocht</div>',
    '<small>Koers van vandaag</small><div class="big">€ 100</div><div class="big y" data-k>'+(koers?'Rp '+nf(100*koers):'Rp ± 2 miljoen')+'</div>',
    '<small>Hoe laat is het?</small><div class="row"><div class="b"><span>Molukken</span><b data-t="9">'+tijd(9)+'</b></div><div><span>Nederland</span><b data-t="nl">'+tijd(nlOff)+'</b></div></div>',
-   '<small>Hoe is het nu bij je dorp?</small><div class="zk">⌕ <em>Tiouw</em></div><div class="zr"><span style="color:#FF4D2E">●</span> 31° · zon en wolken</div>'
+   '<small>Hoe is het nu bij je dorp?</small><div class="zk">⌕ <em>Tiouw</em></div><div class="zr"><i></i>31° · zon en wolken</div>'
   ];
   pv.innerHTML=S.map(function(h,i){return '<div class="sl'+(i?'':' on')+'">'+h+'</div>'}).join('');
   var dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');dots.innerHTML=S.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('');pv.parentNode.insertBefore(dots,pv.nextSibling);
