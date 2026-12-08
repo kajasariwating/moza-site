@@ -2343,3 +2343,27 @@ function zet(){var m=document.getElementById('mzmob'),cols=m&&m.querySelector(':
 var n=0;(function w(){if(!zet()&&++n<60)setTimeout(w,250)})();
 })();
 </script>
+
+<!-- ===== mz-verwant: "Past hierbij" op productpagina's. Tag een product met verwant:<urlId> (meerdere mag). Alleen boeken op voorraad. 08-12-2026 ===== -->
+<script id="mz-verwant-js">(function(){
+if(!/^\/store\/p\//.test(location.pathname))return;
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function prijs(i){var v=i.variants&&i.variants[0];if(!v)return'';var c=(v.onSale?v.salePriceMoney:v.priceMoney)||{};var n=parseFloat(c.value);return isNaN(n)?'':'€ '+n.toFixed(2).replace('.',',')}
+function kaart(i){var u=(i.items&&i.items[0]&&i.items[0].assetUrl)||i.assetUrl||'';u=u?u.split('?')[0]+'?format=500w':'';return '<a class="px-book" href="'+i.fullUrl+'"><span class="px-cover" style="background-image:url(\''+u+'\')"></span><span class="px-t">'+esc(i.title)+'</span><span class="px-price">'+prijs(i)+'</span></a>'}
+function op(i){return (i.variants||[]).some(function(v){return v.unlimited||(v.qtyInStock||0)>0})}
+function alles(u,acc,n){return fetch(u).then(function(r){return r.json()}).then(function(j){acc=acc.concat(j.items||[]);return (j.pagination&&j.pagination.nextPage&&n>1)?alles(j.pagination.nextPageUrl+'&format=json',acc,n-1):acc}).catch(function(){return acc})}
+fetch(location.pathname+'?format=json').then(function(r){return r.json()}).then(function(j){
+ var ids=((j.item||{}).tags||[]).map(function(t){var m=/^verwant:\s*(.+)$/i.exec(t);return m&&m[1].trim()}).filter(Boolean);
+ if(!ids.length)return;
+ alles('/store?format=json',[],12).then(function(all){
+  var L=ids.map(function(id){return all.filter(function(i){return i.urlId===id})[0]}).filter(function(i){return i&&op(i)}).slice(0,4);
+  if(!L.length)return;
+  var html=L.map(kaart).join(''),n=0;
+  (function zet(){var b=document.querySelector('.moza-pextra .px-bp-books');
+   if(!b||!b.children.length){if(++n<60)setTimeout(zet,250);return}
+   if(b.innerHTML!==html)b.innerHTML=html;
+   var row=b.previousElementSibling,h=row&&row.querySelector('h2');if(h)h.textContent='Past hierbij';
+  })();
+ });
+}).catch(function(){});
+})();</script>
