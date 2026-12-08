@@ -24,7 +24,7 @@ var V=[
  [268070,'Kie Besi','Makian','u',0.32,127.4,1357,1988]
 ];
 var PROV={m:'Maluku',u:'Maluku Utara'};
-function col(y){return y==null?'#E9F25A':y>=2000?'#FF4D2E':y>=1900?'#FF7AB6':'#E9F25A'}
+function col(y){return y==null?'#E9F25A':y>=2000?'#8EE6C4':y>=1900?'#FF7AB6':'#E9F25A'}
 function jaar(y){return y==null?'onbekend':String(y)}
 function nl(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1]}
 mzKaart({id:'vulkanen',path:'/kaarten/vulkanen',live:false,
@@ -32,7 +32,7 @@ mzKaart({id:'vulkanen',path:'/kaarten/vulkanen',live:false,
  lead:'Op de Molukken liggen veel vulkanen. Sommige zijn al eeuwen stil, andere barsten bijna elk jaar uit. Deze kaart laat zien waar ze liggen en wanneer ze voor het laatst uitbarstten.',
  tabs:[['alle','Alle vulkanen'],['m','Maluku'],['u','Maluku Utara']],tabLabel:'Kies een provincie',
  stats:['Vulkanen','Hoogste','Laatste uitbarsting','Actief sinds 2000'],
- legend:'<span><i style="background:#FF4D2E"></i>Uitbarsting in 2000 of later</span><span><i style="background:#FF7AB6"></i>Tussen 1900 en 2000</span><span><i style="background:#E9F25A"></i>Voor 1900 of onbekend</span>',
+ legend:'<span><i style="background:#8EE6C4"></i>Uitbarsting in 2000 of later</span><span><i style="background:#FF7AB6"></i>Tussen 1900 en 2000</span><span><i style="background:#E9F25A"></i>Voor 1900 of onbekend</span>',
  sideTitle:'Alle vulkanen',sideNote:'Klik op een vulkaan om in te zoomen. Jaartallen volgens het Global Volcanism Program, stand november 2026.',
  bounds:[[-9.2,126.2],[2.5,132.8]],attr:'Vulkanen: Smithsonian Global Volcanism Program',
  updLabel:'Gegevens van november 2026 · bekeken ',

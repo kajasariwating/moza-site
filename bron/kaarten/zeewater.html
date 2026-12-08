@@ -4,7 +4,7 @@
 var P=[['Ambon',-3.78,128.15],['Saparua',-3.62,128.68],['Banda Neira',-4.55,129.9],['Masohi (Seram)',-3.35,128.93],['Bula (Seram)',-3.08,130.52],['Namlea (Buru)',-3.2,127.1],['Tual (Kei)',-5.65,132.7],['Dobo (Aru)',-5.78,134.25],['Saumlaki (Tanimbar)',-8.0,131.32],['Kisar',-8.12,127.17],['Sanana (Sula)',-2.1,125.98],['Ternate',0.78,127.4],['Tobelo (Halmahera)',1.73,128.05],['Weda (Halmahera)',0.33,127.9]];
 var G=[];for(var a=-9;a<=3.01;a+=0.75)for(var b=124.5;b<=135.51;b+=0.75)G.push([+a.toFixed(2),+b.toFixed(2)]);
 var IDX={nu:null,m:36,d3:84},LBL={nu:'nu',m:'morgen om 12.00 uur',d3:'over 3 dagen om 12.00 uur'};
-function col(t){return t<28?'#1F3BD1':t<29?'#7FA3FF':t<30?'#E9F25A':t<31?'#FF7AB6':'#FF4D2E'}
+function col(t){return t<28?'#1F3BD1':t<29?'#7FA3FF':t<30?'#E9F25A':t<31?'#FF7AB6':'#8EE6C4'}
 var DATA=null;
 function haal(){if(DATA)return Promise.resolve(DATA);var all=G.concat(P.map(function(p){return [p[1],p[2]]}));
  return fetch('https://marine-api.open-meteo.com/v1/marine?latitude='+all.map(function(p){return p[0]}).join(',')+'&longitude='+all.map(function(p){return p[1]}).join(',')+'&current=sea_surface_temperature&hourly=sea_surface_temperature&forecast_days=4&timezone=Asia%2FJayapura').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){DATA=[].concat(j);setTimeout(function(){DATA=null},30*6e4);return DATA})}
@@ -25,7 +25,7 @@ mzKaart({id:'zeewater',path:'/kaarten/zeewater',
  lead:'De zee rond de Molukken is een van de warmste zeeën ter wereld. Voor vissers en voor het koraal maakt een paar graden verschil veel uit. Deze kaart laat zien hoe warm het zeewater nu is en hoe warm het de komende dagen wordt.',
  tabs:[['nu','Nu'],['m','Morgen'],['d3','Over 3 dagen']],tabLabel:'Kies een moment',
  stats:['Zeewater','Warmste plek','Koelste plek','Erg warm water'],
- legend:'<span><i style="background:#1F3BD1"></i>Onder 28°</span><span><i style="background:#7FA3FF"></i>28 tot 29°</span><span><i style="background:#E9F25A"></i>29 tot 30°</span><span><i style="background:#FF7AB6"></i>30 tot 31°</span><span><i style="background:#FF4D2E"></i>31° of meer</span>',
+ legend:'<span><i style="background:#1F3BD1"></i>Onder 28°</span><span><i style="background:#7FA3FF"></i>28 tot 29°</span><span><i style="background:#E9F25A"></i>29 tot 30°</span><span><i style="background:#FF7AB6"></i>30 tot 31°</span><span><i style="background:#8EE6C4"></i>31° of meer</span>',
  sideTitle:'Watertemperatuur per plaats',sideNote:'Temperatuur aan het wateroppervlak, berekend voor de zee bij elke plaats. Vlak bij de kust en in baaien kan het water anders zijn.',
  bounds:[[-9,124.5],[2.5,135.5]],attr:'Zeetemperatuur: Open-Meteo',refresh:60,
  mapLabel:'Kaart van de zee rond de Molukken met de watertemperatuur',

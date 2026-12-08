@@ -21,7 +21,7 @@
   html.mz-balk #mz-onder a,html.mz-balk #mz-onder button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;min-height:56px;box-sizing:border-box;color:#111;text-decoration:none!important;font:800 11px/1.1 "Hanken Grotesk",system-ui,sans-serif;background:none;border:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
   html.mz-balk #mz-onder svg{width:24px;height:24px;flex:none}
   html.mz-balk #mz-onder .ag{display:flex;background:#FF7AB6;color:#111;padding:0 6px}
-  html.mz-balk #mz-onder .live{position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#FF4D2E}
+  html.mz-balk #mz-onder .live{position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#8EE6C4}
   html.mz-balk #mz-onder [aria-current="page"]{color:#1F3BD1;font-weight:900;box-shadow:inset 0 3px 0 #1F3BD1}
   html.mz-balk body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
 
