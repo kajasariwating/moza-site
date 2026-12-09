@@ -170,18 +170,6 @@
 "title": "LIMO houdt bijeenkomst over vervolg op excuses aan Molukkers"
 },
 {
-"t": "pop",
-"f": "p2",
-"n": 2,
-"title": "We filmden de kora-kora-races op Banda en ik zag waar mijn monument vandaan komt"
-},
-{
-"t": "pop",
-"f": "p3",
-"n": 3,
-"title": "Wat is LIMO, het Landelijk Integraal Moluks Overlegorgaan?"
-},
-{
 "t": "stand",
 "f": "stand",
 "text": "MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. In november zijn we begonnen met Vrienden van MOZA.nu. Er zijn er nu al 26. Dank je wel! We zoeken minimaal 100 donateurs die ons willen steunen. Maak MOZA.nu mogelijk en doneer."
@@ -259,5 +247,25 @@
 "title": "Hoeveel mensen wonen er in de Molukken?",
 "text": "Halverwege 2025 woonden er bijna 3,4 miljoen mensen in de Molukken: ongeveer 1,97 miljoen in Maluku en 1,37 miljoen in Maluku Utara.",
 "link": "Lees het artikel"
+},
+{
+"t": "pop",
+"f": "p2",
+"n": 2,
+"title": "Wat is LIMO, het Landelijk Integraal Moluks Overlegorgaan?"
+},
+{
+"t": "pop",
+"f": "p3",
+"n": 3,
+"title": "Wat is het verschil tussen Molukkers en Indo's?"
+},
+{
+"t": "row",
+"f": "r5",
+"label": "PODIUM|SCHRIJF MEE",
+"box": "#E9F25A",
+"title": "Heb jij ook een verhaal of een mening? Schrijf voor Podium",
+"sub": "Begin met een voorstel van maximaal 150 woorden."
 }
 ]
