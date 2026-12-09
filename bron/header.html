@@ -4650,36 +4650,26 @@ if(document.readyState!=="loading")build();else document.addEventListener("DOMCo
 
 <style id="mz-menu-reizen-css">a.mg-rz{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:2px solid currentColor;text-decoration:none!important;color:inherit!important}a.mg-rz:hover{background:#E9F25A;color:#111!important}a.mg-rz b{display:block;font-size:16px;font-weight:900}a.mg-rz small{display:block;font-size:13px;font-weight:600;opacity:.7;margin-top:2px}a.mg-rz .mg-tip{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#FF7AB6;border:2px solid #111;color:#111;font:900 10px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.04em;transform:rotate(12deg);font-style:normal}html body .mm-main a.mm-kb{background:transparent!important;border:0!important;border-bottom:1px solid rgba(128,128,128,.28)!important;box-shadow:none!important;padding:11px 0!important;margin:0!important;position:relative}html body .mm-main a.mm-kb b{color:inherit!important}html body .mm-main a.mm-kb span{color:inherit!important;opacity:.68}html body .mm-main a.mm-rz{justify-content:flex-start!important;align-items:center!important}html body .mm-main a.mm-rz .mm-tip{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#FF7AB6;border:2px solid #111;color:#111;font:900 10px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.04em;transform:rotate(12deg);font-style:normal!important;margin-left:2px}</style>
 <script id="mz-menu-reizen">(function(){function add(){var n=document.querySelector('.mm-main'),k=n&&n.querySelector('a.mm-kb');if(!k)return false;var ks=k.querySelector('span');if(ks)ks.textContent='Check jouw dorp';if(n.querySelector('a.mm-rz'))return true;var a=document.createElement('a');a.href='/reizen?utm_source=moza&utm_medium=mobielmenu';a.className='mm-kb mm-rz';a.innerHTML='<b>Reizen naar de Molukken</b><i class="mm-tip" aria-hidden="true">TIP</i>';n.insertBefore(a,n.firstChild);return true}function st(){if(add())return;var o=new MutationObserver(function(){if(add())o.disconnect()});o.observe(document.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect()},15000)}if(document.readyState!=='loading')st();else document.addEventListener('DOMContentLoaded',st)})();</script>
-<style id="mz-tijdlijn-quotes-css">
-/* Tijdlijn: een lijst waarvan elk punt begint met een vette datum. Quotes: twee of meer citaten na elkaar worden een rustig blok. (9-12-2026) */
+<style id="mz-tijdlijn-css">
+/* Tijdlijn in artikelen: een lijst waarvan elk punt begint met een vette datum en een dubbele punt (9-12-2026). */
 .blog-item-content ul.mz-tl{list-style:none!important;margin:28px 0 36px!important;padding:0!important;position:relative}
 .blog-item-content ul.mz-tl::before{content:"";position:absolute;left:10px;top:10px;bottom:18px;width:3px;background:#111}
 .blog-item-content ul.mz-tl>li{position:relative;list-style:none!important;margin:0!important;padding:0 0 22px 44px!important}
-.blog-item-content ul.mz-tl>li::before,.blog-item-content ul.mz-tl>li::marker{content:none!important}
-.blog-item-content ul.mz-tl>li>i.mz-tl-dot{position:absolute;left:0;top:3px;width:23px;height:23px;border:3px solid #111;background:#fff;box-sizing:border-box}
-.blog-item-content ul.mz-tl>li.mz-tl-klaar>i.mz-tl-dot{background:#1F3BD1}
+.blog-item-content ul.mz-tl>li::before,.blog-item-content ul.mz-tl>li::marker,.blog-item-content ul.mz-tl span.mz-tl-dot::before,.blog-item-content ul.mz-tl span.mz-tl-dot::after{content:none!important;display:none!important}
+.blog-item-content ul.mz-tl>li>span.mz-tl-dot{position:absolute;left:0;top:3px;width:23px;height:23px;border:3px solid #111;background:#fff;box-sizing:border-box}
+.blog-item-content ul.mz-tl>li.mz-tl-klaar>span.mz-tl-dot{background:#1F3BD1}
 .blog-item-content ul.mz-tl>li>p{margin:0!important}
 .blog-item-content ul.mz-tl>li>p>strong.mz-tl-d{display:table;margin:0 0 6px;padding:2px 9px;background:#E9F25A;color:#111!important;border:2px solid #111;font-weight:900;font-size:.9em;letter-spacing:.01em}
 .blog-item-content ul.mz-tl>li.mz-tl-nu{padding-bottom:18px!important}
-.blog-item-content ul.mz-tl>li.mz-tl-nu>i.mz-tl-dot{background:#FF7AB6;border-radius:0;transform:rotate(45deg) scale(.85)}
-.blog-item-content ul.mz-tl>li.mz-tl-nu span{display:inline-block;background:#111;color:#E9F25A;font-weight:900;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px}
+.blog-item-content ul.mz-tl>li.mz-tl-nu>span.mz-tl-dot{background:#FF7AB6;border-radius:0;transform:rotate(45deg) scale(.85)}
+.blog-item-content ul.mz-tl>li.mz-tl-nu span.mz-tl-nul{display:inline-block;background:#111;color:#E9F25A;font-weight:900;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px}
 html.moza-dark .blog-item-content ul.mz-tl::before{background:#ECECF1}
-html.moza-dark .blog-item-content ul.mz-tl>li>i.mz-tl-dot{border-color:#ECECF1;background:#22242f}
-html.moza-dark .blog-item-content ul.mz-tl>li.mz-tl-klaar>i.mz-tl-dot{background:#5b74ff}
-html.moza-dark .blog-item-content ul.mz-tl>li.mz-tl-nu>i.mz-tl-dot{background:#FF7AB6}
-html.moza-dark .blog-item-content ul.mz-tl>li.mz-tl-nu span{background:#E9F25A;color:#111}
-.blog-item-content .mz-qg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 36px}
-@media (max-width:640px){.blog-item-content .mz-qg{grid-template-columns:1fr;gap:14px}}
-.blog-item-content .mz-qg blockquote{margin:0!important;padding:16px 18px 18px!important;background:#fff!important;border:2px solid #111!important;box-shadow:5px 5px 0 #FF7AB6!important;position:relative}
-.blog-item-content .mz-qg blockquote::before,.blog-item-content .mz-qg blockquote::after{content:none!important;display:none!important}
-.blog-item-content .mz-qg blockquote p{margin:0!important;font-family:Fraunces,Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:18px!important;line-height:1.45!important;color:#111!important}
-.blog-item-content .mz-qg blockquote p::before{content:"\201C";display:block;font-family:Fraunces,Georgia,serif;font-style:normal;font-weight:900;font-size:46px;line-height:.8;color:#1F3BD1;margin:0 0 2px}
-.blog-item-content .mz-qg blockquote:nth-child(even){box-shadow:5px 5px 0 #8EE6C4!important}
-html.moza-dark .blog-item-content .mz-qg blockquote{background:#22242f!important;border-color:#ECECF1!important}
-html.moza-dark .blog-item-content .mz-qg blockquote p{color:#ECECF1!important}
-html.moza-dark .blog-item-content .mz-qg blockquote p::before{color:#E9F25A}
+html.moza-dark .blog-item-content ul.mz-tl>li>span.mz-tl-dot{border-color:#ECECF1;background:#22242f}
+html.moza-dark .blog-item-content ul.mz-tl>li.mz-tl-klaar>span.mz-tl-dot{background:#5b74ff}
+html.moza-dark .blog-item-content ul.mz-tl>li.mz-tl-nu>span.mz-tl-dot{background:#FF7AB6}
+html.moza-dark .blog-item-content ul.mz-tl>li.mz-tl-nu span.mz-tl-nul{background:#E9F25A;color:#111}
 </style>
-<script id="mz-tijdlijn-quotes-js">
+<script id="mz-tijdlijn-js">
 (function(){
 if(!/^\/(lezen|kennisbank)\//.test(location.pathname))return;
 var MND={januari:0,februari:1,maart:2,april:3,mei:4,juni:5,juli:6,augustus:7,september:8,oktober:9,november:10,december:11};
@@ -4691,15 +4681,10 @@ function tl(ul){var li=[].slice.call(ul.children);if(li.length<4)return;
  li.forEach(function(x){var s=x.querySelector('strong');s.classList.add('mz-tl-d');s.textContent=s.textContent.replace(/:\s*$/,'');
   var n=s.nextSibling;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s+/,'');
   var e=eind(s.textContent.trim());if(e&&e.getTime()<nu)x.classList.add('mz-tl-klaar');else if(!eerste)eerste=x;
-  var i=document.createElement('i');i.className='mz-tl-dot';i.setAttribute('aria-hidden','true');x.insertBefore(i,x.firstChild)});
+  var i=document.createElement('span');i.className='mz-tl-dot';i.setAttribute('aria-hidden','true');x.insertBefore(i,x.firstChild)});
  if(eerste&&eerste.previousElementSibling){var m=document.createElement('li');m.className='mz-tl-nu';m.setAttribute('aria-hidden','true');
-  m.innerHTML='<i class="mz-tl-dot"></i><span>Nu</span>';ul.insertBefore(m,eerste)}}
-function qg(){[].slice.call(document.querySelectorAll('.blog-item-content blockquote')).forEach(function(b){
- if(b.parentElement.classList.contains('mz-qg'))return;var rij=[b],n=b.nextElementSibling;while(n&&n.tagName==='BLOCKQUOTE'){rij.push(n);n=n.nextElementSibling}
- if(rij.length<2)return;var w=document.createElement('div');w.className='mz-qg';b.parentNode.insertBefore(w,b);rij.forEach(function(x){w.appendChild(x);
-  var p=x.querySelector('p');if(p&&p.firstChild&&p.firstChild.nodeType===3)p.firstChild.nodeValue=p.firstChild.nodeValue.replace(/^\s*["“„]/,'');
-  if(p&&p.lastChild&&p.lastChild.nodeType===3)p.lastChild.nodeValue=p.lastChild.nodeValue.replace(/["”]\s*$/,'')})})}
-function go(){if(document.body.classList.contains('sqs-edit-mode-active'))return;[].slice.call(document.querySelectorAll('.blog-item-content ul:not(.mz-tl)')).forEach(tl);qg()}
+  m.innerHTML='<span class="mz-tl-dot"></span><span class="mz-tl-nul">Nu</span>';ul.insertBefore(m,eerste)}}
+function go(){if(document.body.classList.contains('sqs-edit-mode-active'))return;[].slice.call(document.querySelectorAll('.blog-item-content ul:not(.mz-tl)')).forEach(tl)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,1200);setTimeout(go,3500);
 })();
