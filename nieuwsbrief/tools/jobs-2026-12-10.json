@@ -1,0 +1,263 @@
+[
+{
+"t": "head",
+"f": "head",
+"date": "10 december 2026"
+},
+{
+"t": "peil",
+"f": "peil",
+"n": "176",
+"title": "Bijna 9 op de 10 wil het in de <em>lesstof</em>",
+"blocks": [
+{
+"q": "Waren de excuses voldoende?",
+"rows": [
+[
+"Nee",
+70,
+"#FF4D2E"
+],
+[
+"Neutraal",
+17,
+"#E9F25A"
+],
+[
+"Ja",
+13,
+"#1F3BD1"
+]
+]
+},
+{
+"q": "Moet in het onderzoek (top 3)",
+"rows": [
+[
+"Komst en ontslag in 1951",
+57,
+"#FF7AB6"
+],
+[
+"Soldij en pensioenen",
+49,
+"#FF7AB6"
+],
+[
+"Gevolgen voor latere generaties",
+46,
+"#FF7AB6"
+]
+]
+}
+],
+"foot": "176 lezers deden mee. De peiling is niet wetenschappelijk.",
+"btn": "Lees de uitkomst",
+"lab": "Uitslag · 176 reacties"
+},
+{
+"t": "row",
+"f": "r0",
+"label": "PEILING",
+"title": "Bijna 9 op de 10 lezers wil Molukse geschiedenis in de lesstof",
+"sub": "En hoe gaat het verder met het onderzoek?"
+},
+{
+"t": "social",
+"f": "s0",
+"img": "../2026-12-10/bron/kaart.jpg",
+"pos": "center 50%",
+"h": 300,
+"l1": "7 december",
+"l2": "Kaart van de week",
+"sticker": "Minder<br>vuur",
+"sty": 60,
+"title": "Branden nemen flink <em>af</em>",
+"fs": 40,
+"hr": 130,
+"sub": "Op Buru zag de satelliet deze week 30 keer vuur, vorige week nog 167 keer. Op Halmahera brandt het nog. Bekijk drie dorpen en zoek je eigen dorp op.",
+"link": "Lees de Kaart van de week"
+},
+{
+"t": "kb",
+"f": "k75",
+"bg": "#1F3BD1",
+"dot": "rgba(255,255,255,.22)",
+"label": "KENNISBANK · OVERZICHT",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='1'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>",
+"title": "75 jaar Molukkers in Nederland: wat gebeurde er in 2026?",
+"text": "Van de herdenkingen in maart en de excuses bij Ulu Kora in juni tot de regeling voor weduwen en het vooronderzoek door het KITLV: het hele herdenkingsjaar op een rij.",
+"link": "Lees het overzicht"
+},
+{
+"t": "social",
+"f": "s1",
+"bg": "#FF7AB6",
+"h": 300,
+"l1": "11 t/m 13 dec",
+"l2": "Agenda",
+"sticker": "Dit<br>weekend",
+"sty": 60,
+"title": "Draagkracht, Oost-Souburg en een <em>kerstjam</em>",
+"fs": 31,
+"hr": 130,
+"sub": "Vier tips: dans in Rotterdam, het eindfeest van 65 jaar Molukse wijk Oost-Souburg, KILAU 030 in Utrecht en Tiny Desk Maluku Jam in Apeldoorn.",
+"link": "Bekijk de tips"
+},
+{
+"t": "row",
+"f": "r1",
+"label": "DIT WEEKEND|TE DOEN",
+"box": "#FF7AB6",
+"title": "Draagkracht in Rotterdam, 65 jaar Oost-Souburg en een kerstjam in Apeldoorn",
+"sub": "Ook KILAU 030 in Utrecht."
+},
+{
+"t": "kb",
+"f": "kf",
+"bg": "#E9F25A",
+"dot": "rgba(0,0,0,.16)",
+"label": "AGENDA 2027",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>",
+"title": "Eerste festivals van 2027 bevestigd",
+"text": "Sama Sama in 013 in Tilburg op 27 maart en het Sama Sama Maluku Festival aan de Zegerplas in Alphen op 3 juli. Van de andere festivals is de datum nog niet bekend.",
+"link": "Bekijk het overzicht"
+},
+{
+"t": "social",
+"f": "s3",
+"img": "../2026-12-10/bron/mardika.jpg",
+"pos": "center 50%",
+"h": 300,
+"l1": "Ambon, 2022",
+"l2": "Deze week toen",
+"sticker": "4 jaar<br>geleden",
+"sts": 20,
+"sty": 60,
+"title": "Brand verwoest Pasar <em>Mardika</em>",
+"fs": 38,
+"hr": 130,
+"credit": "Beeld: Ian Irman",
+"sub": "Een nachtelijke brand verwoestte de grote markt van Ambon. Wat gebeurde er daarna en hoe ziet de nieuwe Pasar Mardika eruit?",
+"link": "Lees Deze week toen"
+},
+{
+"t": "social",
+"f": "s2",
+"bg": "#1F3BD1",
+"h": 300,
+"l1": "Specerijen",
+"l2": "Leeswijzer",
+"sticker": "Drie<br>boeken",
+"sty": 60,
+"title": "Waarom kwam de hele wereld naar de <em>Molukken?</em>",
+"fs": 32,
+"hr": 130,
+"sub": "Eeuwenlang groeiden kruidnagel en nootmuskaat alleen hier. Drie boeken over de planten, de reizen en de geschiedenis die erbij hoort.",
+"link": "Lees de Leeswijzer"
+},
+{
+"t": "row",
+"f": "r2",
+"label": "LEESWIJZER",
+"title": "Waarom kwam de hele wereld naar de Molukken? Drie boeken over de specerijen",
+"sub": "Met Rumphius' kruidenboek en Het begon met peper."
+},
+{
+"t": "pop",
+"f": "p1",
+"n": 1,
+"title": "LIMO houdt bijeenkomst over vervolg op excuses aan Molukkers"
+},
+{
+"t": "pop",
+"f": "p2",
+"n": 2,
+"title": "We filmden de kora-kora-races op Banda en ik zag waar mijn monument vandaan komt"
+},
+{
+"t": "pop",
+"f": "p3",
+"n": 3,
+"title": "Wat is LIMO, het Landelijk Integraal Moluks Overlegorgaan?"
+},
+{
+"t": "stand",
+"f": "stand",
+"text": "MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. Sinds november kun je Vriend van MOZA.nu worden. Dank je wel aan iedereen die al meedoet! We zoeken minimaal 100 donateurs die ons willen steunen. Maak MOZA.nu mogelijk en doneer."
+},
+{
+"t": "ev",
+"f": "e1",
+"day": "16",
+"mon": "DEC",
+"wd": "WOENSDAG",
+"cat": "DANS",
+"title": "Draagkracht van Cheroney Pelupessy",
+"where": "Zaantheater, Zaandam"
+},
+{
+"t": "ev",
+"f": "e2",
+"day": "17",
+"mon": "DEC",
+"wd": "DONDERDAG",
+"cat": "FILM",
+"title": "GEWORTELD: Mama'ku met muziek en expositie",
+"where": "20:00 · De Nijverheid, Utrecht"
+},
+{
+"t": "ev",
+"f": "e3",
+"day": "19",
+"mon": "DEC",
+"wd": "ZATERDAG",
+"cat": "MUZIEK",
+"title": "Dari Dalam Ke-luar: laatste ode aan Yopie Latul",
+"where": "20:00 · Castellum, Alphen aan den Rijn"
+},
+{
+"t": "kb",
+"f": "kn1",
+"bg": "#E9F25A",
+"dot": "rgba(0,0,0,.16)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>",
+"title": "De Molukse band Massada: wie zijn ze en wat maakten ze?",
+"text": "Massada is een Nederlandse band met Molukse wortels. Eind jaren zeventig scoorde de groep hits met Latin rock, zoals Latin Dance en de nummer 1-hit Sajang é.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn2",
+"bg": "#FF7AB6",
+"dot": "rgba(0,0,0,.16)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z'/></svg>",
+"title": "Drinkwater op Ambon: kun je het water veilig drinken?",
+"text": "Op Ambon klagen bewoners geregeld over de levering van schoon water. Als reiziger drink je geen kraanwater, maar flessenwater of gekookt water.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn3",
+"bg": "#1F3BD1",
+"dot": "rgba(255,255,255,.22)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0'/><path d='M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0'/><circle cx='12' cy='6' r='2.5'/></svg>",
+"title": "Klimaatverandering in de Molukken: wat merkt je familie ervan?",
+"text": "Vissers en boeren zien het weer veranderen: onvoorspelbare seizoenen, hogere golven, zee die het land in komt en kruidnagel die minder bloeit.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn4",
+"bg": "#E9F25A",
+"dot": "rgba(0,0,0,.16)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='8' r='3'/><circle cx='17' cy='9' r='2.5'/><path d='M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2 .8-4 3-4.5 2 .3 3 2 3 4.5'/></svg>",
+"title": "Hoeveel mensen wonen er in de Molukken?",
+"text": "Halverwege 2025 woonden er bijna 3,4 miljoen mensen in de Molukken: ongeveer 1,97 miljoen in Maluku en 1,37 miljoen in Maluku Utara.",
+"link": "Lees het artikel"
+}
+]

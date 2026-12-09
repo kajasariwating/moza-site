@@ -70,7 +70,7 @@ const T = {
   .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
   .foot p{color:#fff;font-size:11.5px;font-weight:600}
   .btn{background:#E9F25A;border:2.5px solid #111;font-weight:800;font-size:12.5px;padding:9px 12px}</style>
-  <div class="k"><span class="lab">Tussenstand · ${esc(d.n)} reacties</span><span class="lab lr">Jullie zeiden</span>
+  <div class="k"><span class="lab">${d.lab?esc(d.lab):`Tussenstand · ${esc(d.n)} reacties`}</span><span class="lab lr">Jullie zeiden</span>
   <h2>${d.title}</h2>
   ${d.blocks.map(b=>`<div class="blk"><div class="q">${esc(b.q)}</div>${b.rows.map(r=>`<div class="r"><span>${esc(r[0])}</span><div class="bar"><i style="width:${r[1]}%;--c:${r[2]||'#1F3BD1'}"></i></div><b>${r[1]}%</b></div>`).join('')}</div>`).join('')}
   <div class="foot"><p>${esc(d.foot)}</p>${d.btn?`<span class="btn">${esc(d.btn)} →</span>`:''}</div></div>`,
