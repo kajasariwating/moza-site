@@ -2023,6 +2023,9 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
     });
   }
   function eur(n){return isNaN(n)?'':'€ '+n.toFixed(2).replace('.',',')}
+  /* Plaats een blok nooit midden in een onderdeel (bijv. een boek in de Leeswijzer): schuif door tot de volgende kop, een omslagfoto met kop erna, of Verder op MOZA.nu. */
+  function grens(el){if(!el)return true;var t=el.tagName;if(/^H[1-4]$/.test(t))return true;if(t==='P'&&el.querySelector('img')&&!el.textContent.trim()){var n=el.nextElementSibling;return !!(n&&/^H[1-4]$/.test(n.tagName))}return false}
+  function zetNa(na,a){var x=na.nextElementSibling;while(x&&!grens(x))x=x.nextElementSibling;var vo=[].filter.call(na.parentNode.children,function(h){return /^H[1-4]$/.test(h.tagName)&&/^verder op moza/i.test(h.textContent.trim())})[0];if(vo&&x&&(x.compareDocumentPosition(vo)&Node.DOCUMENT_POSITION_PRECEDING))x=vo;na.parentNode.insertBefore(a,x||null)}
   function boekkaart(ps){
     if(document.querySelector('.mzc-boek')||ps.length<4)return;
     var titel=(document.querySelector('.blog-item-title h1, h1.entry-title, h1')||{}).textContent||document.title;
@@ -2038,7 +2041,7 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
         '<span class="r"><span class="p">'+eur(b.p)+'</span><span class="go">Bekijk het boek →</span></span></span>';
       a.addEventListener('click',function(){ev('Boekkaart klik',{boek:b.t,van:HERE})});
       var na=ps[Math.max(KB?3:2,Math.floor(ps.length*0.55))]||ps[ps.length-1];
-      na.parentNode.insertBefore(a,na.nextSibling);
+      zetNa(na,a);
     }).catch(function(){});
   }
 
@@ -2054,7 +2057,7 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
     a.innerHTML='<span class="im" aria-hidden="true" style="background-image:url(&quot;'+UIT.img+'?format=1000w&quot;)"></span><span class="tx"><span class="k">Uitgelicht verhaal</span><span class="t">'+esc(UIT.t)+'</span><span class="w">'+esc(UIT.w)+'</span><span class="go">Lees het verhaal →</span></span>';
     a.addEventListener('click',function(){ev('Uitgelicht klik',{verhaal:UIT.id,van:HERE})});
     var na=ps.length>=6?ps[Math.floor(ps.length*0.8)]:ps[ps.length-1];
-    na.parentNode.insertBefore(a,na.nextSibling);
+    zetNa(na,a);
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ev('Uitgelicht getoond',{verhaal:UIT.id,van:HERE})}},{threshold:.5});io.observe(a)}
   }
 
