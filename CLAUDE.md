@@ -1,0 +1,20 @@
+# MOZA.nu: regels voor elke sessie
+
+## Code-injectie in Squarespace: zo maak je niets kapot
+
+De code-injectie heeft vijf velden: Header, Footer, Lock Page, **Order Confirmation Page** en **Order Status Page**. In de twee bestelvelden staan de Sendcloud-pakketpuntkaart, de volgcode en de Plausible-meting van bestellingen. Gaan die verloren, dan werkt het bestellen niet goed meer.
+
+1. **Sla nooit op met `POST /api/config/SaveInjectionSettings`.** Die API kent de bestelvelden niet en maakt ze leeg. Dit is al vaker misgegaan.
+2. **Sla alleen op via de editor** op `/config/pages/code-injection`:
+   - Haal eerst `GET /api/config/GetInjectionSettings` op (met `cache:'no-store'`).
+   - Controleer dat de vijf CodeMirror-editors (`document.querySelectorAll('.CodeMirror')`, volgorde: header, footer, lock, orderConfirmation, orderStatus) precies gelijk zijn aan wat de API teruggeeft. Zijn ze dat niet, dan is de pagina nog niet klaar met laden: wacht en controleer opnieuw. Klopt het daarna nog steeds niet, sla dan niet op.
+   - Verander alleen de editor die je nodig hebt met `cm.setValue(...)`, wacht 1 seconde en klik op de knop **Save**.
+   - Haal daarna `GetInjectionSettings` opnieuw op en controleer dat `orderStatusPage` (~28.000 tekens) en `orderConfirmationPage` (~1.000 tekens) er nog staan.
+3. **Leeg of niet?** Beoordeel dat alleen met `GetInjectionSettings`, nooit aan de hand van de editors op het scherm. De bestel-editors laden soms later en lijken dan leeg terwijl de velden op de server vol zijn.
+4. Zijn de bestelvelden echt leeg, zet ze dan terug vanuit `bestelpaginas/` (zie de README daar) of vanuit localStorage `mz-gouden-bestelpaginas` in de ingebouwde browser. Ook dat alleen via de editor.
+
+## Grote wijzigingen
+
+De meeste code staat in `bron/header.html` en `bron/footer.html`. Bouw met `python3 bouw.py`, commit en push. Zet daarna in de header-injectie de pin `moza-site@<commit>/dist/header.js` (of footer) op de nieuwe commit, volgens de regels hierboven.
+
+Kleine losse blokken in de code-injectie (zoals `mz-verborgen-*`, `mz-gc-shim` en `mz-rustig-css`) mogen blijven staan. Laat blokken van anderen ongemoeid.
