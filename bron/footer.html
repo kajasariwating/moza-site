@@ -2028,6 +2028,8 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
   function zetNa(na,a){var x=na.nextElementSibling;while(x&&!grens(x))x=x.nextElementSibling;var vo=[].filter.call(na.parentNode.children,function(h){return /^H[1-4]$/.test(h.tagName)&&/^verder op moza/i.test(h.textContent.trim())})[0];if(vo&&x&&(x.compareDocumentPosition(vo)&Node.DOCUMENT_POSITION_PRECEDING))x=vo;na.parentNode.insertBefore(a,x||null)}
   function boekkaart(ps){
     if(document.querySelector('.mzc-boek')||ps.length<4)return;
+    /* Stukken die zelf al boeken noemen (zoals de Leeswijzer) krijgen geen extra boekkaart */
+    if(document.querySelectorAll('.sqs-html-content a[href*="/store/p/"]').length>=2)return;
     var titel=(document.querySelector('.blog-item-title h1, h1.entry-title, h1')||{}).textContent||document.title;
     var sc=document.querySelector('.blog-item-wrapper, article.entry, article')||document.createElement('div');var tags=[].map.call(sc.querySelectorAll('.blog-item-tag, .blog-meta-item--tags a, .blog-item-top-wrapper a[href*="/tag/"], .blog-item-meta-wrapper a[href*="/tag/"]'),function(a){return a.textContent}).join(' ');
     var body=ps.map(function(p){return p.textContent}).join(' ');
