@@ -114,17 +114,6 @@
 "sub": "Ook KILAU 030 in Utrecht."
 },
 {
-"t": "kb",
-"f": "kf",
-"bg": "#E9F25A",
-"dot": "rgba(0,0,0,.16)",
-"label": "AGENDA 2027",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>",
-"title": "Eerste festivals van 2027 bevestigd",
-"text": "Sama Sama in 013 in Tilburg op 27 maart en het Sama Sama Maluku Festival aan de Zegerplas in Alphen op 3 juli. Van de andere festivals is de datum nog niet bekend.",
-"link": "Bekijk het overzicht"
-},
-{
 "t": "social",
 "f": "s3",
 "img": "../2026-12-10/bron/mardika.jpg",
@@ -211,9 +200,9 @@
 "bg": "#E9F25A",
 "dot": "rgba(0,0,0,.16)",
 "label": "KENNISBANK · NIEUW",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>",
-"title": "De Molukse band Massada: wie zijn ze en wat maakten ze?",
-"text": "Massada is een Nederlandse band met Molukse wortels. Eind jaren zeventig scoorde de groep hits met Latin rock, zoals Latin Dance en de nummer 1-hit Sajang é.",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l1.5 3h-3z'/><path d='M12 5l-5 7h3l-4 6h12l-4-6h3z'/><path d='M12 18v4'/></svg>",
+"title": "Kerst in de Molukken: hoe wordt het gevierd?",
+"text": "In Ambon is Kerst (Natal) een groot feest. Versiering vanaf begin december, volle kerken op kerstavond en om middernacht vuurwerk en optochten.",
 "link": "Lees het artikel"
 },
 {
@@ -268,5 +257,22 @@
 "box": "#E9F25A",
 "title": "Heb jij ook een verhaal of een mening? Schrijf voor Podium",
 "sub": "Begin met een voorstel van maximaal 150 woorden."
+},
+{
+"t": "social",
+"f": "sF",
+"img": "../2026-12-10/bron/festival.jpg",
+"pos": "center 40%",
+"h": 300,
+"l1": "Agenda 2027",
+"l2": "Festivals",
+"sticker": "Noteer<br>maar",
+"sts": 20,
+"sty": 60,
+"title": "Eerste festivals van 2027 <em>bevestigd</em>",
+"fs": 34,
+"hr": 130,
+"sub": "Sama Sama in 013 in Tilburg op 27 maart en het Sama Sama Maluku Festival aan de Zegerplas in Alphen op 3 juli. Van de andere festivals is de datum nog niet bekend.",
+"link": "Bekijk het overzicht"
 }
 ]
