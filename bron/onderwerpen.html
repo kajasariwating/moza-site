@@ -1,4 +1,38 @@
 <style id="mz-ow-css">
+/* Gedeelde opmaak lijst + kolommen (komt uit het vervallen Kennis-concept) */
+.mz-mega .kn-l{display:flex;flex-direction:column;gap:4px;padding:0 24px 0 0;border-right:2px solid currentColor;min-width:0}
+.mz-mega .kn-l .mg-h{margin:2px 0 10px}
+.mz-mega .kn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.mz-mega .kn-it{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;margin:0;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;line-height:1.25;text-align:left;text-decoration:none!important;cursor:pointer}
+.mz-mega .kn-it small{flex:none;font-size:12px;font-weight:700;opacity:.6}
+/* geen echte rand: de nachtmodus-kleurfix van moza.nu kleurt randen bij; daarom een rand via box-shadow */
+.mz-mega .kn-it{box-shadow:none!important}
+.mz-mega .kn-it:hover,.mz-mega .kn-it.on{background:#E9F25A!important;color:#111!important;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6!important}
+.mz-mega .kn-it.on small,.mz-mega .kn-it:hover small{opacity:.75}
+.mz-mega .kn-it{justify-content:flex-start}
+.mz-mega .kn-it span{flex:1}
+.mz-mega .kn-it i{flex:none;width:14px;height:14px;border:1.5px solid #111;align-self:center;background:var(--kc,#fff)}
+html.moza-dark .mz-mega .kn-it i{border-color:#F4F2EC}
+.mz-mega .kn-l .mg-all{margin-top:14px}
+.mz-mega .kn-r{min-width:0}
+.mz-mega .kn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid currentColor}
+.mz-mega .kn-head b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.mz-mega .kn-head .mg-kt{margin-bottom:6px}
+.mz-mega .kn-go{flex:none;display:inline-block;padding:9px 14px;background:#1F3BD1;color:#fff!important;border:2px solid #111;box-shadow:3px 3px 0 #111;font-weight:800;font-size:14px;text-decoration:none!important;white-space:nowrap}
+.mz-mega .kn-go:hover{background:#111}
+.mz-mega .kn-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mz-mega .kn-cols.kn-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mz-mega .kn-col .mg-l{display:block;margin:0 0 8px}
+.mz-mega .kn-ul{list-style:none;margin:0;padding:0}
+.mz-mega .kn-ul li{margin:0 0 9px}
+.mz-mega .kn-ul a{display:block;font-size:15px;font-weight:700;line-height:1.3;color:inherit;text-decoration:none}
+.mz-mega .kn-ul a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.mz-mega .kn-ul .kn-live::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#8EE6C4;vertical-align:2px}
+.mz-mega .kn-box{display:block;margin:0 0 14px;padding:12px 14px;background:#E9F25A;color:#111!important;border:2px solid #111;box-shadow:4px 4px 0 #FF7AB6;text-decoration:none!important}
+.mz-mega .kn-box b{display:block;font-size:16px;font-weight:900}
+.mz-mega .kn-box span{font-size:14px}
+.mz-mega .kn-box.mint{background:#8EE6C4;box-shadow:4px 4px 0 #1F3BD1}
+.mz-mega .kn-load{padding:40px 0;font-weight:700;opacity:.6}
 /* Knop 'Onderwerpen' naast het logo, met een paneel dat per onderwerp alles van MOZA bij elkaar zet */
 .mz-ow-b{display:inline-flex;align-items:center;gap:8px;margin:0 18px 0 4px;padding:8px 12px 8px 14px;background:#E9F25A;color:#111!important;border:0;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6;font:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;white-space:nowrap}
 html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4px!important;height:auto!important;min-height:0!important;line-height:1!important;font-size:15px!important;font-weight:900!important;letter-spacing:0!important;text-transform:none!important}
@@ -31,21 +65,24 @@ html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   /* sleutel, naam, korte uitleg, kennisbank-tags, nieuws (rubrieken/labels), nieuws-titelwoorden, boeken (labels of titel), beeldbank, kaarten, link */
+  /* Strenge koppeling: nieuws via rubriek/label of hele woorden in de titel; boeken alleen echte boeken met hele woorden of een label. Geen match = kolom weg. */
   var TH=[
-    {k:'reizen',n:'Reizen naar de Molukken',p:'Voorbereiden, onderweg en op bezoek bij familie.',kb:['reizen'],nw:['maluku','ambon'],nr:/ambon|reis|vlucht|maluku|seram|banda|saparua/i,bk:/reis|ambon|banda|eiland|maluku|molukken/i,bb:[['Maluku','/beeldbank/maluku'],['Zee','/beeldbank/zee']],ka:['/kaarten/weer-en-zee','/kaarten/regen','/kaarten/getij','/kaarten/vluchten','/kaarten/rampen'],u:'/reizen',nl:'Nieuws uit de Molukken',box:['/reizen?utm_source=moza&utm_medium=onderwerpen','Reischecklist','Checklist, koers en weer op één plek']},
-    {k:'cultuur',n:'Cultuur en eten',p:'Muziek, dans, film, kunst en de Molukse keuken.',kb:['cultuur','eten'],nw:['cultuur','tentoonstelling','film','documentaire','erfgoed','events','tahuri festival','sagu festival','the mulung'],nr:/muziek|festival|film|expositie|kunst|eten|dans|lied/i,bk:/kook|keuken|recept|muziek|lied|kunst/i,bb:[['Cultuur','/beeldbank/cultuur'],['Muziek','/beeldbank/muziek'],['Eten','/beeldbank/eten'],['Kleding','/beeldbank/kleding'],['Evenementen','/beeldbank/evenementen']],ka:[]},
-    {k:'geschiedenis',n:'Geschiedenis',p:'Van de specerijen en de VOC tot 1951 en de jaren daarna.',kb:['geschiedenis'],nw:['erkenning','grafrechten','oral history','75 jaar molukkers','deze week toen','landelijk moluks monument','excuses'],nr:/1951|knil|kamp|woonoord|lager|oorlog|geschiedenis|verleden|herdenk/i,bk:/geschiedenis|1951|knil|kamp|voc|oorlog|verleden|specerij|rumphius|treinactie/i,bb:[['Monumenten','/beeldbank/monumenten'],['Lloydkade','/beeldbank/lloydkade'],['Museaal','/beeldbank/museaal']],ka:['/kaarten/overtochten-1951','/kaarten/forten','/kaarten/grafstatus'],more:[['/jaartallen','Jaartallen'],['/sejarah-maluku','Sejarah Maluku']]},
-    {k:'natuur',n:'Natuur en eilanden',p:'Bossen, zee, vulkanen en het weer op de Molukken.',kb:['natuur','eilanden'],nw:['bosbranden','kaarten','open data'],nr:/bos|natuur|klimaat|aardbeving|vulkaan|zee|koraal|brand/i,bk:/natuur|zee|vogel|plant|rumphius|specerij|kruidnagel|nootmuskaat/i,bb:[['Zee','/beeldbank/zee'],['Maluku','/beeldbank/maluku']],ka:['/kaarten/bosbranden','/kaarten/bos-en-ontbossing','/kaarten/koraal','/kaarten/vulkanen','/kaarten/aardbevingen','/kaarten/satelliet']},
-    {k:'identiteit',n:'Identiteit en taal',p:'Wie ben je als Molukker, en welke taal spreek je?',kb:['identiteit','taal'],nw:['taal','woord van de week','rindu'],nr:/taal|maleis|identiteit|generatie|jongeren/i,bk:/taal|maleis|woordenboek|identiteit|dale/i,bb:[['Jongeren','/beeldbank/jongeren']],ka:['/kaarten/talen-molukken'],more:[['/begrippen','Begrippenlijst']]},
-    {k:'familie',n:'Familie en afscheid',p:'Marga, familiebanden, ouderen en afscheid nemen.',kb:['familie'],nw:['molukse verhalen'],nr:/familie|ouders|oma|opa|afscheid|begraf|marga/i,bk:/familie|oma|opa|moeder|vader|herinnering/i,bb:[],ka:['/kaarten/grafstatus']},
-    {k:'politiek',n:'Politiek en RMS',p:'De RMS, inspraak en Molukkers in de politiek.',kb:['politiek'],nw:['politiek','inspraak','limo','rms','motie-ceder'],nr:/rms|politiek|kamer|gemeente|minister|limo/i,bk:/rms|politiek|treinactie|kaping|soevereinite/i,bb:[['Politiek','/beeldbank/politiek']],ka:[]},
-    {k:'rechten',n:'Rechten en regelingen',p:'Erkenning, regelingen en wat je kunt aanvragen.',kb:['rechten'],nw:['erkenning','grafrechten','motie-ceder','excuses'],nr:/erkenning|regeling|recht|compensatie|uitkering/i,bk:/$^/,bb:[],ka:[]},
-    {k:'gezondheid',n:'Gezondheid en welzijn',p:'Zorg, mantelzorg en hulp als het even niet gaat.',kb:['gezondheid'],nw:['zorg'],nr:/zorg|gezond|welzijn|ziek|dementie|trauma/i,bk:/zorg|gezond|trauma/i,bb:[['Zorg','/beeldbank/zorg']],ka:[]},
-    {k:'wijken',n:'Wijken en wonen',p:'De Molukse wijken en het leven daar.',kb:['wijken'],nw:['molukse wijk','community','molukkers in nederland'],nr:/wijk|woonoord|kamp|buurt/i,bk:/wijk|kamp|woonoord/i,bb:[['Molukse wijk','/beeldbank/molukse-wijk']],ka:['/kaarten/molukse-wijken']},
-    {k:'papieren',n:'Nationaliteit en papieren',p:'Paspoort, nationaliteit en visum.',kb:['papieren'],nw:[],nr:/paspoort|nationaliteit|visum|gci|statenloos/i,bk:/$^/,bb:[],ka:[]},
-    {k:'geloof',n:'Geloof',p:'Kerk, moskee en geloof in het dagelijks leven.',kb:['geloof'],nw:[],nr:/kerk|moskee|geloof|gereja|imam|dominee|kerst/i,bk:/geloof|kerk|bijbel|islam/i,bb:[['Religieus','/beeldbank/religieus']],ka:[]},
-    {k:'school',n:'School en onderwijs',p:'Lesmateriaal, spreekbeurten en kinderboeken.',kb:['school'],nw:['educatie','oral history'],nr:/school|leerling|les|onderwijs|spreekbeurt/i,bk:/$^/,bkl:'label:Kinderboek',bb:[['Spreekbeurt','/beeldbank/spreekbeurt'],['Educatie','/beeldbank/educatie']],ka:[]}
+    {k:'reizen',n:'Reizen naar de Molukken',p:'Voorbereiden, onderweg en op bezoek bij familie.',kb:['reizen'],nw:['maluku'],nr:/\b(reis|reizen|reiziger\w*|vlucht\w*|vliegveld|luchthaven|reisadvies)\b/i,bk:/\b(reisgids|reisverhalen?|reizen)\b/i,bb:[['Maluku','/beeldbank/maluku'],['Zee','/beeldbank/zee']],ka:['/kaarten/weer-en-zee','/kaarten/regen','/kaarten/getij','/kaarten/vluchten','/kaarten/rampen'],u:'/reizen',nl:'Nieuws uit de Molukken',box:['/reizen?utm_source=moza&utm_medium=onderwerpen','Reischecklist','Checklist, koers en weer op één plek']},
+    {k:'cultuur',n:'Cultuur en eten',p:'Muziek, dans, film, kunst en de Molukse keuken.',kb:['cultuur','eten'],nw:['cultuur','tentoonstelling','film','documentaire','erfgoed','tahuri festival','sagu festival'],nr:/\b(festival|film|documentaire|expositie|tentoonstelling|muziek|concert|dans|kookboek)\b/i,bk:/\b(kookboek|keuken|recepten|muziek|kunst)\b/i,bkl:'label:Kookboek',bb:[['Cultuur','/beeldbank/cultuur'],['Muziek','/beeldbank/muziek'],['Eten','/beeldbank/eten'],['Kleding','/beeldbank/kleding'],['Evenementen','/beeldbank/evenementen']],ka:[]},
+    {k:'geschiedenis',n:'Geschiedenis',p:'Van de specerijen en de VOC tot 1951 en de jaren daarna.',kb:['geschiedenis'],nw:['oral history','75 jaar molukkers','deze week toen','landelijk moluks monument'],nr:/\b(1951|knil|woonoorden?|herdenking|geschiedenis)\b/i,bk:/\b(geschiedenis|1951|knil|voc|oorlog|verleden|koloniale?)\b/i,bb:[['Monumenten','/beeldbank/monumenten'],['Lloydkade','/beeldbank/lloydkade'],['Museaal','/beeldbank/museaal']],ka:['/kaarten/overtochten-1951','/kaarten/forten','/kaarten/grafstatus'],more:[['/jaartallen','Jaartallen'],['/sejarah-maluku','Sejarah Maluku']]},
+    {k:'natuur',n:'Natuur en eilanden',p:'Bossen, zee, vulkanen en het weer op de Molukken.',kb:['natuur','eilanden'],nw:['bosbranden'],nr:/\b(bosbranden?|natuur|klimaat|aardbevingen?|vulkaan|vulkanen|koraal|ontbossing)\b/i,bk:/\b(natuur|specerijen|rumphius|kruidnagel|nootmuskaat|vogels)\b/i,bb:[['Zee','/beeldbank/zee'],['Maluku','/beeldbank/maluku']],ka:['/kaarten/bosbranden','/kaarten/bos-en-ontbossing','/kaarten/koraal','/kaarten/vulkanen','/kaarten/aardbevingen','/kaarten/satelliet']},
+    {k:'identiteit',n:'Identiteit en taal',p:'Wie ben je als Molukker, en welke taal spreek je?',kb:['identiteit','taal'],nw:['taal','woord van de week'],nr:/\b(taal|maleis|identiteit)\b/i,bk:/\b(taal|maleis|woordenboek|identiteit)\b/i,bb:[['Jongeren','/beeldbank/jongeren']],ka:['/kaarten/talen-molukken'],more:[['/begrippen','Begrippenlijst']]},
+    {k:'familie',n:'Familie en afscheid',p:'Marga, familiebanden, ouderen en afscheid nemen.',kb:['familie'],nw:[],nr:/\b(familie|marga|afscheid|begrafenis|uitvaart)\b/i,bk:/\b(familie|familiegeschiedenis)\b/i,bb:[],ka:['/kaarten/grafstatus']},
+    {k:'politiek',n:'Politiek en RMS',p:'De RMS, inspraak en Molukkers in de politiek.',kb:['politiek'],nw:['politiek','inspraak','limo','rms','motie-ceder'],nr:/\b(rms|limo|tweede kamer|kabinet|minister)\b/i,bk:/\b(rms|politiek|treinactie|treinkaping)\b/i,bb:[['Politiek','/beeldbank/politiek']],ka:[]},
+    {k:'rechten',n:'Rechten en regelingen',p:'Erkenning, regelingen en wat je kunt aanvragen.',kb:['rechten'],nw:['erkenning','grafrechten','motie-ceder','excuses'],nr:/\b(regeling|erkenning|compensatie)\b/i,bb:[],ka:[]},
+    {k:'gezondheid',n:'Gezondheid en welzijn',p:'Zorg, mantelzorg en hulp als het even niet gaat.',kb:['gezondheid'],nw:['zorg'],nr:/\b(zorg|mantelzorg|gezondheid|dementie|trauma)\b/i,bb:[['Zorg','/beeldbank/zorg']],ka:[]},
+    {k:'wijken',n:'Wijken en wonen',p:'De Molukse wijken en het leven daar.',kb:['wijken'],nw:['molukse wijk'],nr:/\b(molukse wijk|woonoorden?)\b/i,bk:/\b(woonoord|woonoorden|molukse wijk)\b/i,bb:[['Molukse wijk','/beeldbank/molukse-wijk']],ka:['/kaarten/molukse-wijken']},
+    {k:'papieren',n:'Nationaliteit en papieren',p:'Paspoort, nationaliteit en visum.',kb:['papieren'],nw:[],nr:/\b(paspoort|nationaliteit|visum|gci|staatloos|statenloos)\b/i,bb:[],ka:[]},
+    {k:'geloof',n:'Geloof',p:'Kerk, moskee en geloof in het dagelijks leven.',kb:['geloof'],nw:[],nr:/\b(kerk|kerken|moskee|geloof|gereja|imam|dominee)\b/i,bk:/\b(geloof|kerk|bijbel|islam)\b/i,bb:[['Religieus','/beeldbank/religieus']],ka:[]},
+    {k:'school',n:'School en onderwijs',p:'Lesmateriaal, spreekbeurten en kinderboeken.',kb:['school'],nw:['educatie'],nr:/\b(school|scholen|leerlingen?|onderwijs|spreekbeurt)\b/i,bkl:'label:Kinderboek',bb:[['Spreekbeurt','/beeldbank/spreekbeurt'],['Educatie','/beeldbank/educatie']],ka:[]}
   ];
+  /* Producten die geen boek zijn, nooit tonen als boek */
+  var NB=/vriend van moza|lidmaatschap|abonnement|print|prent|poster|ansicht|kaartenset|doneer|donatie|cadeaubon|tas\b|shirt|mok\b|sticker/i;
   var KC=['#8EE6C4','#E9F25A','#1F3BD1','#FF7AB6','#F4F2EC'];
   /* ---------- data, één keer per dag ---------- */
   function day(){return new Date().toISOString().slice(0,10);}
@@ -54,20 +91,24 @@ html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4
   function load(){
     if(D)return Promise.resolve(D);if(DP)return DP;
     var ck='mzow:'+day();
-    try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.kb&&c.kb.length){D=c;return Promise.resolve(D);}}catch(e){}
+    try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.kb&&c.kb.length&&c.oz){D=c;return Promise.resolve(D);}}catch(e){}
     var low=function(a){return (a||[]).map(function(x){return String(x).toLowerCase();});};
     DP=Promise.all([
       pages('/kennisbank',30,function(i){return [i.fullUrl,i.title,(i.tags||[]).filter(function(x){return /^thema:/.test(x);}).map(function(x){return x.slice(6);}),i.publishOn||0];}),
       pages('/lezen',8,function(i){return [i.fullUrl,i.title,low(i.categories).concat(low(i.tags)),i.publishOn||0];}),
-      pages('/store',10,function(i){var au=(i.assetUrl&&!/\/$/.test(i.assetUrl))?i.assetUrl:((i.items||[])[0]||{}).assetUrl||'';return [i.fullUrl,i.title,(i.tags||[]).join('|'),au];})
-    ]).then(function(r){D={kb:r[0],nw:r[1],bk:r[2].filter(function(b){return !/doneer/i.test(b[1]+b[0]);})};
+      pages('/store',10,function(i){var au=(i.assetUrl&&!/\/$/.test(i.assetUrl))?i.assetUrl:((i.items||[])[0]||{}).assetUrl||'';return [i.fullUrl,i.title,(i.tags||[]).join('|'),au];}),
+      /* Onderzoek: de lijst staat als var D=[...] in het script mzo-js op /onderzoek; elke studie heeft th (onderwerpen) */
+      fetch('/onderzoek').then(function(r){return r.text();}).then(function(t){var a=t.indexOf('id="mzo'+'-js"'),b=t.indexOf('var D=[',a);if(a<0||b<0)return [];var rest=t.slice(b),c=rest.search(/\]\s*;\s*var TH\s*=/);if(c<0)return [];
+        return JSON.parse(rest.slice(6,c+1)).map(function(d){return [d.ti,(d.t==='p'?'Proefschrift':'Scriptie')+(d.yt?' · '+d.yt:''),d.th||[],d.y||0];});}).catch(function(){return [];})
+    ]).then(function(r){D={kb:r[0],nw:r[1],bk:r[2].filter(function(b){return !/doneer/i.test(b[1]+b[0]);}),oz:r[3]};
       try{Object.keys(localStorage).forEach(function(k){if(/^mzow:/.test(k)&&k!==ck)localStorage.removeItem(k);});localStorage.setItem(ck,JSON.stringify(D));}catch(e){}return D;})
-      .catch(function(){DP=null;return {kb:[],nw:[],bk:[]};});
+      .catch(function(){DP=null;return {kb:[],nw:[],bk:[],oz:[]};});
     return DP;
   }
   function kbOf(t){return D.kb.filter(function(a){return a[2].some(function(x){return t.kb.indexOf(x)>-1;});}).sort(function(a,b){return b[3]-a[3];});}
-  function nwOf(t){return D.nw.filter(function(a){return a[2].some(function(x){return t.nw.indexOf(x)>-1;})||t.nr.test(a[1]);}).sort(function(a,b){return b[3]-a[3];});}
-  function bkOf(t){return D.bk.filter(function(b){return (t.bkl&&b[2].indexOf(t.bkl)>-1)||t.bk.test(b[1])||t.bk.test(b[2]);});}
+  function nwOf(t){return D.nw.filter(function(a){return a[2].some(function(x){return t.nw.indexOf(x)>-1;})||(t.nr&&t.nr.test(a[1]));}).sort(function(a,b){return b[3]-a[3];});}
+  function bkOf(t){if(!t.bk&&!t.bkl)return [];return D.bk.filter(function(b){if(NB.test(b[1]))return false;return (t.bkl&&b[2].split('|').indexOf(t.bkl)>-1)||(t.bk&&t.bk.test(b[1]));});}
+  function ozOf(t){return (D.oz||[]).filter(function(o){return o[2].indexOf(t.k)>-1;}).sort(function(a,b){return b[3]-a[3];});}
   function kaart(u){var L=(window.MZK&&MZK.kaarten)||[];for(var i=0;i<L.length;i++)if(L[i].u===u)return L[i];return null;}
   function dt(ms){var d=new Date(ms);return d.getDate()+' '+MND[d.getMonth()];}
   function img(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'format=100w':'';}
@@ -80,8 +121,11 @@ html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4
     var c3=(ka.length?'<ul class="kn-ul">'+ka.map(function(k){return '<li><a class="'+(k.live?'kn-live':'')+'" href="'+esc(k.u)+'">'+esc(k.t)+'</a></li>';}).join('')+'</ul>':'')+
       (t.more?'<div class="ow-chips">'+t.more.map(function(m){return '<a href="'+esc(m[0])+'">'+esc(m[1])+'</a>';}).join('')+'</div>':'')+
       (t.bb.length?'<span class="mg-l" style="display:block;margin:12px 0 8px">Foto’s in de beeldbank</span><div class="ow-chips">'+t.bb.map(function(b){return '<a href="'+esc(b[1])+'">'+esc(b[0])+'</a>';}).join('')+'</div>':'');
-    var c4=bk.length?'<ul class="ow-books">'+bk.map(function(b){return '<li><a href="'+esc(b[0])+'">'+(b[3]?'<img src="'+esc(img(b[3]))+'" alt="" loading="lazy">':'')+'<span>'+esc(b[1])+'</span></a></li>';}).join('')+'</ul><a class="ow-more" href="/store">Naar de Toko Buku →</a>':'';
-    return head+'<div class="ow-cols">'+col('Uitleg',c1)+col(t.nl||'In het nieuws',c2)+col(ka.length?'Kaarten':'Meer',c3)+col('Boeken',c4)+'</div>';
+    var oz=ozOf(t);
+    var c5=oz.length?'<ul class="kn-ul">'+oz.slice(0,5).map(function(o){return '<li><a href="/onderzoek#zoek='+encodeURIComponent(o[0])+'"><span class="ow-date">'+esc(o[1])+'</span>'+esc(o[0])+'</a></li>';}).join('')+'</ul>'+(oz.length>5?'<a class="ow-more" href="/onderzoek">Alle '+oz.length+' studies →</a>':''):'';
+    var c4=bk.length?'<span class="mg-l" style="display:block;margin:14px 0 8px">Boeken</span><ul class="ow-books">'+bk.map(function(b){return '<li><a href="'+esc(b[0])+'">'+(b[3]?'<img src="'+esc(img(b[3]))+'" alt="" loading="lazy">':'')+'<span>'+esc(b[1])+'</span></a></li>';}).join('')+'</ul>':'';
+    var cols=[col('Uitleg',c1),col(t.nl||'In het nieuws',c2),col('Onderzoek',c5),col(ka.length?'Kaarten':(c3?'Meer':'Boeken'),c3+(c3?c4:c4.replace(/^<span class="mg-l"[^>]*>Boeken<\/span>/,'')))].filter(Boolean);
+    return head+'<div class="ow-cols" style="grid-template-columns:repeat('+cols.length+',minmax(0,1fr))">'+cols.join('')+'</div>';
   }
   /* ---------- knop en paneel ---------- */
   var btn,panel,inner,l,r,cur=null,openT,closeT;
