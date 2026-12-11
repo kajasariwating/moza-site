@@ -91,11 +91,16 @@
   new MutationObserver(function(){sugRow();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   var mac=/Mac|iPhone|iPad/.test(navigator.platform||'');
+  /* Kiest de langste vorm die helemaal past; past geen enkele vorm, dan wordt de suggestie overgeslagen */
+  var cv=document.createElement('canvas').getContext('2d');
+  function room(el){var c=getComputedStyle(el);return el.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0)-4;}
+  function fit(el,x,w){var c=getComputedStyle(el);cv.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;var F=['Zoek bijvoorbeeld: ','Bijvoorbeeld: ','Zoek: '];for(var k=0;k<F.length;k++){if(cv.measureText(F[k]+x).width<=w)return F[k]+x;}return null;}
+  function next(el,state,w){for(var tries=0;tries<V.length;tries++){var t=fit(el,V[state.n%V.length],w);state.n++;if(t)return t;}return 'Zoek op MOZA';}
   function go(){
     var f=document.querySelector('.moza-toko .mt-search'),i=f&&f.querySelector('input[name="q"]');if(!i)return false;
     if(!f.querySelector('.zv-k')){var k=document.createElement('span');k.className='zv-k';k.setAttribute('aria-hidden','true');k.textContent=mac?'⌘K':'Ctrl K';f.appendChild(k);}
     var n=0,stop=false;
-    function set(){if(stop||i.value||document.activeElement===i)return;i.placeholder='Zoek bijvoorbeeld: '+V[n%V.length];n++;}
+    var st={n:0};function set(){if(stop||i.value||document.activeElement===i)return;i.placeholder=next(i,st,room(i));}
     i.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
     set();var t=setInterval(set,3200);
     if(still){clearInterval(t);i.placeholder='Zoek in nieuws, kennis, agenda en boeken';}
@@ -109,7 +114,7 @@
     var b=document.createElement('button');b.type='button';b.className='zv-m';b.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA</span>';
     var w=document.createElement('div');w.className='zv-mw';w.appendChild(b);h.parentNode.insertBefore(w,h.nextSibling);document.documentElement.classList.add('zv-on');
-    var sp=b.querySelector('span'),n=0;function set(){sp.textContent='Zoek bijvoorbeeld: '+V[n%V.length];n++;}
+    var sp=b.querySelector('span'),st={n:0};function set(){sp.textContent=next(sp,st,sp.parentNode.clientWidth-60);}
     if(still)sp.textContent='Zoek in nieuws, kennis en agenda';else{set();setInterval(set,3200);}
     b.addEventListener('click',function(){var x=(mob&&mob.querySelector('[data-zoek]'))||document.querySelector('.moza-toko .mt-btn');if(x)x.click();else location.href='/search';});
     return true;
