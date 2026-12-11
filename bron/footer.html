@@ -2876,7 +2876,7 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
     var g='<div class="zp-groups">';
     var exG=function(label,L,sub){if(!L.length)return '';return '<section class="zp-g"><h3>'+label+'<small>'+L.length+'</small></h3><ul>'+L.map(function(o,n){return '<li'+(n<5?'':' class="zp-x"')+'><a class="r" href="'+esc(o.u)+'"><span class="t"><b>'+esc(o.t)+'</b>'+(sub&&o.x?'<i>'+esc(o.x.slice(0,120))+'</i>':'')+'</span></a></li>';}).join('')+'</ul>'+(L.length>5?'<button type="button" class="more">Toon alle '+L.length+'</button>':'')+'</section>';};
     TY.forEach(function(ty){
-      if(ty[0]==='lezen'){g+=exG('Jaartallen',exMatch(EX.jt,W,false).sort(function(a,b){return a.d-b.d;}),true)+exG('Begrippen',exMatch(EX.bg,W,false).sort(function(a,b){return exMatch([a],W,true).length?-1:exMatch([b],W,true).length?1:0;}),true);}
+      if(ty[0]==='lezen'){g+=exG('Jaartallen',exMatch(EX.jt,W,false).sort(function(a,b){var ta=exMatch([a],W,true).length?0:1,tb=exMatch([b],W,true).length?0:1;return ta-tb||a.d-b.d;}),true)+exG('Begrippen',exMatch(EX.bg,W,false).sort(function(a,b){return exMatch([a],W,true).length?-1:exMatch([b],W,true).length?1:0;}),true);}
       var L=items.filter(function(i){return i.k===ty[0]&&i!==best;});if(!L.length)return;
       g+='<section class="zp-g"><h3>'+ty[1]+'<small>'+L.length+'</small></h3><ul>'+L.map(function(i,n){
         var vis=n<5?'':' class="zp-x"',pic='',sub='';
@@ -2899,8 +2899,8 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
   /* Jaartallen en Begrippen: MOZA's eigen naslag, zelfde bronnen als het zoekvak bovenin (eens per sessie opgehaald) */
   var EX={jt:null,bg:null};
   function keep(k,f){try{var c=JSON.parse(sessionStorage.getItem(k)||'null');if(c)return Promise.resolve(c);}catch(e){}return f().then(function(L){try{sessionStorage.setItem(k,JSON.stringify(L));}catch(e){}return L;}).catch(function(){return [];});}
-  function jaren(){return keep('zp:jt1',function(){return fetch('/jaartallen').then(function(r){return r.text();}).then(function(h){var a=h.indexOf('id="mz-jt-ld"');if(a<0)return [];var b=h.indexOf('>',a)+1,c=h.indexOf('</'+'script>',b);var J=JSON.parse(h.slice(b,c)),E=((J.mainEntity||{}).itemListElement)||[];
-    return E.map(function(e){var u=String(e.url||'').replace(/^https?:\/\/(www\.)?moza\.nu/,'');var m=/^(\d{4})/.exec(e.name||'');return {t:e.name||'',u:u||'/jaartallen',x:String(e.description||'').replace(/…$/,''),d:m?+m[1]:0};});});});}
+  function jaren(){return keep('zp:jt2',function(){return fetch('/jaartallen').then(function(r){return r.text();}).then(function(h){var a=h.indexOf('id="mz-jt-ld"');if(a<0)return [];var b=h.indexOf('>',a)+1,c=h.indexOf('</'+'script>',b);var J=JSON.parse(h.slice(b,c)),E=((J.mainEntity||{}).itemListElement)||[];
+    return E.map(function(e){var u=String(e.url||'').replace(/^https?:\/\/(www\.)?moza\.nu/,'');var m=/\b(1[5-9]\d\d|20\d\d)\b/.exec(e.name||'');return {t:e.name||'',u:u||'/jaartallen',x:String(e.description||'').replace(/…$/,''),d:m?+m[1]:0};});});});}
   function begrip(){return keep('zp:bg1',function(){return fetch('/begrippen').then(function(r){return r.text();}).then(function(h){var doc=new DOMParser().parseFromString(h,'text/html'),root=doc.querySelector('#sections')||doc,L=[],seen={};
     root.querySelectorAll('.sqs-html-content h3, .sqs-block-content h3').forEach(function(el){var term=el.textContent.trim(),p=el.nextElementSibling;while(p&&p.tagName!=='P'&&p.tagName!=='H3')p=p.nextElementSibling;if(!term||!p||p.tagName!=='P'||seen[term.toLowerCase()])return;seen[term.toLowerCase()]=1;
       L.push({t:term,u:'/begrippen#'+encodeURIComponent(term.toLowerCase()),x:p.textContent.replace(/\s+/g,' ').trim(),d:0});});return L;});});}
