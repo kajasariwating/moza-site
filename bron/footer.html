@@ -2886,6 +2886,8 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
     var key=q+'|'+res.length;if(key===done)return;done=key;
     var W=words(q);
     var kbR=res.filter(function(r){return /^\/(kennisbank|weten)\//.test(r.getAttribute('data-url')||'');});
+    /* meteen de compacte weergave tonen; onderwerpblok volgt zodra de gegevens er zijn */
+    if(!document.querySelector('.zp-wrap')){try{list(res,q,W,MZOW.data()||{nw:[]});}catch(e){document.documentElement.classList.remove('zp-on');}}
     MZOW.load().then(function(D){
       /* onderwerp: tel onderwerplabels van de gevonden kennisbankartikelen */
       var byU={};D.kb.forEach(function(a){byU[a[0]]=a[2];});
