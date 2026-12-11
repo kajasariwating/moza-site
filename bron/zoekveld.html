@@ -80,7 +80,7 @@
     var ck='zv:'+p;try{var c=sessionStorage.getItem(ck);if(c!==null)return Promise.resolve(c||null);}catch(e){}
     return fetch(p+'?format=json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var t=themeOf(it.tags||[],it.categories||[],it.title||'');try{sessionStorage.setItem(ck,t||'');}catch(e){}return t;}).catch(function(){return null;});
   }
-  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];}).concat(MIX.slice(0,2).map(function(x){return x[0];}));return CUR;});
+  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];});return CUR;});
   /* In het zoekvak: rij 'Past bij deze pagina' zolang er nog niets getypt is */
   function sugRow(){
     var pn=document.querySelector('.mz-search.on');if(!pn||!CUR)return;var inp=pn.querySelector('input[name="q"]'),out=pn.querySelector('.ms-out');if(!inp||!out||inp.value.trim())return;
