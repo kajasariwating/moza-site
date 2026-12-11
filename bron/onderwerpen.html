@@ -1,6 +1,7 @@
 <style id="mz-ow-css">
 /* Knop 'Onderwerpen' naast het logo, met een paneel dat per onderwerp alles van MOZA bij elkaar zet */
 .mz-ow-b{display:inline-flex;align-items:center;gap:8px;margin:0 18px 0 4px;padding:8px 12px 8px 14px;background:#E9F25A;color:#111!important;border:0;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6;font:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;white-space:nowrap}
+html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4px!important;height:auto!important;min-height:0!important;line-height:1!important;font-size:15px!important;font-weight:900!important;letter-spacing:0!important;text-transform:none!important}
 .mz-ow-b svg{width:14px;height:14px;transition:transform .15s}
 .mz-ow-b[aria-expanded="true"] svg{transform:rotate(180deg)}
 .mz-ow-b:hover{box-shadow:inset 0 0 0 2px #111,4px 4px 0 #1F3BD1}
@@ -31,7 +32,7 @@
   var MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   /* sleutel, naam, korte uitleg, kennisbank-tags, nieuws (rubrieken/labels), nieuws-titelwoorden, boeken (labels of titel), beeldbank, kaarten, link */
   var TH=[
-    {k:'reizen',n:'Reizen naar de Molukken',p:'Voorbereiden, onderweg en op bezoek bij familie.',kb:['reizen'],nw:['maluku','ambon'],nr:/ambon|reis|vlucht|maluku|seram|banda|saparua/i,bk:/reis|ambon|banda|eiland|maluku|molukken/i,bb:[['Maluku','/beeldbank/maluku'],['Zee','/beeldbank/zee']],ka:['/kaarten/weer-en-zee','/kaarten/regen','/kaarten/getij','/kaarten/vluchten','/kaarten/rampen'],u:'/reizen',box:['/reizen?utm_source=moza&utm_medium=onderwerpen','Reischecklist','Checklist, koers en weer op één plek']},
+    {k:'reizen',n:'Reizen naar de Molukken',p:'Voorbereiden, onderweg en op bezoek bij familie.',kb:['reizen'],nw:['maluku','ambon'],nr:/ambon|reis|vlucht|maluku|seram|banda|saparua/i,bk:/reis|ambon|banda|eiland|maluku|molukken/i,bb:[['Maluku','/beeldbank/maluku'],['Zee','/beeldbank/zee']],ka:['/kaarten/weer-en-zee','/kaarten/regen','/kaarten/getij','/kaarten/vluchten','/kaarten/rampen'],u:'/reizen',nl:'Nieuws uit de Molukken',box:['/reizen?utm_source=moza&utm_medium=onderwerpen','Reischecklist','Checklist, koers en weer op één plek']},
     {k:'cultuur',n:'Cultuur en eten',p:'Muziek, dans, film, kunst en de Molukse keuken.',kb:['cultuur','eten'],nw:['cultuur','tentoonstelling','film','documentaire','erfgoed','events','tahuri festival','sagu festival','the mulung'],nr:/muziek|festival|film|expositie|kunst|eten|dans|lied/i,bk:/kook|keuken|recept|muziek|lied|kunst/i,bb:[['Cultuur','/beeldbank/cultuur'],['Muziek','/beeldbank/muziek'],['Eten','/beeldbank/eten'],['Kleding','/beeldbank/kleding'],['Evenementen','/beeldbank/evenementen']],ka:[]},
     {k:'geschiedenis',n:'Geschiedenis',p:'Van de specerijen en de VOC tot 1951 en de jaren daarna.',kb:['geschiedenis'],nw:['erkenning','grafrechten','oral history','75 jaar molukkers','deze week toen','landelijk moluks monument','excuses'],nr:/1951|knil|kamp|woonoord|lager|oorlog|geschiedenis|verleden|herdenk/i,bk:/geschiedenis|1951|knil|kamp|voc|oorlog|verleden|specerij|rumphius|treinactie/i,bb:[['Monumenten','/beeldbank/monumenten'],['Lloydkade','/beeldbank/lloydkade'],['Museaal','/beeldbank/museaal']],ka:['/kaarten/overtochten-1951','/kaarten/forten','/kaarten/grafstatus'],more:[['/jaartallen','Jaartallen'],['/sejarah-maluku','Sejarah Maluku']]},
     {k:'natuur',n:'Natuur en eilanden',p:'Bossen, zee, vulkanen en het weer op de Molukken.',kb:['natuur','eilanden'],nw:['bosbranden','kaarten','open data'],nr:/bos|natuur|klimaat|aardbeving|vulkaan|zee|koraal|brand/i,bk:/natuur|zee|vogel|plant|rumphius|specerij|kruidnagel|nootmuskaat/i,bb:[['Zee','/beeldbank/zee'],['Maluku','/beeldbank/maluku']],ka:['/kaarten/bosbranden','/kaarten/bos-en-ontbossing','/kaarten/koraal','/kaarten/vulkanen','/kaarten/aardbevingen','/kaarten/satelliet']},
@@ -80,7 +81,7 @@
       (t.more?'<div class="ow-chips">'+t.more.map(function(m){return '<a href="'+esc(m[0])+'">'+esc(m[1])+'</a>';}).join('')+'</div>':'')+
       (t.bb.length?'<span class="mg-l" style="display:block;margin:12px 0 8px">Foto’s in de beeldbank</span><div class="ow-chips">'+t.bb.map(function(b){return '<a href="'+esc(b[1])+'">'+esc(b[0])+'</a>';}).join('')+'</div>':'');
     var c4=bk.length?'<ul class="ow-books">'+bk.map(function(b){return '<li><a href="'+esc(b[0])+'">'+(b[3]?'<img src="'+esc(img(b[3]))+'" alt="" loading="lazy">':'')+'<span>'+esc(b[1])+'</span></a></li>';}).join('')+'</ul><a class="ow-more" href="/store">Naar de Toko Buku →</a>':'';
-    return head+'<div class="ow-cols">'+col('Uitleg',c1)+col('In het nieuws',c2)+col(ka.length?'Kaarten':'Meer',c3)+col('Boeken',c4)+'</div>';
+    return head+'<div class="ow-cols">'+col('Uitleg',c1)+col(t.nl||'In het nieuws',c2)+col(ka.length?'Kaarten':'Meer',c3)+col('Boeken',c4)+'</div>';
   }
   /* ---------- knop en paneel ---------- */
   var btn,panel,inner,l,r,cur=null,openT,closeT;
