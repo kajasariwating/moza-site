@@ -66,7 +66,7 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
 
   var TY=[['kennis','Uitleg uit de Kennisbank',/^\/(kennisbank|weten)\//],['lezen','Nieuws en verhalen',/^\/lezen\//],['toko','Toko Buku',/^\/store\//],['agenda','Agenda',/^\/(agenda|events?|evenementen)\//],['podium','Podium',/^\/podium\//],['sejarah','Sejarah Maluku',/^\/sejarah-maluku\//],['pagina','Pagina’s',/./]];
   var MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-  function info(r){var u=r.getAttribute('data-url')||'';var img=r.querySelector('.sqs-main-image-container img');var src=img&&(img.getAttribute('data-src')||'');if(/\/$/.test(src.split('?')[0]))src='';
+  function info(r){var u=r.getAttribute('data-url')||'';var img=r.querySelector('.sqs-main-image-container img');var src=(img&&img.getAttribute('data-src'))||'';if(/\/$/.test(src.split('?')[0]))src='';
     var ex=r.querySelector('.sqs-content .sqs-content');var html=ex?ex.innerHTML:'';var txt=ex?ex.textContent.replace(/\s*…\s*/g,' ').replace(/\s+/g,' ').trim():'';
     var t=TY.filter(function(x){return x[2].test(u);})[0]||TY[TY.length-1];return {u:u,t:(r.querySelector('.sqs-title')||{}).textContent.trim(),k:t[0],img:src,html:html,txt:txt};}
   function score(it,W){var n=norm(it.t);if(!W.every(function(w){return n.indexOf(w)>-1;}))return 1e9;return n.indexOf(W[0])*2+n.length/20;}
