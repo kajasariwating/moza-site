@@ -1,0 +1,91 @@
+<style id="mz-zp-css">
+/* Zoekpagina: onderwerp-blok, 'Begin hier', één fragment per resultaat, geen lege fotokaders */
+html.mzs-on .search-result.zp-top .sqs-search-page-item{box-shadow:6px 6px 0 #E9F25A}
+html.mzs-on .zp-badge{display:inline-block;margin:0 8px 0 0;padding:3px 8px;background:#111;color:#E9F25A;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+html.mzs-on .search-result.zp-noimg .sqs-main-image-container{display:none!important}
+.zp-ow{margin:0 0 28px;padding:22px 24px;background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111,6px 6px 0 #8EE6C4;font-family:"Hanken Grotesk",system-ui,sans-serif}
+html.moza-dark .zp-ow{background:#1b1d22;color:#F4F2EC;box-shadow:inset 0 0 0 2px #F4F2EC,6px 6px 0 #8EE6C4}
+.zp-ow-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 16px}
+.zp-ow-h small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.zp-ow-h b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.zp-ow-h a{font-size:14px;font-weight:800;color:inherit}
+.zp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.zp-cols span.l{display:block;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.zp-cols ul{list-style:none;margin:0;padding:0}
+.zp-cols li{margin:0 0 9px}
+.zp-cols a{color:inherit;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none}
+.zp-cols a:hover{text-decoration:underline}
+.zp-cols small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.zp-cols .bk{display:flex;gap:10px;align-items:center}
+.zp-cols .bk img{flex:none;width:34px;height:46px;object-fit:cover;box-shadow:2px 2px 0 #111}
+</style>
+<script id="mz-zp-js">
+/* Zoekpagina beter: herkent het onderwerp uit de gevonden kennisbankartikelen en zet onderzoek, kaarten en boeken
+   erover bovenaan; 'Verder zoeken' met zoektermen van dat onderwerp; 'Begin hier' bij het beste uitlegartikel;
+   één fragment per resultaat; lege fotokaders weg. Bouwt voort op moza-v3p (zoekpagina) en mz-ow-js / mz-zv-js. */
+(function(){
+  if(!/^\/search\/?$/.test(location.pathname)||window.__mzZp)return;window.__mzZp=1;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function term(){var i=document.querySelector('.mzs-hero input, .sqs-search-page-input input');var v=i&&i.value.trim();if(!v){try{v=new URLSearchParams(location.search).get('q')||'';}catch(e){}}return v.trim();}
+  function words(t){return norm(t).split(/[^a-z0-9-]+/).filter(function(w){return w.length>2;});}
+  function cleanResult(r){
+    if(r.dataset.zp)return;r.dataset.zp=1;
+    var img=r.querySelector('.sqs-main-image-container img');var u=img&&(img.getAttribute('data-src')||img.getAttribute('src')||'');
+    if(!img||!u||/\/$/.test(u.split('?')[0]))r.classList.add('zp-noimg');
+    if(img)img.addEventListener('error',function(){r.classList.add('zp-noimg');});
+    /* één fragment: het eerste stuk met een gemarkeerd woord */
+    var ex=r.querySelector('.sqs-content .sqs-content');if(ex){var sp=[].filter.call(ex.children,function(e){return e.tagName==='SPAN'&&e.textContent.trim()!=='…';});
+      var pick=sp.filter(function(e){return e.querySelector('em')&&e.textContent.trim().length>30;})[0]||sp[0];
+      if(pick){var t=pick.innerHTML.trim();ex.innerHTML='<span>'+(sp.indexOf(pick)>0?'… ':'')+t+(sp.length>1?' …':'')+'</span>';}}
+  }
+  var done='';
+  function run(){
+    var out=document.querySelector('.sqs-search-page-output');if(!out||!window.MZOW)return;
+    var res=[].slice.call(out.querySelectorAll('.search-result'));res.forEach(cleanResult);
+    var q=term();if(!q||!res.length)return;
+    var key=q+'|'+res.length;if(key===done)return;done=key;
+    var W=words(q);
+    /* Begin hier: eerste kennisbankresultaat met alle zoekwoorden in de titel (anders het eerste kennisbankresultaat) */
+    var kbR=res.filter(function(r){return /^\/(kennisbank|weten)\//.test(r.getAttribute('data-url')||'');});
+    var best=kbR.filter(function(r){var t=norm((r.querySelector('.sqs-title')||{}).textContent);return W.every(function(w){return t.indexOf(w)>-1;});})[0]||kbR[0];
+    res.forEach(function(r){r.classList.remove('zp-top');var b=r.querySelector('.zp-badge');if(b)b.remove();});
+    if(best){best.classList.add('zp-top');var m=best.querySelector('.mzs-meta');if(m){var b=document.createElement('span');b.className='zp-badge';b.textContent='Begin hier';m.insertBefore(b,m.firstChild);}
+      if(best.parentNode.firstElementChild!==best)best.parentNode.insertBefore(best,best.parentNode.querySelector('.search-result'));}
+    MZOW.load().then(function(D){
+      /* onderwerp: tel onderwerplabels van de gevonden kennisbankartikelen */
+      var byU={};D.kb.forEach(function(a){byU[a[0]]=a[2];});
+      var cnt={};kbR.forEach(function(r){(byU[r.getAttribute('data-url')]||[]).forEach(function(t){MZOW.TH.forEach(function(th){if(th.kb.indexOf(t)>-1)cnt[th.k]=(cnt[th.k]||0)+1;});});});
+      var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
+      var th=top&&cnt[top]>=2?MZOW.TH.filter(function(x){return x.k===top;})[0]:null;
+      paint(th,q,W,D);
+    });
+  }
+  function paint(th,q,W,D){
+    var body=document.querySelector('.mzs-body'),head=document.querySelector('.mzs-head');if(!body||!head)return;
+    var old=body.querySelector('.zp-ow');if(old)old.remove();
+    /* onderzoek en kaarten die het zoekwoord zelf noemen gaan voor */
+    var hit=function(t){var n=norm(t);return W.every(function(w){return n.indexOf(w)>-1;});};
+    var ozQ=(D.oz||[]).filter(function(o){return hit(o[0]);});
+    var KAa=(window.MZK&&MZK.kaarten)||[];var kaQ=KAa.filter(function(k){return hit(k.t+' '+(k.d||''));});
+    var oz=ozQ.concat(th?MZOW.ozOf(th).filter(function(o){return ozQ.indexOf(o)<0;}):[]).slice(0,4);
+    var ka=kaQ.concat(th?th.ka.map(function(u){return KAa.filter(function(k){return k.u===u;})[0];}).filter(function(k){return k&&kaQ.indexOf(k)<0;}):[]).slice(0,4);
+    var bk=th?MZOW.bkOf(th).slice(0,3):[];
+    if(!oz.length&&!ka.length&&!bk.length&&!th)return;
+    var col=function(l,h){return h?'<div><span class="l">'+l+'</span>'+h+'</div>':'';};
+    var h='<section class="zp-ow" aria-label="Meer over dit onderwerp"><div class="zp-ow-h"><div><small>'+(th?'Meer over dit onderwerp':'Ook gevonden')+'</small><b>'+esc(th?th.n:'Onderzoek en kaarten')+'</b></div>'+(th?'<a href="'+esc(th.u||('/weten#thema-'+th.k))+'">Alles over '+esc(th.n.toLowerCase())+' →</a>':'')+'</div><div class="zp-cols">'+
+      col('Onderzoek',oz.length?'<ul>'+oz.map(function(o){return '<li><a href="/onderzoek#zoek='+encodeURIComponent(o[0])+'"><small>'+esc(o[1])+'</small>'+esc(o[0])+'</a></li>';}).join('')+'</ul>':'')+
+      col('Kaarten',ka.length?'<ul>'+ka.map(function(k){return '<li><a href="'+esc(k.u)+'">'+esc(k.t)+'</a></li>';}).join('')+'</ul>':'')+
+      col('Boeken',bk.length?'<ul>'+bk.map(function(b){return '<li><a class="bk" href="'+esc(b[0])+'">'+(b[3]?'<img src="'+esc(b[3]+(b[3].indexOf('?')>-1?'&':'?')+'format=100w')+'" alt="" loading="lazy">':'')+'<span>'+esc(b[1])+'</span></a></li>';}).join('')+'</ul>':'')+
+      '</div></section>';
+    head.insertAdjacentHTML('afterend',h);
+    /* Verder zoeken: zoektermen van dit onderwerp in de blauwe band */
+    var chips=document.querySelector('.mzs-hero .mzs-chips');
+    if(chips&&th&&window.MZZV&&MZZV.SUG[th.k]){var nq=norm(q);
+      var L=MZZV.SUG[th.k].filter(function(x){return nq.indexOf(norm(x[1]))<0;});
+      if(L.length)chips.innerHTML='<span>Verder zoeken</span>'+L.map(function(x){return '<a href="/search?q='+encodeURIComponent(x[1])+'">'+esc(x[0])+'</a>';}).join('');}
+  }
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120);}).observe(document.body,{childList:true,subtree:true});
+  setTimeout(run,800);
+})();
+</script>

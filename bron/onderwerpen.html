@@ -133,6 +133,7 @@ html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
   function nwOf(t){return D.nw.filter(function(a){if(t.nx&&t.nx.test(a[1]))return false;return a[2].some(function(x){return t.nw.indexOf(x)>-1;})||(t.nr&&t.nr.test(a[1]));}).sort(function(a,b){return b[3]-a[3];});}
   function bkOf(t){if(!t.bk&&!t.bkl)return [];return D.bk.filter(function(b){if(NB.test(b[1]))return false;return (t.bkl&&b[2].split('|').indexOf(t.bkl)>-1)||(t.bk&&t.bk.test(b[1]));});}
   function ozOf(t){return (D.oz||[]).filter(function(o){return o[2].indexOf(t.k)>-1;}).sort(function(a,b){return b[3]-a[3];});}
+  window.MZOW={TH:TH,load:load,kbOf:function(t){return kbOf(t);},ozOf:function(t){return ozOf(t);},bkOf:function(t){return bkOf(t);},data:function(){return D;}};
   function kaart(u){var L=(window.MZK&&MZK.kaarten)||[];for(var i=0;i<L.length;i++)if(L[i].u===u)return L[i];return null;}
   function dt(ms){var d=new Date(ms);return d.getDate()+' '+MND[d.getMonth()];}
   function img(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'format=100w':'';}
