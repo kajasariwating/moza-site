@@ -2762,7 +2762,7 @@ html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
     /* Hele pagina een veldhoogte omlaag (niet alleen main: sommige pagina's hebben hun eigen blok naast main) */
     /* Alle pagina's rekenen de ruimte bovenaan uit met de onderkant van #header. Maak #header dus even hoog als de kop met zoekveld (alleen bovenaan de pagina). */
     var hdr=(!mob&&kop)?document.getElementById('header'):null;
-    function hh(top){if(!hdr)return;if(top){var b=Math.ceil(kop.getBoundingClientRect().bottom);hdr.style.setProperty('height',b+'px','important');hdr.style.setProperty('min-height',b+'px','important');}else{hdr.style.removeProperty('height');hdr.style.removeProperty('min-height');}}
+    function hh(top){if(!hdr)return;if(top){var b=Math.ceil(Math.max(kop.getBoundingClientRect().bottom,w.getBoundingClientRect().bottom));hdr.style.setProperty('height',b+'px','important');hdr.style.setProperty('min-height',b+'px','important');}else{hdr.style.removeProperty('height');hdr.style.removeProperty('min-height');}}
     /* Bij scrollen klapt het veld in (vaste kop) en komt het vergrootglas in de gele balk terug */
     var tk=false,wasTop=null;function onS(){tk=false;var t=(window.scrollY||0)<40;document.documentElement.classList.toggle('zv-top',t);if(t!==wasTop){wasTop=t;if(t){hh(true);setTimeout(function(){hh(true);try{window.dispatchEvent(new Event('resize'))}catch(e){}},260);}else hh(false);}}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS);}},{passive:true});onS();
