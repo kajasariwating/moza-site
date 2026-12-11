@@ -49,6 +49,23 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
 .zp-side .zp-ow{margin:0}
 .zp-side .zp-cols{grid-template-columns:1fr;gap:14px}
 .zp-main .zp-groups{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+/* Telefoon en tablet: compacte kop, geen tweede zoekveld, onderwerp direct na 'Begin hier' */
+@media (max-width:1099px){
+  html.mzs-on .zv-mw{display:none!important}
+  html.mzs-on .mzs-hero{padding-top:22px!important;padding-bottom:20px!important}
+  html.mzs-on .mzs-hero h1{font-size:30px!important;margin:4px 0 12px!important}
+  html.mzs-on .mzs-count{font-size:20px!important;line-height:1.2!important;margin:0 0 14px!important}
+  .zp-wrap{display:flex;flex-direction:column;gap:22px}
+  .zp-main{display:contents}
+  .zp-best{order:1;margin:0}
+  .zp-side{order:2}
+  .zp-groups{order:3}
+  .zp-best b{font-size:20px}
+  .zp-ow{padding:16px 16px}
+  .zp-ow-h b{font-size:19px}
+  .zp-side .zp-cols{grid-template-columns:1fr;gap:12px}
+}
 </style>
 <script id="mz-zp-js">
 /* Zoekpagina beter: herkent het onderwerp uit de gevonden kennisbankartikelen en zet onderzoek, kaarten en boeken
@@ -92,7 +109,7 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
         var vis=n<5?'':' class="zp-x"',pic='',sub='';
         if(ty[0]==='lezen'){if(i.img)pic='<img class="th" src="'+esc(i.img+'?format=300w')+'" alt="" loading="lazy">';var d=dateOf[i.u];if(d){var dd=new Date(d);sub=dd.getDate()+' '+MND[dd.getMonth()]+' '+dd.getFullYear();}}
         else if(ty[0]==='toko'){if(i.img)pic='<img class="cv" src="'+esc(i.img+'?format=100w')+'" alt="" loading="lazy">';}
-        else if(ty[0]==='kennis'){sub=i.txt.slice(0,120);}
+        else if(ty[0]==='kennis'){sub=i.txt;var nt=norm(i.t).replace(/[^a-z0-9 ]/g,''),ns=norm(sub).replace(/[^a-z0-9 ]/g,'');if(ns.indexOf(nt.slice(0,30))===0)sub='';sub=sub.slice(0,120);}
         return '<li'+vis+'><a class="r" href="'+esc(i.u)+'">'+pic+'<span class="t"><b>'+esc(i.t)+'</b>'+(sub?'<i>'+esc(sub)+'</i>':'')+'</span></a></li>';}).join('')+'</ul>'+(L.length>5?'<button type="button" class="more">Toon alle '+L.length+'</button>':'')+'</section>';
     });
     g+='</div>';
