@@ -40,13 +40,15 @@
     return true;
   }
   function goM(){
-    var h=document.getElementById('header');if(!h)return false;if(document.querySelector('.zv-m'))return true;
+    if(document.querySelector('.zv-m'))return true;
+    /* Voorpagina op de telefoon heeft een eigen opbouw (#mzmob, kop is vast met een afstandhouder .mzx-hsp); elders de gewone kop */
+    var mob=document.getElementById('mzmob'),h=mob?mob.querySelector('.mzx-hsp'):document.getElementById('header');if(!h)return false;
     var b=document.createElement('button');b.type='button';b.className='zv-m';b.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA</span>';
     h.parentNode.insertBefore(b,h.nextSibling);
     var sp=b.querySelector('span'),n=0;function set(){sp.textContent='Zoek bijvoorbeeld: '+V[n%V.length];n++;}
     if(still)sp.textContent='Zoek in nieuws, kennis en agenda';else{set();setInterval(set,3200);}
-    b.addEventListener('click',function(){var x=document.querySelector('.moza-toko .mt-btn');if(x)x.click();else location.href='/search';});
+    b.addEventListener('click',function(){var x=(mob&&mob.querySelector('[data-zoek]'))||document.querySelector('.moza-toko .mt-btn');if(x)x.click();else location.href='/search';});
     return true;
   }
   if(!DESK){var cm=0;(function wm(){if(goM()||++cm>40)return;setTimeout(wm,250);})();return;}
