@@ -21,13 +21,74 @@
   .zv-m span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   html.zv-on #mzmob .mzv-yz,html.zv-on .r2 > button.zk{display:none!important}
 }
+/* Suggesties die passen bij de pagina, bovenaan het zoekvak */
+.zv-sug{margin:0 0 18px}
+.zv-sug b{display:block;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.zv-sug div{display:flex;flex-wrap:wrap;gap:8px}
+.zv-sug button{padding:8px 12px;background:#E9F25A;color:#111;border:0;box-shadow:inset 0 0 0 2px #111;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.zv-sug button:hover{box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6}
 </style>
 <script id="mz-zv-js">
 /* Wisselende voorbeelden in het zoekveld, zodat zichtbaar is wat je op MOZA kunt vinden. Stopt zodra je typt of het veld actief is. */
 (function(){
   if(window.__mzZv)return;window.__mzZv=1;
   var DESK=!!(window.matchMedia&&matchMedia('(min-width:1025px)').matches);
-  var V=['visum voor Ambon','pela en gandong','de overtochten van 1951','Moluks Maleis leren','wat is een marga?','Tahuri Festival','sopi meenemen','Molukse wijken','kruidnagel en nootmuskaat','RMS'];
+  /* Voorbeelden per onderwerp: [tekst in het veld, zoekterm]. Elke zoekterm is nagekeken: er komt iets uit op MOZA. */
+  var SUG={
+    reizen:[['visum voor Ambon','visum'],['roepia wisselen','roepia'],['een simkaart regelen','simkaart'],['wat neem je mee: paklijst','paklijst'],['oleh-oleh voor familie','oleh-oleh'],['vaccinaties','vaccinaties']],
+    cultuur:[['papeda','papeda'],['cakalele','cakalele'],['Tahuri Festival','tahuri'],['sambal','sambal'],['tifa en totobuang','tifa'],['kora-kora','kora-kora']],
+    geschiedenis:[['de overtochten van 1951','1951'],['het KNIL','knil'],['de VOC','voc'],['de Lloydkade','lloydkade'],['Kamp Schattenberg','schattenberg'],['de Kota Inten','kota inten']],
+    natuur:[['bosbranden','bosbranden'],['aardbevingen','aardbeving'],['vulkanen','vulkaan'],['kruidnagel','kruidnagel'],['nootmuskaat','nootmuskaat']],
+    identiteit:[['Moluks Maleis','moluks maleis'],['wat is een marga?','marga'],['beta pung','beta pung'],['de derde generatie','derde generatie']],
+    familie:[['wat is een marga?','marga'],['mantelzorg','mantelzorg'],['pela en gandong','pela']],
+    politiek:[['RMS','rms'],['LIMO','limo'],['de excuses','excuses'],['de motie-Ceder','motie-ceder'],['Badan Persatuan','badan persatuan']],
+    rechten:[['grafrechten','grafrechten'],['de excuses','excuses'],['erkenning','erkenning'],['de motie-Ceder','motie-ceder']],
+    gezondheid:[['mantelzorg','mantelzorg'],['dementie','dementie'],['diabetes','diabetes']],
+    wijken:[['Molukse wijken','molukse wijk'],['woonoorden','woonoord'],['Kamp Schattenberg','schattenberg'],['Bovensmilde','bovensmilde']],
+    papieren:[['nationaliteit','nationaliteit'],['paspoort','paspoort'],['visum','visum'],['GCI','gci']],
+    geloof:[['pela en gandong','pela'],['moskee','moskee'],['Idul Fitri','idul fitri'],['Kerst','kerst']],
+    school:[['spreekbeurt','spreekbeurt'],['lesmateriaal','lesmateriaal'],['oral history','oral history'],['kinderboeken','kinderboek']],
+    boeken:[['kinderboeken','kinderboek'],['kookboeken','kookboek'],['Tanda Mata','tanda mata'],['Herman Keppy','herman keppy']],
+    onderzoek:[['onderzoek naar identiteit','identiteit'],['studies over de RMS','rms'],['woonoorden','woonoord'],['het KNIL','knil']],
+    beeld:[['de Lloydkade','lloydkade'],['Molukse wijken','molukse wijk'],['kora-kora','kora-kora'],['Tahuri Festival','tahuri']]
+  };
+  var MIX=[['visum voor Ambon','visum'],['pela en gandong','pela'],['de overtochten van 1951','1951'],['Moluks Maleis','moluks maleis'],['wat is een marga?','marga'],['Tahuri Festival','tahuri'],['Molukse wijken','molukse wijk'],['kruidnagel','kruidnagel'],['RMS','rms']];
+  var V=MIX.map(function(x){return x[0];}),CUR=null;
+  /* Onderwerp van de pagina: vaste delen op adres, artikelen op hun labels, rubriek of titel */
+  function themeOf(tags,cats,title){
+    for(var i=0;i<tags.length;i++){var m=/^thema:(\w+)/.exec(tags[i]);if(m&&SUG[m[1]])return m[1];if(m&&m[1]==='eten')return 'cultuur';if(m&&m[1]==='taal')return 'identiteit';if(m&&m[1]==='eilanden')return 'natuur';}
+    var c=cats.concat(tags).join('|').toLowerCase();
+    if(/bosbranden/.test(c)||/\b(bosbrand\w*|aardbeving\w*|vulkaan|vulkanen)\b/i.test(title))return 'natuur';
+    if(/\b(vlucht\w*|vliegveld|reis|reizen)\b/i.test(title))return 'reizen';
+    if(/grafrechten|motie-ceder|excuses/.test(c))return 'rechten';
+    if(/politiek|limo|\brms\b|inspraak/.test(c)||/\brms\b/i.test(title))return 'politiek';
+    if(/cultuur|tentoonstelling|film|documentaire|erfgoed|festival/.test(c))return 'cultuur';
+    if(/\bzorg\b/.test(c))return 'gezondheid';
+    if(/molukse wijk/.test(c)||/\b(molukse wijk|woonoord\w*)\b/i.test(title))return 'wijken';
+    if(/\btaal\b/.test(c))return 'identiteit';
+    if(/educatie|oral history/.test(c))return 'school';
+    if(/deze week toen|75 jaar|1951/.test(c)||/\b(1951|knil)\b/i.test(title))return 'geschiedenis';
+    return null;
+  }
+  function ctx(){
+    var p=location.pathname.replace(/\/+$/,'')||'/';
+    var fixed=[[/^\/reizen/,'reizen'],[/^\/evenementen/,'cultuur'],[/^\/(store|boekenplank)/,'boeken'],[/^\/kaarten/,'natuur'],[/^\/onderzoek/,'onderzoek'],[/^\/beeldbank/,'beeld'],[/^\/(sejarah-maluku|jaartallen)/,'geschiedenis'],[/^\/begrippen/,'identiteit']];
+    for(var i=0;i<fixed.length;i++)if(fixed[i][0].test(p))return Promise.resolve(fixed[i][1]);
+    if(!/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(p))return Promise.resolve(null);
+    var ck='zv:'+p;try{var c=sessionStorage.getItem(ck);if(c!==null)return Promise.resolve(c||null);}catch(e){}
+    return fetch(p+'?format=json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var t=themeOf(it.tags||[],it.categories||[],it.title||'');try{sessionStorage.setItem(ck,t||'');}catch(e){}return t;}).catch(function(){return null;});
+  }
+  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];}).concat(MIX.slice(0,2).map(function(x){return x[0];}));return CUR;});
+  /* In het zoekvak: rij 'Past bij deze pagina' zolang er nog niets getypt is */
+  function sugRow(){
+    var pn=document.querySelector('.mz-search.on');if(!pn||!CUR)return;var inp=pn.querySelector('input[name="q"]'),out=pn.querySelector('.ms-out');if(!inp||!out||inp.value.trim())return;
+    if(out.querySelector('.zv-sug'))return;
+    var d=document.createElement('div');d.className='zv-sug';
+    d.innerHTML='<b>Past bij deze pagina</b><div>'+SUG[CUR].map(function(x){return '<button type="button" data-q="'+x[1].replace(/"/g,'&quot;')+'">'+x[0].replace(/[<&]/g,'')+'</button>';}).join('')+'</div>';
+    d.addEventListener('click',function(e){var b=e.target.closest('button[data-q]');if(!b)return;inp.value=b.getAttribute('data-q');inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus();});
+    out.insertBefore(d,out.firstChild);
+  }
+  new MutationObserver(function(){sugRow();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   var mac=/Mac|iPhone|iPad/.test(navigator.platform||'');
   function go(){
