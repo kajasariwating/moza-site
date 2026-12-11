@@ -118,7 +118,7 @@
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA</span>';
     var w=document.createElement('div');w.className='zv-mw';w.appendChild(b);at.parentNode.insertBefore(w,at.nextSibling);document.documentElement.classList.add('zv-on','zv-top');
     /* In de vaste kop: inhoud één veldhoogte omlaag, zodat niets wegvalt */
-    if(!mob&&kop){var main=document.querySelector('main');if(main){var mt=parseFloat(getComputedStyle(main).marginTop)||0;main.style.marginTop=(mt+w.offsetHeight)+'px';}}
+    if(!mob&&kop){var main=document.querySelector('main');if(main){var mt=parseFloat(getComputedStyle(main).marginTop)||0;main.style.setProperty('margin-top',(mt+w.offsetHeight)+'px','important');}}
     /* Bij scrollen klapt het veld in (vaste kop) en komt het vergrootglas in de gele balk terug */
     var tk=false;function onS(){tk=false;document.documentElement.classList.toggle('zv-top',(window.scrollY||0)<40);}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS);}},{passive:true});onS();
