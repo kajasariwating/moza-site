@@ -1333,6 +1333,8 @@ function build(){
 var IDS=['moza-home','mzmob','moza-kb','moza-pd','moza-bp','moza-gl','moza-lz','moza-doneer','mzm','mzag','mzev','mzmal','mzp','mzk','mzb','mzoh','mzc','mz-pg'];
 function pd(){var hd=document.getElementById('header');if(!hd||window.scrollY>5)return;
  var fx=/fixed|sticky|absolute/.test(getComputedStyle(hd).position);var hb=hd.getBoundingClientRect().bottom;
+ /* Telefoon: de vaste kop #mz-kop (met zoekveld) kan lager eindigen dan #header */
+ var kp=document.getElementById('mz-kop');if(kp&&kp.getClientRects().length&&/fixed|sticky/.test(getComputedStyle(kp).position)){fx=true;hb=Math.max(hb,kp.getBoundingClientRect().bottom);}
  var els=IDS.map(function(id){return document.getElementById(id)}).filter(Boolean);
  els.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
  els.forEach(function(el){
@@ -1345,7 +1347,7 @@ function pd(){var hd=document.getElementById('header');if(!hd||window.scrollY>5)
 function go(){pd();[300,1200,2500,4000].forEach(function(t){setTimeout(pd,t)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 window.addEventListener('load',pd);window.addEventListener('resize',pd);
-try{var hd=document.getElementById('header');if(hd&&window.ResizeObserver)new ResizeObserver(pd).observe(hd)}catch(e){}
+try{var hd=document.getElementById('header');if(hd&&window.ResizeObserver){var ro=new ResizeObserver(pd);ro.observe(hd);var kw=0;(function wk(){var k=document.getElementById('mz-kop');if(k)ro.observe(k);else if(++kw<40)setTimeout(wk,250);})();}}catch(e){}
 })();
 </script>
 <style id="mzkbsort-css">
