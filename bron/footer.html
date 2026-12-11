@@ -2886,15 +2886,23 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
     var key=q+'|'+res.length;if(key===done)return;done=key;
     var W=words(q);
     var kbR=res.filter(function(r){return /^\/(kennisbank|weten)\//.test(r.getAttribute('data-url')||'');});
-    /* meteen de compacte weergave tonen; onderwerpblok volgt zodra de gegevens er zijn */
+    /* meteen de compacte weergave tonen; onderwerpblok volgt zodra de labels van de gevonden artikelen binnen zijn */
     if(!document.querySelector('.zp-wrap')){try{list(res,q,W,MZOW.data()||{nw:[]});}catch(e){document.documentElement.classList.remove('zp-on');}}
-    MZOW.load().then(function(D){
-      /* onderwerp: tel onderwerplabels van de gevonden kennisbankartikelen */
-      var byU={};D.kb.forEach(function(a){byU[a[0]]=a[2];});
-      var cnt={};kbR.forEach(function(r){(byU[r.getAttribute('data-url')]||[]).forEach(function(t){MZOW.TH.forEach(function(th){if(th.kb.indexOf(t)>-1)cnt[th.k]=(cnt[th.k]||0)+1;});});});
+    var cached=MZOW.data();
+    /* snel: alleen de labels van de gevonden uitlegartikelen (tegelijk opgevraagd) en de onderzoekslijst */
+    var urls=kbR.map(function(r){return r.getAttribute('data-url');}).filter(Boolean).slice(0,10);
+    var tagsP=Promise.all(urls.map(function(u){if(cached){var a=cached.kb.filter(function(x){return x[0]===u;})[0];if(a)return Promise.resolve(a[2]);}
+      return fetch(u+'?format=json').then(function(r){return r.json();}).then(function(d){return ((d.item||{}).tags||[]).filter(function(t){return /^thema:/.test(t);}).map(function(t){return t.slice(6);});}).catch(function(){return [];});}));
+    var ozP=cached?Promise.resolve(cached.oz||[]):fetch('/onderzoek').then(function(r){return r.text();}).then(function(t){var a=t.indexOf('id="mzo'+'-js"'),b=t.indexOf('var D=[',a);if(a<0||b<0)return [];var rest=t.slice(b),c=rest.search(/\]\s*;\s*var TH\s*=/);if(c<0)return [];
+      return JSON.parse(rest.slice(6,c+1)).map(function(d){return [d.ti,(d.t==='p'?'Proefschrift':'Scriptie')+(d.yt?' · '+d.yt:''),d.th||[],d.y||0];});}).catch(function(){return [];});
+    Promise.all([tagsP,ozP]).then(function(r){
+      var cnt={};r[0].forEach(function(tags){tags.forEach(function(t){MZOW.TH.forEach(function(th){if(th.kb.indexOf(t)>-1)cnt[th.k]=(cnt[th.k]||0)+1;});});});
       var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
       var th=top&&cnt[top]>=2?MZOW.TH.filter(function(x){return x.k===top;})[0]:null;
+      var D=MZOW.data()||{oz:r[1],nw:[],bk:null};if(!D.oz)D.oz=r[1];
       try{paint(th,q,W,D);list(res,q,W,D);}catch(e){document.documentElement.classList.remove('zp-on');}
+      /* boeken en datums komen erbij zodra de volledige gegevens er zijn (meestal al bewaard van een eerder bezoek) */
+      if(!MZOW.data())MZOW.load().then(function(D2){if(done!==key||!D2||!D2.kb||!D2.kb.length)return;try{paint(th,q,W,D2);list(res,q,W,D2);}catch(e){}});
     });
   }
   function paint(th,q,W,D){
@@ -2906,7 +2914,7 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
     var KAa=(window.MZK&&MZK.kaarten)||[];var kaQ=KAa.filter(function(k){return hit(k.t+' '+(k.d||''));});
     var oz=ozQ.concat(th?MZOW.ozOf(th).filter(function(o){return ozQ.indexOf(o)<0;}):[]).slice(0,3);
     var ka=kaQ.concat(th?th.ka.map(function(u){return KAa.filter(function(k){return k.u===u;})[0];}).filter(function(k){return k&&kaQ.indexOf(k)<0;}):[]).slice(0,4);
-    var bk=th?MZOW.bkOf(th).slice(0,3):[];
+    var bk=th&&MZOW.data()?MZOW.bkOf(th).slice(0,3):[];
     if(!oz.length&&!ka.length&&!bk.length&&!th)return;
     var col=function(l,h){return h?'<div><span class="l">'+l+'</span>'+h+'</div>':'';};
     var h='<section class="zp-ow" aria-label="Meer over dit onderwerp"><div class="zp-ow-h"><div><small>'+(th?'Meer over dit onderwerp':'Ook gevonden')+'</small><b>'+esc(th?th.n:'Onderzoek en kaarten')+'</b></div>'+(th?'<a href="'+esc(th.u||('/weten#thema-'+th.k))+'">Alles over '+esc(th.n.toLowerCase())+' →</a>':'')+'</div><div class="zp-cols">'+
