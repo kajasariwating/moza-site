@@ -2522,7 +2522,7 @@ html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
   var Q1=null,QT={};
   function quick(t){
     if(!Q1)Q1=Promise.all([pages('/lezen',0,MN),pages('/store',1,MB),ozFetch()]);
-    if(!QT[t.k])QT[t.k]=Promise.all([Q1].concat(t.kb.map(function(tag){return pages('/kennisbank?tag='+encodeURIComponent('thema:'+tag),3,MK);}))).then(function(r){
+    if(!QT[t.k])QT[t.k]=Promise.all([Q1].concat(t.kb.map(function(tag){return pages('/kennisbank?tag='+encodeURIComponent('thema:'+tag),4,MK);}))).then(function(r){
       var seen={},kb=[];r.slice(1).forEach(function(L){L.forEach(function(a){if(!seen[a[0]]){seen[a[0]]=1;kb.push(a);}});});
       return {kb:kb,nw:r[0][0],bk:r[0][1].filter(function(b){return !/doneer/i.test(b[1]+b[0]);}),oz:r[0][2]};});
     return QT[t.k];
