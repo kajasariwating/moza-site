@@ -1,7 +1,7 @@
 <style id="mz-mijnmoza-css">
 /* Mijn MOZA-portaal op /mijn-moza (11-12-2026). Nog niet openbaar: alleen zichtbaar met ?voorbeeld=1 of in de eigen browser (mz_noc). Anderen zien de 404. */
 html.mzmm-on main .system-page,html.mzmm-on #mz404n{display:none!important}
-#mzmm{--b:#1F3BD1;--y:#E9F25A;--p:#FF7AB6;--m:#8EE6C4;--k:#111;--bg:#F4F2EC;--card:#fff;--tx:#111;--mute:#55565c;--line:#111;--sh:#111;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased}
+#mzmm{padding-top:var(--mzmm-top,0px);--b:#1F3BD1;--y:#E9F25A;--p:#FF7AB6;--m:#8EE6C4;--k:#111;--bg:#F4F2EC;--card:#fff;--tx:#111;--mute:#55565c;--line:#111;--sh:#111;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased}
 html.moza-dark #mzmm{--bg:#17181D;--card:#1E2029;--tx:#ECECF1;--mute:#B4B6C0;--line:#ECECF1;--sh:#E9F25A}
 #mzmm *{box-sizing:border-box}
 #mzmm a{text-decoration:none!important;color:inherit}
@@ -19,7 +19,7 @@ html.moza-dark #mzmm .tabs{border-bottom-color:#ECECF1}
 html.moza-dark #mzmm .tab[aria-current]{color:var(--y);border-bottom-color:var(--y)}
 /* hero */
 #mzmm .hero{background:var(--b);color:#fff;position:relative;overflow:hidden}
-#mzmm .hero::after{content:"";position:absolute;right:-60px;top:40px;width:340px;height:340px;background:var(--y);border:3px solid var(--k);transform:rotate(14deg);opacity:.95}
+#mzmm .hero::after{content:"";position:absolute;right:-70px;bottom:-150px;width:360px;height:360px;background:var(--y);border:3px solid var(--k);transform:rotate(14deg);opacity:.95}
 #mzmm .hero .w{position:relative;z-index:1;padding-top:56px;padding-bottom:120px}
 #mzmm .lbl{display:inline-block;background:var(--y);color:#111;border:2px solid #111;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;margin:0 0 22px}
 #mzmm .groet{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 6px;color:#fff}
@@ -74,8 +74,8 @@ html.moza-dark #mzmm .direct a{color:var(--y)!important}
 #mzmm .direct a:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
 #mzmm .voorbeeld{background:var(--p);color:#111;border-bottom:2px solid #111;font-size:14px;font-weight:800;text-align:center;padding:8px 16px}
 #mzmm .voorbeeld a{text-decoration:underline!important}
-@media (max-width:1000px){#mzmm .tegels{grid-template-columns:repeat(2,1fr)}#mzmm .twee{grid-template-columns:1fr}}
-@media (max-width:560px){#mzmm .hero .w{padding-top:36px;padding-bottom:96px}#mzmm .hero::after{width:180px;height:180px;right:-70px;top:20px}#mzmm .tegels{gap:12px;margin-top:-64px}#mzmm .tegel{min-height:140px;padding:16px;gap:16px;box-shadow:4px 4px 0 var(--m)}#mzmm .tegel svg{width:34px;height:34px}#mzmm .tegel .t{font-size:16px}#mzmm .tegel small{display:none}#mzmm .open{grid-template-columns:1fr}#mzmm .kaart{padding:20px}#mzmm .best{padding:4px 18px}}
+@media (max-width:1000px){#mzmm .hero::after{width:220px;height:220px;bottom:-130px;right:-90px}#mzmm .tegels{grid-template-columns:repeat(2,1fr)}#mzmm .twee{grid-template-columns:1fr}}
+@media (max-width:560px){#mzmm .hero .w{padding-top:36px;padding-bottom:96px}#mzmm .hero::after{display:none}#mzmm .tegels{gap:12px;margin-top:-64px}#mzmm .tegel{min-height:140px;padding:16px;gap:16px;box-shadow:4px 4px 0 var(--m)}#mzmm .tegel svg{width:34px;height:34px}#mzmm .tegel .t{font-size:16px}#mzmm .tegel small{display:none}#mzmm .open{grid-template-columns:1fr}#mzmm .kaart{padding:20px}#mzmm .best{padding:4px 18px}}
 </style>
 <script id="mz-mijnmoza-js">
 (function(){
@@ -143,7 +143,9 @@ function bouw(st){
  }else h+='<p class="leeg">Met een account zie je al je bestellingen op één plek, met facturen en track &amp; trace. Afrekenen gaat ook sneller, want je adres staat er al in.</p><a class="alle" href="/account/create">Maak een account →</a>';
  h+='</div></section><aside class="direct"><h2>Direct naar</h2>'+[['Nieuwsbrief','/lezen#mzf-nb'],['Toko buku','/store'],['Doneren','/doneer'],['Contact','/contact']].map(function(l){return '<a href="'+l[1]+'"><span>'+l[0]+'</span><span aria-hidden="true">→</span></a>'}).join('')+'</aside></div></div>';
  var r=document.getElementById('mzmm');if(!r){r=document.createElement('div');r.id='mzmm';var sp=document.querySelector('main .system-page')||document.querySelector('main');if(!sp)return false;if(sp.tagName==='MAIN')sp.prepend(r);else sp.parentNode.insertBefore(r,sp)}
- r.innerHTML=h;return true}
+ r.innerHTML=h;top();return true}
+function top(){var r=document.getElementById('mzmm'),hd=document.querySelector('#header');if(!r||!hd)return;var b=/fixed|sticky/.test(getComputedStyle(hd).position)?Math.max(0,Math.round(hd.getBoundingClientRect().bottom)):0;r.style.setProperty('--mzmm-top',b+'px')}
+addEventListener('resize',top);setTimeout(top,600);setTimeout(top,2000);
 
 var st={in:inl(),naam:null,ord:null,onv:false};
 try{st.naam=(localStorage.getItem('mz-fn')||'').split(' ')[0]||null}catch(e){}
