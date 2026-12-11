@@ -1334,7 +1334,7 @@ var IDS=['moza-home','mzmob','moza-kb','moza-pd','moza-bp','moza-gl','moza-lz','
 function pd(){var hd=document.getElementById('header');if(!hd||window.scrollY>5)return;
  var fx=/fixed|sticky|absolute/.test(getComputedStyle(hd).position);var hb=hd.getBoundingClientRect().bottom;
  /* Telefoon: de vaste kop #mz-kop (met zoekveld) kan lager eindigen dan #header */
- var kp=document.getElementById('mz-kop');if(kp&&kp.getClientRects().length&&/fixed|sticky/.test(getComputedStyle(kp).position)){fx=true;hb=Math.max(hb,kp.getBoundingClientRect().bottom);}
+ var kp=document.getElementById('mz-kop');if(kp&&kp.getClientRects().length&&/fixed|sticky/.test(getComputedStyle(kp).position)){fx=true;hb=Math.max(hb,kp.getBoundingClientRect().bottom);var zf=kp.querySelector('.zv-mw');if(zf&&zf.getClientRects().length)hb=Math.max(hb,zf.getBoundingClientRect().bottom);}
  var els=IDS.map(function(id){return document.getElementById(id)}).filter(Boolean);
  els.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
  els.forEach(function(el){
@@ -2759,9 +2759,12 @@ html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA</span>';
     var w=document.createElement('div');w.className='zv-mw';w.appendChild(b);at.parentNode.insertBefore(w,at.nextSibling);document.documentElement.classList.add('zv-on','zv-top');
     /* In de vaste kop: inhoud één veldhoogte omlaag, zodat niets wegvalt */
-    if(!mob&&kop){var main=document.querySelector('main');if(main){var mt=parseFloat(getComputedStyle(main).marginTop)||0;main.style.setProperty('margin-top',(mt+w.offsetHeight)+'px','important');}}
+    /* Hele pagina een veldhoogte omlaag (niet alleen main: sommige pagina's hebben hun eigen blok naast main) */
+    /* Alle pagina's rekenen de ruimte bovenaan uit met de onderkant van #header. Maak #header dus even hoog als de kop met zoekveld (alleen bovenaan de pagina). */
+    var hdr=(!mob&&kop)?document.getElementById('header'):null;
+    function hh(top){if(!hdr)return;if(top){var b=Math.ceil(kop.getBoundingClientRect().bottom);hdr.style.setProperty('height',b+'px','important');hdr.style.setProperty('min-height',b+'px','important');}else{hdr.style.removeProperty('height');hdr.style.removeProperty('min-height');}}
     /* Bij scrollen klapt het veld in (vaste kop) en komt het vergrootglas in de gele balk terug */
-    var tk=false;function onS(){tk=false;document.documentElement.classList.toggle('zv-top',(window.scrollY||0)<40);}
+    var tk=false,wasTop=null;function onS(){tk=false;var t=(window.scrollY||0)<40;document.documentElement.classList.toggle('zv-top',t);if(t!==wasTop){wasTop=t;if(t){hh(true);setTimeout(function(){hh(true);try{window.dispatchEvent(new Event('resize'))}catch(e){}},260);}else hh(false);}}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS);}},{passive:true});onS();
     var sp=b.querySelector('span'),st={n:0};function set(){sp.textContent=next(sp,st,sp.parentNode.clientWidth-60);}
     if(still)sp.textContent='Zoek in nieuws, kennis en agenda';else{set();setInterval(set,3200);}
