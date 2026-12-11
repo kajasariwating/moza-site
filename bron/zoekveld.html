@@ -111,6 +111,7 @@
     return true;
   }
   function goM(){
+    if(/^\/search\/?$/.test(location.pathname))return true; /* zoekpagina heeft al een groot zoekvak */
     if(document.querySelector('.zv-m'))return true;
     /* Voorpagina (telefoon): eigen opbouw #mzmob met afstandhouder .mzx-hsp. Andere pagina's: vaste kop #mz-kop. */
     var mob=document.getElementById('mzmob'),kop=document.getElementById('mz-kop');
