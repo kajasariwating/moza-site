@@ -2397,3 +2397,530 @@ alles('/store?format=json',[],12).then(function(all){
  var n=0;(function w(){if(document.querySelector('#tk .tk-grid')){zet();new MutationObserver(zet).observe(document.getElementById('tk'),{childList:true,subtree:true});document.addEventListener('change',zet,true);document.addEventListener('input',function(){setTimeout(zet,200)},true);return}if(++n<60)setTimeout(w,250)})();
 });
 })();</script>
+
+<!-- ===== moza-onderwerpen: knop Onderwerpen (computer), blok in menu Meer (telefoon), opvallend zoekveld met suggesties per pagina, betere zoekpagina (11 dec 2026) ===== -->
+<style id="mz-ow-css">
+/* Gedeelde opmaak lijst + kolommen (komt uit het vervallen Kennis-concept) */
+.mz-mega .kn-l{display:flex;flex-direction:column;gap:4px;padding:0 24px 0 0;border-right:2px solid currentColor;min-width:0}
+.mz-mega .kn-l .mg-h{margin:2px 0 10px}
+.mz-mega .kn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.mz-mega .kn-it{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;margin:0;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;line-height:1.25;text-align:left;text-decoration:none!important;cursor:pointer}
+.mz-mega .kn-it small{flex:none;font-size:12px;font-weight:700;opacity:.6}
+/* geen echte rand: de nachtmodus-kleurfix van moza.nu kleurt randen bij; daarom een rand via box-shadow */
+.mz-mega .kn-it{box-shadow:none!important}
+.mz-mega .kn-it:hover,.mz-mega .kn-it.on{background:#E9F25A!important;color:#111!important;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6!important}
+.mz-mega .kn-it.on small,.mz-mega .kn-it:hover small{opacity:.75}
+.mz-mega .kn-it{justify-content:flex-start}
+.mz-mega .kn-it span{flex:1}
+.mz-mega .kn-it i{flex:none;width:14px;height:14px;border:1.5px solid #111;align-self:center;background:var(--kc,#fff)}
+html.moza-dark .mz-mega .kn-it i{border-color:#F4F2EC}
+.mz-mega .kn-l .mg-all{margin-top:14px}
+.mz-mega .kn-r{min-width:0}
+.mz-mega .kn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid currentColor}
+.mz-mega .kn-head b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.mz-mega .kn-head .mg-kt{margin-bottom:6px}
+:is(.mz-mega,.ow-sheet) .kn-go{flex:none;display:inline-block;padding:9px 14px;background:#1F3BD1;color:#fff!important;border:2px solid #111;box-shadow:3px 3px 0 #111;font-weight:800;font-size:14px;text-decoration:none!important;white-space:nowrap}
+:is(.mz-mega,.ow-sheet) .kn-go:hover{background:#111}
+.mz-mega .kn-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mz-mega .kn-cols.kn-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mz-mega .kn-col .mg-l{display:block;margin:0 0 8px}
+:is(.mz-mega,.ow-sheet) .kn-ul{list-style:none;margin:0;padding:0}
+:is(.mz-mega,.ow-sheet) .kn-ul li{margin:0 0 9px}
+:is(.mz-mega,.ow-sheet) .kn-ul a{display:block;font-size:15px;font-weight:700;line-height:1.3;color:inherit;text-decoration:none}
+:is(.mz-mega,.ow-sheet) .kn-ul a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+:is(.mz-mega,.ow-sheet) .kn-ul .kn-live::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#8EE6C4;vertical-align:2px}
+:is(.mz-mega,.ow-sheet) .kn-box{display:block;margin:0 0 14px;padding:12px 14px;background:#E9F25A;color:#111!important;border:2px solid #111;box-shadow:4px 4px 0 #FF7AB6;text-decoration:none!important}
+:is(.mz-mega,.ow-sheet) .kn-box b{display:block;font-size:16px;font-weight:900}
+:is(.mz-mega,.ow-sheet) .kn-box span{font-size:14px}
+:is(.mz-mega,.ow-sheet) .kn-box.mint{background:#8EE6C4;box-shadow:4px 4px 0 #1F3BD1}
+:is(.mz-mega,.ow-sheet) .kn-load{padding:40px 0;font-weight:700;opacity:.6}
+/* Knop 'Onderwerpen' naast het logo, met een paneel dat per onderwerp alles van MOZA bij elkaar zet */
+.mz-ow-b{display:inline-flex;align-items:center;gap:8px;margin:0 18px 0 4px;padding:8px 12px 8px 14px;background:#E9F25A;color:#111!important;border:0;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6;font:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;white-space:nowrap}
+html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4px!important;height:auto!important;min-height:0!important;line-height:1!important;font-size:15px!important;font-weight:900!important;letter-spacing:0!important;text-transform:none!important}
+.mz-ow-b svg{width:14px;height:14px;transition:transform .15s}
+.mz-ow-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mz-ow-b:hover{box-shadow:inset 0 0 0 2px #111,4px 4px 0 #1F3BD1}
+.mz-ow .mg-in{grid-template-columns:270px minmax(0,1fr)!important}
+:is(.mz-ow,.ow-sheet) .ow-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid currentColor}
+:is(.mz-ow,.ow-sheet) .ow-head b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+:is(.mz-ow,.ow-sheet) .ow-head p{margin:6px 0 0;font-size:14px;opacity:.8;max-width:560px}
+:is(.mz-ow,.ow-sheet) .ow-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+:is(.mz-ow,.ow-sheet) .ow-col .mg-l{display:block;margin:0 0 8px}
+:is(.mz-ow,.ow-sheet) .ow-books{list-style:none;margin:0;padding:0}
+:is(.mz-ow,.ow-sheet) .ow-books li{margin:0 0 10px}
+:is(.mz-ow,.ow-sheet) .ow-books a{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;font-size:14px;font-weight:700;line-height:1.25}
+:is(.mz-ow,.ow-sheet) .ow-books a:hover span{text-decoration:underline}
+:is(.mz-ow,.ow-sheet) .ow-books img{flex:none;width:38px;height:52px;object-fit:cover;box-shadow:2px 2px 0 #111}
+:is(.mz-ow,.ow-sheet) .ow-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+:is(.mz-ow,.ow-sheet) .ow-chips a{padding:5px 10px;font-size:13px;font-weight:700;color:inherit;text-decoration:none;box-shadow:inset 0 0 0 1.5px currentColor}
+:is(.mz-ow,.ow-sheet) .ow-chips a:hover{background:#E9F25A;color:#111}
+:is(.mz-ow,.ow-sheet) .ow-more{display:inline-block;margin-top:4px;font-size:14px;font-weight:800;color:inherit}
+:is(.mz-ow,.ow-sheet) .ow-date{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:1px}
+
+/* ---------- Telefoon: onderwerpen in het menu Meer ---------- */
+.ow-mm{margin:0 0 22px;padding:0 0 20px;border-bottom:2px solid currentColor}
+.ow-mm h2{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ow-mm p{margin:0 0 12px;font-size:14px;opacity:.8}
+.ow-mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ow-mm-grid button{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;background:transparent;color:inherit;border:0;box-shadow:inset 0 0 0 2px currentColor;font:inherit;font-size:14px;font-weight:800;line-height:1.2;text-align:left;cursor:pointer}
+.ow-mm-grid button i{flex:none;width:12px;height:12px;background:var(--kc);box-shadow:0 0 0 1.5px #111}
+.ow-mm-grid button.rz{grid-column:1/-1;background:#E9F25A;color:#111;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6}
+.ow-sheet{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#F4F2EC;color:#111;font-family:"Hanken Grotesk",system-ui,sans-serif;padding:0 18px 110px;transform:translateX(100%);transition:transform .22s ease;visibility:hidden}
+html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
+.ow-sheet.on{transform:none;visibility:visible}
+.ow-sheet .ow-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -18px 16px;padding:12px 18px;background:inherit;border-bottom:2px solid currentColor}
+.ow-sheet .ow-back{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#E9F25A;color:#111;border:0;box-shadow:inset 0 0 0 2px #111;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ow-sheet .mg-l{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ow-sheet .mg-kt{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ow-sheet .mg-kt::before{content:"";width:10px;height:10px;background:#E9F25A;box-shadow:0 0 0 1.5px #111}
+.ow-sheet .ow-head{flex-direction:column;align-items:flex-start;gap:12px;border-bottom:0!important;padding-bottom:4px!important}
+.ow-sheet .ow-head b{font-size:28px}
+.ow-sheet .ow-cols{display:flex!important;flex-direction:column;gap:26px}
+.ow-sheet .ow-col{padding-top:14px;border-top:2px solid currentColor}
+.ow-sheet .kn-ul a{font-size:16px;padding:3px 0}
+.ow-sheet .ow-chips a{padding:8px 12px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.ow-sheet{transition:none}}
+</style>
+<script id="mz-ow-js">
+/* Onderwerpen-knop. Bouwt per onderwerp een overzicht uit Kennisbank (tags thema:...), Lezen (rubrieken, labels, titel),
+   Kaarten (MZK.kaarten), Toko Buku (labels, titel) en Beeldbank (categorieën). Eigen paneel, raakt mz-mega-js niet. */
+(function(){
+  if(window.__mzOw)return;window.__mzOw=1;
+  var DESK=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  /* sleutel, naam, korte uitleg, kennisbank-tags, nieuws (rubrieken/labels), nieuws-titelwoorden, boeken (labels of titel), beeldbank, kaarten, link */
+  /* Strenge koppeling: nieuws via rubriek/label of hele woorden in de titel; boeken alleen echte boeken met hele woorden of een label. Geen match = kolom weg. */
+  var TH=[
+    {k:'reizen',n:'Reizen naar de Molukken',p:'Voorbereiden, onderweg en op bezoek bij familie.',kb:['reizen'],nw:[],nr:/\b(reis|reizen|reizigers?|vluchten|vlucht|vliegveld|luchthaven|reisadvies)\b/i,bb:[['Maluku','/beeldbank/maluku'],['Zee','/beeldbank/zee']],ka:['/kaarten/weer-en-zee','/kaarten/regen','/kaarten/getij','/kaarten/vluchten','/kaarten/rampen'],u:'/reizen',nl:'Reisnieuws',box:['/reizen?utm_source=moza&utm_medium=onderwerpen','Reischecklist','Checklist, koers en weer op één plek']},
+    {k:'cultuur',n:'Cultuur en eten',p:'Muziek, dans, film, kunst en de Molukse keuken.',kb:['cultuur','eten'],nw:['cultuur','tentoonstelling','film','documentaire','erfgoed','tahuri festival','sagu festival'],nr:/\b(festival|film|documentaire|expositie|tentoonstelling|muziek|concert|dans|kookboek)\b/i,bk:/\b(kookboek|keuken|recepten|muziek|kunst)\b/i,bkl:'label:Kookboek',bb:[['Cultuur','/beeldbank/cultuur'],['Muziek','/beeldbank/muziek'],['Eten','/beeldbank/eten'],['Kleding','/beeldbank/kleding'],['Evenementen','/beeldbank/evenementen']],ka:[]},
+    {k:'geschiedenis',n:'Geschiedenis',p:'Van de specerijen en de VOC tot 1951 en de jaren daarna.',kb:['geschiedenis'],nw:['oral history','75 jaar molukkers','deze week toen','landelijk moluks monument'],nr:/\b(1951|knil|woonoorden?|herdenking|geschiedenis)\b/i,bk:/\b(geschiedenis|1951|knil|voc|oorlog|verleden|koloniale?)\b/i,bb:[['Monumenten','/beeldbank/monumenten'],['Lloydkade','/beeldbank/lloydkade'],['Museaal','/beeldbank/museaal']],ka:['/kaarten/overtochten-1951','/kaarten/forten','/kaarten/grafstatus'],more:[['/jaartallen','Jaartallen'],['/sejarah-maluku','Sejarah Maluku']]},
+    {k:'natuur',n:'Natuur en eilanden',p:'Bossen, zee, vulkanen en het weer op de Molukken.',kb:['natuur','eilanden'],nw:['bosbranden'],nr:/\b(bosbranden?|natuur|klimaat|aardbevingen?|vulkaan|vulkanen|koraal|ontbossing)\b/i,bk:/\b(natuur|specerijen|rumphius|kruidnagel|nootmuskaat|vogels)\b/i,bb:[['Zee','/beeldbank/zee'],['Maluku','/beeldbank/maluku']],ka:['/kaarten/bosbranden','/kaarten/bos-en-ontbossing','/kaarten/koraal','/kaarten/vulkanen','/kaarten/aardbevingen','/kaarten/satelliet']},
+    {k:'identiteit',n:'Identiteit en taal',p:'Wie ben je als Molukker, en welke taal spreek je?',kb:['identiteit','taal'],nw:['taal'],nr:/\b(maleis|moluks-maleis|identiteit)\b/i,bk:/\b(maleis|moluks-maleis|woordenboek)\b/i,bb:[['Jongeren','/beeldbank/jongeren']],ka:['/kaarten/talen-molukken'],more:[['/begrippen','Begrippenlijst']]},
+    {k:'familie',n:'Familie en afscheid',p:'Marga, familiebanden, ouderen en afscheid nemen.',kb:['familie'],nw:[],nr:/\b(familieverhalen?|familiegeschiedenis|stamboom|marga|afscheid|begrafenis|uitvaart)\b|verhaal van je familie/i,bk:/\b(familiegeschiedenis|stamboom)\b/i,bb:[],ka:['/kaarten/grafstatus']},
+    {k:'politiek',n:'Politiek en RMS',p:'De RMS, inspraak en Molukkers in de politiek.',kb:['politiek'],nw:['politiek','inspraak','limo','rms','motie-ceder'],nr:/\b(rms|limo|tweede kamer|kabinet|minister)\b/i,bk:/\b(rms|politiek|treinactie|treinkaping)\b/i,bb:[['Politiek','/beeldbank/politiek']],ka:[]},
+    {k:'rechten',n:'Rechten en regelingen',p:'Erkenning, regelingen en wat je kunt aanvragen.',kb:['rechten'],nw:['grafrechten','motie-ceder','excuses'],nx:/papoea|west papua|peiling/i,bb:[],ka:[]},
+    {k:'gezondheid',n:'Gezondheid en welzijn',p:'Zorg, mantelzorg en hulp als het even niet gaat.',kb:['gezondheid'],nw:['zorg'],nr:/\b(zorg|mantelzorg|gezondheid|dementie|trauma)\b/i,bb:[['Zorg','/beeldbank/zorg']],ka:[]},
+    {k:'wijken',n:'Wijken en wonen',p:'De Molukse wijken en het leven daar.',kb:['wijken'],nw:['molukse wijk'],nr:/\b(molukse wijk|woonoorden?)\b/i,bk:/\b(woonoord|woonoorden|molukse wijk)\b/i,bb:[['Molukse wijk','/beeldbank/molukse-wijk']],ka:['/kaarten/molukse-wijken']},
+    {k:'papieren',n:'Nationaliteit en papieren',p:'Paspoort, nationaliteit en visum.',kb:['papieren'],nw:[],nr:/\b(paspoort|nationaliteit|visum|gci|staatloos|statenloos)\b/i,bb:[],ka:[]},
+    {k:'geloof',n:'Geloof',p:'Kerk, moskee en geloof in het dagelijks leven.',kb:['geloof'],nw:[],nr:/\b(kerk|kerken|moskee|geloof|gereja|imam|dominee)\b/i,bk:/\b(geloof|kerk|bijbel|islam)\b/i,bb:[['Religieus','/beeldbank/religieus']],ka:[]},
+    {k:'school',n:'School en onderwijs',p:'Lesmateriaal, spreekbeurten en kinderboeken.',kb:['school'],nw:['educatie'],nr:/\b(onderwijs|lesstof|lesmateriaal|spreekbeurt|leerlingen)\b/i,bkl:'label:Kinderboek',bb:[['Spreekbeurt','/beeldbank/spreekbeurt'],['Educatie','/beeldbank/educatie']],ka:[]}
+  ];
+  /* Producten die geen boek zijn, nooit tonen als boek */
+  var NB=/vriend van moza|lidmaatschap|abonnement|print|prent|poster|ansicht|kaartenset|doneer|donatie|cadeaubon|tas\b|shirt|mok\b|sticker/i;
+  var KC=['#8EE6C4','#E9F25A','#1F3BD1','#FF7AB6','#F4F2EC'];
+  /* ---------- data, één keer per dag ---------- */
+  function day(){return new Date().toISOString().slice(0,10);}
+  function pages(u,max,map){var out=[],url=u+'?format=json';return (function next(n){return fetch(url).then(function(r){return r.json();}).then(function(d){(d.items||[]).forEach(function(i){out.push(map(i));});var pg=d.pagination;if(pg&&pg.nextPage&&pg.nextPageUrl&&n<max){url=pg.nextPageUrl+(pg.nextPageUrl.indexOf('?')>-1?'&':'?')+'format=json';return next(n+1);}return out;});})(0).catch(function(){return out;});}
+  var D=null,DP=null;
+  function load(){
+    if(D)return Promise.resolve(D);if(DP)return DP;
+    var ck='mzow:'+day();
+    try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.kb&&c.kb.length&&c.oz){D=c;return Promise.resolve(D);}}catch(e){}
+    var low=function(a){return (a||[]).map(function(x){return String(x).toLowerCase();});};
+    DP=Promise.all([
+      pages('/kennisbank',30,function(i){return [i.fullUrl,i.title,(i.tags||[]).filter(function(x){return /^thema:/.test(x);}).map(function(x){return x.slice(6);}),i.publishOn||0];}),
+      pages('/lezen',8,function(i){return [i.fullUrl,i.title,low(i.categories).concat(low(i.tags)),i.publishOn||0];}),
+      pages('/store',10,function(i){var au=(i.assetUrl&&!/\/$/.test(i.assetUrl))?i.assetUrl:((i.items||[])[0]||{}).assetUrl||'';return [i.fullUrl,i.title,(i.tags||[]).join('|'),au];}),
+      /* Onderzoek: de lijst staat als var D=[...] in het script mzo-js op /onderzoek; elke studie heeft th (onderwerpen) */
+      fetch('/onderzoek').then(function(r){return r.text();}).then(function(t){var a=t.indexOf('id="mzo'+'-js"'),b=t.indexOf('var D=[',a);if(a<0||b<0)return [];var rest=t.slice(b),c=rest.search(/\]\s*;\s*var TH\s*=/);if(c<0)return [];
+        return JSON.parse(rest.slice(6,c+1)).map(function(d){return [d.ti,(d.t==='p'?'Proefschrift':'Scriptie')+(d.yt?' · '+d.yt:''),d.th||[],d.y||0];});}).catch(function(){return [];})
+    ]).then(function(r){D={kb:r[0],nw:r[1],bk:r[2].filter(function(b){return !/doneer/i.test(b[1]+b[0]);}),oz:r[3]};
+      try{Object.keys(localStorage).forEach(function(k){if(/^mzow:/.test(k)&&k!==ck)localStorage.removeItem(k);});localStorage.setItem(ck,JSON.stringify(D));}catch(e){}return D;})
+      .catch(function(){DP=null;return {kb:[],nw:[],bk:[],oz:[]};});
+    return DP;
+  }
+  function kbOf(t){return D.kb.filter(function(a){return a[2].some(function(x){return t.kb.indexOf(x)>-1;});}).sort(function(a,b){return b[3]-a[3];});}
+  function nwOf(t){return D.nw.filter(function(a){if(t.nx&&t.nx.test(a[1]))return false;return a[2].some(function(x){return t.nw.indexOf(x)>-1;})||(t.nr&&t.nr.test(a[1]));}).sort(function(a,b){return b[3]-a[3];});}
+  function bkOf(t){if(!t.bk&&!t.bkl)return [];return D.bk.filter(function(b){if(NB.test(b[1]))return false;return (t.bkl&&b[2].split('|').indexOf(t.bkl)>-1)||(t.bk&&t.bk.test(b[1]));});}
+  function ozOf(t){return (D.oz||[]).filter(function(o){return o[2].indexOf(t.k)>-1;}).sort(function(a,b){return b[3]-a[3];});}
+  window.MZOW={TH:TH,load:load,kbOf:function(t){return kbOf(t);},ozOf:function(t){return ozOf(t);},bkOf:function(t){return bkOf(t);},data:function(){return D;}};
+  function kaart(u){var L=(window.MZK&&MZK.kaarten)||[];for(var i=0;i<L.length;i++)if(L[i].u===u)return L[i];return null;}
+  function dt(ms){var d=new Date(ms);return d.getDate()+' '+MND[d.getMonth()];}
+  function img(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'format=100w':'';}
+  function col(l,body){return body?'<div class="ow-col"><span class="mg-l">'+l+'</span>'+body+'</div>':'';}
+  function view(t){
+    var kb=kbOf(t),nw=nwOf(t).slice(0,5),bk=bkOf(t).slice(0,4),ka=t.ka.map(kaart).filter(Boolean);
+    var head='<div class="ow-head"><div><span class="mg-kt y">Onderwerp</span><b>'+esc(t.n)+'</b><p>'+esc(t.p)+'</p></div>'+(kb.length?'<a class="kn-go" href="'+esc(t.u||('/weten#thema-'+t.k))+'">Alle '+kb.length+' uitlegartikelen →</a>':'')+'</div>';
+    var c1=(t.box?'<a class="kn-box" href="'+esc(t.box[0])+'"><b>'+esc(t.box[1])+'</b><span>'+esc(t.box[2])+' →</span></a>':'')+(kb.length?'<ul class="kn-ul">'+kb.slice(0,t.box?4:6).map(function(a){return '<li><a href="'+esc(a[0])+'">'+esc(a[1])+'</a></li>';}).join('')+'</ul>':'');
+    var c2=nw.length?'<ul class="kn-ul">'+nw.map(function(a){return '<li><a href="'+esc(a[0])+'"><span class="ow-date">'+dt(a[3])+'</span>'+esc(a[1])+'</a></li>';}).join('')+'</ul>':'';
+    var c3=(ka.length?'<ul class="kn-ul">'+ka.map(function(k){return '<li><a class="'+(k.live?'kn-live':'')+'" href="'+esc(k.u)+'">'+esc(k.t)+'</a></li>';}).join('')+'</ul>':'')+
+      (t.more?'<div class="ow-chips">'+t.more.map(function(m){return '<a href="'+esc(m[0])+'">'+esc(m[1])+'</a>';}).join('')+'</div>':'')+
+      (t.bb.length?'<span class="mg-l" style="display:block;margin:12px 0 8px">Foto’s in de beeldbank</span><div class="ow-chips">'+t.bb.map(function(b){return '<a href="'+esc(b[1])+'">'+esc(b[0])+'</a>';}).join('')+'</div>':'');
+    var oz=ozOf(t);
+    var c5=oz.length?'<ul class="kn-ul">'+oz.slice(0,5).map(function(o){return '<li><a href="/onderzoek#zoek='+encodeURIComponent(o[0])+'"><span class="ow-date">'+esc(o[1])+'</span>'+esc(o[0])+'</a></li>';}).join('')+'</ul>'+(oz.length>5?'<a class="ow-more" href="/onderzoek">Alle '+oz.length+' studies →</a>':''):'';
+    var c4=bk.length?'<span class="mg-l" style="display:block;margin:14px 0 8px">Boeken</span><ul class="ow-books">'+bk.map(function(b){return '<li><a href="'+esc(b[0])+'">'+(b[3]?'<img src="'+esc(img(b[3]))+'" alt="" loading="lazy">':'')+'<span>'+esc(b[1])+'</span></a></li>';}).join('')+'</ul>':'';
+    var cols=[col('Uitleg',c1),col(t.nl||'In het nieuws',c2),col('Onderzoek',c5),col(ka.length?'Kaarten':(c3?'Meer':'Boeken'),c3+(c3?c4:c4.replace(/^<span class="mg-l"[^>]*>Boeken<\/span>/,'')))].filter(Boolean);
+    return head+'<div class="ow-cols" style="grid-template-columns:repeat('+cols.length+',minmax(0,1fr))">'+cols.join('')+'</div>';
+  }
+  /* ---------- knop en paneel ---------- */
+  var btn,panel,inner,l,r,cur=null,openT,closeT;
+  function place(){var h=document.getElementById('header');if(!h)return;var t=document.querySelector('#header .moza-toko');var top=t&&t.getBoundingClientRect().height?t.getBoundingClientRect().top:h.getBoundingClientRect().bottom;panel.style.top=Math.max(0,Math.round(top))+'px';}
+  function pick(k){if(k===cur&&r.innerHTML)return;cur=k;[].forEach.call(l.querySelectorAll('.kn-it'),function(e){e.classList.toggle('on',e.getAttribute('data-ow')===k);});
+    var t=TH.filter(function(x){return x.k===k;})[0];if(!t)return;
+    if(D){r.innerHTML=view(t);return;}
+    r.innerHTML='<div class="kn-load">Laden…</div>';load().then(function(){if(cur===k)r.innerHTML=view(t);counts();});}
+  function counts(){if(!D)return;TH.forEach(function(t){var s=l.querySelector('[data-ow-n="'+t.k+'"]');if(s)s.textContent=kbOf(t).length||'';});}
+  function build(){
+    panel=document.createElement('div');panel.className='mz-mega mz-ow';panel.setAttribute('role','region');panel.setAttribute('aria-label','Onderwerpen');panel.id='mz-ow';
+    inner=document.createElement('div');inner.className='mg-in';panel.appendChild(inner);
+    l=document.createElement('div');l.className='kn-l';
+    l.innerHTML='<span class="mg-l">Alles van MOZA</span><h3 class="mg-h">Kies een onderwerp</h3><ul class="kn-list">'+
+      TH.map(function(t,i){return '<li><a class="kn-it" data-ow="'+t.k+'" href="'+esc(t.u||('/weten#thema-'+t.k))+'"><i style="--kc:'+KC[i%KC.length]+'"></i><span>'+esc(t.n)+'</span><small data-ow-n="'+t.k+'"></small></a></li>';}).join('')+'</ul>';
+    r=document.createElement('div');r.className='kn-r';
+    inner.appendChild(l);inner.appendChild(r);document.body.appendChild(panel);
+    var tm;l.addEventListener('mouseover',function(e){var a=e.target.closest('.kn-it');if(!a)return;clearTimeout(tm);var k=a.getAttribute('data-ow');tm=setTimeout(function(){pick(k);},90);});
+    l.addEventListener('focusin',function(e){var a=e.target.closest('.kn-it');if(a)pick(a.getAttribute('data-ow'));});
+    panel.addEventListener('mouseenter',function(){clearTimeout(closeT);});panel.addEventListener('mouseleave',later);
+  }
+  function show(){clearTimeout(closeT);if(!panel)build();var mg=document.querySelector('.mz-mega.on:not(.mz-ow)');if(mg)mg.classList.remove('on');place();panel.classList.add('on');btn.setAttribute('aria-expanded','true');if(!cur)pick('reizen');counts();}
+  function hide(){panel&&panel.classList.remove('on');btn.setAttribute('aria-expanded','false');}
+  function later(){clearTimeout(openT);clearTimeout(closeT);closeT=setTimeout(hide,260);}
+  function init(){
+    var nav=document.querySelector('.header-display-desktop .header-nav-list');if(!nav)return false;if(document.querySelector('.mz-ow-b'))return true;
+    btn=document.createElement('button');btn.type='button';btn.className='mz-ow-b';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','mz-ow');
+    btn.innerHTML='Onderwerpen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    nav.parentNode.insertBefore(btn,nav);
+    btn.addEventListener('mouseenter',function(){clearTimeout(openT);clearTimeout(closeT);openT=setTimeout(show,130);});
+    btn.addEventListener('mouseleave',later);
+    btn.addEventListener('click',function(){if(panel&&panel.classList.contains('on'))hide();else show();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel&&panel.classList.contains('on')){hide();btn.focus();}});
+    /* menu-items van het andere paneel sluiten dit paneel */
+    [].forEach.call(document.querySelectorAll('.header-display-desktop .header-nav-item'),function(it){it.addEventListener('mouseenter',hide);});
+    return true;
+  }
+
+  /* ---------- telefoon: blok in menu Meer + scherm per onderwerp ---------- */
+  var sheet;
+  function openSheet(k){
+    var t=TH.filter(function(x){return x.k===k;})[0];if(!t)return;
+    if(!sheet){sheet=document.createElement('div');sheet.className='ow-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Onderwerp');document.body.appendChild(sheet);
+      sheet.addEventListener('click',function(e){if(e.target.closest('.ow-back'))closeSheet();});}
+    sheet.innerHTML='<div class="ow-top"><button type="button" class="ow-back">← Onderwerpen</button></div><div class="ow-body"><div class="kn-load">Laden…</div></div>';
+    sheet.scrollTop=0;requestAnimationFrame(function(){sheet.classList.add('on');});document.documentElement.style.overflow='hidden';
+    load().then(function(){var b=sheet.querySelector('.ow-body');if(b)b.innerHTML=view(t);});
+    setTimeout(function(){var bk=sheet.querySelector('.ow-back');if(bk)bk.focus();},60);
+  }
+  function closeSheet(){if(!sheet)return;sheet.classList.remove('on');document.documentElement.style.overflow='';}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+  function mmBlock(main){
+    if(main.parentNode.querySelector('.ow-mm'))return;
+    var d=document.createElement('section');d.className='ow-mm';d.setAttribute('aria-label','Onderwerpen');
+    d.innerHTML='<h2>Onderwerpen</h2><p>Alles van MOZA over één onderwerp bij elkaar.</p><div class="ow-mm-grid">'+
+      TH.map(function(t,i){return '<button type="button" data-ow="'+t.k+'"'+(t.k==='reizen'?' class="rz"':'')+'><i style="--kc:'+KC[i%KC.length]+'"></i>'+esc(t.n)+'</button>';}).join('')+'</div>';
+    d.addEventListener('click',function(e){var b=e.target.closest('button[data-ow]');if(b)openSheet(b.getAttribute('data-ow'));});
+    main.parentNode.insertBefore(d,main);
+  }
+  if(!DESK){
+    new MutationObserver(function(){var m=document.querySelector('.mz-mm .mm-main');if(m)mmBlock(m);}).observe(document.body,{childList:true,subtree:true});
+    var m0=document.querySelector('.mz-mm .mm-main');if(m0)mmBlock(m0);
+  }
+  if(DESK){var n=0;(function go(){if(init()||++n>60)return;setTimeout(go,250);})();}
+  if(DESK)setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){load();});},5000);
+})();
+</script>
+<style id="mz-zv-css">
+/* Zoekveld in de gele balk: groter, wit en met wisselende voorbeelden (alleen computer) */
+@media (min-width:1025px){
+  html body .moza-toko .mt-search{flex:0 1 460px!important;width:460px!important;max-width:40vw!important;margin-left:auto!important;align-self:center!important;height:auto!important}
+  html body .moza-toko form.mt-search input[name="q"]{width:100%!important;height:34px!important;padding:0 64px 0 40px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M20 20l-4.8-4.8'/%3E%3C/svg%3E") no-repeat 13px 50%/17px 17px!important;color:#111!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6!important;font-size:15px!important;font-weight:700!important;outline:0}
+  html body .moza-toko form.mt-search input[name="q"]::placeholder{color:#555!important;opacity:1;font-weight:700}
+  html body .moza-toko form.mt-search input[name="q"]:hover{box-shadow:inset 0 0 0 2px #111,4px 4px 0 #1F3BD1!important}
+  html body .moza-toko .mt-search{position:relative!important;display:flex!important;align-items:center!important}
+  html body .moza-toko form.mt-search .mt-btn{display:none!important}
+  html body .moza-toko .mt-search .zv-k{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:2px 6px;font-size:11px;font-weight:800;color:#111;background:#E9F25A;box-shadow:inset 0 0 0 1.5px #111;pointer-events:none}
+  html body .moza-toko .mzv-wx{flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important}
+}
+@media (min-width:1025px) and (max-width:1300px){html body .moza-toko .mzv-wx{display:none!important}}
+
+/* Telefoon en tablet: zoekveld als deel van de kop, direct onder de gele balk */
+.zv-mw{display:none}
+@media (max-width:1024px){
+  .zv-mw{display:block;padding:8px 14px 10px;background:#E9F25A;border-bottom:2px solid #111}
+  .zv-m{display:flex;align-items:center;gap:10px;width:100%;height:44px;margin:0;padding:0 14px;background:#fff;color:#555;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #111;font:inherit;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:15px;font-weight:700;text-align:left;cursor:text;-webkit-tap-highlight-color:transparent}
+  .zv-m svg{flex:none;width:18px;height:18px;stroke:#111;stroke-width:2.8;fill:none;stroke-linecap:round}
+  .zv-m span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  html.zv-top #mzmob .mzv-yz,html.zv-top .r2 > button.zk{display:none!important}
+  #mz-kop .zv-mw{overflow:hidden;max-height:80px;transition:max-height .2s ease,padding .2s ease,border-width .2s ease}
+  html:not(.zv-top) #mz-kop .zv-mw{max-height:0;padding-top:0;padding-bottom:0;border-bottom-width:0}
+}
+/* Suggesties die passen bij de pagina, bovenaan het zoekvak */
+.zv-sug{margin:0 0 18px}
+.zv-sug b{display:block;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.zv-sug div{display:flex;flex-wrap:wrap;gap:8px}
+.zv-sug button{padding:8px 12px;background:#E9F25A;color:#111;border:0;box-shadow:inset 0 0 0 2px #111;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.zv-sug button:hover{box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6}
+</style>
+<script id="mz-zv-js">
+/* Wisselende voorbeelden in het zoekveld, zodat zichtbaar is wat je op MOZA kunt vinden. Stopt zodra je typt of het veld actief is. */
+(function(){
+  if(window.__mzZv)return;window.__mzZv=1;
+  var DESK=!!(window.matchMedia&&matchMedia('(min-width:1025px)').matches);
+  /* Voorbeelden per onderwerp: [tekst in het veld, zoekterm]. Elke zoekterm is nagekeken: er komt iets uit op MOZA. */
+  var SUG={
+    reizen:[['visum voor Ambon','visum'],['roepia wisselen','roepia'],['een simkaart regelen','simkaart'],['wat neem je mee: paklijst','paklijst'],['oleh-oleh voor familie','oleh-oleh'],['vaccinaties','vaccinaties']],
+    cultuur:[['papeda','papeda'],['cakalele','cakalele'],['sambal','sambal'],['tifa en totobuang','tifa'],['kora-kora','kora-kora']],
+    geschiedenis:[['de overtochten van 1951','1951'],['het KNIL','knil'],['de VOC','voc'],['de Lloydkade','lloydkade'],['Kamp Schattenberg','schattenberg'],['de Kota Inten','kota inten']],
+    natuur:[['bosbranden','bosbranden'],['aardbevingen','aardbeving'],['vulkanen','vulkaan'],['kruidnagel','kruidnagel'],['nootmuskaat','nootmuskaat']],
+    identiteit:[['Moluks Maleis','moluks maleis'],['wat is een marga?','marga'],['beta pung','beta pung'],['de derde generatie','derde generatie']],
+    familie:[['wat is een marga?','marga'],['mantelzorg','mantelzorg'],['pela en gandong','pela']],
+    politiek:[['RMS','rms'],['LIMO','limo'],['de excuses','excuses'],['de motie-Ceder','motie-ceder'],['Badan Persatuan','badan persatuan']],
+    rechten:[['grafrechten','grafrechten'],['de excuses','excuses'],['erkenning','erkenning'],['de motie-Ceder','motie-ceder']],
+    gezondheid:[['mantelzorg','mantelzorg'],['dementie','dementie'],['diabetes','diabetes']],
+    wijken:[['Molukse wijken','molukse wijk'],['woonoorden','woonoord'],['Kamp Schattenberg','schattenberg'],['Bovensmilde','bovensmilde']],
+    papieren:[['nationaliteit','nationaliteit'],['paspoort','paspoort'],['visum','visum'],['GCI','gci']],
+    geloof:[['pela en gandong','pela'],['moskee','moskee'],['Idul Fitri','idul fitri'],['Kerst','kerst']],
+    school:[['spreekbeurt','spreekbeurt'],['lesmateriaal','lesmateriaal'],['oral history','oral history'],['kinderboeken','kinderboek']],
+    boeken:[['kinderboeken','kinderboek'],['kookboeken','kookboek'],['Tanda Mata','tanda mata'],['Herman Keppy','herman keppy']],
+    onderzoek:[['onderzoek naar identiteit','identiteit'],['studies over de RMS','rms'],['woonoorden','woonoord'],['het KNIL','knil']],
+    beeld:[['de Lloydkade','lloydkade'],['Molukse wijken','molukse wijk'],['kora-kora','kora-kora']]
+  };
+  window.MZZV={SUG:SUG};
+  var MIX=[['visum voor Ambon','visum'],['pela en gandong','pela'],['de overtochten van 1951','1951'],['Moluks Maleis','moluks maleis'],['wat is een marga?','marga'],['Molukse wijken','molukse wijk'],['kruidnagel','kruidnagel'],['RMS','rms']];
+  var V=MIX.map(function(x){return x[0];}),CUR=null;
+  /* Onderwerp van de pagina: vaste delen op adres, artikelen op hun labels, rubriek of titel */
+  function themeOf(tags,cats,title){
+    for(var i=0;i<tags.length;i++){var m=/^thema:(\w+)/.exec(tags[i]);if(m&&SUG[m[1]])return m[1];if(m&&m[1]==='eten')return 'cultuur';if(m&&m[1]==='taal')return 'identiteit';if(m&&m[1]==='eilanden')return 'natuur';}
+    var c=cats.concat(tags).join('|').toLowerCase();
+    if(/bosbranden/.test(c)||/\b(bosbrand\w*|aardbeving\w*|vulkaan|vulkanen)\b/i.test(title))return 'natuur';
+    if(/\b(vlucht\w*|vliegveld|reis|reizen)\b/i.test(title))return 'reizen';
+    if(/grafrechten|motie-ceder|excuses/.test(c))return 'rechten';
+    if(/politiek|limo|\brms\b|inspraak/.test(c)||/\brms\b/i.test(title))return 'politiek';
+    if(/cultuur|tentoonstelling|film|documentaire|erfgoed|festival/.test(c))return 'cultuur';
+    if(/\bzorg\b/.test(c))return 'gezondheid';
+    if(/molukse wijk/.test(c)||/\b(molukse wijk|woonoord\w*)\b/i.test(title))return 'wijken';
+    if(/\btaal\b/.test(c))return 'identiteit';
+    if(/educatie|oral history/.test(c))return 'school';
+    if(/deze week toen|75 jaar|1951/.test(c)||/\b(1951|knil)\b/i.test(title))return 'geschiedenis';
+    return null;
+  }
+  function ctx(){
+    var p=location.pathname.replace(/\/+$/,'')||'/';
+    var fixed=[[/^\/reizen/,'reizen'],[/^\/evenementen/,'cultuur'],[/^\/(store|boekenplank)/,'boeken'],[/^\/kaarten/,'natuur'],[/^\/onderzoek/,'onderzoek'],[/^\/beeldbank/,'beeld'],[/^\/(sejarah-maluku|jaartallen)/,'geschiedenis'],[/^\/begrippen/,'identiteit']];
+    for(var i=0;i<fixed.length;i++)if(fixed[i][0].test(p))return Promise.resolve(fixed[i][1]);
+    if(!/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(p))return Promise.resolve(null);
+    var ck='zv:'+p;try{var c=sessionStorage.getItem(ck);if(c!==null)return Promise.resolve(c||null);}catch(e){}
+    return fetch(p+'?format=json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var t=themeOf(it.tags||[],it.categories||[],it.title||'');try{sessionStorage.setItem(ck,t||'');}catch(e){}return t;}).catch(function(){return null;});
+  }
+  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];});return CUR;});
+  /* In het zoekvak: rij 'Past bij deze pagina' zolang er nog niets getypt is */
+  function sugRow(){
+    var pn=document.querySelector('.mz-search.on');if(!pn||!CUR)return;var inp=pn.querySelector('input[name="q"]'),out=pn.querySelector('.ms-out');if(!inp||!out||inp.value.trim())return;
+    if(out.querySelector('.zv-sug'))return;
+    var d=document.createElement('div');d.className='zv-sug';
+    d.innerHTML='<b>Past bij deze pagina</b><div>'+SUG[CUR].map(function(x){return '<button type="button" data-q="'+x[1].replace(/"/g,'&quot;')+'">'+x[0].replace(/[<&]/g,'')+'</button>';}).join('')+'</div>';
+    d.addEventListener('click',function(e){var b=e.target.closest('button[data-q]');if(!b)return;inp.value=b.getAttribute('data-q');inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus();});
+    out.insertBefore(d,out.firstChild);
+  }
+  new MutationObserver(function(){sugRow();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var mac=/Mac|iPhone|iPad/.test(navigator.platform||'');
+  /* Kiest de langste vorm die helemaal past; past geen enkele vorm, dan wordt de suggestie overgeslagen */
+  var cv=document.createElement('canvas').getContext('2d');
+  function room(el){var c=getComputedStyle(el);return el.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0)-4;}
+  function fit(el,x,w){var c=getComputedStyle(el);cv.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;var F=['Zoek bijvoorbeeld: ','Bijvoorbeeld: ','Zoek: '];for(var k=0;k<F.length;k++){if(cv.measureText(F[k]+x).width<=w)return F[k]+x;}return null;}
+  function next(el,state,w){for(var tries=0;tries<V.length;tries++){var t=fit(el,V[state.n%V.length],w);state.n++;if(t)return t;}return 'Zoek op MOZA';}
+  function go(){
+    var f=document.querySelector('.moza-toko .mt-search'),i=f&&f.querySelector('input[name="q"]');if(!i)return false;
+    if(!f.querySelector('.zv-k')){var k=document.createElement('span');k.className='zv-k';k.setAttribute('aria-hidden','true');k.textContent=mac?'⌘K':'Ctrl K';f.appendChild(k);}
+    var n=0,stop=false;
+    var st={n:0};function set(){if(stop||i.value||document.activeElement===i)return;i.placeholder=next(i,st,room(i));}
+    i.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
+    set();var t=setInterval(set,3200);
+    if(still){clearInterval(t);i.placeholder='Zoek in nieuws, kennis, agenda en boeken';}
+    i.addEventListener('input',function(){stop=true;clearInterval(t);});
+    return true;
+  }
+  function goM(){
+    if(/^\/search\/?$/.test(location.pathname))return true; /* zoekpagina heeft al een groot zoekvak */
+    if(document.querySelector('.zv-m'))return true;
+    /* Voorpagina (telefoon): eigen opbouw #mzmob met afstandhouder .mzx-hsp. Andere pagina's: vaste kop #mz-kop. */
+    var mob=document.getElementById('mzmob'),kop=document.getElementById('mz-kop');
+    var at=mob?mob.querySelector('.mzx-hsp'):(kop?kop.querySelector('.r2'):document.getElementById('header'));if(!at)return false;
+    var b=document.createElement('button');b.type='button';b.className='zv-m';b.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA</span>';
+    var w=document.createElement('div');w.className='zv-mw';w.appendChild(b);at.parentNode.insertBefore(w,at.nextSibling);document.documentElement.classList.add('zv-on','zv-top');
+    /* In de vaste kop: inhoud één veldhoogte omlaag, zodat niets wegvalt */
+    if(!mob&&kop){var main=document.querySelector('main');if(main){var mt=parseFloat(getComputedStyle(main).marginTop)||0;main.style.setProperty('margin-top',(mt+w.offsetHeight)+'px','important');}}
+    /* Bij scrollen klapt het veld in (vaste kop) en komt het vergrootglas in de gele balk terug */
+    var tk=false;function onS(){tk=false;document.documentElement.classList.toggle('zv-top',(window.scrollY||0)<40);}
+    window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS);}},{passive:true});onS();
+    var sp=b.querySelector('span'),st={n:0};function set(){sp.textContent=next(sp,st,sp.parentNode.clientWidth-60);}
+    if(still)sp.textContent='Zoek in nieuws, kennis en agenda';else{set();setInterval(set,3200);}
+    b.addEventListener('click',function(){var x=(mob&&mob.querySelector('[data-zoek]'))||document.querySelector('.r2 > button.zk')||document.querySelector('.moza-toko .mt-btn');if(x)x.click();else location.href='/search';});
+    return true;
+  }
+  if(!DESK){var cm=0;(function wm(){if(goM()||++cm>40)return;setTimeout(wm,250);})();return;}
+  var c=0;(function w(){if(go()||++c>40)return;setTimeout(w,250);})();
+})();
+</script>
+<style id="mz-zp-css">
+/* Zoekpagina: onderwerp-blok, 'Begin hier', één fragment per resultaat, geen lege fotokaders */
+html.mzs-on .search-result.zp-top .sqs-search-page-item{box-shadow:6px 6px 0 #E9F25A}
+html.mzs-on .zp-badge{display:inline-block;margin:0 8px 0 0;padding:3px 8px;background:#111;color:#E9F25A;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+html.mzs-on .search-result.zp-noimg .sqs-main-image-container{display:none!important}
+.zp-ow{margin:0 0 28px;padding:22px 24px;background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111,6px 6px 0 #8EE6C4;font-family:"Hanken Grotesk",system-ui,sans-serif}
+html.moza-dark .zp-ow{background:#1b1d22;color:#F4F2EC;box-shadow:inset 0 0 0 2px #F4F2EC,6px 6px 0 #8EE6C4}
+.zp-ow-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 16px}
+.zp-ow-h small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.zp-ow-h b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.zp-ow-h a{font-size:14px;font-weight:800;color:inherit}
+.zp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.zp-cols span.l{display:block;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.zp-cols ul{list-style:none;margin:0;padding:0}
+.zp-cols li{margin:0 0 9px}
+.zp-cols a{color:inherit;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none}
+.zp-cols a:hover{text-decoration:underline}
+.zp-cols small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.zp-cols .bk{display:flex;gap:10px;align-items:center}
+.zp-cols .bk img{flex:none;width:34px;height:46px;object-fit:cover;box-shadow:2px 2px 0 #111}
+
+/* Eigen, compacte weergave: oorspronkelijke lijst verborgen, resultaten per soort */
+html.zp-on .sqs-search-page-output .search-result,html.zp-on .mzs-tabs{display:none!important}
+html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9999px!important}
+.zp-best{display:block;margin:0 0 22px;padding:20px 24px;background:#E9F25A;color:#111!important;text-decoration:none!important;box-shadow:inset 0 0 0 2px #111,6px 6px 0 #1F3BD1;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.zp-best small{display:inline-block;margin:0 0 8px;padding:3px 8px;background:#111;color:#E9F25A;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.zp-best b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.zp-best p{margin:8px 0 10px;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zp-best em{font-style:normal;background:#fff;padding:0 2px}
+.zp-best span{font-weight:800;font-size:14px}
+.zp-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 32px;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.zp-g h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;padding:0 0 8px;border-bottom:2px solid currentColor;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.zp-g h3 small{font-size:12px;opacity:.65}
+.zp-g ul{list-style:none;margin:0;padding:0}
+.zp-g li{border-bottom:1px solid rgba(127,127,127,.3)}
+.zp-g li.zp-x{display:none}.zp-g.open li.zp-x{display:block}
+.zp-g a.r{display:flex;gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none}
+.zp-g a.r:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.zp-g a.r b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.zp-g a.r i{display:block;margin-top:2px;font-style:normal;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.zp-g a.r .t{min-width:0;flex:1}
+.zp-g .th{flex:none;width:72px;height:48px;object-fit:cover}
+.zp-g .cv{flex:none;width:38px;height:54px;object-fit:contain;background:rgba(127,127,127,.12)}
+.zp-g button.more{margin:10px 0 0;padding:6px 12px;background:none;color:inherit;border:0;box-shadow:inset 0 0 0 2px currentColor;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+
+/* Twee kolommen: links resultaten, rechts het onderwerp (blijft staan bij scrollen) */
+.zp-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.zp-wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.zp-side{position:sticky;top:130px}}
+.zp-side .zp-ow{margin:0}
+.zp-side .zp-cols{grid-template-columns:1fr;gap:14px}
+.zp-main .zp-groups{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+/* Telefoon en tablet: compacte kop, geen tweede zoekveld, onderwerp direct na 'Begin hier' */
+@media (max-width:1099px){
+  html.mzs-on .zv-mw{display:none!important}
+  html.mzs-on .mzs-hero{padding-top:22px!important;padding-bottom:20px!important}
+  html.mzs-on .mzs-hero h1{font-size:30px!important;margin:4px 0 12px!important}
+  html.mzs-on .mzs-count{font-size:20px!important;line-height:1.2!important;margin:0 0 14px!important}
+  .zp-wrap{display:flex;flex-direction:column;gap:22px}
+  .zp-main{display:contents}
+  .zp-best{order:1;margin:0}
+  .zp-side{order:2}
+  .zp-groups{order:3}
+  .zp-best b{font-size:20px}
+  .zp-ow{padding:16px 16px}
+  .zp-ow-h b{font-size:19px}
+  .zp-side .zp-cols{grid-template-columns:1fr;gap:12px}
+}
+</style>
+<script id="mz-zp-js">
+/* Zoekpagina beter: herkent het onderwerp uit de gevonden kennisbankartikelen en zet onderzoek, kaarten en boeken
+   erover bovenaan; 'Verder zoeken' met zoektermen van dat onderwerp; 'Begin hier' bij het beste uitlegartikel;
+   één fragment per resultaat; lege fotokaders weg. Bouwt voort op moza-v3p (zoekpagina) en mz-ow-js / mz-zv-js. */
+(function(){
+  if(!/^\/search\/?$/.test(location.pathname)||window.__mzZp)return;window.__mzZp=1;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function term(){var i=document.querySelector('.mzs-hero input, .sqs-search-page-input input');var v=i&&i.value.trim();if(!v){try{v=new URLSearchParams(location.search).get('q')||'';}catch(e){}}return v.trim();}
+  function words(t){return norm(t).split(/[^a-z0-9-]+/).filter(function(w){return w.length>2;});}
+  function cleanResult(r){
+    if(r.dataset.zp)return;r.dataset.zp=1;
+    var img=r.querySelector('.sqs-main-image-container img');var u=img&&(img.getAttribute('data-src')||img.getAttribute('src')||'');
+    if(!img||!u||/\/$/.test(u.split('?')[0]))r.classList.add('zp-noimg');
+    if(img)img.addEventListener('error',function(){r.classList.add('zp-noimg');});
+    /* één fragment: het eerste stuk met een gemarkeerd woord */
+    var ex=r.querySelector('.sqs-content .sqs-content');if(ex){var sp=[].filter.call(ex.children,function(e){return e.tagName==='SPAN'&&e.textContent.trim()!=='…';});
+      var pick=sp.filter(function(e){return e.querySelector('em')&&e.textContent.trim().length>30;})[0]||sp[0];
+      if(pick){var t=pick.innerHTML.trim();ex.innerHTML='<span>'+(sp.indexOf(pick)>0?'… ':'')+t+(sp.length>1?' …':'')+'</span>';}}
+  }
+
+  var TY=[['kennis','Uitleg uit de Kennisbank',/^\/(kennisbank|weten)\//],['lezen','Nieuws en verhalen',/^\/lezen\//],['toko','Toko Buku',/^\/store\//],['agenda','Agenda',/^\/(agenda|events?|evenementen)\//],['podium','Podium',/^\/podium\//],['sejarah','Sejarah Maluku',/^\/sejarah-maluku\//],['pagina','Pagina’s',/./]];
+  var MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  function info(r){var u=r.getAttribute('data-url')||'';var img=r.querySelector('.sqs-main-image-container img');var src=(img&&img.getAttribute('data-src'))||'';if(/\/$/.test(src.split('?')[0]))src='';
+    var ex=r.querySelector('.sqs-content .sqs-content');var html=ex?ex.innerHTML:'';var txt=ex?ex.textContent.replace(/\s*…\s*/g,' ').replace(/\s+/g,' ').trim():'';
+    var t=TY.filter(function(x){return x[2].test(u);})[0]||TY[TY.length-1];return {u:u,t:(r.querySelector('.sqs-title')||{}).textContent.trim(),k:t[0],img:src,html:html,txt:txt};}
+  function score(it,W){var n=norm(it.t);if(!W.every(function(w){return n.indexOf(w)>-1;}))return 1e9;return n.indexOf(W[0])*2+n.length/20;}
+  function list(res,q,W,D){
+    var body=document.querySelector('.mzs-body');if(!body)return;var old=body.querySelectorAll('.zp-best,.zp-groups,.zp-wrap');[].forEach.call(old,function(e){e.remove();});
+    var items=res.filter(function(r){return r.getAttribute('data-url');}).map(info);
+    var kb=items.filter(function(i){return i.k==='kennis';}).sort(function(a,b){return score(a,W)-score(b,W);});
+    var best=kb[0];
+    var dateOf={};(D.nw||[]).forEach(function(a){dateOf[a[0]]=a[3];});
+    var h='';
+    if(best){h+='<a class="zp-best" href="'+esc(best.u)+'"><small>Begin hier</small><b>'+esc(best.t)+'</b><p class="zp-kort" hidden></p><span>Lees het antwoord →</span></a>';}
+    var g='<div class="zp-groups">';
+    TY.forEach(function(ty){
+      var L=items.filter(function(i){return i.k===ty[0]&&i!==best;});if(!L.length)return;
+      g+='<section class="zp-g"><h3>'+ty[1]+'<small>'+L.length+'</small></h3><ul>'+L.map(function(i,n){
+        var vis=n<5?'':' class="zp-x"',pic='',sub='';
+        if(ty[0]==='lezen'){if(i.img)pic='<img class="th" src="'+esc(i.img+'?format=300w')+'" alt="" loading="lazy">';var d=dateOf[i.u];if(d){var dd=new Date(d);sub=dd.getDate()+' '+MND[dd.getMonth()]+' '+dd.getFullYear();}}
+        else if(ty[0]==='toko'){if(i.img)pic='<img class="cv" src="'+esc(i.img+'?format=100w')+'" alt="" loading="lazy">';}
+        else if(ty[0]==='kennis'){sub=i.txt;var nt=norm(i.t).replace(/[^a-z0-9 ]/g,''),ns=norm(sub).replace(/[^a-z0-9 ]/g,'');if(ns.indexOf(nt.slice(0,30))===0)sub='';sub=sub.slice(0,120);}
+        return '<li'+vis+'><a class="r" href="'+esc(i.u)+'">'+pic+'<span class="t"><b>'+esc(i.t)+'</b>'+(sub?'<i>'+esc(sub)+'</i>':'')+'</span></a></li>';}).join('')+'</ul>'+(L.length>5?'<button type="button" class="more">Toon alle '+L.length+'</button>':'')+'</section>';
+    });
+    g+='</div>';
+    var ow=body.querySelector('.zp-ow'),head=body.querySelector('.mzs-head');
+    var wrap=document.createElement('div');wrap.className='zp-wrap';wrap.innerHTML='<div class="zp-main">'+h+g+'</div>'+(ow?'<aside class="zp-side"></aside>':'');
+    head.parentNode.insertBefore(wrap,head.nextSibling);if(ow)wrap.querySelector('.zp-side').appendChild(ow);
+    /* kort antwoord van het artikel zelf (samenvatting), alleen als die iets anders zegt dan de titel */
+    if(best){fetch(best.u+'?format=json').then(function(r){return r.json();}).then(function(d){var x=document.createElement('div');x.innerHTML=(d.item&&d.item.excerpt)||'';var t=x.textContent.replace(/\s+/g,' ').trim();
+      if(t&&norm(t).indexOf(norm(best.t))!==0){var p=wrap.querySelector('.zp-kort');if(p){p.textContent=t;p.hidden=false;}}}).catch(function(){});}
+    document.documentElement.classList.add('zp-on');
+    [].forEach.call(body.querySelectorAll('.zp-g button.more'),function(b){b.addEventListener('click',function(){var s=b.closest('.zp-g');s.classList.toggle('open');b.textContent=s.classList.contains('open')?'Minder tonen':'Toon alle '+s.querySelectorAll('li').length;});});
+  }
+  var done='';
+  function run(){
+    var out=document.querySelector('.sqs-search-page-output');if(!out||!window.MZOW)return;
+    var res=[].slice.call(out.querySelectorAll('.search-result'));res.forEach(cleanResult);
+    var q=term();if(!q||!res.length)return;
+    var key=q+'|'+res.length;if(key===done)return;done=key;
+    var W=words(q);
+    var kbR=res.filter(function(r){return /^\/(kennisbank|weten)\//.test(r.getAttribute('data-url')||'');});
+    MZOW.load().then(function(D){
+      /* onderwerp: tel onderwerplabels van de gevonden kennisbankartikelen */
+      var byU={};D.kb.forEach(function(a){byU[a[0]]=a[2];});
+      var cnt={};kbR.forEach(function(r){(byU[r.getAttribute('data-url')]||[]).forEach(function(t){MZOW.TH.forEach(function(th){if(th.kb.indexOf(t)>-1)cnt[th.k]=(cnt[th.k]||0)+1;});});});
+      var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
+      var th=top&&cnt[top]>=2?MZOW.TH.filter(function(x){return x.k===top;})[0]:null;
+      try{paint(th,q,W,D);list(res,q,W,D);}catch(e){document.documentElement.classList.remove('zp-on');}
+    });
+  }
+  function paint(th,q,W,D){
+    var body=document.querySelector('.mzs-body'),head=document.querySelector('.mzs-head');if(!body||!head)return;
+    var old=document.querySelector('.zp-ow');if(old)old.remove();
+    /* onderzoek en kaarten die het zoekwoord zelf noemen gaan voor */
+    var hit=function(t){var n=norm(t);return W.every(function(w){return n.indexOf(w)>-1;});};
+    var ozQ=(D.oz||[]).filter(function(o){return hit(o[0]);});
+    var KAa=(window.MZK&&MZK.kaarten)||[];var kaQ=KAa.filter(function(k){return hit(k.t+' '+(k.d||''));});
+    var oz=ozQ.concat(th?MZOW.ozOf(th).filter(function(o){return ozQ.indexOf(o)<0;}):[]).slice(0,3);
+    var ka=kaQ.concat(th?th.ka.map(function(u){return KAa.filter(function(k){return k.u===u;})[0];}).filter(function(k){return k&&kaQ.indexOf(k)<0;}):[]).slice(0,4);
+    var bk=th?MZOW.bkOf(th).slice(0,3):[];
+    if(!oz.length&&!ka.length&&!bk.length&&!th)return;
+    var col=function(l,h){return h?'<div><span class="l">'+l+'</span>'+h+'</div>':'';};
+    var h='<section class="zp-ow" aria-label="Meer over dit onderwerp"><div class="zp-ow-h"><div><small>'+(th?'Meer over dit onderwerp':'Ook gevonden')+'</small><b>'+esc(th?th.n:'Onderzoek en kaarten')+'</b></div>'+(th?'<a href="'+esc(th.u||('/weten#thema-'+th.k))+'">Alles over '+esc(th.n.toLowerCase())+' →</a>':'')+'</div><div class="zp-cols">'+
+      col('Onderzoek',oz.length?'<ul>'+oz.map(function(o){return '<li><a href="/onderzoek#zoek='+encodeURIComponent(o[0])+'"><small>'+esc(o[1])+'</small>'+esc(o[0])+'</a></li>';}).join('')+'</ul>':'')+
+      col('Kaarten',ka.length?'<ul>'+ka.map(function(k){return '<li><a href="'+esc(k.u)+'">'+esc(k.t)+'</a></li>';}).join('')+'</ul>':'')+
+      col('Boeken',bk.length?'<ul>'+bk.map(function(b){return '<li><a class="bk" href="'+esc(b[0])+'">'+(b[3]?'<img src="'+esc(b[3]+(b[3].indexOf('?')>-1?'&':'?')+'format=100w')+'" alt="" loading="lazy">':'')+'<span>'+esc(b[1])+'</span></a></li>';}).join('')+'</ul>':'')+
+      '</div></section>';
+    head.insertAdjacentHTML('afterend',h);
+    /* Verder zoeken: zoektermen van dit onderwerp in de blauwe band */
+    var chips=document.querySelector('.mzs-hero .mzs-chips');
+    if(chips&&th&&window.MZZV&&MZZV.SUG[th.k]){var nq=norm(q);
+      var L=MZZV.SUG[th.k].filter(function(x){return nq.indexOf(norm(x[1]))<0;});
+      if(L.length)chips.innerHTML='<span>Verder zoeken</span>'+L.map(function(x){return '<a href="/search?q='+encodeURIComponent(x[1])+'">'+esc(x[0])+'</a>';}).join('');}
+  }
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120);}).observe(document.body,{childList:true,subtree:true});
+  setTimeout(run,800);
+})();
+</script>
+<!-- ===== /moza-onderwerpen ===== -->
