@@ -2892,9 +2892,9 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
     /* snel: alleen de labels van de gevonden uitlegartikelen (tegelijk opgevraagd) en de onderzoekslijst */
     var urls=kbR.map(function(r){return r.getAttribute('data-url');}).filter(Boolean).slice(0,10);
     var tagsP=Promise.all(urls.map(function(u){if(cached){var a=cached.kb.filter(function(x){return x[0]===u;})[0];if(a)return Promise.resolve(a[2]);}
-      return fetch(u+'?format=json').then(function(r){return r.json();}).then(function(d){return ((d.item||{}).tags||[]).filter(function(t){return /^thema:/.test(t);}).map(function(t){return t.slice(6);});}).catch(function(){return [];});}));
-    var ozP=cached?Promise.resolve(cached.oz||[]):fetch('/onderzoek').then(function(r){return r.text();}).then(function(t){var a=t.indexOf('id="mzo'+'-js"'),b=t.indexOf('var D=[',a);if(a<0||b<0)return [];var rest=t.slice(b),c=rest.search(/\]\s*;\s*var TH\s*=/);if(c<0)return [];
-      return JSON.parse(rest.slice(6,c+1)).map(function(d){return [d.ti,(d.t==='p'?'Proefschrift':'Scriptie')+(d.yt?' · '+d.yt:''),d.th||[],d.y||0];});}).catch(function(){return [];});
+      return Promise.race([fetch(u+'?format=json').then(function(r){return r.json();}).then(function(d){return ((d.item||{}).tags||[]).filter(function(t){return /^thema:/.test(t);}).map(function(t){return t.slice(6);});}).catch(function(){return [];}),new Promise(function(ok){setTimeout(function(){ok([]);},2500);})]);}));
+    var ozP=cached?Promise.resolve(cached.oz||[]):Promise.race([new Promise(function(ok){setTimeout(function(){ok([]);},3000);}),fetch('/onderzoek').then(function(r){return r.text();}).then(function(t){var a=t.indexOf('id="mzo'+'-js"'),b=t.indexOf('var D=[',a);if(a<0||b<0)return [];var rest=t.slice(b),c=rest.search(/\]\s*;\s*var TH\s*=/);if(c<0)return [];
+      return JSON.parse(rest.slice(6,c+1)).map(function(d){return [d.ti,(d.t==='p'?'Proefschrift':'Scriptie')+(d.yt?' · '+d.yt:''),d.th||[],d.y||0];});}).catch(function(){return [];})]);
     Promise.all([tagsP,ozP]).then(function(r){
       var cnt={};r[0].forEach(function(tags){tags.forEach(function(t){MZOW.TH.forEach(function(th){if(th.kb.indexOf(t)>-1)cnt[th.k]=(cnt[th.k]||0)+1;});});});
       var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
