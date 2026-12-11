@@ -3091,7 +3091,12 @@ var CSS=':root{--mz-bg:#fff;--mz-fg:#111;--mz-mute:#555;--mz-line:#111;--mz-fiel
 'a[data-mz=item]>div>div:not(:first-child){font-size:14px!important;color:var(--mz-mute)!important;text-align:left!important}'+
 'a[data-mz=item].mz-x>div{background:var(--mz-soft)!important}'+
 '[data-mz=drawer] hr{border-color:var(--mz-line)!important}'+
-'[data-mz=drawer] a:not([data-mz]){color:var(--mz-acc)!important}';
+'[data-mz=drawer] a:not([data-mz]){color:var(--mz-acc)!important}'+
+'button[data-mz=cta]{background:#E9F25A!important;color:#111!important;border:2px solid #111!important;box-shadow:4px 4px 0 #111!important;min-height:50px!important;height:auto!important;padding:12px 20px!important;border-radius:0!important;cursor:pointer;transition:transform .1s,box-shadow .1s}'+
+'button[data-mz=cta] *{color:#111!important;font-size:16px!important;font-weight:800!important;letter-spacing:.02em!important;text-transform:none!important}'+
+'button[data-mz=cta]:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #111!important}'+
+'html[data-mzdark] button[data-mz=cta]{border-color:#E9F25A!important;box-shadow:4px 4px 0 #1F3BD1!important}'+
+'body{font-family:"Hanken Grotesk",system-ui,sans-serif}';
 var SUB={'login':'Log in om je bestellingen te zien en sneller af te rekenen.','create':'Maak een account. Dan zie je je bestellingen terug en reken je sneller af.','reset':'Vul je e-mailadres in. Je krijgt een link om een nieuw wachtwoord te maken.'};
 function dark(){try{return document.documentElement.classList.contains('moza-dark')||localStorage.getItem('moza-theme')==='dark'||(!localStorage.getItem('moza-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){return false}}
 function leaf(d,re){var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){if(re.test(n.nodeValue))return n.parentElement}return null}
@@ -3114,6 +3119,7 @@ function skin(f){var d,w;try{d=f.contentDocument;w=f.contentWindow}catch(e){retu
  var nt=leaf(d,/niet geverifieerd/i);if(nt){var nb=nt.parentElement;while(nb&&nb!==d.body&&!nb.querySelector('button'))nb=nb.parentElement;if(nb&&nb!==d.body)tag(nb,'notice')}
  var hl=leaf(d,/^\s*Hallo\b/);if(hl){var hb=hl.parentElement;while(hb&&hb!==d.body&&!hb.querySelector('button'))hb=hb.parentElement;if(hb&&hb!==d.body)tag(hb,'hello')}
  var lo=leaf(d,/^\s*Uitloggen\s*$/);if(lo)tag(lo.closest('button'),'logout');
+ [].forEach.call(d.querySelectorAll('button:not([data-mz])'),function(b){if(b.closest('[data-mz=dhead],[data-mz=notice],form'))return;var t=(b.textContent||'').trim();if(/^(nieuw adres toevoegen|adres toevoegen|betaalmethode toevoegen|nieuwe betaalmethode toevoegen|wachtwoord wijzigen|e-mailadres wijzigen|wijzigen|bewerken)$/i.test(t))tag(b,'cta')});
  if(d.readyState!=='loading')f.setAttribute('data-mzok','1')}
 function run(){var fs=document.querySelectorAll('iframe[src*="/account/frame"]');[].forEach.call(fs,function(f){if(!f._mz){f._mz=1;f.addEventListener('load',function(){skin(f)});setTimeout(function(){f.setAttribute('data-mzok','1')},2500)}skin(f)});return fs.length}
 var fast=0;(function tick(){var n=run();setTimeout(tick,n||fast<40?120:700);fast++})();
@@ -4766,6 +4772,21 @@ html.moza-dark #mzmm .direct a{color:var(--y)!important}
 #mzmm .direct a:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1000px){#mzmm .hero::after{width:220px;height:220px;bottom:-130px;right:-90px}#mzmm .tegels{grid-template-columns:repeat(2,1fr)}#mzmm .twee{grid-template-columns:1fr}}
 @media (max-width:560px){#mzmm .hero .w{padding-top:36px;padding-bottom:96px}#mzmm .hero::after{display:none}#mzmm .tegels{gap:12px;margin-top:-64px}#mzmm .tegel{min-height:140px;padding:16px;gap:16px;box-shadow:4px 4px 0 var(--m)}#mzmm .tegel svg{width:34px;height:34px}#mzmm .tegel .t{font-size:16px}#mzmm .tegel small{display:none}#mzmm .open{grid-template-columns:1fr}#mzmm .kaart{padding:20px}#mzmm .best{padding:4px 18px}}
+#mzmm .hero.klein .w{padding-bottom:110px}
+#mzmm .tegels.drie{grid-template-columns:repeat(3,1fr)}
+#mzmm .tegel.actie{min-height:150px}
+#mzmm .twee.eerst{padding-top:0;margin-top:-60px;position:relative;z-index:2}
+#mzmm .uitleg{margin:14px 0 0;color:var(--mute);font-size:15px;font-weight:600}
+#mzmm .gegevens{padding:26px}
+#mzmm .gegevens h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+#mzmm .gegevens dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:14px 20px;margin:0 0 20px;font-size:17px}
+#mzmm .gegevens dt{color:var(--mute);font-weight:700}
+#mzmm .gegevens dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#mzmm .adres{font-size:17px;line-height:1.55;font-weight:600;border-left:5px solid var(--m);padding:4px 0 4px 14px;margin:0 0 18px}
+#mzmm .kl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:6px 0 8px}
+#mzmm .gegevens .leeg{padding:0 0 14px}
+@media (max-width:1000px){#mzmm .tegels.drie{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){#mzmm .tegels.drie{grid-template-columns:1fr}#mzmm .tegel.actie{min-height:0;flex-direction:row;align-items:center;gap:14px}#mzmm .tegel.actie>div{flex:1}#mzmm .twee.eerst{margin-top:-64px}#mzmm .gegevens{padding:20px}#mzmm .gegevens dl{grid-template-columns:1fr;gap:2px}#mzmm .gegevens dd{margin-bottom:12px}}
 </style>
 <script id="mz-mijnmoza-js">
 (function(){
@@ -4778,6 +4799,9 @@ var IC={
  best:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 15 24 6l18 9v19L24 43 6 34z"/><path d="M6 15l18 9 18-9M24 24v19M15 10.5l18 9"/></svg>',
  adres:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 22 24 7l18 15"/><path d="M11 18v23h26V18"/><path d="M20 41V29h8v12"/></svg>',
  gegevens:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="17" r="8"/><path d="M9 42a15 15 0 0 1 30 0"/></svg>',
+ pen:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M31 8l9 9-22 22H9v-9z"/><path d="M26 13l9 9"/></svg>',
+ slot:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="21" width="28" height="20"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><path d="M24 29v5"/></svg>',
+ kaart:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26"/><path d="M6 19h36M12 30h8"/></svg>',
  bewaard:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h24v36l-12-9-12 9z"/></svg>'};
 function groet(){var u=new Date().getHours();return u<6?'Goedenacht,':u<12?'Goedemorgen,':u<18?'Goedemiddag,':'Goedenavond,'}
 function bewaard(){try{return (JSON.parse(localStorage.getItem('mz-saved')||'[]')||[]).length}catch(e){return 0}}
@@ -4799,48 +4823,75 @@ function status(o){var s=String(o.fulfillmentStatus||o.state||'').toUpperCase(),
 function items(o){var e=o.entries||o.lineItems||[];var n=e.map(function(x){return (x.quantity>1?x.quantity+'× ':'')+(x.name||x.productName||'')}).filter(Boolean);return n.length>2?n.slice(0,2).join(', ')+' en nog '+(n.length-2):n.join(' en ')}
 function onverifieerd(j){var u=false;zoek(j,function(o){for(var k in o){if(/verif/i.test(k)&&o[k]===false)u=true}return false},0);return u}
 
+function adresTxt(a){var r1=[a.address1||a.addressLine1||a.street||a.line1,a.address2||a.addressLine2||a.line2].filter(Boolean).join(' '),r2=[a.postalCode||a.zip||a.postcode,a.city||a.locality].filter(Boolean).join(' '),nm=[a.firstName,a.lastName].filter(Boolean).join(' ');var land=a.countryName||(a.country==='NL'||a.countryCode==='NL'?'Nederland':a.country||a.countryCode||'');return [nm,r1,r2,land].filter(Boolean)}
+function adressen(j){var gezien={},L=[];zoek(j,function(o){return (o.address1||o.addressLine1||o.line1)&&(o.city||o.locality||o.postalCode)},0).forEach(function(a){var t=adresTxt(a),k=t.join('|');if(!gezien[k]){gezien[k]=1;L.push(t)}});return L}
+function profiel(j){var p={};zoek(j,function(o){if(!p.voor&&typeof o.firstName==='string')p.voor=o.firstName;if(!p.achter&&typeof o.lastName==='string')p.achter=o.lastName;if(!p.mail&&typeof o.email==='string'&&/@/.test(o.email))p.mail=o.email;return false},0);return p}
+function paneel(pad){try{if(window.UserAccountApi&&UserAccountApi.openAccountScreen){UserAccountApi.openAccountScreen(pad);bewaak();return}}catch(e){}location.href='/account'+pad}
+var bw=0;function bewaak(){if(bw)return;bw=1;var was=false,iv=setInterval(function(){var f=document.querySelector('iframe[src*="/account/frame"]');var open=!!(f&&f.offsetParent!==null);if(open)was=true;else if(was){clearInterval(iv);bw=0;if(location.pathname!=='/mijn-moza')try{history.replaceState(null,'','/mijn-moza'+location.hash)}catch(e){}laad()}},500);setTimeout(function(){if(!was){clearInterval(iv);bw=0}},15000)}
+function view(){var v=(location.hash||'').replace('#','');return /^(bestellingen|adressen|gegevens)$/.test(v)?v:'overzicht'}
+var KOP={bestellingen:'Bestellingen',adressen:'Adressen',gegevens:'Persoonlijke gegevens'};
+function actie(ic,t,pad){return '<a class="tegel actie" href="/account'+pad+'" data-paneel="'+pad+'">'+ic+'<div><div class="t"><span>'+t+'</span><span aria-hidden="true">→</span></div></div></a>'}
+function rijen(L){return L.map(function(o){var s=status(o);return '<a class="rij" href="/account/orders/'+esc(o.id)+'" data-paneel="/orders/'+esc(o.id)+'"><b>#'+esc(String(o.orderNumber).replace(/^0+/,''))+(bedrag(o)?' · '+bedrag(o):'')+'</b><span class="st '+s.c+'">'+s.t+'</span><span class="sub">'+esc([dtxt(o),items(o)].filter(Boolean).join(' · '))+'</span></a>'}).join('')}
+function direct(){return '<aside class="direct"><h2>Direct naar</h2>'+[['Nieuwsbrief','/lezen#mzf-nb'],['Toko buku','/store'],['Doneren','/doneer'],['Contact','/contact']].map(function(l){return '<a href="'+l[1]+'"><span>'+l[0]+'</span><span aria-hidden="true">→</span></a>'}).join('')+'</aside>'}
 function bouw(st){
- var nB=bewaard(),ing=st.in;
- var tabs=[['Overzicht','/mijn-moza',1],['Bestellingen','/account/orders'],['Adressen','/account/addresses'],['Gegevens','/account/profile'],['Opgeslagen','/opgeslagen']];
- var h='<nav class="tabs" aria-label="Mijn MOZA"><div class="w">'+tabs.map(function(t){return '<a class="tab" href="'+t[1]+'"'+(t[2]?' aria-current="page"':'')+'>'+t[0]+'</a>'}).join('')+'</div></nav>';
- h+='<section class="hero"><div class="w"><span class="lbl">Mijn MOZA</span>';
- if(ing){h+='<p class="groet">'+groet()+'</p><h1>'+esc(st.naam||'welkom')+'!</h1><p class="accent">Fijn dat je er bent. Hier vind je je bestellingen, gegevens en wat je bewaard hebt.</p>'}
- else{h+='<h1>Welkom bij Mijn MOZA</h1><p class="accent">Log in om je bestellingen, facturen en track &amp; trace te zien.</p><div class="knoppen"><a class="btn" href="/account/login">Inloggen →</a><a class="btn wit" href="/account/create">Account maken</a></div>'}
- h+='</div><div class="streep" aria-hidden="true"><i></i><i></i><i></i></div></section>';
+ var nB=bewaard(),ing=st.in,v=ing?view():'overzicht';
+ var tabs=[['Overzicht','#','overzicht'],['Bestellingen','#bestellingen','bestellingen'],['Adressen','#adressen','adressen'],['Gegevens','#gegevens','gegevens'],['Opgeslagen','/opgeslagen','']];
+ var h='<nav class="tabs" aria-label="Mijn MOZA"><div class="w">'+tabs.map(function(t){var href=t[1]==='#'?'/mijn-moza':t[1].charAt(0)==='#'?(ing?'/mijn-moza'+t[1]:'/account/login'):t[1];return '<a class="tab" href="'+href+'"'+(t[2]===v?' aria-current="page"':'')+(t[2]&&ing?' data-view="'+t[2]+'"':'')+'>'+t[0]+'</a>'}).join('')+'</div></nav>';
+ h+='<section class="hero'+(v!=='overzicht'?' klein':'')+'"><div class="w"><span class="lbl">Mijn MOZA</span>';
+ if(!ing)h+='<h1>Welkom bij Mijn MOZA</h1><p class="accent">Log in om je bestellingen, facturen en track &amp; trace te zien.</p><div class="knoppen"><a class="btn" href="/account/login">Inloggen →</a><a class="btn wit" href="/account/create">Account maken</a></div>';
+ else if(v==='overzicht')h+='<p class="groet">'+groet()+'</p><h1>'+esc(st.naam||'welkom')+'!</h1><p class="accent">Fijn dat je er bent. Hier vind je je bestellingen, gegevens en wat je bewaard hebt.</p>';
+ else h+='<h1>'+KOP[v]+'</h1>';
+ h+='</div><div class="streep" aria-hidden="true"><i></i><i></i><i></i></div></section><div class="w">';
  var nOrd=st.ord?st.ord.length:0;
- var T=[[IC.best,'Bestellingen',ing?(nOrd?nOrd+(nOrd===1?' bestelling':' bestellingen'):'Facturen en track &amp; trace'):'Log in om ze te zien',ing?'/account/orders':'/account/login'],
-  [IC.adres,'Adressen','Je verzendadressen',ing?'/account/addresses':'/account/login'],
-  [IC.gegevens,'Gegevens','Naam, e-mail en wachtwoord',ing?'/account/profile':'/account/login'],
-  [IC.bewaard,'Opgeslagen',nB?(nB===1?'1 ding bewaard':nB+' dingen bewaard'):'Wat je bewaart op MOZA','/opgeslagen']];
- h+='<div class="w"><div class="tegels">'+T.map(function(t){return '<a class="tegel" href="'+t[3]+'">'+t[0]+'<div><div class="t"><span>'+t[1]+'</span><span aria-hidden="true">→</span></div><small>'+t[2]+'</small></div></a>'}).join('')+'</div>';
- if(ing){
-  var K=[];
-  if(st.onv)K.push('<div class="kaart"><span class="kk roze">Nog doen</span><h3>Bevestig je e-mailadres</h3><p>We hebben je een mail gestuurd met een link. Klik daarop, dan is je account klaar.</p><a class="btn blauw" href="/account/profile">Naar je gegevens →</a></div>');
-  (st.ord||[]).filter(function(o){return status(o).open}).slice(0,3).forEach(function(o){var s=status(o);
-   K.push('<div class="kaart"><span class="kk geel">'+s.t+'</span><h3>Bestelling #'+esc(String(o.orderNumber).replace(/^0+/,''))+'</h3><p>'+esc(items(o)||'Je bestelling')+(dtxt(o)?'<br><span style="color:var(--mute)">Besteld op '+esc(dtxt(o))+'</span>':'')+'</p><a class="btn blauw" href="/account/orders/'+esc(o.id)+'">'+(s.t==='Onderweg'?'Volg je pakket':'Bekijk bestelling')+' →</a></div>')});
-  if(!K.length)K.push('<div class="kaart rustig"><span class="kk">Alles bij</span><h3>Je hebt niets openstaan</h3><p>Geen bestellingen onderweg en niets om te regelen. Zin in een nieuw boek?</p><a class="btn" href="/store">Naar de toko buku →</a></div>');
-  h+='<section class="blok"><h2>Openstaand</h2><div class="open">'+K.join('')+'</div></section>';
+ if(v==='overzicht'){
+  var T=[[IC.best,'Bestellingen',ing?(nOrd?nOrd+(nOrd===1?' bestelling':' bestellingen'):'Facturen en track &amp; trace'):'Log in om ze te zien',ing?'/mijn-moza#bestellingen':'/account/login'],
+   [IC.adres,'Adressen','Je verzendadressen',ing?'/mijn-moza#adressen':'/account/login'],
+   [IC.gegevens,'Gegevens','Naam, e-mail en wachtwoord',ing?'/mijn-moza#gegevens':'/account/login'],
+   [IC.bewaard,'Opgeslagen',nB?(nB===1?'1 ding bewaard':nB+' dingen bewaard'):'Wat je bewaart op MOZA','/opgeslagen']];
+  h+='<div class="tegels">'+T.map(function(t){return '<a class="tegel" href="'+t[3]+'">'+t[0]+'<div><div class="t"><span>'+t[1]+'</span><span aria-hidden="true">→</span></div><small>'+t[2]+'</small></div></a>'}).join('')+'</div>';
+  if(ing){var K=[];
+   if(st.onv)K.push('<div class="kaart"><span class="kk roze">Nog doen</span><h3>Bevestig je e-mailadres</h3><p>We hebben je een mail gestuurd met een link. Klik daarop, dan is je account klaar.</p><a class="btn blauw" href="/account/profile" data-paneel="/profile">Naar je gegevens →</a></div>');
+   (st.ord||[]).filter(function(o){return status(o).open}).slice(0,3).forEach(function(o){var s=status(o);
+    K.push('<div class="kaart"><span class="kk geel">'+s.t+'</span><h3>Bestelling #'+esc(String(o.orderNumber).replace(/^0+/,''))+'</h3><p>'+esc(items(o)||'Je bestelling')+(dtxt(o)?'<br><span style="color:var(--mute)">Besteld op '+esc(dtxt(o))+'</span>':'')+'</p><a class="btn blauw" href="/account/orders/'+esc(o.id)+'" data-paneel="/orders/'+esc(o.id)+'">'+(s.t==='Onderweg'?'Volg je pakket':'Bekijk bestelling')+' →</a></div>')});
+   if(!K.length)K.push('<div class="kaart rustig"><span class="kk">Alles bij</span><h3>Je hebt niets openstaan</h3><p>Geen bestellingen onderweg en niets om te regelen. Zin in een nieuw boek?</p><a class="btn" href="/store">Naar de toko buku →</a></div>');
+   h+='<section class="blok"><h2>Openstaand</h2><div class="open">'+K.join('')+'</div></section>'}
+  h+='<div class="twee"><section><h2>'+(ing?'Je laatste bestellingen':'Waarom een account?')+'</h2><div class="best">';
+  if(ing){var O=(st.ord||[]).slice(0,4);
+   if(!st.ord)h+='<p class="leeg">Je bestellingen worden geladen…</p>';
+   else if(!O.length)h+='<p class="leeg">Je hebt nog niets besteld met dit account.</p>';
+   else h+=rijen(O)+'<a class="alle" href="/mijn-moza#bestellingen">Alle bestellingen →</a>';
+  }else h+='<p class="leeg">Met een account zie je al je bestellingen op één plek, met facturen en track &amp; trace. Afrekenen gaat ook sneller, want je adres staat er al in.</p><a class="alle" href="/account/create">Maak een account →</a>';
+  h+='</div></section>'+direct()+'</div>';
+ }else if(v==='bestellingen'){
+  h+='<div class="twee eerst"><section><div class="best">'+(!st.ord?'<p class="leeg">Je bestellingen worden geladen…</p>':!nOrd?'<p class="leeg">Je hebt nog niets besteld met dit account.</p><a class="alle" href="/store">Naar de toko buku →</a>':rijen(st.ord))+'</div><p class="uitleg">Klik op een bestelling voor je factuur en track &amp; trace.</p></section>'+direct()+'</div>';
+ }else if(v==='adressen'){
+  var A=st.adr||[],laatste=null;if(!A.length&&st.ord){st.ord.some(function(o){var a=o.shippingAddress;if(a&&(a.address1||a.addressLine1)){laatste={t:adresTxt(a),nr:String(o.orderNumber).replace(/^0+/,'')};return true}})}
+  h+='<div class="tegels drie">'+actie(IC.adres,'Adres toevoegen','/addresses')+actie(IC.pen,'Adressen wijzigen','/addresses')+'</div>';
+  h+='<div class="twee"><section><div class="best gegevens"><h2>Opgeslagen adressen</h2>';
+  if(A.length)h+=A.map(function(t){return '<div class="adres">'+t.map(esc).join('<br>')+'</div>'}).join('');
+  else h+='<p class="leeg">Je hebt nog geen adres opgeslagen. Sla er een op, dan hoef je het bij het afrekenen niet meer in te vullen.</p>'+(laatste?'<p class="kl">Laatst gebruikt bij bestelling #'+esc(laatste.nr)+'</p><div class="adres">'+laatste.t.map(esc).join('<br>')+'</div>':'');
+  h+='<a class="alle" href="/account/addresses" data-paneel="/addresses">'+(A.length?'Adressen beheren':'Adres opslaan')+' →</a></div></section>'+direct()+'</div>';
+ }else{
+  var p=st.prof||{};
+  h+='<div class="tegels drie">'+actie(IC.gegevens,'Naam of e-mail wijzigen','/profile')+actie(IC.slot,'Wachtwoord wijzigen','/profile')+actie(IC.kaart,'Betaalmethodes','/payment')+'</div>';
+  h+='<div class="twee"><section><div class="best gegevens"><h2>Je gegevens</h2><dl>'+[['Voornaam',p.voor],['Achternaam',p.achter],['E-mailadres',p.mail]].map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?esc(r[1]):'<span style="color:var(--mute)">—</span>')+'</dd>'}).join('')+'</dl><a class="alle" href="/account/profile" data-paneel="/profile">Gegevens wijzigen →</a></div></section>'+direct()+'</div>';
  }
- h+='<div class="twee"><section><h2>'+(ing?'Je laatste bestellingen':'Waarom een account?')+'</h2><div class="best">';
- if(ing){var O=(st.ord||[]).slice(0,4);
-  if(!st.ord)h+='<p class="leeg">Je bestellingen worden geladen…</p>';
-  else if(!O.length)h+='<p class="leeg">Je hebt nog niets besteld met dit account.</p>';
-  else h+=O.map(function(o){var s=status(o);return '<a class="rij" href="/account/orders/'+esc(o.id)+'"><b>#'+esc(String(o.orderNumber).replace(/^0+/,''))+(bedrag(o)?' · '+bedrag(o):'')+'</b><span class="st '+s.c+'">'+s.t+'</span><span class="sub">'+esc([dtxt(o),items(o)].filter(Boolean).join(' · '))+'</span></a>'}).join('')+'<a class="alle" href="/account/orders">Alle bestellingen →</a>';
- }else h+='<p class="leeg">Met een account zie je al je bestellingen op één plek, met facturen en track &amp; trace. Afrekenen gaat ook sneller, want je adres staat er al in.</p><a class="alle" href="/account/create">Maak een account →</a>';
- h+='</div></section><aside class="direct"><h2>Direct naar</h2>'+[['Nieuwsbrief','/lezen#mzf-nb'],['Toko buku','/store'],['Doneren','/doneer'],['Contact','/contact']].map(function(l){return '<a href="'+l[1]+'"><span>'+l[0]+'</span><span aria-hidden="true">→</span></a>'}).join('')+'</aside></div></div>';
- var r=document.getElementById('mzmm');if(!r){r=document.createElement('div');r.id='mzmm';var sp=document.querySelector('main .system-page')||document.querySelector('main');if(!sp)return false;if(sp.tagName==='MAIN')sp.prepend(r);else sp.parentNode.insertBefore(r,sp)}
+ h+='</div>';
+ var r=document.getElementById('mzmm');if(!r){r=document.createElement('div');r.id='mzmm';var sp=document.querySelector('main .system-page')||document.querySelector('main');if(!sp)return false;if(sp.tagName==='MAIN')sp.prepend(r);else sp.parentNode.insertBefore(r,sp);
+  r.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-paneel]');if(a&&st.in&&!e.metaKey&&!e.ctrlKey){e.preventDefault();paneel(a.getAttribute('data-paneel'))}})}
  r.innerHTML=h;top();return true}
 function top(){var r=document.getElementById('mzmm'),hd=document.querySelector('#header');if(!r||!hd)return;var b=/fixed|sticky/.test(getComputedStyle(hd).position)?Math.max(0,Math.round(hd.getBoundingClientRect().bottom)):0;r.style.setProperty('--mzmm-top',b+'px')}
 addEventListener('resize',top);setTimeout(top,600);setTimeout(top,2000);
+addEventListener('hashchange',function(){bouw(st);try{scrollTo(0,0)}catch(e){}});
 
-var st={in:inl(),naam:null,ord:null,onv:false};
+var st={in:inl(),naam:null,ord:null,onv:false,adr:null,prof:null};
 try{st.naam=(localStorage.getItem('mz-fn')||'').split(' ')[0]||null}catch(e){}
-function titel(){if(document.title!=='Mijn MOZA — MOZA')document.title='Mijn MOZA — MOZA'}
+function titel(){var t=(st.in&&view()!=='overzicht'?KOP[view()]+' — ':'')+'Mijn MOZA — MOZA';if(document.title!==t)document.title=t}
 setInterval(titel,500);
-function start(){titel();if(!bouw(st))return setTimeout(start,100);
- if(!st.in)return;
- get('/api/site-users/account/profile').then(function(j){if(j){var f=voornaam(j);if(f){st.naam=f.split(' ')[0];try{localStorage.setItem('mz-fn',f)}catch(e){}}st.onv=onverifieerd(j)}bouw(st)});
+function laad(){st.in=inl();bouw(st);if(!st.in)return;
+ get('/api/site-users/account/profile').then(function(j){if(j){var f=voornaam(j);if(f){st.naam=f.split(' ')[0];try{localStorage.setItem('mz-fn',f)}catch(e){}}st.onv=onverifieerd(j);st.prof=profiel(j);st.adr=adressen(j)}bouw(st)});
  get('/api/site-users/account/orders').then(function(j){st.ord=j?bestellingen(j):[];bouw(st)})}
+function start(){titel();if(!document.querySelector('main'))return setTimeout(start,100);laad()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
