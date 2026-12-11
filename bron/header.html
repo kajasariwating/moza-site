@@ -4840,7 +4840,9 @@ addEventListener('resize',top);setTimeout(top,600);setTimeout(top,2000);
 
 var st={in:inl(),naam:null,ord:null,onv:false};
 try{st.naam=(localStorage.getItem('mz-fn')||'').split(' ')[0]||null}catch(e){}
-function start(){document.title='Mijn MOZA — MOZA';if(!bouw(st))return setTimeout(start,100);
+function titel(){if(document.title!=='Mijn MOZA — MOZA')document.title='Mijn MOZA — MOZA'}
+setInterval(titel,500);
+function start(){titel();if(!bouw(st))return setTimeout(start,100);
  if(!st.in)return;
  get('/api/site-users/account/profile').then(function(j){if(j){var f=voornaam(j);if(f){st.naam=f.split(' ')[0];try{localStorage.setItem('mz-fn',f)}catch(e){}}st.onv=onverifieerd(j)}bouw(st)});
  get('/api/site-users/account/orders').then(function(j){st.ord=j?bestellingen(j):[];bouw(st)})}
