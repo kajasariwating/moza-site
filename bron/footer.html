@@ -2912,7 +2912,7 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
     var hit=function(t){var n=norm(t);return W.every(function(w){return n.indexOf(w)>-1;});};
     var ozQ=(D.oz||[]).filter(function(o){return hit(o[0]);});
     var KAa=(window.MZK&&MZK.kaarten)||[];var kaQ=KAa.filter(function(k){return hit(k.t+' '+(k.d||''));});
-    var oz=ozQ.concat(th?MZOW.ozOf(th).filter(function(o){return ozQ.indexOf(o)<0;}):[]).slice(0,3);
+    var oz=ozQ.concat(th?(D.oz||[]).filter(function(o){return o[2].indexOf(th.k)>-1&&ozQ.indexOf(o)<0;}).sort(function(a,b){return b[3]-a[3];}):[]).slice(0,3);
     var ka=kaQ.concat(th?th.ka.map(function(u){return KAa.filter(function(k){return k.u===u;})[0];}).filter(function(k){return k&&kaQ.indexOf(k)<0;}):[]).slice(0,4);
     var bk=th&&MZOW.data()?MZOW.bkOf(th).slice(0,3):[];
     if(!oz.length&&!ka.length&&!bk.length&&!th)return;
