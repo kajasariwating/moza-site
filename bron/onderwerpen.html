@@ -74,7 +74,7 @@ html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4
     {k:'identiteit',n:'Identiteit en taal',p:'Wie ben je als Molukker, en welke taal spreek je?',kb:['identiteit','taal'],nw:['taal'],nr:/\b(maleis|moluks-maleis|identiteit)\b/i,bk:/\b(maleis|moluks-maleis|woordenboek)\b/i,bb:[['Jongeren','/beeldbank/jongeren']],ka:['/kaarten/talen-molukken'],more:[['/begrippen','Begrippenlijst']]},
     {k:'familie',n:'Familie en afscheid',p:'Marga, familiebanden, ouderen en afscheid nemen.',kb:['familie'],nw:[],nr:/\b(familieverhalen?|familiegeschiedenis|stamboom|marga|afscheid|begrafenis|uitvaart)\b|verhaal van je familie/i,bk:/\b(familiegeschiedenis|stamboom)\b/i,bb:[],ka:['/kaarten/grafstatus']},
     {k:'politiek',n:'Politiek en RMS',p:'De RMS, inspraak en Molukkers in de politiek.',kb:['politiek'],nw:['politiek','inspraak','limo','rms','motie-ceder'],nr:/\b(rms|limo|tweede kamer|kabinet|minister)\b/i,bk:/\b(rms|politiek|treinactie|treinkaping)\b/i,bb:[['Politiek','/beeldbank/politiek']],ka:[]},
-    {k:'rechten',n:'Rechten en regelingen',p:'Erkenning, regelingen en wat je kunt aanvragen.',kb:['rechten'],nw:['grafrechten','motie-ceder','excuses'],bb:[],ka:[]},
+    {k:'rechten',n:'Rechten en regelingen',p:'Erkenning, regelingen en wat je kunt aanvragen.',kb:['rechten'],nw:['grafrechten','motie-ceder','excuses'],nx:/papoea|west papua|peiling/i,bb:[],ka:[]},
     {k:'gezondheid',n:'Gezondheid en welzijn',p:'Zorg, mantelzorg en hulp als het even niet gaat.',kb:['gezondheid'],nw:['zorg'],nr:/\b(zorg|mantelzorg|gezondheid|dementie|trauma)\b/i,bb:[['Zorg','/beeldbank/zorg']],ka:[]},
     {k:'wijken',n:'Wijken en wonen',p:'De Molukse wijken en het leven daar.',kb:['wijken'],nw:['molukse wijk'],nr:/\b(molukse wijk|woonoorden?)\b/i,bk:/\b(woonoord|woonoorden|molukse wijk)\b/i,bb:[['Molukse wijk','/beeldbank/molukse-wijk']],ka:['/kaarten/molukse-wijken']},
     {k:'papieren',n:'Nationaliteit en papieren',p:'Paspoort, nationaliteit en visum.',kb:['papieren'],nw:[],nr:/\b(paspoort|nationaliteit|visum|gci|staatloos|statenloos)\b/i,bb:[],ka:[]},
@@ -106,7 +106,7 @@ html body #header .mz-ow-b{padding:9px 12px 9px 14px!important;margin:0 18px 0 4
     return DP;
   }
   function kbOf(t){return D.kb.filter(function(a){return a[2].some(function(x){return t.kb.indexOf(x)>-1;});}).sort(function(a,b){return b[3]-a[3];});}
-  function nwOf(t){return D.nw.filter(function(a){return a[2].some(function(x){return t.nw.indexOf(x)>-1;})||(t.nr&&t.nr.test(a[1]));}).sort(function(a,b){return b[3]-a[3];});}
+  function nwOf(t){return D.nw.filter(function(a){if(t.nx&&t.nx.test(a[1]))return false;return a[2].some(function(x){return t.nw.indexOf(x)>-1;})||(t.nr&&t.nr.test(a[1]));}).sort(function(a,b){return b[3]-a[3];});}
   function bkOf(t){if(!t.bk&&!t.bkl)return [];return D.bk.filter(function(b){if(NB.test(b[1]))return false;return (t.bkl&&b[2].split('|').indexOf(t.bkl)>-1)||(t.bk&&t.bk.test(b[1]));});}
   function ozOf(t){return (D.oz||[]).filter(function(o){return o[2].indexOf(t.k)>-1;}).sort(function(a,b){return b[3]-a[3];});}
   function kaart(u){var L=(window.MZK&&MZK.kaarten)||[];for(var i=0;i<L.length;i++)if(L[i].u===u)return L[i];return null;}
