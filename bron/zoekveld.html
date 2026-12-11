@@ -1,0 +1,37 @@
+<style id="mz-zv-css">
+/* Zoekveld in de gele balk: groter, wit en met wisselende voorbeelden (alleen computer) */
+@media (min-width:1025px){
+  .moza-toko .mt-search{flex:0 1 460px!important;width:460px!important;max-width:40vw!important;margin-left:auto!important;align-self:center!important;height:auto!important}
+  .moza-toko .mt-search input[name="q"]{width:100%!important;height:34px!important;padding:0 64px 0 38px!important;background:#fff!important;color:#111!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #FF7AB6!important;font-size:15px!important;font-weight:700!important;outline:0}
+  .moza-toko .mt-search input[name="q"]::placeholder{color:#555!important;opacity:1;font-weight:700}
+  .moza-toko .mt-search input[name="q"]:hover{box-shadow:inset 0 0 0 2px #111,4px 4px 0 #1F3BD1!important}
+  .moza-toko .mt-search{position:relative!important}
+  .moza-toko .mt-search .mt-btn{position:absolute!important;left:8px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;padding:0!important;background:none!important;color:#111!important;border:0!important}
+  .moza-toko .mt-search .mt-btn svg{width:18px!important;height:18px!important;stroke:#111!important;stroke-width:2.6!important;fill:none!important}
+  .moza-toko .mt-search .mt-btn .i-x{display:none!important}
+  .moza-toko .mt-search .zv-k{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:2px 6px;font-size:11px;font-weight:800;color:#111;background:#E9F25A;box-shadow:inset 0 0 0 1.5px #111;pointer-events:none}
+  .moza-toko .mzv-wx{flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important}
+}
+@media (min-width:1025px) and (max-width:1300px){.moza-toko .mzv-wx{display:none!important}}
+</style>
+<script id="mz-zv-js">
+/* Wisselende voorbeelden in het zoekveld, zodat zichtbaar is wat je op MOZA kunt vinden. Stopt zodra je typt of het veld actief is. */
+(function(){
+  if(window.__mzZv)return;window.__mzZv=1;
+  if(!window.matchMedia||!matchMedia('(min-width:1025px)').matches)return;
+  var V=['visum voor Ambon','pela en gandong','de overtochten van 1951','Moluks Maleis leren','wat is een marga?','Tahuri Festival','sopi meenemen','Molukse wijken','kruidnagel en nootmuskaat','RMS'];
+  var mac=/Mac|iPhone|iPad/.test(navigator.platform||'');
+  function go(){
+    var f=document.querySelector('.moza-toko .mt-search'),i=f&&f.querySelector('input[name="q"]');if(!i)return false;
+    if(!f.querySelector('.zv-k')){var k=document.createElement('span');k.className='zv-k';k.setAttribute('aria-hidden','true');k.textContent=mac?'⌘K':'Ctrl K';f.appendChild(k);}
+    var n=0,stop=false;
+    function set(){if(stop||i.value||document.activeElement===i)return;i.placeholder='Zoek bijvoorbeeld: '+V[n%V.length];n++;}
+    i.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
+    set();var t=setInterval(set,3200);
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){clearInterval(t);i.placeholder='Zoek in nieuws, kennis, agenda en boeken';}
+    i.addEventListener('input',function(){stop=true;clearInterval(t);});
+    return true;
+  }
+  var c=0;(function w(){if(go()||++c>40)return;setTimeout(w,250);})();
+})();
+</script>
