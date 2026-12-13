@@ -3312,6 +3312,262 @@ function build(){var h=document.getElementById('header');if(!h)return false;if(d
 if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>80)clearInterval(iv)},100)}
 })();
 </script>
+<!-- MOZA Deze week toen: smalle balk onder de gele balk op de voorpagina (13-12-2026).
+     Feiten uit /jaartallen en geboorte- en sterfdagen van Molukse mensen met een pagina op nl.wikipedia.
+     Alleen datums uit deze week (vandaag min en plus 3 dagen). Neutraal: geen bijvoeglijke naamwoorden, geen 'held'.
+     Rouleert per soort (geschiedenis, geboren, sport, overleden) en zet nooit twee feiten over geweld na elkaar of vooraan.
+     Nieuw feit? Voeg een regel toe in E (jaartallen) of M (mensen). -->
+<style id="mz-toen-css">
+.mz-toen{--bg:#F4F2EC;--ink:#111;--mu:#5A5850;--ln:#E4E1D8;display:block;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;border-bottom:1px solid var(--ln);text-align:left;pointer-events:auto}
+html.moza-dark .mz-toen{--bg:#12151F;--ink:#ECECF1;--mu:#B9BCC6;--ln:#2C2F3A}
+.mz-toen *{box-sizing:border-box}
+.mz-toen .in{display:flex;align-items:center;gap:12px;min-height:40px;padding:6px 16px}
+.mz-toen .lb{flex:none;background:#111;color:#E9F25A;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;line-height:1.2;white-space:nowrap}
+html.moza-dark .mz-toen .lb{background:#E9F25A;color:#111}
+.mz-toen .it{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:10px;color:inherit!important;text-decoration:none!important;transition:opacity .3s}
+.mz-toen .it.uit{opacity:0}
+.mz-toen .wn{flex:none;font-size:13px;font-weight:800;color:#1F3BD1;white-space:nowrap}
+html.moza-dark .mz-toen .wn{color:#8FA2FF}
+.mz-toen .tx{min-width:0;font-size:15px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mz-toen a.it:hover .tx{text-decoration:underline;text-underline-offset:3px}
+.mz-toen .br{flex:none;font-size:12px;color:var(--mu);white-space:nowrap}
+.mz-toen .kn{flex:none;display:flex;gap:4px}
+.mz-toen .kn button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.mz-toen .kn button:hover{background:#E9F25A;color:#111;border-color:#111}
+.mz-toen .kn button:focus-visible,.mz-toen a.it:focus-visible{outline:3px solid #FF7AB6;outline-offset:2px}
+.mz-toen .kn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mz-toen .tl{font-size:12px;color:var(--mu);min-width:30px;text-align:center;align-self:center}
+#header .mz-toen.dsk{display:none}
+@media (min-width:980px){#header .mz-toen.dsk{display:block}#header .mz-toen .in{padding:6px max(24px,calc((100vw - 1120px)/2))}#mzmob .mz-toen.mob{display:none}}
+@media (max-width:979px){.mz-toen .in{flex-wrap:wrap;row-gap:4px;padding:8px 16px}.mz-toen .it{order:3;flex-basis:100%;flex-wrap:wrap;row-gap:2px}.mz-toen .tx{white-space:normal;flex-basis:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mz-toen .br{display:none}.mz-toen .kn{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.mz-toen .it{transition:none}}
+</style>
+<script id="mz-toen-js">
+(function(){
+var p=location.pathname.replace(/\/+$/,'')||'/';
+if(p!=='/')return;
+/* E: [id op /jaartallen, maand, dag, jaar, titel, geweld 1/0] */
+var E=[
+['1602-voc',3,20,1602,'De VOC wordt opgericht',0],
+['1605-ambon-voc',2,23,1605,'De VOC neemt het Portugese fort op Ambon in',1],
+['1621-banda',5,8,1621,'Genocide op de Banda-eilanden',1],
+['1623-ambon',3,9,1623,'Onthoofdingen op Ambon',1],
+['1652-hongi',7,31,1652,'Verdrag over de kruidnagel: begin van de hongitochten',0],
+['1674-aardbeving',2,17,1674,'Aardbeving en tsunami op Ambon',0],
+['1799-einde-voc',12,31,1799,'Einde van de VOC',0],
+['1817-pattimura',5,15,1817,'Begin van het verzet op Saparua onder Pattimura',1],
+['1818-tiahahu',1,2,1818,'Martha Christina Tiahahu sterft',0],
+['1864-kruidnagel',1,1,1864,'Einde van het kruidnagelmonopolie',0],
+['1920-sarekat-ambon',5,9,1920,'A.J. Patty richt Sarekat Ambon op',0],
+['1935-gpm',9,6,1935,'De GPM wordt een zelfstandige kerk',0],
+['1945-proclamatie',8,17,1945,'Indonesië roept de onafhankelijkheid uit',0],
+['1946-oost-indonesie',12,24,1946,'De deelstaat Oost-Indonesië wordt opgericht',0],
+['1949-soevereiniteit',12,27,1949,'Nederland erkent Indonesië',0],
+['1950-rms',4,25,1950,'De Republik Maluku Selatan wordt uitgeroepen',0],
+['1950-knil-opgeheven',7,26,1950,'Het KNIL wordt opgeheven',0],
+['1950-ambon-ingenomen',9,28,1950,'Het Indonesische leger landt op Ambon',1],
+['1950-latuharhary',12,12,1950,'Molukkers die voor Indonesië kozen',0],
+['1950-kort-geding',12,21,1950,'De rechter beschermt de Molukse militairen',0],
+['1951-kota-inten',3,21,1951,'De Kota Inten komt aan in Rotterdam',0],
+['1951-schattenberg',3,22,1951,'De eerste Molukkers komen aan in woonoord Schattenberg',0],
+['1951-javakade',4,29,1951,'Het eerste schip aan de Javakade in Amsterdam',0],
+['1951-ontslag-nietig',11,26,1951,'Rechter verklaart het ontslag van de Molukse militairen nietig',0],
+['1952-gim',11,25,1952,'De Molukse Evangelische Kerk (GIM) wordt opgericht',0],
+['1953-caz',1,10,1953,'Het Commissariaat Ambonezenzorg begint',0],
+['1956-zelfzorg',5,14,1956,'De zelfzorgregeling gaat in',0],
+['1958-brand-schattenberg',3,18,1958,'Brand in woonoord Schattenberg',0],
+['1966-soumokil',4,12,1966,'Chris Soumokil wordt geëxecuteerd',1],
+['1966-ambassade',7,26,1966,'Brandstichting bij de Indonesische ambassade',1],
+['1970-wassenaar',8,31,1970,'Bezetting van de ambassadeurswoning in Wassenaar',1],
+['1974-ontvoeringsplannen',4,25,1974,'Mislukte ontvoeringsplannen',1],
+['1975-wijster',12,2,1975,'Treinkaping bij Wijster en bezetting van het consulaat',1],
+['1976-wet-positie',9,9,1976,'Wet betreffende de positie van Molukkers',0],
+['1976-tahamata',10,24,1976,'Simon Tahamata debuteert bij Ajax',0],
+['1977-de-punt-bovensmilde',5,23,1977,'Treinkaping bij De Punt en gijzeling in Bovensmilde',1],
+['1978-assen',3,13,1978,'Gijzeling in het provinciehuis van Assen',1],
+['1986-gezamenlijke-verklaring',4,21,1986,'De Gezamenlijke Verklaring',0],
+['1986-lilipaly',6,3,1986,'John Lilipaly wordt het eerste Molukse Tweede Kamerlid',0],
+['1988-rietkerk',5,18,1988,'De Wet Rietkerk-uitkering',0],
+['1995-manusama-overleden',12,29,1995,'Johan Manusama overlijdt',0],
+['1998-santi',8,25,1998,'Usman Santi in de Tweede Kamer',0],
+['1999-mkc',6,22,1999,'Opening van het Moluks Kerkelijk Centrum in Houten',0],
+['1999-maluku-utara',10,12,1999,'Indonesië splitst Maluku in tweeën',0],
+['2001-pormes',6,19,2001,'Sam Pormes wordt het eerste Molukse Eerste Kamerlid',0],
+['2001-het-gebaar',11,20,2001,'Het Gebaar',0],
+['2002-malino',2,12,2002,'Vredesakkoord Malino II',0],
+['2004-ambon',4,25,2004,'Opnieuw geweld in Ambon',1],
+['2004-maleise-les',8,1,2004,'Geen Maleise les meer op school',0],
+['2007-cakalele',6,29,2007,'De cakalele-actie in Ambon',0],
+['2009-orpheus',4,25,2009,'RMS-herdenking voor het eerst in Orpheus in Apeldoorn',0],
+['2010-staatsbezoek-afgezegd',10,5,2010,'Indonesische president zegt bezoek af na kort geding',0],
+['2011-ambon',9,11,2011,'Rellen in Ambon na een gerucht',1],
+['2012-tanamal',11,8,2012,'Grace Tanamal in de Tweede Kamer',0],
+['2016-plaquette-soumokil',10,13,2016,'Plaquette voor Soumokil in Oegstgeest',0],
+['2017-veteranen',11,21,2017,'Molukse KNIL-veteranen ontvangen bij Defensie',0],
+['2018-de-punt-rechtszaak',7,25,2018,'Rechter: staat niet aansprakelijk voor De Punt',0],
+['2019-aardbeving',9,26,2019,'Zware aardbeving bij Ambon en Seram',0],
+['2020-excuses-koning',3,10,2020,'Excuses van de koning in Jakarta, niet expliciet aan Molukkers',0],
+['2020-arrestaties-25-april',4,25,2020,'Arrestaties in de Molukken rond 25 april',1],
+['2020-lmm',8,26,2020,'Stichting Landelijk Moluks Monument opgericht',0],
+['2020-lsmw',11,2,2020,'Landelijke Samenwerking Molukse Wijken begint',0],
+['2020-afspraken-wijken',12,10,2020,'Regering: afspraak over Molukse wijken uit 1986 blijft',0],
+['2020-cbs-rapport',12,16,2020,'CBS-rapport over de positie van Molukkers',0],
+['2021-grafrechten-tiel',3,21,2021,'Tiel beschermt als eerste de graven van de eerste generatie',0],
+['2021-beta-disini',3,21,2021,'Beta Disini: 70 jaar Molukse aanwezigheid',0],
+['2021-lmm-oproep',4,14,2021,'Oproep voor een landelijk Moluks monument',0],
+['2022-kariu',1,26,2022,'De bewoners van Kariu vluchten',1],
+['2022-over-de-grens',2,17,2022,'Onderzoek Over de grens en excuses van Rutte',0],
+['2022-moza',6,17,2022,'MOZA.nu begint',0],
+['2022-bodewes',6,23,2022,'Onderzoek: Molukkers minder gezond, minder vaak naar de zorg',0],
+['2022-mardika-brand',12,9,2022,'Grote brand bij Pasar Mardika in Ambon',0],
+['2022-ulu-kora-ontwerp',6,21,2023,'Ontwerp Ulu Kora gekozen',0],
+['2024-marine-monument',3,21,2024,'Monument voor Molukse marinemannen in Den Helder',0],
+['2024-manusama-burgemeester',9,25,2024,'Joost Manusama wordt de eerste Molukse burgemeester',0],
+['2025-rms-75',4,25,2025,'75 jaar RMS',0],
+['2026-tugu-soumokil',4,11,2026,'Tugu Soumokil in Vught onthuld',0],
+['2026-museum-geen-structureel-geld',5,29,2026,'Geen structureel geld voor Museum Maluku',0],
+['2026-motie-ceder',6,16,2026,'Motie Ceder: onderzoek naar 75 jaar Molukkers in Nederland',0],
+['2026-ulu-kora',6,21,2026,'Ulu Kora onthuld en excuses van de regering',0],
+['2026-matraman',7,26,2026,'Geweld in Matraman en racisme tegen Molukkers in Jakarta',1],
+['2026-backpay-weduwen',10,16,2026,'Backpay voor weduwen van KNIL-militairen',0],
+['2026-stand-van-zaken',10,26,2026,'Onderzoek uit de motie-Ceder nog niet begonnen',0]
+];
+/* M: [naam, pagina op nl.wikipedia, wie (kort en neutraal), geboren 'jjjj-mm-dd' of '', overleden 'jjjj-mm-dd' of '', soort s=sport] */
+var M=[
+['Pattimura','Pattimura','leider van het verzet op Saparua in 1817','','1817-12-16'],
+['Martha Christina Tiahahu','Martha_Christina_Tiahahu','vocht mee in het verzet van 1817','1800-01-04',''],
+['Izaak Thenu','Izaak_Thenu','Ambonese predikant in Atjeh','1868-09-14',''],
+['Johannes Leimena','Johannes_Leimena','Indonesisch politicus, geboren op Ambon','1905-03-03','1977-03-29'],
+['Chris Soumokil','Chris_Soumokil','president van de RMS van 1950 tot 1966','1905-10-13',''],
+['Johanis Hermanus Manuhutu','Johanis_Hermanus_Manuhutu','eerste president van de RMS','1908-04-09','1984-08-22'],
+['Johan Manusama','Johan_Manusama','president van de RMS in ballingschap van 1966 tot 1993','1910-08-17',''],
+['Isaac Julius Tamaëla','Isaac_Julius_Tamaëla','militair en leider van Molukkers in Nederland','1914-12-13','1978-11-27'],
+['Semuel Metiarij','Semuel_Metiarij','predikant','1917-04-13','2007-03-04'],
+['Louina Walakutty-Salamena','Louina_Walakutty-Salamena','vertrouwenspersoon in de Molukse gemeenschap','1917-08-19','1992-12-04'],
+['Frans Tutuhatunewa','Frans_Tutuhatunewa','president van de RMS in ballingschap van 1993 tot 2010','1923-06-26','2016-10-22'],
+['Joop Ayal','Joop_Ayal','saxofonist, geboren op Kisar','1925-09-18','2013-05-28'],
+['Costavina Aya Ayal','Costavina_Aya_Ayal','verzetsvrouw in Nieuw-Guinea, geboren op Nusalaut','1926-04-15','2015-03-28'],
+['John Lilipaly','John_Lilipaly','eerste Tweede Kamerlid van Molukse afkomst','1943-06-02','2022-10-22'],
+['Bert Pentury','Bert_Pentury','voetballer en voetbaltrainer','1948-02-25','','s'],
+['Martijn Apituley','Martijn_Apituley','acteur en verhalenverteller','1948-08-04',''],
+['Johnny Manuhutu','Johnny_Manuhutu','muzikant','1948-09-10',''],
+['Jimi Bellmartin','Jimi_Bellmartin','soulzanger','1949-01-29','2021-05-28'],
+['Juan Seleky','Juan_Seleky','publicist en bestuurder','1950-08-31',''],
+['Anis de Jong','Anis_de_Jong','acteur en theatermaker','1952-12-10',''],
+['Sam Pormes','Sam_Pormes','eerste senator van Molukse afkomst','1954-05-29',''],
+['Usman Santi','Usman_Santi','advocaat en oud-Tweede Kamerlid','1954-08-23',''],
+['Hannes Lalopua','Hannes_Lalopua','voetballer, geboren in woonoord Schattenberg','1954-10-29','','s'],
+['John Taihuttu','John_Taihuttu','voetballer bij VVV en Fortuna Sittard','1954-11-08','2016-01-18','s'],
+['Simon Tahamata','Simon_Tahamata','voetballer','1956-05-26','','s'],
+['Ton Pattinama','Ton_Pattinama','voetballer','1956-07-30','','s'],
+['Grace Tanamal','Grace_Tanamal','oud-Tweede Kamerlid','1957-01-10',''],
+['Izac Nunumete','Izac_Nunumete','voetballer','1958-01-19','','s'],
+['Jos Luhukay','Jos_Luhukay','voetballer en voetbaltrainer','1963-06-13','','s'],
+['Sonny Silooy','Sonny_Silooy','voetballer en voetbaltrainer','1963-08-31','','s'],
+['Tenny Tahamata','Tenny_Tahamata','bassist uit de Molukse wijk van Tiel','1963-09-17',''],
+['Bart Latuheru','Bart_Latuheru','voetballer','1965-11-08','','s'],
+['Carolijn Lilipaly','Carolijn_Lilipaly','televisiepresentatrice','1969-07-22',''],
+['Bert Aipassa','Bert_Aipassa','voetballer','1969-12-07','','s'],
+['Jerry Taihuttu','Jerry_Taihuttu','voetballer','1970-01-29','','s'],
+['Cedric Ihalauw','Cedric_Ihalauw','voetballer bij Roda JC en VVV','1971-12-11','','s'],
+['Valerie Zwikker','Valerie_Zwikker','presentatrice','1972-05-24',''],
+['Ignacio Tuhuteru','Ignacio_Tuhuteru','voetballer','1973-08-23','','s'],
+['Bobby Petta','Bobby_Petta','voetballer','1974-08-06','','s'],
+['Giovanni van Bronckhorst','Giovanni_van_Bronckhorst','voetballer en voetbaltrainer','1975-02-05','','s'],
+['Kim Sasabone','Kim_Sasabone','zangeres van de Vengaboys','1976-04-01',''],
+['Terence Schreurs','Terence_Schreurs','actrice en presentatrice','1976-05-09',''],
+['Eli Louhenapessy','Eli_Louhenapessy','voetballer','1976-10-14','','s'],
+['David Jacobs','David_Jacobs_(tafeltennisser)','para-tafeltennisser','1977-06-21','2023-04-28','s'],
+['Marichelle de Jong','Marichelle_de_Jong','bokser','1978-01-31','','s'],
+['Jiggy Djé','Jiggy_Djé','rapper en platenbaas','1981-01-26',''],
+['Jeffrey Leiwakabessy','Jeffrey_Leiwakabessy','voetballer','1981-02-23','','s'],
+['Brian Leepel','Brian_Leepel','voetballer','1981-07-12','','s'],
+['Tonnie Cusell','Tonnie_Cusell','voetballer','1983-02-04','','s'],
+['Gerson Oratmangoen','Gerson_Oratmangoen','acteur en scenarioschrijver','1983-07-30',''],
+['David Ririhena','David_Ririhena','voetballer','1984-01-15','','s'],
+['Delano Limaheluw','Delano_Limaheluw','radio-dj en sportjournalist','1984-03-18',''],
+['Charles Dissels','Charles_Dissels','voetballer','1984-12-12','','s'],
+['Joas Siahaija','Joas_Siahaija','voetballer','1985-05-17','','s'],
+['Michael Timisela','Michael_Timisela','voetballer','1986-05-05','','s'],
+['Kraantje Pappie','Kraantje_Pappie','hiphopartiest en presentator','1986-07-01',''],
+['Jordão Pattinama','Jordão_Pattinama','voetballer','1989-03-01','','s'],
+['Christian Supusepa','Christian_Supusepa','voetballer','1989-04-02','','s'],
+['Nelson Tanate','Nelson_Tanate','chef-kok','1991-03-16',''],
+['Caifano Latupeirissa','Caifano_Latupeirissa','voetballer','1991-04-28','','s'],
+['Carmen Manduapessy','Carmen_Manduapessy','voetballer','1991-09-28','','s'],
+['Navarone Foor','Navarone_Foor','voetballer','1992-02-04','','s'],
+['Benjamin van Leer','Benjamin_van_Leer','doelman','1992-04-09','','s'],
+['Ronnie Flex','Ronnie_Flex','zanger en rapper','1992-04-16',''],
+['Gayle Mahulette','Gayle_Mahulette','badmintonster','1993-04-17','','s'],
+['Joey Pelupessy','Joey_Pelupessy','voetballer','1993-05-15','','s'],
+['Jiri Taihuttu','Jiri_Taihuttu','gitarist, rapper en producer','1994-11-11',''],
+['Tara Hetharia','Tara_Hetharia','actrice en zangeres','1995-09-29',''],
+['Kevin Diks','Kevin_Diks','voetballer','1996-10-06','','s'],
+['Zoë Tauran','Zoë_Tauran','zangeres','1997-03-31',''],
+['ADF Samski','ADF_Samski','rapper','2000-08-17',''],
+['Eliano Reijnders','Eliano_Reijnders','voetballer','2000-10-23','','s'],
+['Joël Roeffen','Joël_Roeffen','voetballer','2001-08-04','','s'],
+['Djenahro Nunumete','Djenahro_Nunumete','voetballer','2002-01-28','','s']
+];
+var MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+var NU=new Date(),JR=NU.getFullYear(),T0=Date.UTC(JR,NU.getMonth(),NU.getDate());
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* afstand in dagen tot dezelfde dag dit jaar (ook over de jaargrens heen) */
+function af(m,d){var best=99;[-1,0,1].forEach(function(k){var x=(Date.UTC(JR+k,m-1,d)-T0)/864e5;if(Math.abs(x)<Math.abs(best))best=x});return best}
+/* het jaar waarin de verjaardag in dit venster valt */
+function vj(x){var a=af(x.m,x.d);return new Date(T0+a*864e5).getUTCFullYear()}
+var L=[];
+E.forEach(function(e){L.push({s:'g',m:e[1],d:e[2],j:e[3],t:e[4],g:e[5],u:'/jaartallen#'+e[0],b:'Jaartallen'})});
+M.forEach(function(x){
+ var u='https://nl.wikipedia.org/wiki/'+encodeURIComponent(x[1]);
+ if(x[3]){var b=x[3].split('-');L.push({s:x[5]==='s'?'s':'b',m:+b[1],d:+b[2],j:+b[0],t:'Geboren: '+x[0]+', '+x[2],u:u,b:'Wikipedia'})}
+ if(x[4]){var o=x[4].split('-');L.push({s:'o',m:+o[1],d:+o[2],j:+o[0],t:'Overleden: '+x[0]+', '+x[2],u:u,b:'Wikipedia'})}
+});
+function kies(w){return L.filter(function(x){return Math.abs(af(x.m,x.d))<=w&&x.j<=vj(x)-1})}
+var S=kies(3);if(S.length<3)S=kies(7);if(S.length<2)S=kies(14);if(!S.length)return;
+/* vaste volgorde per dag (zelfde voor iedereen), daarna rouleren per soort */
+var dz=Math.floor(T0/864e5);
+function h(x){var s=x.t+dz,n=0;for(var i=0;i<s.length;i++)n=(n*31+s.charCodeAt(i))|0;return n}
+S.sort(function(a,b){return h(a)-h(b)});
+var Q={g:[],b:[],s:[],o:[]};S.forEach(function(x){Q[x.s].push(x)});
+var R=[],ord=['g','b','s','o'],k=dz%4,uit=0;
+while(R.length<S.length&&uit<400){uit++;var q=Q[ord[k%4]];k++;if(!q.length)continue;
+ var vorige=R[R.length-1];var i=0;
+ if(q[0].g&&(!R.length||(vorige&&vorige.g))){i=-1;for(var z=1;z<q.length;z++)if(!q[z].g){i=z;break}if(i<0){if(uit<200)continue;i=0}}
+ R.push(q.splice(i,1)[0])}
+/* blijft er alleen geweld over, zet het er dan toch achter */
+ord.forEach(function(s){R=R.concat(Q[s])});
+if(R.length>1&&R[0].g){for(var y=1;y<R.length;y++)if(!R[y].g){R.unshift(R.splice(y,1)[0]);break}}
+function wanneer(x){var a=af(x.m,x.d),jr=vj(x)-x.j;
+ return (a===0?'Vandaag in '+x.j:x.d+' '+MND[x.m-1].slice(0,3)+' '+x.j)+' · '+jr+' jaar geleden'}
+var SVG={l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',p:'<path d="M9 6v12M15 6v12"/>',s:'<path d="M8 5l11 7-11 7z"/>'};
+function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+SVG[k]+'</svg>'}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var pos=0,stil=RM,boxes=[];
+function zet(b){var x=R[pos],a=b.querySelector('.it');a.href=x.u;if(/^https?:/.test(x.u)){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel')}
+ b.querySelector('.wn').textContent=wanneer(x);b.querySelector('.tx').textContent=x.t;b.querySelector('.br').textContent='Bron: '+x.b;
+ var tl=b.querySelector('.tl');if(tl)tl.textContent=(pos+1)+'/'+R.length;
+ var pb=b.querySelector('[data-p]');if(pb){pb.innerHTML=sv(stil?'s':'p');pb.setAttribute('aria-label',stil?'Verder rouleren':'Pauzeer');}}
+function toon(n){pos=(n+R.length)%R.length;boxes.forEach(function(b){var a=b.querySelector('.it');if(RM){zet(b);return}a.classList.add('uit');setTimeout(function(){zet(b);a.classList.remove('uit')},300)})}
+function maak(cls){var b=document.createElement('section');b.className='mz-toen '+cls;b.setAttribute('aria-label','Deze week toen');
+ b.innerHTML='<div class="in"><span class="lb">Deze week toen</span><a class="it" href="#"><span class="wn"></span><span class="tx"></span><span class="br"></span></a>'+(R.length>1?'<span class="kn"><button type="button" data-v aria-label="Vorige">'+sv('l')+'</button><span class="tl" aria-hidden="true"></span><button type="button" data-p></button><button type="button" data-n aria-label="Volgende">'+sv('r')+'</button></span>':'')+'</div>';
+ b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-v')){stil=true;toon(pos-1)}else if(t.hasAttribute('data-n')){stil=true;toon(pos+1)}else{stil=!stil;boxes.forEach(zet)}});
+ b.addEventListener('mouseenter',function(){b.dataset.hv=1});b.addEventListener('mouseleave',function(){delete b.dataset.hv});
+ b.addEventListener('focusin',function(){b.dataset.hv=1});b.addEventListener('focusout',function(){delete b.dataset.hv});
+ zet(b);boxes.push(b);return b}
+var dsk=null,mob=null;
+function plaats(){
+ var h=document.getElementById('header'),t=h&&h.querySelector('.moza-toko');
+ if(t&&t.parentNode&&!dsk){dsk=maak('dsk');}
+ if(dsk&&t&&t.nextSibling!==dsk){t.parentNode.insertBefore(dsk,t.nextSibling);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+ var nv=document.querySelector('#mzmob nav.tabs');
+ if(nv&&!mob){mob=maak('mob')}
+ if(mob&&nv&&nv.nextSibling!==mob){nv.parentNode.insertBefore(mob,nv.nextSibling)}
+}
+var n=0;(function lus(){plaats();if(++n<40)setTimeout(lus,250)})();
+if(R.length>1)setInterval(function(){if(stil||document.hidden)return;for(var i=0;i<boxes.length;i++)if(boxes[i].dataset.hv)return;toon(pos+1)},7000);
+})();
+</script>
 <!-- MOZA tegels op de desktopvoorpagina -->
 <style id="mzdt-css">
 @media (min-width:600px) and (max-width:979px){#mzmob .tiles.mob{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;overflow:visible}#mzmob .tiles.mob .tile{width:auto;height:92px}}
