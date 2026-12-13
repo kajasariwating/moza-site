@@ -3329,7 +3329,7 @@ html.moza-dark .mz-toen .lb{background:#E9F25A;color:#111}
 .mz-toen .wn{flex:none;font-size:13px;font-weight:800;color:#1F3BD1;white-space:nowrap}
 html.moza-dark .mz-toen .wn{color:#8FA2FF}
 .mz-toen .tx{min-width:0;font-size:15px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mz-toen a.it:hover .tx{text-decoration:underline;text-underline-offset:3px}
+.mz-toen a.it[href]:hover .tx{text-decoration:underline;text-underline-offset:3px}.mz-toen a.it:not([href]){cursor:default}
 .mz-toen .kn{flex:none;display:flex;gap:4px}
 .mz-toen .kn button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;padding:0}
 .mz-toen .kn button:hover{background:#E9F25A;color:#111;border-color:#111}
@@ -3439,18 +3439,18 @@ var M=[
 ['Pattimura','Pattimura','leider van het verzet op Saparua in 1817','','1817-12-16','','1817-pattimura'],
 ['Martha Christina Tiahahu','Martha_Christina_Tiahahu','vocht mee in het verzet van 1817','1800-01-04','','','1818-tiahahu'],
 ['Izaak Thenu','Izaak_Thenu','Ambonese predikant in Atjeh','1868-09-14',''],
-['Johannes Leimena','Johannes_Leimena','Indonesisch politicus, geboren op Ambon','1905-03-03','1977-03-29'],
+['Johannes Leimena','Johannes_Leimena','Indonesisch politicus, geboren op Ambon','1905-03-03','1977-03-29','','1950-latuharhary'],
 ['Chris Soumokil','Chris_Soumokil','president van de RMS van 1950 tot 1966','1905-10-13','','','1966-soumokil'],
-['Johanis Hermanus Manuhutu','Johanis_Hermanus_Manuhutu','eerste president van de RMS','1908-04-09','1984-08-22'],
+['Johanis Hermanus Manuhutu','Johanis_Hermanus_Manuhutu','eerste president van de RMS','1908-04-09','1984-08-22','','1950-rms'],
 ['Johan Manusama','Johan_Manusama','president van de RMS in ballingschap van 1966 tot 1993','1910-08-17','','','1995-manusama-overleden'],
-['Isaac Julius Tamaëla','Isaac_Julius_Tamaëla','militair en leider van Molukkers in Nederland','1914-12-13','1978-11-27'],
-['Semuel Metiarij','Semuel_Metiarij','predikant','1917-04-13','2007-03-04'],
+['Isaac Julius Tamaëla','Isaac_Julius_Tamaëla','militair en leider van Molukkers in Nederland','1914-12-13','1978-11-27','','1968-tamaela'],
+['Semuel Metiarij','Semuel_Metiarij','predikant','1917-04-13','2007-03-04','','1986-gezamenlijke-verklaring'],
 ['Louina Walakutty-Salamena','Louina_Walakutty-Salamena','vertrouwenspersoon in de Molukse gemeenschap','1917-08-19','1992-12-04'],
-['Frans Tutuhatunewa','Frans_Tutuhatunewa','president van de RMS in ballingschap van 1993 tot 2010','1923-06-26','2016-10-22'],
+['Frans Tutuhatunewa','Frans_Tutuhatunewa','president van de RMS in ballingschap van 1993 tot 2010','1923-06-26','2016-10-22','','1993-tutuhatunewa'],
 ['Joop Ayal','Joop_Ayal','saxofonist, geboren op Kisar','1925-09-18','2013-05-28'],
 ['Costavina Aya Ayal','Costavina_Aya_Ayal','verzetsvrouw in Nieuw-Guinea, geboren op Nusalaut','1926-04-15','2015-03-28'],
 ['John Lilipaly','John_Lilipaly','eerste Tweede Kamerlid van Molukse afkomst','1943-06-02','2022-10-22','','1986-lilipaly'],
-['Johnny Manuhutu','Johnny_Manuhutu','muzikant','1948-09-10',''],
+['Johnny Manuhutu','Johnny_Manuhutu','muzikant','1948-09-10','','','1973-massada'],
 ['Jimi Bellmartin','Jimi_Bellmartin','soulzanger','1949-01-29','2021-05-28'],
 ['Juan Seleky','Juan_Seleky','publicist en bestuurder','1950-08-31',''],
 ['Sam Pormes','Sam_Pormes','eerste senator van Molukse afkomst','1954-05-29','','','2001-pormes'],
@@ -3483,11 +3483,10 @@ function af(m,d){var best=99;[-1,0,1].forEach(function(k){var x=(Date.UTC(JR+k,m
 function vj(x){var a=af(x.m,x.d);return new Date(T0+a*864e5).getUTCFullYear()}
 var L=[];
 E.forEach(function(e){L.push({s:'g',m:e[1],d:e[2],j:e[3],t:e[4],g:e[5],u:'/jaartallen#'+e[0]})});
-/* Mensen staan niet op /jaartallen: link naar de gebeurtenis die in de tijd het dichtst bij hun datum ligt */
-function dichtbij(j,m,d){var t=Date.UTC(j,m-1,d),best=null,bd=1e18;E.forEach(function(e){var x=Math.abs(Date.UTC(e[3],e[1]-1,e[2])-t);if(x<bd){bd=x;best=e[0]}});return '/jaartallen#'+best}
+/* Mensen: link alleen naar /jaartallen als ze daar zelf in een moment genoemd worden (7e veld). Anders niet aanklikbaar. */
 M.forEach(function(x){
- if(x[3]){var b=x[3].split('-');L.push({s:x[5]==='s'?'s':'b',m:+b[1],d:+b[2],j:+b[0],t:'Geboren: '+x[0]+', '+x[2],u:x[6]?'/jaartallen#'+x[6]:dichtbij(+b[0],+b[1],+b[2])})}
- if(x[4]){var o=x[4].split('-');L.push({s:'o',m:+o[1],d:+o[2],j:+o[0],t:'Overleden: '+x[0]+', '+x[2],u:x[6]?'/jaartallen#'+x[6]:dichtbij(+o[0],+o[1],+o[2])})}
+ if(x[3]){var b=x[3].split('-');L.push({s:x[5]==='s'?'s':'b',m:+b[1],d:+b[2],j:+b[0],t:'Geboren: '+x[0]+', '+x[2],u:x[6]?'/jaartallen#'+x[6]:''})}
+ if(x[4]){var o=x[4].split('-');L.push({s:'o',m:+o[1],d:+o[2],j:+o[0],t:'Overleden: '+x[0]+', '+x[2],u:x[6]?'/jaartallen#'+x[6]:''})}
 });
 function kies(w){return L.filter(function(x){return Math.abs(af(x.m,x.d))<=w&&x.j<=vj(x)-1})}
 var S=kies(3);if(S.length<3)S=kies(7);if(S.length<2)S=kies(14);if(!S.length)return;
@@ -3510,7 +3509,7 @@ var SVG={l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',p:'<path d=
 function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+SVG[k]+'</svg>'}
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var pos=0,stil=false,boxes=[];
-function zet(b){var x=R[pos],a=b.querySelector('.it');a.href=x.u;
+function zet(b){var x=R[pos],a=b.querySelector('.it');if(x.u)a.href=x.u;else a.removeAttribute('href');
  b.querySelector('.wn').textContent=wanneer(x);b.querySelector('.tx').textContent=x.t; var tl=b.querySelector('.tel');if(tl)tl.textContent=(pos+1)+'/'+R.length;
  var pb=b.querySelector('[data-p]');if(pb){pb.innerHTML=sv(stil?'s':'p');pb.setAttribute('aria-label',stil?'Verder rouleren':'Pauzeer');}}
 function toon(n){pos=(n+R.length)%R.length;boxes.forEach(function(b){var a=b.querySelector('.it');if(RM){zet(b);return}a.classList.add('uit');setTimeout(function(){zet(b);a.classList.remove('uit')},300)})}
