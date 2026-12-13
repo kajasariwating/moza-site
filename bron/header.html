@@ -3337,7 +3337,9 @@ html.moza-dark .mz-toen .wn{color:#8FA2FF}
 .mz-toen .kn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .mz-toen .tel{font-size:12px;color:var(--mu);min-width:30px;text-align:center;align-self:center}
 #header .mz-toen.dsk{display:none}
-@media (min-width:980px){#header .mz-toen.dsk{display:block}#header .mz-toen .in{padding:6px max(24px,calc((100vw - 1120px)/2))}#mzmob .mz-toen.mob{display:none}}
+@media (min-width:980px){#header .mz-toen.dsk{display:block}#header .mz-toen .in{padding:6px max(24px,calc((100vw - 1120px)/2))}#mzmob .mz-toen.mob,.zv-mw .mz-toen{display:none}}
+#mz-kop .zv-mw .mz-toen{margin:10px -14px -10px;border-top:2px solid #111;border-bottom:0}
+@media (max-width:1024px){#mz-kop .zv-mw.mz-toen-in{max-height:150px}}
 /* Telefoon: compact, twee regels. Label staat als blokje voor de datum. Geen knoppen: de feiten wisselen vanzelf (stil bij muis of focus erop). */
 @media (max-width:979px){.mz-toen .in{gap:10px;min-height:0;padding:7px 16px}.mz-toen .lb{display:none}.mz-toen .it{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mz-toen .wn{font-size:12px;display:flex;align-items:center;gap:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.mz-toen .wn:before{content:'Op deze dag';flex:none;background:#111;color:#E9F25A;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;line-height:1.2}html.moza-dark .mz-toen .wn:before{background:#E9F25A;color:#111}.mz-toen .tx{font-size:14px;max-width:100%}}
 @media (prefers-reduced-motion:reduce){.mz-toen .it{transition:none}}
@@ -3524,11 +3526,13 @@ function plaats(){
  var tb=document.getElementById('mztabs');
  if(tb&&!dsk){dsk=maak('dsk')}
  if(dsk&&tb&&dsk.parentNode!==tb){tb.insertBefore(dsk,tb.firstChild);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
- var nv=document.querySelector('#mzmob nav.tabs');
- if(nv&&!mob){mob=maak('mob');nv.parentNode.insertBefore(mob,nv.nextSibling)}
+ /* Telefoon: voorpagina onder de rubrieken, andere pagina's onder het zoekveld in de vaste kop (klapt mee in bij scrollen) */
+ var nv=document.querySelector('#mzmob nav.tabs'),zv=!nv&&document.querySelector('#mz-kop .zv-mw');
+ if(!mob&&nv){mob=maak('mob');nv.parentNode.insertBefore(mob,nv.nextSibling)}
+ if(!mob&&zv){mob=maak('mob');zv.classList.add('mz-toen-in');zv.appendChild(mob);setTimeout(function(){try{if(window.mzZvHH)window.mzZvHH();window.dispatchEvent(new Event('resize'))}catch(e){}},50)}
  return !!(dsk&&dsk.parentNode&&mob)
 }
-var n=0;(function lus(){if(plaats()||(dsk&&dsk.parentNode&&!document.getElementById('mzmob')&&n>8))return;if(++n<40)setTimeout(lus,250)})();
+var n=0;(function lus(){if(plaats())return;if(++n<40)setTimeout(lus,250)})();
 /* /jaartallen#id: de pagina rekent met een te lage kophoogte, waardoor het moment onder de kop valt. Na de eigen sprongen van de pagina (tot 2,6 s) zetten we het net onder de kop. */
 if(/^\/jaartallen$/.test(p)){var schuif=function(){var id=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(id))return;setTimeout(function(){var el=document.getElementById(id),h=document.getElementById('header');if(!el||!h)return;var onder=Math.max(0,h.getBoundingClientRect().bottom)+16,d=el.getBoundingClientRect().top-onder;if(Math.abs(d)>8)window.scrollTo({top:window.pageYOffset+d,behavior:RM?'auto':'smooth'})},2900)};schuif();window.addEventListener('hashchange',schuif)}
 if(R.length>1)setInterval(function(){if(stil||document.hidden)return;for(var i=0;i<boxes.length;i++)if(boxes[i].dataset.hv)return;toon(pos+1)},7000);
