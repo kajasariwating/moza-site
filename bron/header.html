@@ -3556,15 +3556,16 @@ function maak(cls){var b=document.createElement('section');b.className='mz-toen 
  b.addEventListener('focusin',function(){b.dataset.hv=1});b.addEventListener('focusout',function(){delete b.dataset.hv});
  zet(b);boxes.push(b);return b}
 var dsk=null,mob=null;
+/* Computer: bovenin #mztabs (dat zet zichzelf al onder de gele balk). Niet zelf naast .moza-toko schuiven: dan vechten de twee scripts en flikkert de kop. */
 function plaats(){
- var h=document.getElementById('header'),t=h&&h.querySelector('.moza-toko');
- if(t&&t.parentNode&&!dsk){dsk=maak('dsk');}
- if(dsk&&t&&t.nextSibling!==dsk){t.parentNode.insertBefore(dsk,t.nextSibling);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+ var tb=document.getElementById('mztabs');
+ if(tb&&!dsk){dsk=maak('dsk')}
+ if(dsk&&tb&&dsk.parentNode!==tb){tb.insertBefore(dsk,tb.firstChild);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
  var nv=document.querySelector('#mzmob nav.tabs');
- if(nv&&!mob){mob=maak('mob')}
- if(mob&&nv&&nv.nextSibling!==mob){nv.parentNode.insertBefore(mob,nv.nextSibling)}
+ if(nv&&!mob){mob=maak('mob');nv.parentNode.insertBefore(mob,nv.nextSibling)}
+ return !!(dsk&&dsk.parentNode&&mob)
 }
-var n=0;(function lus(){plaats();if(++n<40)setTimeout(lus,250)})();
+var n=0;(function lus(){if(plaats())return;if(++n<40)setTimeout(lus,250)})();
 if(R.length>1)setInterval(function(){if(stil||document.hidden)return;for(var i=0;i<boxes.length;i++)if(boxes[i].dataset.hv)return;toon(pos+1)},7000);
 })();
 </script>
