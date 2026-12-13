@@ -3529,7 +3529,7 @@ function plaats(){
  /* Telefoon: voorpagina onder de rubrieken, andere pagina's onder het zoekveld in de vaste kop (klapt mee in bij scrollen) */
  var nv=document.querySelector('#mzmob nav.tabs'),zv=!nv&&document.querySelector('#mz-kop .zv-mw');
  if(!mob&&nv){mob=maak('mob');nv.parentNode.insertBefore(mob,nv.nextSibling)}
- if(!mob&&zv){mob=maak('mob');zv.classList.add('mz-toen-in');zv.appendChild(mob);setTimeout(function(){try{if(window.mzZvHH)window.mzZvHH();window.dispatchEvent(new Event('resize'))}catch(e){}},50)}
+ if(!mob&&zv){mob=maak('mob');zv.classList.add('mz-toen-in');zv.appendChild(mob);[50,350,900].forEach(function(t){setTimeout(function(){try{if(window.mzZvHH)window.mzZvHH();window.dispatchEvent(new Event('resize'))}catch(e){}},t)}) /* na het uitklappen (0,2 s) opnieuw meten */}
  return !!(dsk&&dsk.parentNode&&mob)
 }
 var n=0;(function lus(){if(plaats())return;if(++n<40)setTimeout(lus,250)})();
