@@ -3336,7 +3336,7 @@ html.moza-dark .mz-toen .wn{color:#8FA2FF}
 .mz-toen .kn button:hover{background:#E9F25A;color:#111;border-color:#111}
 .mz-toen .kn button:focus-visible,.mz-toen a.it:focus-visible{outline:3px solid #FF7AB6;outline-offset:2px}
 .mz-toen .kn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.mz-toen .tl{font-size:12px;color:var(--mu);min-width:30px;text-align:center;align-self:center}
+.mz-toen .tel{font-size:12px;color:var(--mu);min-width:30px;text-align:center;align-self:center}
 #header .mz-toen.dsk{display:none}
 @media (min-width:980px){#header .mz-toen.dsk{display:block}#header .mz-toen .in{padding:6px max(24px,calc((100vw - 1120px)/2))}#mzmob .mz-toen.mob{display:none}}
 @media (max-width:979px){.mz-toen .in{flex-wrap:wrap;row-gap:4px;padding:8px 16px}.mz-toen .it{order:3;flex-basis:100%;flex-wrap:wrap;row-gap:2px}.mz-toen .tx{white-space:normal;flex-basis:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mz-toen .br{display:none}.mz-toen .kn{margin-left:auto}}
@@ -3546,11 +3546,11 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var pos=0,stil=RM,boxes=[];
 function zet(b){var x=R[pos],a=b.querySelector('.it');a.href=x.u;if(/^https?:/.test(x.u)){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel')}
  b.querySelector('.wn').textContent=wanneer(x);b.querySelector('.tx').textContent=x.t;b.querySelector('.br').textContent='Bron: '+x.b;
- var tl=b.querySelector('.tl');if(tl)tl.textContent=(pos+1)+'/'+R.length;
+ var tl=b.querySelector('.tel');if(tl)tl.textContent=(pos+1)+'/'+R.length;
  var pb=b.querySelector('[data-p]');if(pb){pb.innerHTML=sv(stil?'s':'p');pb.setAttribute('aria-label',stil?'Verder rouleren':'Pauzeer');}}
 function toon(n){pos=(n+R.length)%R.length;boxes.forEach(function(b){var a=b.querySelector('.it');if(RM){zet(b);return}a.classList.add('uit');setTimeout(function(){zet(b);a.classList.remove('uit')},300)})}
 function maak(cls){var b=document.createElement('section');b.className='mz-toen '+cls;b.setAttribute('aria-label','Deze week toen');
- b.innerHTML='<div class="in"><span class="lb">Deze week toen</span><a class="it" href="#"><span class="wn"></span><span class="tx"></span><span class="br"></span></a>'+(R.length>1?'<span class="kn"><button type="button" data-v aria-label="Vorige">'+sv('l')+'</button><span class="tl" aria-hidden="true"></span><button type="button" data-p></button><button type="button" data-n aria-label="Volgende">'+sv('r')+'</button></span>':'')+'</div>';
+ b.innerHTML='<div class="in"><span class="lb">Deze week toen</span><a class="it" href="#"><span class="wn"></span><span class="tx"></span><span class="br"></span></a>'+(R.length>1?'<span class="kn"><button type="button" data-v aria-label="Vorige">'+sv('l')+'</button><span class="tel" aria-hidden="true"></span><button type="button" data-p></button><button type="button" data-n aria-label="Volgende">'+sv('r')+'</button></span>':'')+'</div>';
  b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-v')){stil=true;toon(pos-1)}else if(t.hasAttribute('data-n')){stil=true;toon(pos+1)}else{stil=!stil;boxes.forEach(zet)}});
  b.addEventListener('mouseenter',function(){b.dataset.hv=1});b.addEventListener('mouseleave',function(){delete b.dataset.hv});
  b.addEventListener('focusin',function(){b.dataset.hv=1});b.addEventListener('focusout',function(){delete b.dataset.hv});
