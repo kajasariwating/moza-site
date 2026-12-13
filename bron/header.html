@@ -3528,6 +3528,8 @@ function plaats(){
  return !!(dsk&&dsk.parentNode&&mob)
 }
 var n=0;(function lus(){if(plaats()||(dsk&&dsk.parentNode&&!document.getElementById('mzmob')&&n>8))return;if(++n<40)setTimeout(lus,250)})();
+/* /jaartallen#id: de pagina rekent met een te lage kophoogte, waardoor het moment onder de kop valt. Na de eigen sprongen van de pagina (tot 2,6 s) zetten we het net onder de kop. */
+if(/^\/jaartallen$/.test(p)){var schuif=function(){var id=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(id))return;setTimeout(function(){var el=document.getElementById(id),h=document.getElementById('header');if(!el||!h)return;var onder=Math.max(0,h.getBoundingClientRect().bottom)+16,d=el.getBoundingClientRect().top-onder;if(Math.abs(d)>8)window.scrollTo({top:window.pageYOffset+d,behavior:RM?'auto':'smooth'})},2900)};schuif();window.addEventListener('hashchange',schuif)}
 if(R.length>1)setInterval(function(){if(stil||document.hidden)return;for(var i=0;i<boxes.length;i++)if(boxes[i].dataset.hv)return;toon(pos+1)},7000);
 })();
 </script>
