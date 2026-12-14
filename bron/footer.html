@@ -2049,20 +2049,36 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
     }).catch(function(){});
   }
 
-  /* 4. Uitgelicht verhaal (test 06-12-2026): een stuk uit /lezen extra onder de aandacht, onderaan artikelen. Meten: Uitgelicht getoond / Uitgelicht klik en utm_medium=uitgelicht. */
-  var UIT={id:'ulu-kora',u:'/lezen/kora-kora-banda-ulu-kora-jair-pattipeilohy',TOT:'2026-12-13',
-    img:'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1796135327592-OTTRFB1G0D18P6M1A6N8/_JLS9970+kopie.jpg',
-    t:'We filmden de kora-kora-races op Banda en ik zag waar mijn monument vandaan komt',
-    w:'Jaïr Pattipeilohy maakte Ulu Kora, de bronzen voorsteven aan de Lloydkade in Rotterdam. Op Banda zag hij de kora-kora waar het monument vandaan komt.'};
+  /* 4. Uitgelicht verhaal (vast sinds 14-12-2026): altijd het nieuwste journalistieke stuk uit /lezen, onderaan lees- en kennisbankartikelen.
+     Geen vaste rubrieken (tag "rubriek") en geen mededelingen (categorie "van de redactie"). Staat je al op dat stuk: het stuk daarna.
+     Meten: Uitgelicht getoond / Uitgelicht klik (props verhaal, van) en utm_medium=uitgelicht. */
+  function uitLijst(){
+    try{var c=JSON.parse(sessionStorage.getItem('mz-uit')||'null');if(c&&Date.now()-c.t<1800000)return Promise.resolve(c.l)}catch(e){}
+    return fetch('/lezen?format=json',{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
+      var l=(d.items||[]).filter(function(i){
+        var tg=(i.tags||[]).map(function(x){return String(x).toLowerCase()}),ct=(i.categories||[]).map(function(x){return String(x).toLowerCase()});
+        return tg.indexOf('rubriek')<0&&ct.indexOf('van de redactie')<0&&i.fullUrl;
+      }).slice(0,5).map(function(i){
+        var w=String(i.excerpt||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+        return {u:i.fullUrl,id:i.urlId,t:i.title,w:w,img:(i.assetUrl&&!/\/$/.test(i.assetUrl))?i.assetUrl:''};
+      });
+      try{sessionStorage.setItem('mz-uit',JSON.stringify({t:Date.now(),l:l}))}catch(e){}
+      return l;
+    });
+  }
   function uitgelicht(ps){
-    var vd;try{vd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){vd=new Date().toISOString().slice(0,10)}
-    if(vd>UIT.TOT||P===UIT.u||!ps.length||document.querySelector('.mzc-uit'))return;
-    var a=document.createElement('a');a.className='mzc-uit';a.href=UIT.u+'?utm_source=moza&utm_medium=uitgelicht&utm_campaign='+HERE;
-    a.innerHTML='<span class="im" aria-hidden="true" style="background-image:url(&quot;'+UIT.img+'?format=1000w&quot;)"></span><span class="tx"><span class="k">Uitgelicht verhaal</span><span class="t">'+esc(UIT.t)+'</span><span class="w">'+esc(UIT.w)+'</span><span class="go">Lees het verhaal →</span></span>';
-    a.addEventListener('click',function(){ev('Uitgelicht klik',{verhaal:UIT.id,van:HERE})});
-    var na=ps.length>=6?ps[Math.floor(ps.length*0.8)]:ps[ps.length-1];
-    zetNa(na,a);
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ev('Uitgelicht getoond',{verhaal:UIT.id,van:HERE})}},{threshold:.5});io.observe(a)}
+    if(!ps.length||document.querySelector('.mzc-uit'))return;
+    uitLijst().then(function(l){
+      var U=l.filter(function(x){return x.u.replace(/\/+$/,'')!==P})[0];
+      if(!U||document.querySelector('.mzc-uit'))return;
+      var w=U.w.length>190?U.w.slice(0,U.w.lastIndexOf(' ',185))+'…':U.w;
+      var a=document.createElement('a');a.className='mzc-uit';a.href=U.u+'?utm_source=moza&utm_medium=uitgelicht&utm_campaign='+HERE;
+      a.innerHTML=(U.img?'<span class="im" aria-hidden="true" style="background-image:url(&quot;'+esc(U.img.split('?')[0])+'?format=1000w&quot;)"></span>':'')+'<span class="tx"><span class="k">Uitgelicht verhaal</span><span class="t">'+esc(U.t)+'</span>'+(w?'<span class="w">'+esc(w)+'</span>':'')+'<span class="go">Lees het verhaal →</span></span>';
+      a.addEventListener('click',function(){ev('Uitgelicht klik',{verhaal:U.id,van:HERE})});
+      var na=ps.length>=6?ps[Math.floor(ps.length*0.8)]:ps[ps.length-1];
+      na.parentNode.insertBefore(a,na.nextSibling);
+      if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ev('Uitgelicht getoond',{verhaal:U.id,van:HERE})}},{threshold:.5});io.observe(a)}
+    }).catch(function(){});
   }
 
   var n=0;(function wacht(){var ps=alineas();if(ps.length||++n>40){midden(ps);boekkaart(ps);uitgelicht(ps);return}setTimeout(wacht,250)})();
