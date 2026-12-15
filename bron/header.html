@@ -3480,36 +3480,62 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 /* afstand in dagen tot dezelfde dag dit jaar (ook over de jaargrens heen) */
 function af(m,d){var best=99;[-1,0,1].forEach(function(k){var x=(Date.UTC(JR+k,m-1,d)-T0)/864e5;if(Math.abs(x)<Math.abs(best))best=x});return best}
 /* het jaar waarin de verjaardag in dit venster valt */
-function vj(x){var a=af(x.m,x.d);return new Date(T0+a*864e5).getUTCFullYear()}
-var L=[];
-E.forEach(function(e){L.push({s:'g',m:e[1],d:e[2],j:e[3],t:e[4],g:e[5],u:'/jaartallen#'+e[0]})});
+function vj(x){if(!x.d)return JR;var a=af(x.m,x.d);return new Date(T0+a*864e5).getUTCFullYear()}
+var dz=Math.floor(T0/864e5),MA=NU.getMonth()+1;
+/* Woorden die op geweld wijzen, voor feiten uit /jaartallen en artikelen die niet in E staan */
+var GW=/kaping|gijzel|doden|gedood|doodgeschoten|geweld|genocide|onthoofd|executie|gefusilleerd|oorlog|bloedbad|aanslag|moord|rellen|ramp|brand/i;
+/* Artikelen van MOZA.nu uit dezelfde week in eerdere jaren (per dag bewaard in de browser) */
+function mozaLaden(klaar){
+ var K='mz-toen-moza',c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+ if(c&&c.d===dz&&c.v)return klaar(c.v);
+ var maanden=[MA];var dg=NU.getDate();if(dg<=8)maanden.push(MA===1?12:MA-1);if(dg>=21)maanden.push(MA===12?1:MA+1);
+ var urls=[];for(var y=2022;y<JR;y++)maanden.forEach(function(m){var yy=y;if(m===12&&MA===1)yy=y-1;if(m===1&&MA===12)yy=y+1;if(yy>=2022&&yy<JR)urls.push('/lezen?format=json&month='+m+'-'+yy)});
+ var uit=[],klaarGezet=false;function af2(v){if(klaarGezet)return;klaarGezet=true;try{localStorage.setItem(K,JSON.stringify({d:dz,v:v}))}catch(e){}klaar(v)}
+ var nood=setTimeout(function(){if(!klaarGezet){klaarGezet=true;klaar(uit)}},3000);
+ function haal(u,diepte){return fetch(u).then(function(r){return r.json()}).then(function(j){(j.items||[]).forEach(function(i){
+   var t=String(i.title||''),tg=(i.tags||[]).join(' ').toLowerCase(),dd=new Date(i.publishOn);
+   if(!i.publishOn||/(^| )rubriek( |$)/.test(tg)||/winactie|deal|korting|oproep|vacature|liveblog|jaaroverzicht|meest gelezen/i.test(t))return;
+   uit.push({m:dd.getMonth()+1,d:dd.getDate(),j:dd.getFullYear(),t:t,u:i.fullUrl,g:GW.test(t)?1:0})});
+  var pg=j.pagination;if(pg&&pg.nextPage&&pg.nextPageUrl&&diepte<2)return haal(pg.nextPageUrl+(pg.nextPageUrl.indexOf('?')>-1?'&':'?')+'format=json',diepte+1)}).catch(function(){})}
+ Promise.all(urls.map(function(u){return haal(u,0)})).then(function(){clearTimeout(nood);af2(uit)});
+}
+function start(MOZ){
+var L=[],ZIJ={};
+E.forEach(function(e){ZIJ[e[0]]=1;L.push({s:'g',m:e[1],d:e[2],j:e[3],t:e[4],g:e[5],u:'/jaartallen#'+e[0]})});
+/* Alles wat op /jaartallen staat en nog niet in E: zo komt een nieuw jaartal vanzelf in de balk. Alleen een maand bekend? Dan die hele maand. */
+try{var dt=document.getElementById('mz-tijdlijn-data')||document.getElementById('mz-tijdlijn-full'),TD=dt?JSON.parse(dt.textContent):[];
+ TD.forEach(function(e){if(!e||!e.id||ZIJ[e.id])return;var m=/^(?:(\d{1,2}) )?(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b/i.exec(String(e.datum||'').trim());if(!m||!e.jaar)return;
+  ZIJ[e.id]=1;L.push({s:'g',m:MND.indexOf(m[2].toLowerCase())+1,d:m[1]?+m[1]:0,j:+e.jaar,t:e.titel,g:GW.test(e.titel+' '+(e.tekst||''))?1:0,u:'/jaartallen#'+e.id})})}catch(x){}
+(MOZ||[]).forEach(function(a){L.push({s:'m',m:a.m,d:a.d,j:a.j,t:'Op MOZA.nu: '+a.t,g:a.g,u:a.u})});
 /* Mensen: link alleen naar /jaartallen als ze daar zelf in een moment genoemd worden (7e veld). Anders niet aanklikbaar. */
 M.forEach(function(x){
  if(x[3]){var b=x[3].split('-');L.push({s:x[5]==='s'?'s':'b',m:+b[1],d:+b[2],j:+b[0],t:'Geboren: '+x[0]+', '+x[2],u:x[6]?'/jaartallen#'+x[6]:''})}
  if(x[4]){var o=x[4].split('-');L.push({s:'o',m:+o[1],d:+o[2],j:+o[0],t:'Overleden: '+x[0]+', '+x[2],u:x[6]?'/jaartallen#'+x[6]:''})}
 });
-function kies(w){return L.filter(function(x){return Math.abs(af(x.m,x.d))<=w&&x.j<=vj(x)-1})}
-var S=kies(3);if(S.length<3)S=kies(7);if(S.length<2)S=kies(14);if(!S.length)return;
+function kies(w,maand){return L.filter(function(x){return (x.d?Math.abs(af(x.m,x.d))<=w:(maand&&x.m===MA))&&x.j<=vj(x)-1})}
+/* Minstens 5 feiten: eerst deze week, dan ruimer, dan ook wat er deze maand gebeurde */
+var S=kies(3);if(S.length<5)S=kies(7);if(S.length<5)S=kies(7,1);if(S.length<4)S=kies(14,1);if(!S.length)return;
 /* vaste volgorde per dag (zelfde voor iedereen), daarna rouleren per soort */
-var dz=Math.floor(T0/864e5);
 function h(x){var s=x.t+dz,n=0;for(var i=0;i<s.length;i++)n=(n*31+s.charCodeAt(i))|0;return n}
 S.sort(function(a,b){return h(a)-h(b)});
-var Q={g:[],b:[],s:[],o:[]};S.forEach(function(x){Q[x.s].push(x)});
-var R=[],ord=['g','b','s','o'],k=dz%4,uit=0;
-while(R.length<S.length&&uit<400){uit++;var q=Q[ord[k%4]];k++;if(!q.length)continue;
+var Q={g:[],b:[],m:[],s:[],o:[]};S.forEach(function(x){Q[x.s].push(x)});
+var R=[],ord=['g','b','m','s','o'],k=dz%5,uit=0;
+while(R.length<S.length&&uit<500){uit++;var q=Q[ord[k%5]];k++;if(!q.length)continue;
  var vorige=R[R.length-1];var i=0;
  if(q[0].g&&(!R.length||(vorige&&vorige.g))){i=-1;for(var z=1;z<q.length;z++)if(!q[z].g){i=z;break}if(i<0){if(uit<200)continue;i=0}}
  R.push(q.splice(i,1)[0])}
 /* blijft er alleen geweld over, zet het er dan toch achter */
 ord.forEach(function(s){R=R.concat(Q[s])});
 if(R.length>1&&R[0].g){for(var y=1;y<R.length;y++)if(!R[y].g){R.unshift(R.splice(y,1)[0]);break}}
-function wanneer(x){var a=af(x.m,x.d),jr=vj(x)-x.j;
+function wanneer(x){var jr=vj(x)-x.j;if(!x.d){var mn=MND[x.m-1];return mn.charAt(0).toUpperCase()+mn.slice(1)+' '+x.j+' · '+jr+' jaar geleden'}var a=af(x.m,x.d);
  return (a===0?'Vandaag in '+x.j:x.d+' '+MND[x.m-1].slice(0,3)+' '+x.j)+' · '+jr+' jaar geleden'}
 var SVG={l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',p:'<path d="M9 6v12M15 6v12"/>',s:'<path d="M8 5l11 7-11 7z"/>'};
 function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+SVG[k]+'</svg>'}
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var pos=0,stil=false,boxes=[];
-function zet(b){var x=R[pos],a=b.querySelector('.it');if(x.u)a.href=x.u;else a.removeAttribute('href');
+var pos=0,stil=false,boxes=[],PK='mz-toen-pos';
+/* Elke pagina een ander feit: ga verder waar de vorige pagina was gebleven (zelfde dag, zelfde lijst). Nooit met geweld beginnen. */
+try{var sp=JSON.parse(localStorage.getItem(PK)||'null');if(sp&&sp.d===dz&&sp.n===R.length&&R.length>1){pos=(sp.p+1)%R.length;for(var w2=0;w2<R.length&&R[pos].g;w2++)pos=(pos+1)%R.length}}catch(e){}
+function zet(b){var x=R[pos],a=b.querySelector('.it');try{localStorage.setItem(PK,JSON.stringify({d:dz,n:R.length,p:pos}))}catch(e){}if(x.u)a.href=x.u;else a.removeAttribute('href');
  b.querySelector('.wn').textContent=wanneer(x);b.querySelector('.tx').textContent=x.t; var tl=b.querySelector('.tel');if(tl)tl.textContent=(pos+1)+'/'+R.length;
  var pb=b.querySelector('[data-p]');if(pb){pb.innerHTML=sv(stil?'s':'p');pb.setAttribute('aria-label',stil?'Verder rouleren':'Pauzeer');}}
 function toon(n){pos=(n+R.length)%R.length;boxes.forEach(function(b){var a=b.querySelector('.it');if(RM){zet(b);return}a.classList.add('uit');setTimeout(function(){zet(b);a.classList.remove('uit')},300)})}
@@ -3535,6 +3561,10 @@ var n=0;(function lus(){if(plaats())return;if(++n<40)setTimeout(lus,250)})();
 /* /jaartallen#id: de pagina rekent met een te lage kophoogte, waardoor het moment onder de kop valt. Na de eigen sprongen van de pagina (tot 2,6 s) zetten we het net onder de kop. */
 if(/^\/jaartallen$/.test(p)){var schuif=function(){var id=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(id))return;setTimeout(function(){var el=document.getElementById(id),h=document.getElementById('header');if(!el||!h)return;var onder=Math.max(0,h.getBoundingClientRect().bottom)+16,d=el.getBoundingClientRect().top-onder;if(Math.abs(d)>8)window.scrollTo({top:window.pageYOffset+d,behavior:RM?'auto':'smooth'})},2900)};schuif();window.addEventListener('hashchange',schuif)}
 if(R.length>1)setInterval(function(){if(stil||document.hidden)return;for(var i=0;i<boxes.length;i++)if(boxes[i].dataset.hv)return;toon(pos+1)},7000);
+}
+/* Wacht op de jaartallen in de footer en de artikelen van MOZA.nu, en bouw dan de balk */
+function go(){mozaLaden(function(v){start(v)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
 <!-- MOZA tegels op de desktopvoorpagina -->
