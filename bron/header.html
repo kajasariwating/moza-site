@@ -2201,6 +2201,7 @@ html.moza-dark body .mz-vv .vv-list .vv-lab{color:#E9F25A!important;-webkit-text
     return s;
   }
   function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true});}catch(e){}}
+  /* aantal: de pool haalt max. 12 pagina's (240 items) op, daarom vanaf 200 'Honderden' in plaats van een getal dat te laag is */
   /* kennisbank-kaart midden in artikel: 1) tag kb:slug  2) sterke match op specifieke tag  3) algemene kaart */
   var BREED=('educatie|nieuws|community|van de redactie|actueel|cultuur|identiteit|geschiedenis|politiek|familie|maluku|molukse verhalen|korte verhalen|foto\'s|archief|2020 en daarna|onderzoek|agenda|webshop|opinie|terugblik|boeken|rotterdam|amsterdam|den haag|utrecht').split('|');
   function kbFind(K,raw){var t=(raw||[]).filter(function(x){return /^kb:/i.test(x);})[0];if(!t)return Promise.resolve(null);
@@ -2211,7 +2212,7 @@ html.moza-dark body .mz-vv .vv-list .vv-lab{color:#E9F25A!important;-webkit-text
   function kbStrong(K,cur){var a=kset(cur),best=null,bn=0;K.forEach(function(c){var b=kset(c),n=0;for(var k in b)if(a[k])n++;if(n>0&&(n>bn||(n===bn&&(c.s||0)>(best.s||0)))){bn=n;best=c;}});return best;}
   function kbCard(c,n){var a=document.createElement('a');
     if(c){a.className='mz-kbk';a.href=c.u;a.setAttribute('data-nx','midden-kb');a.innerHTML='<span class="kbk-t"><span class="kbk-lab">Lees ook · Kennisbank</span><b>'+esc(c.t)+'</b></span><i aria-hidden="true">→</i>';}
-    else{a.className='mz-kbk mz-kbk-alg';a.href='/kennisbank';a.setAttribute('data-nx','midden-kb-alg');a.innerHTML='<span class="kbk-lab">Kennisbank</span><b>'+(n>=50?n+' antwoorden':'Antwoorden')+' over Molukse geschiedenis, cultuur en familie</b><span class="kbk-sub">Gratis, voor iedereen. Van KNIL tot colo-colo.</span><span class="kbk-btn">Zoek in de kennisbank →</span>';}
+    else{a.className='mz-kbk mz-kbk-alg';a.href='/kennisbank';a.setAttribute('data-nx','midden-kb-alg');a.innerHTML='<span class="kbk-lab">Kennisbank</span><b>'+(n>=200?'Honderden antwoorden':n>=50?n+' antwoorden':'Antwoorden')+' over Molukse geschiedenis, cultuur en familie</b><span class="kbk-sub">Gratis, voor iedereen. Van KNIL tot colo-colo.</span><span class="kbk-btn">Zoek in de kennisbank →</span>';}
     return a;}
   function run(){
     if(document.querySelector('.mz-next'))return;
