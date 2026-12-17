@@ -5163,3 +5163,65 @@ function start(){titel();if(!document.querySelector('main'))return setTimeout(st
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<!-- ===== moza-v3q: vaste auteursregel (blok in de kleur van de rol + rol als label) ===== -->
+<style id="moza-v3q-css">
+/* Eigen klasse, niet .mb-av: een oudere sitestijl zet .mb-av vast op 52px en grid. */
+.moza-byline .mzb-av{display:flex;flex-direction:row;align-items:flex-start;flex-shrink:0}
+.mzb-blok{width:52px;height:52px;box-sizing:border-box;border:2px solid #111;box-shadow:4px 4px 0 #111;display:flex;align-items:center;justify-content:center;font-family:inherit;font-weight:900;font-size:20px;line-height:1;letter-spacing:-.03em}
+.mzb-duo .mzb-blok:first-child{box-shadow:none}
+.mzb-duo .mzb-blok+.mzb-blok{margin:16px 0 0 -6px}
+.mzb-blok.mzb-red{background:#1F3BD1;color:#E9F25A}
+.mzb-blok.mzb-cor{background:#E9F25A;color:#111}
+.mzb-blok.mzb-gast{background:#FF7AB6;color:#111}
+.mzb-moza{width:52px;height:52px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-family:inherit;font-weight:900;font-size:13px;line-height:1}
+.moza-byline .mzb-rollen{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mzb-rol{font-family:inherit;font-weight:800;font-size:11px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px}
+.mzb-rol.mzb-red{background:#1F3BD1;color:#fff}
+.mzb-rol.mzb-cor{background:#E9F25A;color:#111}
+.mzb-rol.mzb-gast{background:#FF7AB6;color:#111}
+.mzb-rol.mzb-zw{background:#111;color:#fff}
+.moza-byline.mzb-klaar small{display:none!important}
+html.moza-dark .mzb-blok{box-shadow:4px 4px 0 #ECECF1}
+html.moza-dark .mzb-duo .mzb-blok:first-child{box-shadow:none}
+html.moza-dark .mzb-moza{box-shadow:0 0 0 2px #ECECF1}
+html.moza-dark .mzb-rol.mzb-zw{background:#ECECF1;color:#111}
+</style>
+<script id="moza-v3q-js">
+(function(){
+  /* Vaste rollen. Iedereen die hier niet staat, is gastredacteur. Zoeken op achternaam. */
+  var VAST={'sariwating':'red','rinsampessy':'red','irman':'cor','fofid':'cor'};
+  var ROL={red:['Redacteur','Redacteuren'],cor:['Correspondent Ambon','Correspondenten Ambon'],gast:['Gastredacteur','Gastredacteuren']};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function mensen(n){return n.split(/\s*(?:&|,|\sen\s)\s*/i).map(function(s){return s.trim();}).filter(Boolean);}
+  function woorden(p){return p.replace(/\./g,' ').trim().split(/\s+/).filter(Boolean);}
+  function soort(p){var w=woorden(p.toLowerCase());return VAST[w[w.length-1]]||'gast';}
+  function ini(p){var w=woorden(p);if(!w.length)return '';if(w.length===1)return w[0].charAt(0).toUpperCase();return (w[0].charAt(0)+w[w.length-1].charAt(0)).toUpperCase();}
+  function blok(t,s){return '<span class="mzb-blok mzb-'+s+'">'+esc(t)+'</span>';}
+  function een(by){
+    var b=by.querySelector('b'),av=by.querySelector('.mzb-av')||by.querySelector('.mb-av');if(!b||!av)return;
+    var naam=b.textContent.trim();if(!naam||by.getAttribute('data-mzb')===naam)return;
+    var labels,h;
+    if(/^(redactie\s+)?moza$/i.test(naam)){
+      h='<span class="mzb-moza">MOZA</span>';labels=[['Redactie','zw']];
+    }else{
+      var ps=mensen(naam),ss=ps.map(soort);
+      h=blok(ini(ps[0]),ss[0]);
+      if(ps.length===2)h+=blok(ini(ps[1]),ss[1]);
+      else if(ps.length>2)h+=blok('+'+(ps.length-1),ss[1]);
+      var u=[];ss.forEach(function(s){if(u.indexOf(s)<0)u.push(s);});
+      labels=u.length===1?[[ROL[u[0]][ps.length>1?1:0],u[0]]]:u.map(function(s){return [ROL[s][0],s];});
+      if(ps.length===2)b.textContent=ps[0]+' en '+ps[1];
+      else if(ps.length>2)b.textContent=ps.slice(0,-1).join(', ')+' en '+ps[ps.length-1];
+    }
+    av.className='mzb-av'+(h.indexOf('mzb-blok')>-1&&h.split('mzb-blok').length>2?' mzb-duo':'');av.setAttribute('aria-hidden','true');av.innerHTML=h;
+    var lab=by.querySelector('.mzb-rollen');
+    if(!lab){lab=document.createElement('span');lab.className='mzb-rollen';b.parentNode.insertBefore(lab,b.nextSibling);}
+    lab.innerHTML=labels.map(function(l){return '<span class="mzb-rol mzb-'+l[1]+'">'+esc(l[0])+'</span>';}).join('');
+    by.classList.add('mzb-klaar');by.setAttribute('data-mzb',b.textContent.trim());
+  }
+  function run(){[].forEach.call(document.querySelectorAll('.moza-byline'),function(by){try{een(by);}catch(e){}});}
+  var k=0,iv=setInterval(function(){run();if(++k>60)clearInterval(iv);},250);
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+})();
+</script>
+<!-- ===== /moza-v3q ===== -->
