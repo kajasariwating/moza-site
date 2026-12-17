@@ -283,7 +283,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
   function make(){var b=document.createElement('button'); b.type='button'; b.className='moza-theme'; b.innerHTML=MOON+SUN; label(b);
     b.addEventListener('click',function(){var h=document.documentElement, now=Date.now(); if(now-(window.__mzThemeAt||0)<350) return; window.__mzThemeAt=now;
       h.classList.add('mz-tswitch'); var dk=h.classList.toggle('moza-dark'); try{localStorage.setItem('moza-theme',dk?'dark':'light');}catch(e){} [].forEach.call(document.querySelectorAll('.moza-theme'),label);
-      void document.body.offsetHeight; requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove('mz-tswitch');});});});
+      var bs=document.body.style; if(bs.getPropertyValue('--section-background-color')){bs.setProperty('--section-background-color',getComputedStyle(document.body).backgroundColor);} void document.body.offsetHeight; requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove('mz-tswitch');});});});
     return b;}
   function tick(){
     var act=document.querySelector('.header-display-desktop .header-actions--right');
