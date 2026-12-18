@@ -2076,8 +2076,10 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
       var a=document.createElement('a');a.className='mzc-uit';a.href=U.u+'?utm_source=moza&utm_medium=uitgelicht&utm_campaign='+HERE;
       a.innerHTML=(U.img?'<span class="im" aria-hidden="true" style="background-image:url(&quot;'+esc(U.img.split('?')[0])+'?format=1000w&quot;)"></span>':'')+'<span class="tx"><span class="k">Uitgelicht verhaal</span><span class="t">'+esc(U.t)+'</span>'+(w?'<span class="w">'+esc(w)+'</span>':'')+'<span class="go">Lees het verhaal →</span></span>';
       a.addEventListener('click',function(){ev('Uitgelicht klik',{verhaal:U.id,van:HERE})});
-      var na=ps.length>=6?ps[Math.floor(ps.length*0.8)]:ps[ps.length-1];
-      zetNa(na,a);
+      /* Altijd onderaan: voor 'Verder op MOZA.nu' als dat er is, anders aan het eind van de tekst (sinds 18-12-2026) */
+      var box=topKind(ps[ps.length-1]).parentNode;
+      var vo=[].filter.call(box.children,function(h){return /^H[1-4]$/.test(h.tagName)&&/^verder op moza/i.test(h.textContent.trim())})[0];
+      box.insertBefore(a,vo||null);
       if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ev('Uitgelicht getoond',{verhaal:U.id,van:HERE})}},{threshold:.5});io.observe(a)}
     }).catch(function(){});
   }
