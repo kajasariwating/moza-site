@@ -2027,7 +2027,8 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
   function eur(n){return isNaN(n)?'':'€ '+n.toFixed(2).replace('.',',')}
   /* Plaats een blok nooit midden in een onderdeel (bijv. een boek in de Leeswijzer): schuif door tot de volgende kop, een omslagfoto met kop erna, of Verder op MOZA.nu. */
   function grens(el){if(!el)return true;var t=el.tagName;if(/^H[1-4]$/.test(t))return true;if(t==='P'&&el.querySelector('img')&&!el.textContent.trim()){var n=el.nextElementSibling;return !!(n&&/^H[1-4]$/.test(n.tagName))}return false}
-  function zetNa(na,a){var x=na.nextElementSibling;while(x&&!grens(x))x=x.nextElementSibling;var vo=[].filter.call(na.parentNode.children,function(h){return /^H[1-4]$/.test(h.tagName)&&/^verder op moza/i.test(h.textContent.trim())})[0];if(vo&&x&&(x.compareDocumentPosition(vo)&Node.DOCUMENT_POSITION_PRECEDING))x=vo;na.parentNode.insertBefore(a,x||null)}
+  function topKind(el){var c=el&&el.closest&&el.closest('.sqs-html-content');if(!c)return el;while(el.parentNode&&el.parentNode!==c)el=el.parentNode;return el}
+  function zetNa(na,a){na=topKind(na);var x=na.nextElementSibling;while(x&&!grens(x))x=x.nextElementSibling;var vo=[].filter.call(na.parentNode.children,function(h){return /^H[1-4]$/.test(h.tagName)&&/^verder op moza/i.test(h.textContent.trim())})[0];if(vo&&x&&(x.compareDocumentPosition(vo)&Node.DOCUMENT_POSITION_PRECEDING))x=vo;na.parentNode.insertBefore(a,x||null)}
   function boekkaart(ps){
     if(document.querySelector('.mzc-boek')||ps.length<4)return;
     /* Stukken die zelf al boeken noemen (zoals de Leeswijzer) krijgen geen extra boekkaart */
@@ -2076,7 +2077,7 @@ html.moza-dark .mzc-uit .im{border-color:#F4F2EC}
       a.innerHTML=(U.img?'<span class="im" aria-hidden="true" style="background-image:url(&quot;'+esc(U.img.split('?')[0])+'?format=1000w&quot;)"></span>':'')+'<span class="tx"><span class="k">Uitgelicht verhaal</span><span class="t">'+esc(U.t)+'</span>'+(w?'<span class="w">'+esc(w)+'</span>':'')+'<span class="go">Lees het verhaal →</span></span>';
       a.addEventListener('click',function(){ev('Uitgelicht klik',{verhaal:U.id,van:HERE})});
       var na=ps.length>=6?ps[Math.floor(ps.length*0.8)]:ps[ps.length-1];
-      na.parentNode.insertBefore(a,na.nextSibling);
+      zetNa(na,a);
       if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ev('Uitgelicht getoond',{verhaal:U.id,van:HERE})}},{threshold:.5});io.observe(a)}
     }).catch(function(){});
   }
