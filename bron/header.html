@@ -3626,7 +3626,7 @@ html.moza-dark .mzstap .mzstap-nav button,html.moza-dark .mzstap .form-wrapper .
 .mzstap-panel{display:none!important}
 .mzstap-panel.mzstap-open{display:block!important;margin-top:16px}
 html.moza-dark .mzstap-cta{border-color:#ececf1}
-.mzstap .form-wrapper .form-item.mzstap-cijfers .option{display:inline-block!important;width:calc(20% - 8px)!important;margin:0 8px 8px 0!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{justify-content:center!important;font-size:18px!important;font-weight:900!important;padding:14px 6px!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option input{display:none!important}@media(max-width:480px){.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{font-size:16px!important;padding:12px 4px!important}}.mzstap .mzstap-uitleg{border:2px solid #111;background:#E9F25A;color:#111;padding:.7rem .9rem;margin:0 0 1rem;font-size:15px;line-height:1.45}.mzstap .mzstap-uitleg b{display:block;font-weight:900}</style><script id="mz-stap-js">(function(){var C={"/lezen/kabinet-erkenningstraject-molukkers-kitlv":1};
+.mzstap .form-wrapper .form-item.mzstap-cijfers .option{display:inline-block!important;width:calc(20% - 8px)!important;margin:0 8px 8px 0!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{justify-content:center!important;font-size:18px!important;font-weight:900!important;padding:14px 6px!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option input{display:none!important}@media(max-width:480px){.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{font-size:16px!important;padding:12px 4px!important}}.mzstap .mzstap-uitleg{border:2px solid #111;background:#E9F25A;color:#111;padding:.7rem .9rem;margin:0 0 1rem;font-size:15px;line-height:1.45}.mzstap .mzstap-uitleg b{display:block;font-weight:900}.mzstap .mzstap-tip{margin:16px 0 0!important;display:block}.mzstap .mzstap-nav{display:inline-flex!important;gap:12px;align-items:flex-start;vertical-align:top;margin:0 12px 0 0!important}.mzstap .form-button-wrapper{display:inline-block!important;vertical-align:top;margin-top:0!important}.mzstap .mzstap-fout{margin:12px 0 0;padding:.5rem .8rem;border:2px solid #111;background:#FF7AB6;color:#111;font-weight:800;font-size:15px}</style><script id="mz-stap-js">(function(){var C={"/lezen/kabinet-erkenningstraject-molukkers-kitlv":1};
 var P=location.pathname.replace(/\/+$/,"");if(!C[P])return;var tries=0;
 var PANEL=/[?&]panel=1\b/.test(location.search);
 function txt(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
@@ -3646,7 +3646,7 @@ function init(){var b=document.querySelector(".sqs-block-form");var f=b&&b.query
  if(mailStap){var uitleg=document.createElement("p");uitleg.className="mzstap-uitleg";
   uitleg.innerHTML=PANEL?"<b>Fijn dat je meedoet met het MOZA-panel.</b> Vul eerst je e-mailadres in, daarna volgen de vragen. Je krijgt ongeveer \u00e9\u00e9n keer per maand dezelfde vragen. Zo zien we wat er verandert.":"<b>Doe je vaker mee?</b> Laat je e-mailadres achter voor het MOZA-panel. Je krijgt dan ongeveer \u00e9\u00e9n keer per maand dezelfde korte peiling. Wil je dat niet, laat het dan leeg.";
   mailStap[0].insertBefore(uitleg,mailStap[0].firstChild);
-  try{var oud=localStorage.getItem("mz-panel-mail");if(oud&&mailIn&&!mailIn.value)mailIn.value=oud}catch(e){}}
+  }
  var top=document.createElement("div");top.className="mzstap-top";top.innerHTML='<span class="mzstap-n"></span><span class="mzstap-bar"><i></i></span>';
  f.insertBefore(top,f.firstChild);items.forEach(function(it){var o=[].slice.call(it.querySelectorAll(".option"));if(o.length>=6&&o.every(function(x){return /^\d+$/.test(txt(x))}))it.classList.add("mzstap-cijfers")});
  var nav=document.createElement("div");nav.className="mzstap-nav";nav.innerHTML='<button type="button" class="mzstap-terug">\u2190 Vorige</button><button type="button" class="mzstap-verder">Volgende \u2192</button>';
@@ -3667,7 +3667,11 @@ function init(){var b=document.querySelector(".sqs-block-form");var f=b&&b.query
  f.addEventListener("change",function(e){check();var s=stappen[i];if(e.target.type==="radio"&&s.length===1&&s[0].contains(e.target)&&i<stappen.length-1)setTimeout(function(){if(stappen[i]===s)zet(i+1,1)},380)});
  f.addEventListener("input",check);
  f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&i<stappen.length-1){e.preventDefault();verder.click()}});
- f.addEventListener("submit",function(){try{var v=mailIn&&mailIn.value.trim();if(v&&akk&&akk.checked)localStorage.setItem("mz-panel-mail",v)}catch(e){}},true);
+ var fout=document.createElement("p");fout.className="mzstap-fout";fout.hidden=true;if(mailStap)mailStap[mailStap.length-1].appendChild(fout);
+ function blok(e){if(stappen.every(function(s,k){return ok(k)})){fout.hidden=true;try{var v=mailIn&&mailIn.value.trim();if(v&&akk&&akk.checked)localStorage.setItem("mz-panel-mail",v)}catch(x){}return}
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  var k=stappen.findIndex(function(s,j){return !ok(j)});if(stappen[k]===mailStap){var v=mailIn?mailIn.value.trim():"";fout.textContent=!v?"Vul je e-mailadres in.":(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Dit e-mailadres klopt niet.":"Vink de toestemming aan, of maak het e-mailadres leeg.");fout.hidden=false}if(k!==i)zet(k,k>i?1:-1)}
+ if(knop)knop.addEventListener("click",blok,true);f.addEventListener("submit",blok,true);
  zet(0,0);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script>
