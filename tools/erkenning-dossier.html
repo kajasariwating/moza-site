@@ -1,0 +1,154 @@
+<div id="mz-erk">
+<style>
+#mz-erk{font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.5;color:inherit}
+#mz-erk *{box-sizing:border-box}
+#mz-erk a{color:inherit}
+#mz-erk .hero{background:#1F3BD1;border:3px solid #111;box-shadow:10px 10px 0 #FF7AB6;padding:2.2rem 2rem 2rem;position:relative;margin:0 10px 2.6rem 0}
+#mz-erk .label{display:inline-block;background:#E9F25A;color:#111;border:2px solid #111;font-weight:900;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem}
+#mz-erk .hero h1{color:#E9F25A;font-weight:900;font-size:clamp(2.2rem,6vw,4.2rem);line-height:.98;margin:1rem 0 .8rem;text-shadow:4px 4px 0 #FF7AB6;letter-spacing:-.01em}
+#mz-erk .hero h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:#fff;text-shadow:4px 4px 0 #111}
+#mz-erk .hero p{color:#fff;font-size:1.1rem;max-width:40rem;margin:0}
+#mz-erk .sticker{position:absolute;right:1.4rem;top:-1.1rem;background:#E9F25A;color:#111;border:2px solid #111;border-radius:50%;width:6.2rem;height:6.2rem;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:.8rem;line-height:1.1;transform:rotate(-10deg)}
+#mz-erk .kop{font-weight:900;font-size:1.7rem;margin:2.8rem 0 1rem;line-height:1.1}
+#mz-erk .kop em{font-family:'Fraunces',serif;font-style:italic;font-weight:600}
+#mz-erk .kop:after{content:"";display:block;width:5.5rem;height:6px;margin-top:.5rem;background:linear-gradient(90deg,#1F3BD1 33%,#E9F25A 33% 66%,#FF7AB6 66%)}
+#mz-erk .tegels{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:0 10px 0 0}
+#mz-erk .tegel{border:2px solid #111;padding:1rem 1.1rem;color:#111}
+#mz-erk .tegel b{display:block;font-weight:900;font-size:2.4rem;line-height:1}
+#mz-erk .tegel span{display:block;margin-top:.35rem;font-size:.95rem}
+#mz-erk .geel{background:#E9F25A;box-shadow:6px 6px 0 #1F3BD1}
+#mz-erk .roze{background:#FF7AB6;box-shadow:6px 6px 0 #111}
+#mz-erk .mint{background:#8EE6C4;box-shadow:6px 6px 0 #1F3BD1}
+#mz-erk .wit{background:#fff;box-shadow:6px 6px 0 #E9F25A}
+#mz-erk .stand{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-right:10px}
+#mz-erk .stand .tegel h3{margin:0 0 .45rem;font-weight:900;font-size:1.05rem;color:#111}
+#mz-erk .stand .tegel p{margin:0;font-size:.98rem;color:#111}
+#mz-erk .stand .tegel .label{margin-bottom:.6rem}
+#mz-erk .bij{font-size:.85rem;opacity:.75;margin:.9rem 0 0}
+#mz-erk .lijn{position:relative;margin:0 10px 0 0;padding-left:1.6rem}
+#mz-erk .lijn:before{content:"";position:absolute;left:.45rem;top:.4rem;bottom:.4rem;width:4px;background:#111}
+#mz-erk .stap{position:relative;border:2px solid #111;background:#fff;color:#111;padding:.75rem 1rem;margin:0 0 .9rem;box-shadow:4px 4px 0 #8EE6C4}
+#mz-erk .stap:before{content:"";position:absolute;left:-1.55rem;top:1rem;width:.9rem;height:.9rem;background:#E9F25A;border:2px solid #111}
+#mz-erk .stap .jaar{display:inline-block;background:#111;color:#fff;font-weight:900;font-size:.8rem;padding:.15rem .45rem;margin-bottom:.35rem}
+#mz-erk .stap p{margin:0;color:#111}
+#mz-erk .stap.nu{background:#E9F25A;box-shadow:6px 6px 0 #FF7AB6}
+#mz-erk .stap.nu:before{background:#FF7AB6}
+#mz-erk .stap.later{background:#f4f2ec;border-style:dashed;box-shadow:none}
+#mz-erk .afspraken{display:grid;gap:.8rem;margin-right:10px}
+#mz-erk .afspraak{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:start;border:2px solid #111;background:#fff;color:#111;padding:.8rem 1rem;box-shadow:4px 4px 0 #1F3BD1}
+#mz-erk .afspraak h3{margin:0;font-weight:900;font-size:1rem;color:#111}
+#mz-erk .afspraak p{grid-column:1/-1;margin:0;font-size:.95rem;color:#111}
+#mz-erk .chip{font-weight:900;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;border:2px solid #111;padding:.2rem .5rem;white-space:nowrap;color:#111}
+#mz-erk .chip.rood{background:#FF7AB6}
+#mz-erk .chip.loopt{background:#8EE6C4}
+#mz-erk .chip.open{background:#E9F25A}
+#mz-erk .balken{border:2px solid #111;background:#fff;color:#111;padding:1.1rem 1.2rem;box-shadow:6px 6px 0 #FF7AB6;margin-right:10px}
+#mz-erk .balk{margin:0 0 .85rem}
+#mz-erk .balk .t{display:flex;justify-content:space-between;font-size:.95rem;font-weight:700;margin-bottom:.25rem;color:#111}
+#mz-erk .balk .b{height:1.05rem;border:2px solid #111;background:#f4f2ec}
+#mz-erk .balk .b i{display:block;height:100%;background:#1F3BD1}
+#mz-erk .balk.uit .b i{background:#FF7AB6}
+#mz-erk .balken small{display:block;font-size:.82rem;margin-top:.4rem;color:#111}
+#mz-erk .balken a{font-weight:900}
+#mz-erk .links{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-right:10px}
+#mz-erk .links a{display:block;border:2px solid #111;background:#fff;color:#111;padding:.75rem .9rem;text-decoration:none;font-weight:700;box-shadow:4px 4px 0 #E9F25A;transition:transform .1s}
+#mz-erk .links a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1F3BD1}
+#mz-erk .links a small{display:block;font-weight:400;font-size:.8rem;margin-top:.2rem;opacity:.75}
+#mz-erk .panel{background:#111;color:#fff;border:3px solid #111;box-shadow:10px 10px 0 #E9F25A;padding:1.6rem 1.6rem 1.4rem;margin:2.8rem 10px 1rem 0}
+#mz-erk .panel h2{color:#E9F25A;font-weight:900;font-size:1.8rem;margin:.7rem 0 .5rem;line-height:1.05}
+#mz-erk .panel h2 em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:#fff}
+#mz-erk .panel p{color:#fff;margin:0;max-width:38rem}
+html.moza-dark #mz-erk .stap,html.moza-dark #mz-erk .afspraak,html.moza-dark #mz-erk .balken,html.moza-dark #mz-erk .links a{background:#17181d;color:#ececf1;border-color:#ececf1}
+html.moza-dark #mz-erk .stap p,html.moza-dark #mz-erk .afspraak h3,html.moza-dark #mz-erk .afspraak p,html.moza-dark #mz-erk .balk .t,html.moza-dark #mz-erk .balken small{color:#ececf1}
+html.moza-dark #mz-erk .stap.later{background:#111}
+html.moza-dark #mz-erk .stap.nu{background:#E9F25A}html.moza-dark #mz-erk .stap.nu p{color:#111}
+html.moza-dark #mz-erk .lijn:before{background:#ececf1}
+html.moza-dark #mz-erk .balk .b{border-color:#ececf1;background:#111}
+html.moza-dark #mz-erk .panel{border-color:#ececf1}
+#mz-erk .knop{display:inline-block;margin-top:1rem;background:#FF7AB6;color:#111;border:2px solid #fff;box-shadow:5px 5px 0 #fff;font-weight:800;padding:.8rem 1.3rem;text-decoration:none}
+#mz-erk .knop:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #fff}
+@media (max-width:700px){#mz-erk .tegels,#mz-erk .stand,#mz-erk .links{grid-template-columns:1fr}#mz-erk .hero{padding:2.6rem 1.2rem 1.4rem}#mz-erk .sticker{width:5rem;height:5rem;font-size:.7rem;right:.8rem}}
+</style>
+
+<div class="hero">
+<div class="sticker">75 jaar<br>1951<br>2026</div>
+<span class="label">Dossier</span>
+<h1>Van excuses naar <em>erkenning</em></h1>
+<p>Wat is er beloofd aan Molukkers in Nederland, wat gebeurt er en wat is nog open? Alles over het erkenningstraject op één plek.</p>
+</div>
+
+<div class="tegels">
+<div class="tegel geel"><b>12.500</b><span>Molukkers kwamen in 1951 naar Nederland, vooral KNIL-militairen met hun gezinnen</span></div>
+<div class="tegel roze"><b>70%</b><span>van de lezers van MOZA.nu vindt de excuses niet voldoende</span></div>
+<div class="tegel mint"><b>2027</b><span>het jaar van het vooronderzoek en de gesprekken met de gemeenschappen</span></div>
+</div>
+
+<h2 class="kop">Stand van <em>zaken</em></h2>
+<div class="stand">
+<div class="tegel mint"><span class="label">Er is</span><h3>Excuses en een plan</h3><p>Premier Jetten bood op 21 juni 2026 excuses aan. Op 18 december stemde het kabinet in met het erkenningstraject.</p></div>
+<div class="tegel geel"><span class="label">Komt eraan</span><h3>Onderzoek en gesprekken</h3><p>Het KITLV maakt van januari tot en met juni 2027 een onderzoeksagenda. In 2027 volgen gesprekken en werkbezoeken.</p></div>
+<div class="tegel roze"><span class="label">Nog open</span><h3>Tijdpad en geld</h3><p>De Kamerbrief met het nieuwe tijdpad is nog niet openbaar. Een budget en een datum voor de nationale agenda zijn er nog niet.</p></div>
+</div>
+<p class="bij">Bijgewerkt op 19 december 2026 · <a href="/lezen/kabinet-erkenningstraject-molukkers-kitlv">Lees het nieuwste stuk</a></p>
+
+<h2 class="kop">De <em>tijdlijn</em></h2>
+<div class="lijn">
+<div class="stap"><span class="jaar">21 maart 1951</span><p>De Kota Inten komt aan in Rotterdam. In 1951 brengen schepen ongeveer 12.500 Molukkers naar Nederland. De militairen worden bij aankomst ontslagen.</p></div>
+<div class="stap"><span class="jaar">1976</span><p>De Wet betreffende de positie van Molukkers: wie geen Nederlandse nationaliteit heeft, wordt behandeld als Nederlander. De wet geldt vanaf 1 januari 1977.</p></div>
+<div class="stap"><span class="jaar">2000</span><p>Het Gebaar: excuses en een uitkering voor de kille ontvangst van Indische Nederlanders en Molukkers.</p></div>
+<div class="stap"><span class="jaar">2015 en 2017</span><p>De backpay-regeling voor oud-KNIL-militairen die nog leefden. Daarna start de collectieve erkenning van de Indische en Molukse gemeenschap.</p></div>
+<div class="stap"><span class="jaar">2021</span><p>Burgemeesters van elf gemeenten vragen het kabinet het leed te erkennen. Oud-premier Van Agt vraagt de koning in een brief om excuses.</p></div>
+<div class="stap"><span class="jaar">6 december 2022</span><p>De Tweede Kamer stemt tegen de motie-Van Haga over excuses.</p></div>
+<div class="stap"><span class="jaar">16 juni 2026</span><p>De Tweede Kamer neemt de motie-Ceder aan: onderzoek, gesprekken met de gemeenschap en een nationale agenda.</p></div>
+<div class="stap"><span class="jaar">21 juni 2026</span><p>Premier Jetten biedt excuses aan bij de inhuldiging van het Nationaal Moluks Monument Ulu Kora in Rotterdam.</p></div>
+<div class="stap"><span class="jaar">Oktober 2026</span><p>Jetten en de RVD laten weten dat de deadlines van de motie niet haalbaar zijn.</p></div>
+<div class="stap"><span class="jaar">November 2026</span><p>De motie-Ceder wint de eerste Motie van het jaar.</p></div>
+<div class="stap nu"><span class="jaar">18 december 2026</span><p>De ministerraad stemt in met het erkenningstraject: onderzoek, gesprekken met de gemeenschappen en een nationale erkenningsagenda.</p></div>
+<div class="stap later"><span class="jaar">31 januari 2027</span><p>Stichting LIMO houdt een bijeenkomst in Alphen aan den Rijn over het vervolg op de excuses.</p></div>
+<div class="stap later"><span class="jaar">Januari tot en met juni 2027</span><p>Vooronderzoek door het KITLV. Daarna volgt een onderzoeksprogramma van meerdere jaren.</p></div>
+</div>
+
+<h2 class="kop">Beloofd en <em>gedaan</em></h2>
+<div class="afspraken">
+<div class="afspraak"><h3>Eerste uitkomsten van het onderzoek</h3><span class="chip rood">Niet gehaald</span><p>De motie vroeg dit voor het eerste kwartaal van 2027. Eerst komt nu een onderzoeksagenda, klaar medio 2027.</p></div>
+<div class="afspraak"><h3>Gesprekken met de Molukse gemeenschap</h3><span class="chip loopt">Begint in 2027</span><p>De vorm werkt het kabinet de komende maanden uit.</p></div>
+<div class="afspraak"><h3>Verkenning van een nationale agenda</h3><span class="chip open">Open</span><p>De motie vroeg dit voor het tweede kwartaal van 2027. Er is nog geen datum.</p></div>
+<div class="afspraak"><h3>Kamerbrief met nieuw tijdpad</h3><span class="chip open">Open</span><p>Jetten beloofde hem voor het einde van het jaar. Op 19 december was hij nog niet openbaar.</p></div>
+</div>
+
+<h2 class="kop">Wat de gemeenschap <em>vindt</em></h2>
+<div class="balken">
+<div class="balk"><div class="t"><span>Molukse geschiedenis in de lesstof</span><span>87%</span></div><div class="b"><i style="width:87%"></i></div></div>
+<div class="balk uit"><div class="t"><span>Excuses niet voldoende</span><span>70%</span></div><div class="b"><i style="width:70%"></i></div></div>
+<div class="balk"><div class="t"><span>Onderzoek naar komst en ontslag in 1951</span><span>57%</span></div><div class="b"><i style="width:57%"></i></div></div>
+<div class="balk"><div class="t"><span>Onderzoek naar soldij en pensioenen</span><span>49%</span></div><div class="b"><i style="width:49%"></i></div></div>
+<small>Peiling van MOZA.nu, 176 reacties, tot 6 december 2026. Niet wetenschappelijk: iedereen kon meedoen en de eerste generatie is ondervertegenwoordigd. <a href="/lezen/uitkomst-peiling-onderzoek-75-jaar-molukkers">Lees de hele uitslag</a></small>
+</div>
+
+<h2 class="kop">Lees <em>verder</em></h2>
+<div class="links">
+<a href="/lezen/kabinet-erkenningstraject-molukkers-kitlv">Kabinet zet volgende stap na excuses<small>19 december 2026</small></a>
+<a href="/lezen/uitkomst-peiling-onderzoek-75-jaar-molukkers">Bijna 9 op de 10 lezers wil Molukse geschiedenis in de lesstof<small>10 december 2026</small></a>
+<a href="/lezen/limo-bijeenkomst-alphen-aan-den-rijn-vervolg-excuses">LIMO houdt bijeenkomst over vervolg op excuses<small>2 december 2026</small></a>
+<a href="/lezen/motie-ceder-erkenning-molukkers-motie-van-het-jaar">Zeldzame motie over Molukkers wint Motie van het jaar<small>4 november 2026</small></a>
+<a href="/lezen/vier-maanden-na-de-excuses-nog-geen-instituut-onderzoek-molukse-geschiedenis">Vier maanden na de excuses: nog geen instituut<small>27 oktober 2026</small></a>
+<a href="/lezen/papoeas-jetten-erkenning-molukse-jongeren">Papoea's vragen Jetten om erkenning<small>25 november 2026</small></a>
+</div>
+
+<h2 class="kop">De <em>documenten</em></h2>
+<div class="links">
+<a href="https://zoek.officielebekendmakingen.nl/kst-30950-557.html">Motie-Ceder c.s.<small>Kamerstuk 30 950, nr. 557</small></a>
+<a href="https://www.rijksoverheid.nl/documenten/2026/06/21/toespraak-minister-president-jetten-bij-inhuldiging-nationaal-moluks-monument-ulu-kora">Toespraak van premier Jetten bij Ulu Kora<small>21 juni 2026</small></a>
+<a href="https://www.rijksoverheid.nl/themas/overheid-en-democratie/tweede-wereldoorlog/excuses-en-erkenning-molukse-gemeenschappen-in-nederland">Excuses en erkenning Molukse gemeenschappen<small>Rijksoverheid</small></a>
+<a href="https://www.rijksoverheid.nl/documenten/2026/12/18/letterlijke-tekst-persconferentie-na-ministerraad-18-december-2026">Persconferentie na de ministerraad<small>18 december 2026</small></a>
+<a href="https://www.kitlv.nl/projects/vooronderzoek-geschiedenis-van-molukkers-in-nederland-en-de-doorwerking-daarvan/">Vooronderzoek geschiedenis van Molukkers<small>KITLV</small></a>
+<a href="/begrippen">Begrippen: collectieve erkenning, backpay, KNIL<small>Begrippenlijst MOZA.nu</small></a>
+</div>
+
+<div class="panel" id="mz-panel">
+<span class="label">MOZA-panel</span>
+<h2>Volg het traject <em>mee</em></h2>
+<p>Elke maand een korte peiling per mail: steeds dezelfde vragen over erkenning en soms een vraag over wat er op dat moment speelt. Zo zien we of er iets verandert. Invullen kost een minuut en je kunt altijd stoppen.</p>
+<a class="knop" href="/lezen/kabinet-erkenningstraject-molukkers-kitlv#mz-doe-mee">Doe mee met de peiling →</a>
+</div>
+</div>

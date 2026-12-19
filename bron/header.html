@@ -3633,7 +3633,7 @@ function verplicht(it){return /\(vereist\)|\(required\)/i.test(txt(it.querySelec
 function beantwoord(it){if(it.querySelector("input[type=radio]:checked,input[type=checkbox]:checked"))return true;var t=it.querySelector("input[type=text],input[type=email],textarea");return !!(t&&t.value.trim())}
 function init(){var bl=document.querySelectorAll(".sqs-block-form");var b=bl[0];var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
  if(!items.length){if(tries++<80)setTimeout(init,150);return}
- if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");
+ if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");b.id="mz-doe-mee";if(location.hash==="#mz-doe-mee")setTimeout(function(){b.scrollIntoView({block:"start"})},300);
  var panel=bl[1];if(panel)panel.classList.add("mzstap-panel");
  var knop=f.querySelector(".form-button-wrapper");
  var top=document.createElement("div");top.className="mzstap-top";top.innerHTML='<span class="mzstap-n"></span><span class="mzstap-bar"><i></i></span>';
