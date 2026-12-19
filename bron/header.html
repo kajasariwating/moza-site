@@ -3626,35 +3626,49 @@ html.moza-dark .mzstap .mzstap-nav button,html.moza-dark .mzstap .form-wrapper .
 .mzstap-panel{display:none!important}
 .mzstap-panel.mzstap-open{display:block!important;margin-top:16px}
 html.moza-dark .mzstap-cta{border-color:#ececf1}
-.mzstap .form-wrapper .form-item.mzstap-cijfers .option{display:inline-block!important;width:calc(20% - 8px)!important;margin:0 8px 8px 0!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{justify-content:center!important;font-size:18px!important;font-weight:900!important;padding:14px 6px!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option input{display:none!important}@media(max-width:480px){.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{font-size:16px!important;padding:12px 4px!important}}</style><script id="mz-stap-js">(function(){var C={"/lezen/kabinet-erkenningstraject-molukkers-kitlv":1};
+.mzstap .form-wrapper .form-item.mzstap-cijfers .option{display:inline-block!important;width:calc(20% - 8px)!important;margin:0 8px 8px 0!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{justify-content:center!important;font-size:18px!important;font-weight:900!important;padding:14px 6px!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option input{display:none!important}@media(max-width:480px){.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{font-size:16px!important;padding:12px 4px!important}}.mzstap .mzstap-uitleg{border:2px solid #111;background:#E9F25A;color:#111;padding:.7rem .9rem;margin:0 0 1rem;font-size:15px;line-height:1.45}.mzstap .mzstap-uitleg b{display:block;font-weight:900}</style><script id="mz-stap-js">(function(){var C={"/lezen/kabinet-erkenningstraject-molukkers-kitlv":1};
 var P=location.pathname.replace(/\/+$/,"");if(!C[P])return;var tries=0;
+var PANEL=/[?&]panel=1\b/.test(location.search);
 function txt(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
 function verplicht(it){return /\(vereist\)|\(required\)/i.test(txt(it.querySelector("legend,label,.title")))}
-function beantwoord(it){if(it.querySelector("input[type=radio]:checked,input[type=checkbox]:checked"))return true;var t=it.querySelector("input[type=text],input[type=email],textarea");return !!(t&&t.value.trim())}
-function init(){var bl=document.querySelectorAll(".sqs-block-form");var b=bl[0];var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
+function heeft(it){if(it.querySelector("input[type=radio]:checked,input[type=checkbox]:checked"))return true;var t=it.querySelector("input[type=text],input[type=email],textarea");return !!(t&&t.value.trim())}
+function isMail(it){return !!it.querySelector("input[type=email]")||it.classList.contains("email")}
+function init(){var b=document.querySelector(".sqs-block-form");var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
  if(!items.length){if(tries++<80)setTimeout(init,150);return}
- if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");b.id="mz-doe-mee";if(location.hash==="#mz-doe-mee")setTimeout(function(){b.scrollIntoView({block:"start"})},300);
- var panel=bl[1];if(panel)panel.classList.add("mzstap-panel");
+ if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");b.id="mz-doe-mee";if(location.hash==="#mz-doe-mee"||PANEL)setTimeout(function(){b.scrollIntoView({block:"start"})},300);
  var knop=f.querySelector(".form-button-wrapper");
+ /* stappen: e-mail en toestemming vormen samen een stap */
+ var mi=items.findIndex(isMail),mailStap=null,vragen=[];
+ items.forEach(function(it,j){if(mi>-1&&(j===mi||(j===mi+1&&it.querySelector("input[type=checkbox]"))))return;vragen.push([it])});
+ if(mi>-1){mailStap=[items[mi]];if(items[mi+1]&&items[mi+1].querySelector("input[type=checkbox]"))mailStap.push(items[mi+1])}
+ var stappen=mailStap?(PANEL?[mailStap].concat(vragen):vragen.concat([mailStap])):vragen;
+ var mailIn=mailStap&&mailStap[0].querySelector("input");var akk=mailStap&&mailStap[1]&&mailStap[1].querySelector("input[type=checkbox]");
+ if(mailStap){var uitleg=document.createElement("p");uitleg.className="mzstap-uitleg";
+  uitleg.innerHTML=PANEL?"<b>Fijn dat je meedoet met het MOZA-panel.</b> Vul eerst je e-mailadres in, daarna volgen de vragen. Je krijgt ongeveer \u00e9\u00e9n keer per maand dezelfde vragen. Zo zien we wat er verandert.":"<b>Doe je vaker mee?</b> Laat je e-mailadres achter voor het MOZA-panel. Je krijgt dan ongeveer \u00e9\u00e9n keer per maand dezelfde korte peiling. Wil je dat niet, laat het dan leeg.";
+  mailStap[0].insertBefore(uitleg,mailStap[0].firstChild);
+  try{var oud=localStorage.getItem("mz-panel-mail");if(oud&&mailIn&&!mailIn.value)mailIn.value=oud}catch(e){}}
  var top=document.createElement("div");top.className="mzstap-top";top.innerHTML='<span class="mzstap-n"></span><span class="mzstap-bar"><i></i></span>';
  f.insertBefore(top,f.firstChild);items.forEach(function(it){var o=[].slice.call(it.querySelectorAll(".option"));if(o.length>=6&&o.every(function(x){return /^\d+$/.test(txt(x))}))it.classList.add("mzstap-cijfers")});
  var nav=document.createElement("div");nav.className="mzstap-nav";nav.innerHTML='<button type="button" class="mzstap-terug">\u2190 Vorige</button><button type="button" class="mzstap-verder">Volgende \u2192</button>';
  if(knop)knop.parentNode.insertBefore(nav,knop);else f.appendChild(nav);
- var tip=document.createElement("p");tip.className="mzstap-tip";tip.textContent="Kies een antwoord: de volgende vraag komt vanzelf.";nav.parentNode.insertBefore(tip,nav.nextSibling);
+ var tip=document.createElement("p");tip.className="mzstap-tip";nav.parentNode.insertBefore(tip,nav.nextSibling);
  var terug=nav.querySelector(".mzstap-terug"),verder=nav.querySelector(".mzstap-verder"),n=top.querySelector(".mzstap-n"),bar=top.querySelector("i"),i=0;
- function zet(k,dir){items.forEach(function(it,j){it.classList.remove("mzstap-r","mzstap-l");it.classList.toggle("mzstap-uit",j!==k)});var it=items[k];void it.offsetWidth;if(dir)it.classList.add(dir>0?"mzstap-r":"mzstap-l");
-  i=k;var last=k===items.length-1;n.textContent="Vraag "+(k+1)+" van "+items.length;bar.style.width=Math.round((k+1)/items.length*100)+"%";
-  terug.hidden=k===0;verder.hidden=last;if(knop)knop.classList.toggle("mzstap-uit",!last);tip.hidden=last||!it.querySelector("input[type=radio]");check();if(dir){var r=b.getBoundingClientRect();if(r.top<90||r.top>window.innerHeight*.6)window.scrollBy({top:r.top-110,behavior:"smooth"})}}
- function check(){var it=items[i];verder.disabled=verplicht(it)&&!beantwoord(it)}
+ function mailOk(){if(!mailStap)return true;var v=mailIn?mailIn.value.trim():"";if(PANEL&&!v)return false;if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return false;if(v&&akk&&!akk.checked)return false;return true}
+ function ok(k){var s=stappen[k];if(s===mailStap)return mailOk();return s.every(function(it){return !verplicht(it)||heeft(it)})}
+ function zet(k,dir){items.forEach(function(it){it.classList.remove("mzstap-r","mzstap-l");it.classList.add("mzstap-uit")});
+  stappen[k].forEach(function(it){it.classList.remove("mzstap-uit");void it.offsetWidth;if(dir)it.classList.add(dir>0?"mzstap-r":"mzstap-l")});
+  i=k;var last=k===stappen.length-1;n.textContent="Vraag "+(k+1)+" van "+stappen.length;bar.style.width=Math.round((k+1)/stappen.length*100)+"%";
+  terug.hidden=k===0;verder.hidden=last;if(knop)knop.classList.toggle("mzstap-uit",!last);
+  var radio=stappen[k][0].querySelector("input[type=radio]");tip.hidden=last||!radio;tip.textContent="Kies een antwoord: de volgende vraag komt vanzelf.";check();
+  if(dir){var r=b.getBoundingClientRect();if(r.top<90||r.top>window.innerHeight*.6)window.scrollBy({top:r.top-110,behavior:"smooth"})}}
+ function check(){var goed=ok(i);verder.disabled=!goed;if(knop){var bt=knop.querySelector("button,input[type=submit]");if(bt)bt.disabled=!stappen.every(function(s,k){return ok(k)})}}
  terug.onclick=function(){if(i>0)zet(i-1,-1)};
- verder.onclick=function(){check();if(!verder.disabled&&i<items.length-1)zet(i+1,1)};
- f.addEventListener("change",function(e){check();var it=items[i];if(e.target.type==="radio"&&it.contains(e.target)&&i<items.length-1)setTimeout(function(){if(items[i]===it)zet(i+1,1)},380)});
+ verder.onclick=function(){check();if(!verder.disabled&&i<stappen.length-1)zet(i+1,1)};
+ f.addEventListener("change",function(e){check();var s=stappen[i];if(e.target.type==="radio"&&s.length===1&&s[0].contains(e.target)&&i<stappen.length-1)setTimeout(function(){if(stappen[i]===s)zet(i+1,1)},380)});
  f.addEventListener("input",check);
- f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&i<items.length-1){e.preventDefault();verder.click()}});
+ f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&i<stappen.length-1){e.preventDefault();verder.click()}});
+ f.addEventListener("submit",function(){try{var v=mailIn&&mailIn.value.trim();if(v&&akk&&akk.checked)localStorage.setItem("mz-panel-mail",v)}catch(e){}},true);
  zet(0,0);
- if(panel){var cta=document.createElement("div");cta.className="mzstap-cta";cta.innerHTML='<b>MOZA-panel</b><h3>Wil je vaker meedoen?</h3><p>Ongeveer \u00e9\u00e9n keer per maand een korte peiling per mail. Steeds dezelfde vragen over erkenning, zodat we zien of er iets verandert. Soms komen er vragen bij over wat er op dat moment speelt.</p><button type="button">Meld me aan voor het panel \u2192</button><small>Je e-mailadres bewaren we apart van je antwoorden. Je kunt altijd stoppen.</small>';
-  b.parentNode.insertBefore(cta,b.nextSibling);cta.parentNode.insertBefore(panel,cta.nextSibling);
-  cta.querySelector("button").onclick=function(){panel.classList.add("mzstap-open");this.hidden=true;var e=panel.querySelector("input[type=email]");if(e)e.focus()}}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script>
 <style id="mz-tiles5">@media (max-width:599px){#mzmob .tiles.mob{gap:6px;scroll-padding-left:16px}#mzmob .tiles.mob .tile{flex:0 0 calc((100% - 24px) / 5);height:74px;gap:4px;padding:0 2px}#mzmob .tiles.mob .tile svg{width:22px;height:22px}#mzmob .tiles.mob .tile b{font-size:11px;line-height:1.1;word-break:break-word}#mzmob .tiles.mob .tile small{font-size:10px}#mzmob .tiles.mob .tile .badge{transform:scale(.85);transform-origin:top right}}#mzmob .tiles.mob .tile.pl{border-color:#FF7AB6}</style>
