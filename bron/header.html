@@ -3626,7 +3626,7 @@ html.moza-dark .mzstap .mzstap-nav button,html.moza-dark .mzstap .form-wrapper .
 .mzstap-panel{display:none!important}
 .mzstap-panel.mzstap-open{display:block!important;margin-top:16px}
 html.moza-dark .mzstap-cta{border-color:#ececf1}
-</style><script id="mz-stap-js">(function(){var C={"/lezen/kabinet-erkenningstraject-molukkers-kitlv":1};
+.mzstap .form-wrapper .form-item.mzstap-cijfers .option{display:inline-block!important;width:calc(20% - 8px)!important;margin:0 8px 8px 0!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{justify-content:center!important;font-size:18px!important;font-weight:900!important;padding:14px 6px!important}.mzstap .form-wrapper .form-item.mzstap-cijfers .option input{display:none!important}@media(max-width:480px){.mzstap .form-wrapper .form-item.mzstap-cijfers .option label{font-size:16px!important;padding:12px 4px!important}}</style><script id="mz-stap-js">(function(){var C={"/lezen/kabinet-erkenningstraject-molukkers-kitlv":1};
 var P=location.pathname.replace(/\/+$/,"");if(!C[P])return;var tries=0;
 function txt(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
 function verplicht(it){return /\(vereist\)|\(required\)/i.test(txt(it.querySelector("legend,label,.title")))}
@@ -3637,14 +3637,14 @@ function init(){var bl=document.querySelectorAll(".sqs-block-form");var b=bl[0];
  var panel=bl[1];if(panel)panel.classList.add("mzstap-panel");
  var knop=f.querySelector(".form-button-wrapper");
  var top=document.createElement("div");top.className="mzstap-top";top.innerHTML='<span class="mzstap-n"></span><span class="mzstap-bar"><i></i></span>';
- var fw=b.querySelector(".form-wrapper")||f;fw.insertBefore(top,fw.firstChild);
+ f.insertBefore(top,f.firstChild);items.forEach(function(it){var o=[].slice.call(it.querySelectorAll(".option"));if(o.length>=6&&o.every(function(x){return /^\d+$/.test(txt(x))}))it.classList.add("mzstap-cijfers")});
  var nav=document.createElement("div");nav.className="mzstap-nav";nav.innerHTML='<button type="button" class="mzstap-terug">\u2190 Vorige</button><button type="button" class="mzstap-verder">Volgende \u2192</button>';
  if(knop)knop.parentNode.insertBefore(nav,knop);else f.appendChild(nav);
  var tip=document.createElement("p");tip.className="mzstap-tip";tip.textContent="Kies een antwoord: de volgende vraag komt vanzelf.";nav.parentNode.insertBefore(tip,nav.nextSibling);
  var terug=nav.querySelector(".mzstap-terug"),verder=nav.querySelector(".mzstap-verder"),n=top.querySelector(".mzstap-n"),bar=top.querySelector("i"),i=0;
  function zet(k,dir){items.forEach(function(it,j){it.classList.remove("mzstap-r","mzstap-l");it.classList.toggle("mzstap-uit",j!==k)});var it=items[k];void it.offsetWidth;if(dir)it.classList.add(dir>0?"mzstap-r":"mzstap-l");
   i=k;var last=k===items.length-1;n.textContent="Vraag "+(k+1)+" van "+items.length;bar.style.width=Math.round((k+1)/items.length*100)+"%";
-  terug.hidden=k===0;verder.hidden=last;if(knop)knop.classList.toggle("mzstap-uit",!last);tip.hidden=last||!it.querySelector("input[type=radio]");check()}
+  terug.hidden=k===0;verder.hidden=last;if(knop)knop.classList.toggle("mzstap-uit",!last);tip.hidden=last||!it.querySelector("input[type=radio]");check();if(dir){var r=b.getBoundingClientRect();if(r.top<90||r.top>window.innerHeight*.6)window.scrollBy({top:r.top-110,behavior:"smooth"})}}
  function check(){var it=items[i];verder.disabled=verplicht(it)&&!beantwoord(it)}
  terug.onclick=function(){if(i>0)zet(i-1,-1)};
  verder.onclick=function(){check();if(!verder.disabled&&i<items.length-1)zet(i+1,1)};
