@@ -1549,7 +1549,7 @@ def main():
         print('lucht…', len(cl)); lcel = D.cached('lucht', 2.9, lambda: D.lucht(cl))
         print('zee…'); zcel = D.cached('zee', 2.9, lambda: D.zee(cw))
         print('nieuws…'); items = D.cached('nieuws', 5.9, D.nieuws)
-        print('kennisbank…'); kbitems = D.cached('kennisbank', 23.9, D.kennisbank)
+        print('kennisbank…'); kbitems = D.cached('kennisbank2', 23.9, D.kennisbank)
         begrip = D.cached('begrippen', 23.9, D.begrippen) or {}
         print('  kennisbank:', None if kbitems is None else len(kbitems))
     bosdata = {}
@@ -1639,6 +1639,11 @@ def main():
         f.write_text(eiland_html(g, [d for d in rows if d['groep'] == g], nu, brandset))
     (uit / 'index.html').write_text(start_html(D.GROEPEN, brandlijst, nu, bevlijst))
     (uit / 'zoek.json').write_text(json.dumps(zoek, ensure_ascii=False, separators=(',', ':')))
+    # Index van de kennisbank voor 'Verder lezen' op moza.nu (pad, titel, categorie, inhoudelijke tags)
+    if kbitems and any('tags' in x for x in kbitems):
+        kbidx = [{'u': x['url'].replace('https://www.moza.nu', ''), 't': x['titel'], 'c': x.get('cat') or '',
+                  'g': [g for g in x.get('tags') or [] if not g.startswith('gen:')]} for x in kbitems]
+        (uit / 'kb.json').write_text(json.dumps(kbidx, ensure_ascii=False, separators=(',', ':')))
     ek = uit / 'eilandkort'
     ek.mkdir(parents=True, exist_ok=True)
     for naam, sleutel, groep, rx, hoofd in EILANDEN:

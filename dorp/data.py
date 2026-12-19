@@ -287,6 +287,7 @@ def kennisbank(paginas=30):
             tekst = re.sub(r'<[^>]+>', ' ', (it.get('body') or ''))
             items.append({'titel': it.get('title') or '', 'url': 'https://www.moza.nu' + (it.get('fullUrl') or ''),
                           't': datetime.fromtimestamp((it.get('publishOn') or 0) / 1000, timezone.utc),
+                          'tags': it.get('tags') or [], 'cat': (it.get('categories') or [''])[0],
                           'tekst': re.sub(r'\s+', ' ', html.unescape(tekst))})
         pg = j.get('pagination') or {}
         if not pg.get('nextPage'):
