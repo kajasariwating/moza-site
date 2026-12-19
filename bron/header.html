@@ -1156,6 +1156,57 @@ html.moza-dark #moza-adv{--bg:#12151F;--fg:#F1F1EC;--mute:#C9CBD3;--line:#F1F1EC
 })();
 </script>
 <!-- ===== /moza-v3l ===== -->
+<!-- ===== mz-leesook2: Verder lezen kiest artikelen over hetzelfde onderwerp uit de hele kennisbank ===== -->
+<style id="mz-leesook2-css">html.mzl-wacht .moza-leesook__grid{visibility:hidden}</style>
+<script id="mz-leesook2-js">
+(function(){
+  var here=location.pathname.replace(/\/$/,'');
+  if(!/^\/kennisbank\/[^\/]+$/.test(here))return;
+  /* deze vier zijn met de hand gekozen in de blog-injectie: niet aanraken */
+  var HAND=['/kennisbank/subsidie-moluks-project-cewin-regeling','/kennisbank/wat-is-het-verschil-tussen-molukkers-en-indos','/kennisbank/waar-staan-alle-molukse-wijken-in-nederland','/kennisbank/de-schepen-waarmee-de-molukse-militairen-en-hun-gezinnen-in-1951-naar-nederland-zijn-vervoerd'];
+  if(HAND.indexOf(here)>-1)return;
+  var H=document.documentElement;H.classList.add('mzl-wacht');
+  var klaar=false;function los(){H.classList.remove('mzl-wacht')}
+  setTimeout(los,3500);
+  function idx(){
+    try{var v=JSON.parse(localStorage.getItem('mz:kbidx1'));if(v&&Date.now()-v.t<12*3600e3)return Promise.resolve(v.v)}catch(e){}
+    return fetch('https://live.moza.nu/kb.json').then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.length){try{localStorage.setItem('mz:kbidx1',JSON.stringify({t:Date.now(),v:v}))}catch(e){}}return v}).catch(function(){return null});
+  }
+  function kies(K,pv){
+    var N=K.length,df={};K.forEach(function(x){x.L=[];(x.g||[]).forEach(function(g){g=String(g).toLowerCase();if(x.L.indexOf(g)<0){x.L.push(g);df[g]=(df[g]||0)+1}})});
+    var me=null;K.forEach(function(x){if(x.u.replace(/\/$/,'')===here)me=x});if(!me||!me.L.length)return [];
+    var idf=function(g){return Math.log(N/(df[g]||1))};
+    var w=function(g){return idf(g)*(/^doel:/.test(g)?0.4:/^thema:/.test(g)?1.2:1)};
+    var spec=me.L.filter(function(g){return g.indexOf(':')<0&&g.length>=4});
+    return K.filter(function(x){return x!==me&&!/\/archief-/.test(x.u)}).map(function(x){
+      var s=0;x.L.forEach(function(g){if(me.L.indexOf(g)>-1)s+=w(g)});
+      var tl=x.t.toLowerCase();spec.forEach(function(g){if(x.L.indexOf(g)<0&&tl.indexOf(g)>-1)s+=1.5*idf(g)});
+      if(s>0&&pv)s+=0.3*Math.log(1+(pv[x.u]||0))/Math.LN10;
+      return {x:x,s:s};
+    }).filter(function(o){return o.s>=4}).sort(function(a,b){return b.s-a.s}).slice(0,3).map(function(o){return o.x});
+  }
+  function kaart(x,k){
+    var a=document.createElement('a');a.href=x.u;
+    var c=document.createElement('span');c.className='moza-leesook__cat';c.textContent=x.c||'Kennisbank';
+    var t=document.createElement('span');t.className='moza-leesook__title';t.textContent=x.t;
+    var n=document.createElement('span');n.className='mkb-num';n.textContent='0'+(k+1);
+    a.appendChild(c);a.appendChild(t);a.appendChild(n);
+    a.addEventListener('click',function(){try{window.plausible&&plausible('Verder lezen klik',{props:{plek:String(k+1)}})}catch(e){}});
+    return a;
+  }
+  var pvP=(window.MZ&&MZ.pvAll)?MZ.pvAll():Promise.resolve(null);
+  Promise.all([idx(),pvP]).then(function(r){
+    var K=r[0];if(!K){los();return}
+    var picks=kies(K,r[1]);if(picks.length<3){los();return}
+    var n=0;(function zet(){
+      var grid=document.querySelector('.moza-leesook .moza-leesook__grid');
+      if(!grid){if(++n<40)return setTimeout(zet,250);los();return}
+      grid.textContent='';picks.forEach(function(x,k){grid.appendChild(kaart(x,k))});
+      grid.setAttribute('data-mzl','1');los();
+    })();
+  });
+})();
+</script>
 <!-- ===== moza-v3m: kennisartikel-kop met dossier, Verder lezen, geen vorige/volgende, doneerpagina zonder flits, boek-hoverkaart ===== -->
 <script>(function(){var p=location.pathname.replace(/\/$/,'');if(p==='/doneer'){document.documentElement.classList.add('moza-doneer-pre');setTimeout(function(){document.documentElement.classList.remove('moza-doneer-pre');},4000);}})();</script>
 

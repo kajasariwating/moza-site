@@ -2785,7 +2785,9 @@ html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
     var hb0=0;function hh(top){if(!hdr)return;if(top){var b=Math.ceil(Math.max(kop.getBoundingClientRect().bottom,w.getBoundingClientRect().bottom));hb0=Math.max(hb0,b);b=hb0; /* terug bovenaan: veld klapt nog uit, dus de eerder gemeten hoogte gebruiken */hdr.style.setProperty('height',b+'px','important');hdr.style.setProperty('min-height',b+'px','important');}else{hdr.style.removeProperty('height');hdr.style.removeProperty('min-height');}}
     window.mzZvHH=function(){if((window.scrollY||0)<40)hh(true)}; /* voor Op deze dag: kop opnieuw meten na invoegen */
     /* Bij scrollen klapt het veld in (vaste kop) en komt het vergrootglas in de gele balk terug */
-    var tk=false,wasTop=null;function onS(){tk=false;var t=(window.scrollY||0)<40;document.documentElement.classList.toggle('zv-top',t);if(t!==wasTop){wasTop=t;if(t){hh(true);setTimeout(function(){hh(true);try{window.dispatchEvent(new Event('resize'))}catch(e){}},260);}else hh(false);}}
+    var tk=false,wasTop=null;function onS(){tk=false;var y=window.scrollY||0,t=y<40;document.documentElement.classList.toggle('zv-top',t);
+      /* Bovenaan maar een stukje gescrold: de vaste kop staat nog open, maar de pagina is al omhoog geschoven. Knip het veld (en Op deze dag) van onderen af, zodat het niet over de pagina valt. */
+      if(hdr){if(t&&y>0){w.style.transition='none';w.style.maxHeight=Math.max(0,w.scrollHeight-y)+'px'}else if(w.style.maxHeight){w.style.maxHeight='';w.style.transition=''}}if(t!==wasTop){wasTop=t;if(t){hh(true);setTimeout(function(){hh(true);try{window.dispatchEvent(new Event('resize'))}catch(e){}},260);}else hh(false);}}
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS);}},{passive:true});onS();
     var sp=b.querySelector('span'),st={n:0};function set(){sp.textContent=next(sp,st,sp.parentNode.clientWidth-60);}
     if(still)sp.textContent='Zoek in nieuws, kennis en agenda';else{set();setInterval(set,3200);}
