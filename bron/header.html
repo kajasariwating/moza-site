@@ -2445,11 +2445,12 @@ var tries=0,iv=setInterval(function(){go();if(++tries>20)clearInterval(iv)},500)
 
 
 
+<style id="mz-auteur-css">#mzp .hero .mzp-sub{font-family:"Fraunces",Georgia,serif!important;font-style:italic;font-weight:600;font-size:24px!important;line-height:1.25!important;color:#FF7AB6!important;margin:12px 0 0!important}#mzp .mzp-stukken{list-style:none!important;padding:0!important;margin:0 0 18px!important}#mzp .mzp-stukken li{list-style:none!important;padding:12px 0;border-bottom:2px solid currentColor}#mzp .mzp-stukken li::before{display:none!important}#mzp .mzp-stukken li a{font-weight:800}#mzp .mzp-stukken small{display:block;font-size:13px;opacity:.75;margin-top:3px}</style>
 <style id="mz-pages-css">#mzp{--b:#1F3BD1;--y:#E9F25A;--r:#8EE6C4;--p:#FF7AB6;--fg:#111;--bg:#fff;--mute:#4a4a4a;--line:#111;--card:#F4F2EC}html.moza-dark #mzp{--fg:#F1F1EC;--bg:#12151F;--mute:#C9CBD3;--line:#F1F1EC;--card:#1A1E2B;--b:#6F86FF}#mzp .row.c1{--c:#1F3BD1;--ct:#fff}#mzp .row.c2{--c:#E9F25A;--ct:#111}#mzp .row.c3{--c:#FF7AB6;--ct:#111}#mzp .pt:nth-child(3n+1){--c:#E9F25A}#mzp .pt:nth-child(3n+2){--c:#FF7AB6}#mzp .pt:nth-child(3n){--c:#1F3BD1}#mzp .portraits>.ptl:nth-child(3n+1) .pt{--c:#E9F25A}#mzp .portraits>.ptl:nth-child(3n+2) .pt{--c:#FF7AB6}#mzp .portraits>.ptl:nth-child(3n) .pt{--c:#1F3BD1}</style>
 <script id="mz-pages-js">
 (function(){
 var P=location.pathname.replace(/\/$/,'');
-var CFG={'/privacyverklaring':{l:'doc',lbl:'MOZA · Privacy'},'/disclaimer':{l:'doc',lbl:'MOZA · Disclaimer'},'/kaja-sariwating':{l:'doc',lbl:'Oprichter van MOZA',pic:1},'/tahuri-festival':{l:'doc',lbl:'Festival · Tiel',bg:'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1696849050465-YJYFW6D4R3UPMTDNWP8W/DSC08231.J'+'PG'},'/tanda-mata':{l:'tanda',lbl:'Expositie · 2025'},'/mena':{l:'mena',lbl:'Expositie · 2023'}};
+var CFG={'/privacyverklaring':{l:'doc',lbl:'MOZA · Privacy'},'/disclaimer':{l:'doc',lbl:'MOZA · Disclaimer'},'/kaja-sariwating':{l:'doc',lbl:'Oprichter en hoofdredacteur van MOZA',pic:1,sub:'Bestuurskundige, volgt het Molukse erkenningstraject',intro:'Kaja Sariwating (Tiel, 1986) is bestuurskundige van Molukse afkomst. In 2022 richtte hij MOZA.nu op, waar hij hoofdredacteur is. Hij volgt het erkenningstraject van het kabinet en legt uit wat de excuses betekenen voor beleid en gemeenten. Daarnaast is hij auteur, producent en fotograaf. Hij werkte als producent of zakelijk leider aan Molukse projecten zoals Tahuri Festival, Expositie MENA en Tanda Mata.',pre:[{t:'h3',h:'Waarover Kaja kan duiden',x:'Waarover Kaja kan duiden'},{t:'ul',h:'<li>Het erkenningstraject: van excuses naar uitvoering</li><li>Gemeenten en de Molukse gemeenschappen</li><li>Rechtsherstel en regelingen: hoe werkt dat in de praktijk</li><li>Erfgoed: wie zorgt dat collecties en verhalen blijven bestaan</li>',x:'-'},{t:'h3',h:'Voor media',x:'Voor media'},{t:'p',h:'Journalisten kunnen Kaja vragen om duiding of een interview. Mail naar <a href="mailto:info@moza.nu">info@moza.nu</a>.',x:'-'},{t:'h3',h:'Stukken van Kaja',x:'Stukken van Kaja'},{t:'stukken',x:'-'}],auteur:'62ab53f248da7356b733c581'},'/tahuri-festival':{l:'doc',lbl:'Festival · Tiel',bg:'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1696849050465-YJYFW6D4R3UPMTDNWP8W/DSC08231.J'+'PG'},'/tanda-mata':{l:'tanda',lbl:'Expositie · 2025'},'/mena':{l:'mena',lbl:'Expositie · 2023'}};
 var C=CFG[P];if(!C)return;
 document.documentElement.classList.add('mzp-on');
 var DEAD=/^\/(voorpagina|home-oud|homepage-oud|events\/woordkunstenaars|events\/tanda-mata)(\/|$)/;
@@ -2466,17 +2467,20 @@ function ext(sec){var out=[];[].forEach.call(sec.querySelectorAll('h1,h2,h3,h4,p
  var lk2=e.querySelector('a')||e.closest('a');out.push({t:e.tagName.toLowerCase(),h:clean(e.innerHTML),x:tx,l:lk2?lk2.getAttribute('href'):''})});return out}
 function topOff(){var hd=document.querySelector('#header');var b=hd&&/fixed|sticky/.test(getComputedStyle(hd).position)?hd.getBoundingClientRect().bottom:0;var r=document.getElementById('mzp');if(r)r.style.setProperty('--mzp-top',Math.max(0,Math.round(b))+'px')}
 var BTXT={'Pre-order nu':'Koop het boek','Pre-order':'Koop het boek'};function btn(n,pri){if(/^Dagprogramma$/i.test(n.x))return '';n={h:n.h,x:BTXT[n.x]||n.x};return '<a class="btn'+(pri?' pri':'')+'" href="'+esc(n.h)+'"'+(/^https?:/.test(n.h)&&!/moza\.nu/.test(n.h)?' target="_blank" rel="noopener"':'')+'>'+esc(n.x)+' →</a>'}
-function hero(title,intro,pic,bg){return '<section class="hero'+(bg?' has-bg':'')+'"'+(bg?' style="--hbg:url(\''+esc(bg)+'?format=1500w\')"':'')+'><div class="w"><div><span class="lbl">'+C.lbl+'</span><h1>'+esc(title)+'</h1>'+(intro?'<p class="intro">'+intro+'</p>':'')+'</div>'+(pic?'<div class="pic"><img src="'+esc(pic.s)+'?format=750w" alt="'+esc(pic.a||title)+'"></div>':'')+'</div></section><div class="rule"></div>'}
+function hero(title,intro,pic,bg){return '<section class="hero'+(bg?' has-bg':'')+'"'+(bg?' style="--hbg:url(\''+esc(bg)+'?format=1500w\')"':'')+'><div class="w"><div><span class="lbl">'+C.lbl+'</span><h1>'+esc(title)+'</h1>'+(C.sub?'<p class="mzp-sub">'+esc(C.sub)+'</p>':'')+(intro?'<p class="intro">'+intro+'</p>':'')+'</div>'+(pic?'<div class="pic"><img src="'+esc(pic.s)+'?format=750w" alt="'+esc(pic.a||title)+'"></div>':'')+'</div></section><div class="rule"></div>'}
 function docLayout(secs){var N=[];secs.forEach(function(s){N=N.concat(ext(s))});
  var h1i=-1;N.some(function(n,i){if(n.t==='h1'){h1i=i;return true}});var title=h1i>-1?N[h1i].x:document.title.split(' — ')[0];
  var rest=N.filter(function(n,i){return i!==h1i});var intro='';for(var i=0;i<rest.length;i++){if(rest[i].t==='p'){intro=rest[i].h;rest.splice(i,1);break}if(rest[i].t!=='img')break}
+ if(C.intro)intro=esc(C.intro);
+ if(C.pre){var pi=-1;rest.some(function(n,i){if(/^h[2-4]$/.test(n.t)){pi=i;return true}});Array.prototype.splice.apply(rest,[pi<0?rest.length:pi,0].concat(C.pre))}
  var pic=null,bg=null;if(C.pic){for(var j=rest.length-1;j>=0;j--)if(rest[j].t==='img'){pic=rest.splice(j,1)[0];break}}
  if(C.bg){if(typeof C.bg==='string')bg=C.bg;else for(var k=0;k<rest.length;k++)if(rest[k].t==='img'){bg=rest[k].s;break}}
  var toc=[],nr=0,body='';rest.forEach(function(n){
   if(/^h[2-4]$/.test(n.t)){nr++;var id='mzp-'+nr;toc.push('<li><a href="#'+id+'">'+esc(n.x)+'</a></li>');body+='<h2 id="'+id+'"><span class="nr">'+(nr<10?'0':'')+nr+'</span><span>'+n.h+'</span></h2>';return}
   if(n.t==='p')body+='<p>'+n.h+'</p>';else if(n.t==='ul'||n.t==='ol')body+='<'+n.t+'>'+n.h+'</'+n.t+'>';
   else if(n.t==='img')body+='<figure><img src="'+esc(n.s)+'?format=1500w" alt="'+esc(n.a)+'" loading="lazy">'+(n.c?'<figcaption>'+esc(n.c)+'</figcaption>':'')+'</figure>';
-  else if(n.t==='btn')body+='<p>'+btn(n,true)+'</p>'});
+  else if(n.t==='btn')body+='<p>'+btn(n,true)+'</p>';
+  else if(n.t==='stukken')body+='<ul class="mzp-stukken" data-auteur="'+esc(C.auteur||'')+'"><li>Stukken laden…</li></ul><p><a class="btn" href="/lezen?author='+esc(C.auteur||'')+'">Alle stukken →</a></p>'});
  return hero(title,intro,pic,bg)+'<section class="body"><div class="w doc">'+(toc.length>1?'<nav class="toc" aria-label="Op deze pagina"><b>Op deze pagina</b><ol>'+toc.join('')+'</ol></nav>':'<div></div>')+'<div class="txt">'+body+'</div></div></section>'}
 function rowsHtml(N){var rows=[],cur=null;N.forEach(function(n){if(n.t==='img'){cur={img:n,items:[]};rows.push(cur);return}if(!cur){cur={img:null,items:[]};rows.push(cur)}cur.items.push(n)});
  var cs=['c2','c3','c1'];return '<div class="rows">'+rows.filter(function(r){return r.items.length}).map(function(r,i){var inner='';var nb=0;r.items.forEach(function(n){if(/^h[1-4]$/.test(n.t))inner+='<h2>'+n.h+'</h2>';else if(n.t==='p')inner+='<p>'+n.h+'</p>';else if(n.t==='btn'){inner+=(nb?' ':'')+btn(n,!nb);nb++}});
@@ -2498,7 +2502,11 @@ function build(){
   hide=all;anchor=all[0]}
  r.innerHTML=html;anchor.parentNode.insertBefore(r,anchor);hide.forEach(function(s){s.classList.add('mzp-hide')});
  [].forEach.call(document.querySelectorAll('#page a[href]'),function(a){if(DEAD.test((a.getAttribute('href')||'').replace(/^https?:\/\/(www\.)?moza\.nu/,'')))a.removeAttribute('href')});
- topOff();window.addEventListener('resize',topOff);return true}
+ topOff();window.addEventListener('resize',topOff);stukken();return true}
+function stukken(){var ul=document.querySelector('#mzp .mzp-stukken');if(!ul)return;
+ fetch('/lezen?author='+encodeURIComponent(ul.getAttribute('data-auteur'))+'&format=json').then(function(r){return r.json()}).then(function(j){var it=(j.items||[]).slice(0,6);
+  if(!it.length){ul.innerHTML='<li>Nog geen stukken.</li>';return}
+  ul.innerHTML=it.map(function(i){var d=new Date(i.publishOn);var c=(i.categories&&i.categories[0])||'';return '<li><a href="'+esc(i.fullUrl)+'">'+esc(i.title)+'</a><small>'+(c?esc(c)+' · ':'')+d.getDate()+' '+MZ.MAANDEN[d.getMonth()]+' '+d.getFullYear()+'</small></li>'}).join('')}).catch(function(){ul.innerHTML='<li><a href="/lezen">Naar alle stukken</a></li>'})}
 var n=0;(function loop(){if(build()||++n>80)return;setTimeout(loop,100)})();
 })();
 </script>
@@ -5358,6 +5366,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mzb-rol.mzb-gast{background:#FF7AB6;color:#111}
 .mzb-rol.mzb-zw{background:#111;color:#fff}
 .moza-byline.mzb-klaar small{display:none!important}
+.moza-byline .mzb-vak{display:block;font-size:14px;line-height:1.4;margin-top:6px;opacity:.85}
+.moza-byline b a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.mzb-bio{display:flex;gap:18px;align-items:flex-start;margin:48px 0 8px;padding:22px 24px;background:#F4F2EC;color:#111;border:3px solid #111;box-shadow:6px 6px 0 #FF7AB6;font-family:inherit}
+.mzb-bio-av{flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#1F3BD1;color:#E9F25A;border:2px solid #111;font-weight:900;font-size:20px}
+.mzb-bio-k{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.mzb-bio p{margin:0 0 10px!important;font-size:16px!important;line-height:1.6!important;color:#111!important}
+.mzb-bio a{font-weight:900;color:#1F3BD1!important}
+@media (max-width:560px){.mzb-bio{flex-direction:column}}
+html.moza-dark .mzb-bio{background:#1E2029;color:#ECECF1;border-color:#ECECF1}
+html.moza-dark .mzb-bio p{color:#ECECF1!important}
+html.moza-dark .mzb-bio a{color:#E9F25A!important}
 html.moza-dark .mzb-blok{box-shadow:4px 4px 0 #ECECF1}
 html.moza-dark .mzb-duo .mzb-blok:first-child{box-shadow:none}
 html.moza-dark .mzb-moza{box-shadow:0 0 0 2px #ECECF1}
@@ -5368,6 +5387,12 @@ html.moza-dark .mzb-rol.mzb-zw{background:#ECECF1;color:#111}
   /* Vaste rollen. Iedereen die hier niet staat, is gastredacteur. Zoeken op achternaam. */
   var VAST={'sariwating':'red','rinsampessy':'red','irman':'cor','fofid':'cor','palapessy':'cor'};
   var ROL={red:['Redacteur','Redacteuren'],cor:['Correspondent Ambon','Correspondenten Ambon'],gast:['Gastredacteur','Gastredacteuren']};
+  /* Per persoon (achternaam): eigen rolnaam, vakregel, auteurspagina en auteursregel onder het stuk. */
+  var LBL={'sariwating':'Hoofdredacteur'};
+  var VAK={'sariwating':'Bestuurskundige, volgt het Molukse erkenningstraject','fofid':'Presentator en dagvoorzitter op Ambon, schrijft over het culturele leven op de Molukken','irman':'Fotograaf op Ambon, legt het dagelijks leven op de Molukken vast'};
+  var PAG={'sariwating':'/kaja-sariwating'};
+  var BIO={'sariwating':'Kaja Sariwating is bestuurskundige en oprichter en hoofdredacteur van MOZA.nu. Hij schrijft over Molukse gemeenschappen, erfgoed en de overheid, en volgt het erkenningstraject van het kabinet.'};
+  function sleutel(p){var w=woorden(p.toLowerCase());return w[w.length-1]||'';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function mensen(n){return n.split(/\s*(?:&|,|\sen\s)\s*/i).map(function(s){return s.trim();}).filter(Boolean);}
   function woorden(p){return p.replace(/\./g,' ').trim().split(/\s+/).filter(Boolean);}
@@ -5377,11 +5402,11 @@ html.moza-dark .mzb-rol.mzb-zw{background:#ECECF1;color:#111}
   function een(by){
     var b=by.querySelector('b'),av=by.querySelector('.mzb-av')||by.querySelector('.mb-av');if(!b||!av)return;
     var naam=b.textContent.trim();if(!naam||by.getAttribute('data-mzb')===naam)return;
-    var labels,h;
+    var labels,h,ps=null;
     if(/^(redactie\s+)?moza$/i.test(naam)){
       h='<span class="mzb-moza">MOZA</span>';labels=[['Redactie','zw']];
     }else{
-      var ps=mensen(naam),ss=ps.map(soort);
+      ps=mensen(naam);var ss=ps.map(soort);
       h=blok(ini(ps[0]),ss[0]);
       if(ps.length===2)h+=blok(ini(ps[1]),ss[1]);
       else if(ps.length>2)h+=blok('+'+(ps.length-1),ss[1]);
@@ -5393,9 +5418,19 @@ html.moza-dark .mzb-rol.mzb-zw{background:#ECECF1;color:#111}
     av.className='mzb-av'+(h.indexOf('mzb-blok')>-1&&h.split('mzb-blok').length>2?' mzb-duo':'');av.setAttribute('aria-hidden','true');av.innerHTML=h;
     var lab=by.querySelector('.mzb-rollen');
     if(!lab){lab=document.createElement('span');lab.className='mzb-rollen';b.parentNode.insertBefore(lab,b.nextSibling);}
+    var k1=(ps&&ps.length===1)?sleutel(ps[0]):'';
+    if(k1&&LBL[k1]&&labels.length===1)labels[0][0]=LBL[k1];
     lab.innerHTML=labels.map(function(l){return '<span class="mzb-rol mzb-'+l[1]+'">'+esc(l[0])+'</span>';}).join('');
+    var vk=by.querySelector('.mzb-vak');if(vk)vk.remove();
+    if(k1&&VAK[k1]){vk=document.createElement('span');vk.className='mzb-vak';vk.textContent=VAK[k1];lab.parentNode.insertBefore(vk,lab.nextSibling);}
+    if(k1&&PAG[k1]&&!b.querySelector('a')){var t=b.textContent;b.innerHTML='<a href="'+PAG[k1]+'">'+esc(t)+'</a>';}
+    if(k1&&BIO[k1])bio(by,k1,ps[0]);
     by.classList.add('mzb-klaar');by.setAttribute('data-mzb',b.textContent.trim());
   }
+  function bio(by,k,naam){var c=by.closest('.blog-item-content')||document.querySelector('.blog-item-content');if(!c||c.querySelector('.mzb-bio'))return;
+    var a=document.createElement('aside');a.className='mzb-bio';
+    a.innerHTML='<span class="mzb-bio-av" aria-hidden="true">'+esc(ini(naam))+'</span><div><span class="mzb-bio-k">Over de auteur</span><p>'+esc(BIO[k])+'</p>'+(PAG[k]?'<a href="'+PAG[k]+'">Meer over '+esc(woorden(naam)[0])+' →</a>':'')+'</div>';
+    c.appendChild(a);}
   function run(){[].forEach.call(document.querySelectorAll('.moza-byline'),function(by){try{een(by);}catch(e){}});}
   var k=0,iv=setInterval(function(){run();if(++k>60)clearInterval(iv);},250);
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
