@@ -2554,7 +2554,7 @@ html.moza-dark .ow-sheet{background:#111;color:#F4F2EC}
   var D=null,DP=null;
   function load(){
     if(D)return Promise.resolve(D);if(DP)return DP;
-    var ck='mzow:'+day();
+    var ck='mzow:2:'+day(); /* versie ophogen als de kennisbank in één keer verandert (nieuw onderwerp), dan haalt iedereen meteen opnieuw op */
     try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.kb&&c.kb.length&&c.oz){D=c;return Promise.resolve(D);}}catch(e){}
     var low=function(a){return (a||[]).map(function(x){return String(x).toLowerCase();});};
     DP=Promise.all([
