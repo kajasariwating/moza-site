@@ -25,13 +25,16 @@ function waLink(dorp,slug){var u=BASIS+'/'+(slug?encodeURIComponent(slug)+'/':''
  var t=(dorp?'Ken jij families uit '+dorp+'? ':'Ken jij Molukse families en hun dorp? ')+'MOZA maakt een lijst van familienamen per Moluks dorp. Kijk of jouw familie erbij staat en vul de lijst aan. Heb je een bron, zoals een boek of website? Zet die erbij. '+u;
  return 'https://wa.me/?text='+encodeURIComponent(t)}
 var CSS='.mza{margin:18px 0;padding:18px;background:#E9F25A;color:#111;border:3px solid #111;box-shadow:6px 6px 0 #111;border-radius:0;font-size:16px;line-height:1.45;max-width:100%;box-sizing:border-box;text-align:left}'
++'.mza form.mza-f{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;position:static!important;height:auto!important}.mza form.mza-f[hidden],.mza .mza-dank[hidden]{display:none!important}'
++'.mza label.mza-l{display:block!important;width:auto!important}.mza .mza-knop,.mza .mza-rij{width:100%}'
 +'.mza *{box-sizing:border-box}.mza-klein{padding:14px;box-shadow:4px 4px 0 #111;margin:12px 0}'
 +'.mza-st{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:6px 10px;background:#fff;border:2px solid #111;font-weight:800;font-size:15px}'
 +'.mza-st[hidden]{display:none}.mza-st i{flex:0 0 12px;width:12px;height:12px;margin-top:5px;border-radius:50%;background:#8EE6C4;border:2px solid #111}'
 +'.mza h3.mza-k{margin:0 0 6px;font-size:22px;line-height:1.2;font-weight:900;color:#111;letter-spacing:0}.mza-klein h3.mza-k{font-size:19px}'
-+'.mza p{margin:0 0 12px;color:#111}.mza-l{display:block;font-weight:800;margin:0 0 6px;color:#111}.mza-l small,.mza-meer small{font-weight:600}'
-+'.mza textarea,.mza input[type=text]{display:block;width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #111;border-radius:0;background:#fff;color:#111;margin:0 0 10px;-webkit-appearance:none;appearance:none}'
-+'.mza textarea{min-height:120px;resize:vertical}.mza textarea:focus,.mza input:focus{outline:3px solid #1F3BD1;outline-offset:1px}'
++'.mza p{margin:0 0 12px!important;color:#111}.mza-l{display:block;font-weight:800;margin:0 0 6px;color:#111}.mza-l small,.mza-meer small{font-weight:600}'
++'.mza textarea,.mza input[type=text]{display:block!important;width:100%!important;max-width:100%!important;min-height:48px!important;height:auto;font-family:inherit!important;font-size:16px!important;font-weight:500!important;line-height:1.4!important;padding:10px 12px!important;border:2px solid #111!important;border-radius:0!important;background:#fff!important;color:#111!important;margin:0 0 10px!important;box-shadow:none!important;-webkit-appearance:none;appearance:none;flex:none!important;position:static!important;opacity:1!important}'
++'.mza input.mza-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important}'
++'.mza textarea{min-height:120px!important;resize:vertical}.mza textarea:focus,.mza input:focus{outline:3px solid #1F3BD1;outline-offset:1px}'
 +'.mza-rij{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 4px}'
 +'.mza button,.mza a.mza-wa{font:inherit;font-weight:800;font-size:16px;min-height:48px;border-radius:0;cursor:pointer;text-decoration:none!important}'
 +'.mza .mza-fout{background:transparent;border:0;padding:0 2px;color:#111!important;text-decoration:underline!important;text-underline-offset:3px;min-height:44px}'
@@ -44,6 +47,8 @@ var CSS='.mza{margin:18px 0;padding:18px;background:#E9F25A;color:#111;border:3p
 +'.mza p.mza-uitleg{font-size:14px;font-weight:600;margin:-4px 0 10px}'
 +'.mza-fb{font-size:14px;font-weight:700;margin:6px 0 0}.mza-fb:empty{display:none}'
 +'@media(min-width:620px){.mza-knop{display:flex;gap:12px;align-items:stretch}.mza-knop .mza-go{flex:1}.mza-knop a.mza-wa{flex:1;margin-top:0}}'
++'html.moza-dark .mza textarea,html.moza-dark .mza input[type=text],html body .mza textarea,html body .mza input[type=text]{background:#fff!important;color:#111!important;border-color:#111!important;-webkit-text-fill-color:#111}html .mza ::placeholder{color:#6b6b6b!important;opacity:1}'
++'html body .mza .mza-go{background:#111!important;color:#fff!important;border:3px solid #111!important}html body .mza .mza-go:hover{background:#1F3BD1!important;border-color:#1F3BD1!important}html body .mza a.mza-wa{background:#fff!important;color:#111!important;border:3px solid #111!important}html.moza-dark .mza h3.mza-k,html.moza-dark .mza p,html.moza-dark .mza .mza-l,html.moza-dark .mza summary,html.moza-dark .mza .mza-fout{color:#111!important}'
 +'html.moza-dark .mza{box-shadow:6px 6px 0 #8EE6C4}html.moza-dark .mza-klein{box-shadow:4px 4px 0 #8EE6C4}';
 function css(){if(document.getElementById('mza-css'))return;var s=document.createElement('style');s.id='mza-css';s.textContent=CSS;document.head.appendChild(s)}
 function vak(host,o){
