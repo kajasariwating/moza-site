@@ -1,0 +1,68 @@
+/**
+ * MOZA: aanvullingen op familienamen per dorp.
+ * Plak dit in de redactiesheet "Familienamen per dorp – redactie (niet openbaar)":
+ * Extensies > Apps Script > alles vervangen > opslaan > Implementeren > Nieuwe implementatie >
+ * type Web-app, uitvoeren als: ikzelf, toegang: iedereen. Kopieer de web-app-URL (eindigt op /exec)
+ * naar dorp/aanvul_endpoint.txt in de repo.
+ *
+ * POST (vanaf moza.nu en live.moza.nu): zet een regel in tabblad "Aanvullingen".
+ * GET ?a=tel: geeft alleen aantallen en datums per dorp terug, nooit namen of contactgegevens.
+ * Geen geheime sleutels nodig.
+ */
+var TAB = 'Aanvullingen';
+var KOP = ['Tijd', 'Dorp', 'Slug', 'Familienamen', 'Hoe bekend', 'Contact', 'Soort', 'Plek', 'Verwerkt'];
+
+function tab_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB);
+  if (sh.getLastRow() === 0) sh.appendRow(KOP);
+  return sh;
+}
+
+function schoon_(s, max) {
+  s = String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
+  if (s.length > max) s = s.slice(0, max);
+  if (/^[=+\-@]/.test(s)) s = "'" + s; // geen formules in de sheet
+  return s;
+}
+
+function antwoord_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var p = {};
+  try { p = JSON.parse(e.postData.contents); } catch (x) { p = e.parameter || {}; }
+  if (p.website) return antwoord_({ok: true}); // honeypot: bots vullen dit in
+  var namen = schoon_(p.namen, 2000);
+  if (!namen) return antwoord_({ok: false});
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    tab_().appendRow([new Date(), schoon_(p.dorp, 80), schoon_(p.slug, 80), namen, schoon_(p.hoe, 300),
+      schoon_(p.contact, 120), p.soort === 'correctie' ? 'correctie' : 'aanvulling', schoon_(p.plek, 20), '']);
+  } finally { lock.releaseLock(); }
+  return antwoord_({ok: true});
+}
+
+function doGet(e) {
+  var a = (e && e.parameter && e.parameter.a) || '';
+  if (a !== 'tel') return antwoord_({ok: true});
+  var c = CacheService.getScriptCache(), v = c.get('tel');
+  if (v) return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
+  var rijen = tab_().getDataRange().getValues().slice(1), uit = {};
+  rijen.forEach(function (r) {
+    var k = String(r[2] || r[1] || '').trim();
+    if (!k) return;
+    var o = uit[k] || (uit[k] = [0, '']);
+    var verwerkt = r[8];
+    if (verwerkt === '' || verwerkt === null || verwerkt === false) { o[0]++; return; }
+    var d = verwerkt instanceof Date ? verwerkt : (verwerkt === true ? null : new Date(verwerkt));
+    if (!d || isNaN(d)) d = r[0] instanceof Date ? r[0] : new Date();
+    var iso = Utilities.formatDate(d, 'Europe/Amsterdam', 'yyyy-MM-dd');
+    if (iso > o[1]) o[1] = iso;
+  });
+  v = JSON.stringify(uit);
+  c.put('tel', v, 300);
+  return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
+}

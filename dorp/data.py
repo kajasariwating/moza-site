@@ -366,8 +366,9 @@ def fam_sleutel(s):
     s = unicodedata.normalize('NFD', str(s or '').lower())
     s = ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn')
     s = s.replace('oe', 'u').replace('ij', 'i').replace('y', 'i').replace('j', 'i')
-    s = re.sub(r'[^a-z]', '', s)
-    return re.sub(r'(.)\1+', r'\1', s)
+    s = re.sub(r'[^a-z]', '', s).replace('c', 'k')
+    s = re.sub(r'(.)\1+', r'\1', s)
+    return re.sub(r'([aeiou])w$', r'\1', s)
 
 
 def _wl(s):

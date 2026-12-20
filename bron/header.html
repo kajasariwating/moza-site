@@ -1981,6 +1981,7 @@ return intro(lab,'Boekentips','Boeken over Molukkers en de Molukken op een rij, 
 .mz-search .ms-fam-d small{font-weight:600;font-size:12px;opacity:.8}
 .mz-search .ms-fam-b,.mz-search .ms-fam-x p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#5c5a55}
 .mz-search .ms-fam-x p{color:#111;font-size:16px}
+.mz-search .ms-fam-m{margin:10px 0 0;font-size:15px;font-weight:700;color:#111}html.moza-dark .mz-search .ms-fam-m{color:#ECECF1}.mz-search .ms-fam .mza{margin:12px 0 4px}
 .mz-search .ms-fam a.ms-fam-v,.mz-search .ms-fam-b a{color:#1F3BD1;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 html.moza-dark .mz-search .ms-fam{background:#1E2026;border-color:#ECECF1;box-shadow:4px 4px 0 #8EE6C4}
 html.moza-dark .mz-search .ms-fam-b{color:#B9BCC6}html.moza-dark .mz-search .ms-fam-x p{color:#ECECF1}
@@ -2016,24 +2017,31 @@ function bewaar(key,maak,all){var k=key+':'+new Date().toISOString().slice(0,10)
 function add(L){L.forEach(function(o){o.nt=norm(o.t);o.na=norm(o.t+' '+(o.k!=null?o.k:o.x+' '+o.g));all.push(o);});onPage();}
 if(L&&L.length){add(L);return Promise.resolve();}
 return maak().then(function(L){if(!L||!L.length)return;try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf(key+':')===0)localStorage.removeItem(x);}localStorage.setItem(k,JSON.stringify(L));}catch(e){}add(L);}).catch(function(){});}
-/* Familienamen (20-12-2026): live.moza.nu/fam.json, uit Wikipedia (Daftar fam Ambon en Daftar fam Maluku). Sleutel gelijk aan fam_sleutel() in dorp/data.py. */
-var FAM=null,FAMP=null;
-function famSleutel(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/oe/g,'u').replace(/ij/g,'i').replace(/y/g,'i').replace(/j/g,'i').replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');}
-function famLoad(){if(FAMP)return FAMP;var k='mz:fam1:'+new Date().toISOString().slice(0,10),v=null;try{v=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
- var zet=function(j){var by={},z={};(j.n||[]).forEach(function(x){by[x[1]]=x;});(j.z||[]).forEach(function(x){z[x[1]]=x[0];});FAM={by:by,z:z,keys:Object.keys(by)};onPage();};
- if(v&&v.n){zet(v);return FAMP=Promise.resolve();}
- return FAMP=fetch('https://live.moza.nu/fam.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf('mz:fam1:')===0)localStorage.removeItem(x);}localStorage.setItem(k,JSON.stringify(j));}catch(e){}zet(j);}).catch(function(){});}
-var famGez={},famT=null;function famMeet(t,u){clearTimeout(famT);famT=setTimeout(function(){if(famGez[t])return;famGez[t]=1;try{if(window.plausible)window.plausible('Familienaam',{props:{uitkomst:u}})}catch(e){}},1500);}
-function famMail(n){return 'mailto:info@moza.nu?subject='+encodeURIComponent('Familienaam: '+n)+'&body='+encodeURIComponent('Familienaam: '+n+'\nDorp (negeri) waar de familie vandaan komt:\nEiland:\nHoe weet je dit? (bijvoorbeeld: mijn familie komt hier vandaan)\n');}
-function famBlok(q,niets){if(!FAM)return '';var w=q.trim();if(/\s/.test(w)||w.length<4)return '';var k=famSleutel(w);if(k.length<4)return '';
- var U='?utm_source=moza&utm_medium=zoek&utm_campaign=familienaam',hits=[];if(FAM.by[k])hits.push(FAM.by[k]);
- if(!hits.length&&k.length>=5)FAM.keys.forEach(function(x){if(hits.length<3&&x.indexOf(k)===0)hits.push(FAM.by[x]);});
- var bron='<p class="ms-fam-b">Bron: <a href="https://id.wikipedia.org/wiki/Daftar_fam_Ambon" target="_blank" rel="noopener">Wikipedia, Daftar fam Ambon</a>. ';
- if(hits.length){famMeet(k,'dorp');return '<div class="ms-fam"><span class="ms-l">Familienaam</span>'+hits.map(function(h){return '<div class="ms-fam-r"><b>'+esc(h[0])+'</b><span class="ms-fam-d">'+h[2].map(function(d){var t=esc(d[0])+'<small>'+esc(d[2])+'</small>';return d[1]?'<a href="https://live.moza.nu/'+encodeURIComponent(d[1])+'/'+U+'">'+t+'</a>':'<span>'+t+'</span>';}).join('')+'</span></div>';}).join('')+bron+'Klopt dit niet? <a class="ms-fam-v" href="'+famMail(hits[0][0])+'">Vul aan</a></p></div>';}
- var z=FAM.z[k];if(!z&&!niets)return '';
- famMeet(k,z?'zonder dorp':'onbekend');
- return '<div class="ms-fam ms-fam-x"><span class="ms-l">Familienaam</span><p>'+(z?'<b>'+esc(z)+'</b> is een Molukse familienaam. ':'')+'Deze naam kennen we nog niet bij een dorp. Weet jij waar je familie vandaan komt? <a class="ms-fam-v" href="'+famMail(z||w)+'">Vul het aan</a></p></div>';}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ms-fam-v');if(a){try{if(window.plausible)window.plausible('Familienaam aanvullen')}catch(x){}}},true);
+/* Familienamen (20-12-2026): live.moza.nu/fam.json (v3, compact), uit de redactiesheet: Wikipedia, Bartels/Nunusaku en dorpsbronnen.
+   Sleutel gelijk aan fam_sleutel() in dorp/data.py. Bewaard in localStorage, ververst op de achtergrond. Oproep en formulier: live.moza.nu/aanvul.js. */
+var FAM=null,FAMP=null,FAMK='mz:fam3';
+function famSleutel(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/oe/g,'u').replace(/ij/g,'i').replace(/y/g,'i').replace(/j/g,'i').replace(/[^a-z]/g,'').replace(/c/g,'k').replace(/(.)\1+/g,'$1').replace(/([aeiou])w$/,'$1');}
+function famZet(j){if(!j||j.v!==3)return;var by=new Map(),z=new Map();(j.n||[]).forEach(function(x){var k=famSleutel(x[0]);if(!by.has(k))by.set(k,x);(x[2]||[]).forEach(function(a){if(!by.has(a))by.set(a,x);});});(j.z||[]).forEach(function(x){var k=famSleutel(x);if(!z.has(k))z.set(k,x);});FAM={by:by,z:z,d:j.d||[],s:j.s||[],b:j.b||[],keys:Array.from(by.keys())};onPage();}
+function famLoad(){if(FAMP)return FAMP;var v=null;try{v=JSON.parse(localStorage.getItem(FAMK)||'null');}catch(e){}
+ if(v&&v.j){famZet(v.j);}
+ var vers=!v||!v.t||Date.now()-v.t>6*36e5;
+ FAMP=vers?fetch('https://live.moza.nu/fam.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf('mz:fam1:')===0)localStorage.removeItem(x);}localStorage.setItem(FAMK,JSON.stringify({t:Date.now(),j:j}));}catch(e){}famZet(j);}).catch(function(){}):Promise.resolve();return FAMP;}
+(function(){var vooraf=function(){famLoad();};if(window.requestIdleCallback)requestIdleCallback(vooraf,{timeout:4000});else setTimeout(vooraf,2500);})();
+var famGez={},famT=null;function famMeet(t,u){clearTimeout(famT);famT=setTimeout(function(){if(famGez[t])return;famGez[t]=1;try{if(window.plausible)window.plausible('Familienaam',{props:{uitkomst:u,plek:'moza'}})}catch(e){}},1500);}
+var MZAP=null;function mza(cb){if(window.MZA){cb();return;}if(!MZAP)MZAP=new Promise(function(ok){var s=document.createElement('script');s.src='https://live.moza.nu/aanvul.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s);});MZAP.then(function(){if(window.MZA)cb();});}
+function famEen(a,b){if(Math.abs(a.length-b.length)>1)return false;if(a.length>b.length){var t=a;a=b;b=t;}var i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1);}
+function famHits(q){var w=q.trim(),h=[],k=famSleutel(w);if(!FAM||/\s/.test(w)||k.length<4)return {k:k,h:h};var seen=new Set();function add(x){if(x&&!seen.has(x)&&h.length<3){seen.add(x);h.push(x);}}
+ add(FAM.by.get(k));if(!h.length&&k.length>=5)FAM.keys.forEach(function(x){if(x.indexOf(k)===0)add(FAM.by.get(x));});if(!h.length&&k.length>=6)FAM.keys.forEach(function(x){if(famEen(x,k))add(FAM.by.get(x));});return {k:k,h:h};}
+function famVak(q,naam){setTimeout(function(){var el=out&&out.querySelector('.ms-fam-vak');if(el&&!el.__mza){el.__mza=1;mza(function(){MZA.vak(el,{plek:'zoeker',vrijDorp:true,klein:true,naam:naam});});}},0);}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ms-fam-v');if(!a)return;e.preventDefault();var p=a.closest('p');var d=document.createElement('div');d.className='ms-fam-vak';p.parentNode.insertBefore(d,p.nextSibling);p.remove();d.__mza=1;mza(function(){MZA.vak(d,{plek:'zoeker',vrijDorp:true,klein:true,naam:a.getAttribute('data-n')||''});});},true);
+function famBlok(q,niets){if(!FAM)return '';var r=famHits(q),k=r.k,hits=r.h;if(k.length<4||/\s/.test(q.trim()))return '';
+ var U='?utm_source=moza&utm_medium=zoek&utm_campaign=familienaam';
+ if(hits.length){famMeet(k,'dorp');var br={};hits.forEach(function(h){h[1].forEach(function(i){(FAM.b[i]||[]).forEach(function(b){br[b]=1;});});});
+  var bron=Object.keys(br).map(function(b){var x=FAM.s[b];return x?'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>':'';}).filter(Boolean).join(', ');
+  return '<div class="ms-fam"><span class="ms-l">Familienaam</span>'+hits.map(function(h){return '<div class="ms-fam-r"><b>'+esc(h[0])+'</b><span class="ms-fam-d">'+h[1].map(function(i){var d=FAM.d[i]||['','',''];var t=esc(d[0])+(d[2]?'<small>'+esc(d[2])+'</small>':'');return d[1]?'<a href="https://live.moza.nu/'+encodeURIComponent(d[1])+'/'+U+'#h-fam">'+t+'</a>':'<span>'+t+'</span>';}).join('')+'</span></div>';}).join('')+(bron?'<p class="ms-fam-b">'+(Object.keys(br).length>1?'Bronnen: ':'Bron: ')+bron+'.</p>':'')+'<p class="ms-fam-m">Mis je een dorp of klopt er iets niet? <a class="ms-fam-v" href="#" data-n="'+esc(hits[0][0])+'">Vul aan</a></p></div>';}
+ var z=FAM.z.get(k);if(!z&&!niets)return '';
+ famMeet(k,z?'zonder dorp':'onbekend');famVak(q,z||q.trim());
+ return '<div class="ms-fam ms-fam-x"><span class="ms-l">Familienaam</span><p>'+(z?'<b>'+esc(z)+'</b> is een Molukse familienaam. Uit welk dorp de familie komt, weten we nog niet.':'Deze naam kennen we nog niet als familienaam bij een dorp.')+'</p><div class="ms-fam-vak"></div></div>';}
 function kbIdx(all){return bewaar('mz:zkb1',function(){return fetch('https://live.moza.nu/kbzoek.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(D){return D.map(function(d){return {t:d.t,u:d.u,x:d.x||'',g:d.g||'',d:d.d||0,k:(d.x||'')+' '+(d.g||'')+' '+(d.w||'')};});});},all).then(function(){if(!all.length)return page('/kennisbank',10,all);});}
 function dorpen(all){return bewaar('mz:zdp1',function(){return fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json();}).then(function(D){return D.map(function(d){return {t:d.n+(d.o&&norm(d.o)!==norm(d.n)?' ('+d.o+')':''),u:'https://live.moza.nu/'+d.s+'/?utm_source=moza&utm_medium=zoeken',x:'Dorp · '+[d.c,d.g].filter(function(v,i,a){return v&&a.indexOf(v)===i;}).join(', ')+' · Kabar Maluku Live',g:'',k:'dorp negeri desa',d:d.b?1:0};});});},all);}
 function begrip(all){return bewaar('mz:zbg1',function(){return fetch('/begrippen').then(function(r){return r.text();}).then(function(h){var doc=new DOMParser().parseFromString(h,'text/html'),root=doc.querySelector('#sections')||doc,L=[],seen={};
@@ -2064,7 +2072,7 @@ function hl(t,ws){var s=esc(t);ws.forEach(function(w){if(w.length<2)return;var r
     function scan(min){list.forEach(function(i){var hit=0,mis=0;ws.forEach(function(w){if(heeft(i.na,w))hit++;else if(w.length>2)mis++;else mis+=9;});if(mis>min||!hit)return;var sc=hit*2-mis*4;ws.forEach(function(w){if(i.nt.indexOf(w)>-1)sc+=3;if(i.nt.indexOf(w)===0)sc+=1;});if(i.nt===wq||i.nt.indexOf(wq+' (')===0)sc+=10;res.push([sc,i]);});}
     scan(0);if(!res.length&&tel>1)scan(1);
     res.sort(function(a,b){return b[0]-a[0]||b[1].d-a[1].d;});return res.slice(0,n).map(function(r){return r[1];});}
-  function li(i,ws){return '<li><a href="'+esc(i.u)+'"><b>'+hl(i.t,ws)+'</b>'+(i.x?'<small>'+esc(i.x.slice(0,180))+'</small>':'')+'</a></li>';}
+  function li(i,ws){var x=i.fm&&ws.length===1?'De naam '+ws[0].charAt(0).toUpperCase()+ws[0].slice(1)+' staat ergens in de tekst.':(i.x||'').slice(0,180);return '<li><a href="'+esc(i.u)+'"><b>'+hl(i.t,ws)+'</b>'+(x?'<small>'+esc(x)+'</small>':'')+'</a></li>';}
   function idle(){var top=POOL;try{var k='mgc:kbtop:'+new Date().toISOString().slice(0,10);var c=JSON.parse(localStorage.getItem(k)||'null');if(c&&c.length)top=c;}catch(e){}
     out.innerHTML='<div class="ms-cols"><div><span class="ms-l">Veel gelezen in de kennisbank</span><ul class="ms-list">'+top.map(function(t){return '<li><a href="'+esc(t[0])+'"><b>'+esc(t[1])+'</b></a></li>';}).join('')+'</ul></div><div><span class="ms-l">Of kies een thema</span><div class="ms-chips">'+TH.map(function(t){return '<a href="/weten#thema-'+t[0]+'">'+t[1]+'</a>';}).join('')+'</div></div></div>';sel=-1;}
   /* Zoektermen meten (16-12-2026): na 1,5 s stilstand, een keer per term per bezoek. Plausible: Zoekterm {term, treffers, kb, plek}. */
@@ -2073,12 +2081,12 @@ function hl(t,ws){var s=esc(t);ws.forEach(function(w){if(w.length<2)return;var r
   /* Oudere artikelen (16-12-2026): het paneel laadt alleen de nieuwste stukken van /lezen. Vul aan met de zoekfunctie van Squarespace zelf. */
   var GS={},gsT=null;function gsGet(q){var k=norm(q).trim();if(GS[k])return GS[k];clearTimeout(gsT);gsT=setTimeout(function(){if(GS[k])return;GS[k]={busy:1,L:[]};fetch('/api/search/GeneralSearch'+Q+'q'+EQ+encodeURIComponent(q)+AMP+'p'+EQ+'0').then(function(r){return r.json();}).then(function(d){GS[k]={L:(d.items||[]).filter(function(i){return /^\/(lezen|kennisbank)\//.test(i.itemUrl||'');}).map(function(i){var o={t:strip(i.title),u:i.itemUrl,x:strip(i.excerpt)||(i.publishOn?new Date(i.publishOn).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):''),g:'',d:i.publishOn||0};o.nt=norm(o.t);o.na=o.nt;return o;})};}).catch(function(){GS[k]={L:[]};}).then(onPage);},250);return {busy:1,L:[]};}
   function gsMix(q,kb,lz){var g=gsGet(q),seen={};kb.concat(lz).forEach(function(i){seen[String(i.u).replace(/\/$/,'')]=1;});g.L.forEach(function(o){var u=String(o.u).replace(/\/$/,'');if(seen[u])return;seen[u]=1;var L=/^\/kennisbank\//.test(u)?kb:lz;if(L.length<5)L.push(o);});return g.busy;}
-  function render(soft){var q=input.value.trim();if(q.length<2){idle();return;}
+  function render(soft){var q=input.value.trim();var mf=out&&out.querySelector('.mza');if(soft&&mf&&(mf.contains(document.activeElement)||mf.querySelector('.mza-dank:not([hidden])')))return;if(q.length<2){idle();return;}
 var ws=norm(q).split(/\s+/).filter(Boolean);var all='/search'+Q+'q'+EQ+encodeURIComponent(q);
 if(!data)load();
-var kb=find(data.kb,ws,5),lz=find(data.lz,ws,5);gsMix(q,kb,lz);var pr=find(data.pr,ws,4),on=find(data.on,ws,3),ka=find(data.ka,ws,3),og=find(data.og||[],ws,4),mn=find(data.mn||[],ws,3),ev=find(data.ev||[],ws,4),dp=find(data.dp||[],ws,4),bg=find(data.bg||[],ws,3),jt=find(data.jt||[],ws,4);
+var kb=find(data.kb,ws,5),lz=find(data.lz,ws,5);gsMix(q,kb,lz);var fh=famHits(q).h;if(fh.length&&ws.length===1){var fw=ws[0],vk=function(l){var a=[],b=[];l.forEach(function(i){var t=norm(i.t+' '+(i.x||''));if(t.indexOf(fw)>-1)a.push(i);else{b.push(i);}});b.forEach(function(i){i.fm=1;});return a.concat(b);};kb=vk(kb);lz=vk(lz);}var pr=find(data.pr,ws,4),on=find(data.on,ws,3),ka=find(data.ka,ws,3),og=find(data.og||[],ws,4),mn=find(data.mn||[],ws,3),ev=find(data.ev||[],ws,4),dp=find(data.dp||[],ws,4),bg=find(data.bg||[],ws,3),jt=find(data.jt||[],ws,4);
 var none=!dp.length&&!bg.length&&!jt.length&&!ev.length&&!mn.length&&!og.length&&!kb.length&&!lz.length&&!pr.length&&!on.length&&!ka.length;
-if(none&&(!data.done||(GS[norm(q).trim()]||{busy:1}).busy)){out.innerHTML='<p class="ms-none">Zoeken…</p>';return;}
+if(none&&(!data.done||(GS[norm(q).trim()]||{busy:1}).busy)){var FBl=FAM?famBlok(q,false):'';out.innerHTML=FBl+'<p class="ms-none">Zoeken…</p>';return;}
 var nTr=kb.length+lz.length+pr.length+on.length+ka.length+og.length+mn.length+ev.length+dp.length+bg.length+jt.length;if(data.done)zMeet(q,nTr,kb.length);
 if(none){var FB0=famBlok(q,true);if(FB0){out.innerHTML=FB0+'<a class="ms-all" href="'+all+'">Zoek overal naar “'+esc(q)+'” →</a>';sel=-1;return;}out.innerHTML='<p class="ms-none">Geen snelle treffers voor <b>“'+esc(q)+'”</b>. Zoek in de hele site:</p><a class="ms-all" href="'+all+'">Zoek overal naar “'+esc(q)+'” →</a>';sel=-1;return;}
 function grp(l,lab,cls,fn){return l.length?'<div class="ms-g"><span class="ms-l">'+lab+'</span><ul class="ms-list'+(cls?' '+cls:'')+'">'+l.map(function(x){return fn(x,ws);}).join('')+'</ul></div>':'';}

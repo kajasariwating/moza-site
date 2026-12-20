@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Maak dorp/familienamen_publiek.csv uit de redactiesheet (niet openbaar).
+
+Invoer (blijft buiten de repo): de twee tabbladen van de redactiesheet als csv, plus de
+tekst van Bartels' 'Last names by village' (nunusaku.com) als txt.
+Uitvoer: alleen dorp, slug, eiland, familienaam, bron en bron-URL. Nooit soa, status,
+functies, teung/upu/mara of uitgestorven families.
+
+Regel: heeft een dorp twee of meer onafhankelijke bronnen, dan staan alleen namen die
+minstens twee bronnen noemen erin. Heeft een dorp een bron, dan staan al die namen erin.
+Wikipedia (lijst en dorpspagina's) telt samen als een bron. Atlas Maluku gebruiken we niet.
+
+Gebruik: python3 tools/familienamen_publiek.py redactie.csv extra.csv bartels.txt
+"""
+import csv
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'dorp'))
+from data import fam_sleutel  # noqa: E402
+
+MIN_LIJST = 5
+# Bron-URL's die in hun adres een indeling (asli, pendatang) noemen: op de site de hoofdpagina.
+URL_PUBLIEK = {'tihulale': 'https://www.tihulale.com/'}
+NUNU_URL = 'https://www.nunusaku.com/pdfs/LastNamesbyVillage05_28_07.pdf'
+
+# Bron in de sheet -> (groep, naam op de site). Een groep telt als een bron.
+BRONNEN = [
+    ('Wikipedia – Daftar fam Ambon', 'wikipedia', 'Wikipedia, Daftar fam Ambon'),
+    ('Wikipedia – Kaibobo', 'wikipedia', 'Wikipedia, Kaibobo'),
+    ('Wikipedia – Orang Tanimbar Kei', 'wikipedia-kei', 'Wikipedia, Orang Tanimbar Kei'),
+    ('Gemeenschap Ema', 'ihuresy', 'ihuresy.com'),
+    ('PAALS', 'paals', 'PAALS (Latuhalat-Seilale)'),
+    ('PalmB', 'palmb', 'PalmB (Amahai)'),
+    ('tihulale.com', 'tihulale', 'tihulale.com'),
+    ('Tual News', 'tualnews', 'Tual News'),
+    ('Loupatty', 'loupatty', 'Loupatty e.a., Jurnal Tunas Agraria (2019)'),
+    ('Scriptie Claudia Masela', 'masela', 'Masela, IAKN Ambon (2023)'),
+    ('APSSI', 'apssi', 'APSSI (2023)'),
+    ('Adhuri', 'adhuri', 'Adhuri, Selling the Sea (2013)'),
+    ('Payara', 'payara', 'Payara e.a., Lani (2022)'),
+    ('Shantiko', 'shantiko', 'Shantiko, ISS (2006)'),
+    ('PAALL – leparissa.info', 'leparissa', 'leparissa.info (Oma)'),
+    ('Samasuru Amalatu Ameth', 'ameth', 'ameth.nl'),
+    ('Blog Mamala Amalatu', 'mamala', 'Blog Mamala Amalatu'),
+]
+
+# Andere schrijfwijze van een dorp -> naam zoals in Wikipedia (Daftar fam Ambon) of op live.moza.nu.
+DORP_ALIAS = {
+    'ulath': 'Ullath', 'liliboi': 'Lilibooi', 'lillibooi': 'Lilibooi', 'noloth': 'Nolloth', 'kariuw': 'Kariu',
+    'alang': 'Allang', 'kabau': 'Kabauw', 'hatiwe besar': 'Hative Besar', 'morela': 'Morella',
+    'batumerah': 'Batu Merah', 'hualoi': 'Hualoy', 'rumahkai': 'Rumahkay', 'tamilou': 'Tamilouw',
+    'galala': 'Galala–Hative Kecil', 'rumahtiga': 'Rumahtiga', 'lumapelu': 'Lumapelu',
+    'munyang (kei)': 'Munyang',
+}
+# Dorpen die niet eenduidig zijn: niet koppelen (geen link) en niet samenvoegen.
+OVERSLAAN = {'oma?', 'sahulau?', 'tengah-tengah leurima'}
+# Extra koppelingen naar live.moza.nu voor dorpen buiten de Wikipedia-lijst (alleen als zeker).
+SLUG_EXTRA = {'Ameth': 'ameth-nusa-laut', 'Tihulale': 'tihulale', 'Tanimbar Kei': 'tanimbar-kei',
+              'Langgur': 'langgur', 'Ngabub': 'ngabub', 'Sathean': 'sathean', 'Warbal': 'warbal',
+              'Ohoiwait': 'ohoiwait', 'Dullah Laut': 'dullah-laut', 'Arui Das': 'arui-das',
+              'Kaibobo': 'kaibobo', 'Lateri': 'lateri', 'Poka': 'poka', 'Piru': 'piru',
+              'Wasia': 'wasia', 'Tulehu': 'tulehu'}
+GEEN_SLUG = {'Sirisori Islam', 'Sirisori Amalatu', 'Sirisori Serani', 'Nusaniwe', 'Urimessing', 'Sahulau',
+             'Hitu', 'Hitulama Dan Hitumessing', 'Matarumah Nuaulu'}
+
+
+def dorpnaam(s):
+    s = re.sub(r"''", '', s).strip()
+    s = re.sub(r'\s*\(.*?\)\s*$', '', s) if s.lower() not in DORP_ALIAS else s
+    return DORP_ALIAS.get(s.lower(), s)
+
+
+def namen(ruw):
+    """Geef (naam, [andere schrijfwijzen]) of None als het geen familienaam is."""
+    s = re.sub(r'<ref.*', '', ruw).replace('(sp?)', '').replace('?', '').strip()
+    s = re.sub(r'\s+(teung|teun|upu|mara|soa)\b.*$', '', s, flags=re.I)  # adat-informatie: alleen voor de redactie
+    alt = []
+    m = re.match(r'^(.*?)\s*\((.*?)\)\s*$', s)
+    if m:
+        s, a = m.group(1).strip(), m.group(2).strip()
+        alt = [x.strip() for x in re.split(r'[,/]', a) if x.strip()]
+    s = re.sub(r'\s+', ' ', s)
+    ok = lambda x: re.match(r"^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '’-]{1,38}$", x) and not re.search(r'\b(lenyap|soa|raja|tanah|clans|cite)\b', x, re.I)
+    if not ok(s):
+        return None
+    return s, [a for a in alt if ok(a)]
+
+
+def bartels(pad):
+    uit = []
+    for regel in open(pad, encoding='utf8'):
+        if not regel.strip() or 'NEGERI' in regel:
+            continue
+        t = re.split(r'\s{2,}', regel.strip())
+        if len(t) < 2 or regel[:1].isspace():
+            continue  # vervolgregel uit de pdf: niet zeker, overslaan
+        dorp, naam, soa = t[0], t[1], (t[2] if len(t) > 2 else '')
+        if dorp.lower() in OVERSLAAN or re.search(r'len', soa, re.I):
+            continue  # twijfel over dorp, of uitgestorven (lenyap): nooit openbaar
+        uit.append({'Dorp': dorp, 'Familienaam': naam, 'groep': 'nunusaku',
+                    'bron': 'Nunusaku, Bartels (veldwerk 1974-75)', 'url': NUNU_URL})
+    return uit
+
+
+def een_verschil(a, b):
+    if abs(len(a) - len(b)) > 1 or a == b:
+        return a == b
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[i + (len(a) == len(b)):] == b[i + 1:]
+
+
+def VOLGORDE(g):
+    # bij gelijke stand: de schrijfwijze van de dorpsbron, dan Wikipedia, dan Bartels' veldwerk
+    return {'wikipedia': 1, 'nunusaku': 2}.get(g, 0)
+
+
+def main(redactie, extra, bart):
+    rijen = []
+    for pad in (redactie, extra):
+        for x in csv.DictReader(open(pad, encoding='utf8')):
+            if x['Bron'].startswith('Nunusaku'):
+                continue  # Bartels lezen we opnieuw uit de pdf-tekst (kolommen klopten niet)
+            if x['Openbaar tonen'].strip().lower() != 'ja':
+                continue
+            if re.search(r'lenyap|uitgestorv|geen nakomelingen|vertrokken', x['Status (alleen redactie)'] + x['Opmerking'], re.I):
+                continue
+            g = next((b for b in BRONNEN if x['Bron'].startswith(b[0])), None)
+            if not g:
+                print('onbekende bron, overgeslagen:', x['Bron'])
+                continue
+            url = URL_PUBLIEK.get(g[1], x['Bron-URL'])
+            rijen.append({'Dorp': x['Dorp'], 'Familienaam': x['Familienaam'], 'groep': g[1], 'bron': g[2],
+                          'url': url, 'eiland': x['Eiland of regio']})
+    rijen += bartels(bart)
+
+    # koppeling naar live.moza.nu uit de huidige fam.json en zoek.json
+    live = json.load(urllib.request.urlopen('https://live.moza.nu/fam.json'))
+    zoek = json.load(urllib.request.urlopen('https://live.moza.nu/zoek.json'))
+    slug_van, eiland_van = {}, {}
+    for _, _, ds in live['n']:
+        for dn, sl, eil in ds:
+            slug_van.setdefault(dn, sl)
+            eiland_van.setdefault(dn, eil)
+    gebied = {z['s']: z['g'] for z in zoek}
+    wp_naam = {'galala–hative kecil': 'Galala', 'rumahtiga': 'Rumah Tiga', 'lumapelu': 'Lumahpelu',
+               "matarumah nuaulu": 'Matarumah Nuaulu', 'tengah-tengah': 'Tengah Tengah', 'hila': 'Hila',
+               'seith': 'Seith', 'kulur': 'Kulur', 'laha': 'Laha', 'liang': 'Liang', 'iha': 'Iha'}
+
+    per_dorp = defaultdict(lambda: defaultdict(list))  # dorp -> sleutel -> [(naam, groep, bron, url)]
+    eilanden = {}
+    for x in rijen:
+        d = dorpnaam(x['Dorp'])
+        if d.lower() in OVERSLAAN:
+            continue
+        r = namen(x['Familienaam'])
+        if not r:
+            continue
+        n, alt = r
+        k = fam_sleutel(n)
+        if len(k) < 3:
+            continue
+        per_dorp[d][k].append((n, x['groep'], x['bron'], x['url']))
+        for a in alt:
+            per_dorp[d][k].append((a, x['groep'], x['bron'], x['url']))
+        if x.get('eiland') and not x['eiland'].startswith('('):
+            eilanden.setdefault(d, x['eiland'])
+
+    uit, stat = [], []
+    for d in sorted(per_dorp):
+        groepen = {g for v in per_dorp[d].values() for _, g, _, _ in v}
+        # Een bron telt pas mee voor de twee-bronnenregel als hij een echte lijst voor dit dorp heeft (5+ namen).
+        # en minstens 40% van de grootste lijst. Anders zou een korte deellijst een hele lijst van een andere bron wegstrepen.
+        omvang = {g: sum(1 for v in per_dorp[d].values() if any(x[1] == g for x in v)) for g in groepen}
+        groot = max(omvang.values())
+        drempel = 2 if sum(1 for g in groepen if omvang[g] >= MIN_LIJST and omvang[g] >= 0.4 * groot) >= 2 else 1
+        wn = wp_naam.get(d.lower(), d)
+        slug = '' if d in GEEN_SLUG else (SLUG_EXTRA.get(d) or slug_van.get(wn) or slug_van.get(d) or '')
+        eil = eiland_van.get(wn) or eiland_van.get(d) or (gebied.get(slug) if slug else '') or eilanden.get(d, '')
+        # schrijfwijzen die een letter verschillen (Kolibonso, Kolibongso) zijn in hetzelfde dorp een familie
+        sl = sorted(per_dorp[d])
+        ouder = {k: k for k in sl}
+        def wortel(k):
+            while ouder[k] != k:
+                k = ouder[k]
+            return k
+        for i, a in enumerate(sl):
+            for b in sl[i + 1:]:
+                if min(len(a), len(b)) >= 5 and een_verschil(a, b):
+                    ouder[wortel(b)] = wortel(a)
+        fams = defaultdict(list)
+        for k in sl:
+            fams[wortel(k)] += per_dorp[d][k]
+        getoond = 0
+        for v in fams.values():
+            if len({g for _, g, _, _ in v}) < drempel:
+                continue
+            getoond += 1
+            tel = defaultdict(int)
+            for n, g, _, _ in v:
+                tel[n] += 1
+            voorkeur = lambda n: (-tel[n], min(VOLGORDE(g) for m, g, _, _ in v if m == n), n)
+            hoofd = sorted(tel, key=voorkeur)[0]
+            gezien = set()
+            for n, g, b, u in v:
+                if (n, b) in gezien:
+                    continue
+                gezien.add((n, b))
+                uit.append({'dorp': wn if wn in slug_van else d, 'slug': slug, 'eiland': eil,
+                            'familienaam': hoofd, 'schrijfwijze': n, 'bron': b, 'bron_url': u,
+                            'twee_bronnen': 'ja' if drempel == 2 else ''})
+        stat.append((d, drempel, len(groepen), len(per_dorp[d]), getoond))
+    doel = ROOT / 'dorp' / 'familienamen_publiek.csv'
+    with open(doel, 'w', newline='', encoding='utf8') as f:
+        w = csv.DictWriter(f, fieldnames=['dorp', 'slug', 'eiland', 'familienaam', 'schrijfwijze', 'bron', 'bron_url', 'twee_bronnen'])
+        w.writeheader()
+        w.writerows(uit)
+    print(f'{len(uit)} regels, {len(stat)} dorpen -> {doel}')
+    for s in stat:
+        if s[1] >= 2:
+            print('  meer bronnen:', s)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

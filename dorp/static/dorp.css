@@ -434,3 +434,13 @@ html.moza-dark .mijn .nb{color:#B9BCC6}
 .fambron{font-size:14px;color:var(--mut);margin:0;line-height:1.5}
 .fambron a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 html.moza-dark .famlijst li{border-color:#ECECF1}
+/* familienamen in de zoeker en oproepvak (20-12-2026) */
+.zk-l{margin:14px 0 6px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.rij.rij-fam{background:#8EE6C4;color:#111}
+.rij.rij-fam small{color:#111}
+div.rij.rij-fam{cursor:default}
+.fam-mis,.fam-los{margin:8px 0 0;font-size:15px;font-weight:700}
+.fam-mis a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fam .fambron{margin:10px 0 0}
+.fam-vak{margin-top:6px}
+html.moza-dark .rij.rij-fam{background:#8EE6C4;color:#111}
