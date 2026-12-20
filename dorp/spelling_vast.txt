@@ -1,0 +1,5 @@
+# Vaste weergavespelling van familienamen, door de redactie bevestigd. Eén naam per regel.
+# Deze spelling wint altijd; andere schrijfwijzen blijven zoekwoord.
+Munster
+Risakotta
+Wattilete

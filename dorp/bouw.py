@@ -968,6 +968,14 @@ def familienamen_koppelen(dorpen_lijst):
     def nl(n):  # Nederlands-Molukse schrijfwijze: eind op -y, dubbele s, oe
         return bool(re.search(r'y$|ss|oe', n, re.I))
     weergave = {k: sorted(v, key=lambda n: (n[:1].islower(), not nl(n), n != moza.get(k), -v[n], n))[0] for k, v in telling.items()}
+    vp = HIER / 'spelling_vast.txt'
+    if vp.exists():
+        for regel in vp.read_text(encoding='utf8').splitlines():
+            regel = regel.strip()
+            if regel and not regel.startswith('#'):
+                k = D.fam_sleutel(regel)
+                if k in weergave:
+                    weergave[k] = regel
     # bevestigd of in de hoofdlijst wint van 'genoemd' in hetzelfde dorp
     hoofd = {(r['slug'] or r['dorp'], D.fam_sleutel(r['familienaam'])) for r in rijen if r.get('niveau') != 'genoemd'}
     for r in rijen:
