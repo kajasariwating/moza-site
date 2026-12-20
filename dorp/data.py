@@ -352,3 +352,70 @@ def _load(v):
     if isinstance(v, list):
         return [_load(x) for x in v]
     return v
+
+
+# ---------------- familienamen (Wikipedia, CC BY-SA) ----------------
+
+FAM_BRON = {'ambon': 'https://id.wikipedia.org/wiki/Daftar_fam_Ambon',
+            'maluku': 'https://id.wikipedia.org/wiki/Daftar_fam_Maluku'}
+
+
+def fam_sleutel(s):
+    """Zoeksleutel voor een familienaam. Moet gelijk blijven aan famSleutel() op moza.nu."""
+    import unicodedata
+    s = unicodedata.normalize('NFD', str(s or '').lower())
+    s = ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn')
+    s = s.replace('oe', 'u').replace('ij', 'i').replace('y', 'i').replace('j', 'i')
+    s = re.sub(r'[^a-z]', '', s)
+    return re.sub(r'(.)\1+', r'\1', s)
+
+
+def _wl(s):
+    return re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', s)
+
+
+def familienamen():
+    """Daftar fam Ambon (naam per negeri) en Daftar fam Maluku (alleen namen).
+    Geeft {'dorp': [{eiland, dorp, kec, naam, extra}], 'los': [naam]} of None."""
+    raw = 'https://id.wikipedia.org/w/index.php?title={}&action=raw'
+    a, m = get(raw.format('Daftar_fam_Ambon')), get(raw.format('Daftar_fam_Maluku'))
+    if not a or not m:
+        return None
+    dorp, eiland, neg, kec, doel = [], None, None, '', ''
+    for regel in a.decode('utf8').splitlines():
+        r = regel.strip()
+        h = re.match(r'^==\s*([^=].*?)\s*==$', r)
+        if h:
+            eiland, neg, kec = _wl(h.group(1)).strip(), None, ''
+            continue
+        h = re.match(r'^===\s*(.*?)\s*===$', r)
+        if h:
+            t = h.group(1)
+            lk = re.search(r'\[\[([^|\]]*)', t)
+            delen = [x.strip() for x in (lk.group(1) if lk else '').split(',')]
+            neg = _wl(t).replace("''", '').strip()
+            kec = delen[1] if len(delen) > 1 else ''
+            doel = delen[0] if delen else ''
+            continue
+        h = re.match(r'^[#*]+\s*(.+)$', r)
+        if h and eiland and neg and eiland.lower().startswith('pulau'):
+            n = re.sub(r'<ref[^>]*/>|<ref.*?</ref>|\{\{.*?\}\}', '', h.group(1))
+            n = _wl(n).replace("'''", '').replace("''", '').strip()
+            extra = ''
+            x = re.match(r'^(.*?)\s*\((.*?)\)\s*$', n)
+            if x:
+                n, extra = x.group(1).strip(), x.group(2).strip()
+            for deel in re.split(r'\s*[,/]\s*', n):
+                if deel and len(deel) < 40 and re.search(r'[A-Za-z]', deel):
+                    dorp.append({'eiland': eiland.replace('Pulau ', '').strip(), 'dorp': neg, 'kec': kec, 'doel': doel,
+                                 'naam': deel, 'extra': extra})
+    los = []
+    for regel in m.decode('utf8').splitlines():
+        h = re.match(r'^\*+\s*(.+)$', regel.strip())
+        if not h:
+            continue
+        n = re.sub(r'<ref[^>]*/>|<ref.*?</ref>|\{\{.*?\}\}|\(.*?\)', '', h.group(1))
+        for deel in re.split(r'\s*[,/]\s*', _wl(n).strip()):
+            if deel and len(deel) < 40 and re.match(r'^[A-Za-z][A-Za-z \'-]*$', deel):
+                los.append(deel.strip())
+    return {'dorp': dorp, 'los': los} if dorp else None

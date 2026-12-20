@@ -935,6 +935,68 @@ def kort_json(d, ctx, nu):
     return uit
 
 
+FAM_EILAND = {'Ambon': 'Ambon', 'Haruku (Lease)': 'Haruku', 'Saparua (Lease)': 'Saparua', 'Nusalaut (Lease)': 'Nusalaut',
+              'Seram dan sekitarnya': 'Seram en omgeving'}
+
+
+def familienamen_koppelen(rows):
+    """Koppel de familienamen van Wikipedia aan de dorpspagina's. Geeft (per slug: namen, index voor moza.nu)."""
+    try:
+        f = D.cached('familienamen2', 168, D.familienamen)
+    except Exception as ex:  # noqa
+        print('  familienamen mislukt:', ex)
+        f = None
+    if not f:
+        return {}, None
+    per_naam = {}
+    for r in rows:
+        for nm in {r['naam'].lower(), r['officieel'].lower()}:
+            per_naam.setdefault(nm, []).append(r)
+    def zoek_dorp(x):
+        kand = []
+        for nm in (x['dorp'], x.get('doel') or '', re.sub(r'^Negeri\s+', '', x.get('doel') or '')):
+            nm = nm.lower().strip()
+            kand = per_naam.get(nm) or per_naam.get(nm.replace(' ', '')) or per_naam.get(nm.replace('-', ' ')) or []
+            if kand:
+                break
+        if len(kand) > 1 and x['kec']:
+            k2 = [r for r in kand if x['kec'].lower() in r['kec'].lower() or r['kec'].lower() in x['kec'].lower()]
+            if k2:
+                kand = k2
+        return kand[0] if len(kand) == 1 else None
+    per_slug, namen, gekoppeld = {}, {}, 0
+    cache_dorp = {}
+    for x in f['dorp']:
+        sleutel = (x['dorp'], x['kec'])
+        if sleutel not in cache_dorp:
+            cache_dorp[sleutel] = zoek_dorp(x)
+        r = cache_dorp[sleutel]
+        slug = r['slug'] if r else ''
+        dnaam = r['naam'] if r else x['dorp']
+        eil = FAM_EILAND.get(x['eiland'], x['eiland'])
+        k = D.fam_sleutel(x['naam'])
+        if not k:
+            continue
+        item = namen.setdefault(k, {'n': x['naam'], 'k': k, 'd': []})
+        if [dnaam, slug, eil] not in item['d']:
+            item['d'].append([dnaam, slug, eil])
+        if slug and x['naam'] not in per_slug.setdefault(slug, []):
+            per_slug[slug].append(x['naam'])
+    gekoppeld = sum(1 for v in cache_dorp.values() if v)
+    print(f'  familienamen: {len(namen)} namen, {gekoppeld}/{len(cache_dorp)} dorpen gekoppeld')
+    los = {}
+    for n in f['los']:
+        k = D.fam_sleutel(n)
+        if k and k not in namen and k not in los:
+            los[k] = n
+    idx = {'bron': D.FAM_BRON, 'v': 1,
+           'n': [[v['n'], v['k'], v['d']] for v in sorted(namen.values(), key=lambda v: v['k'])],
+           'z': [[n, k] for k, n in sorted(los.items())]}
+    for s in per_slug:
+        per_slug[s].sort(key=str.lower)
+    return per_slug, idx
+
+
 def dorp_html(d, ctx, nu):
     naam = d['naam']
     br, bv, wr, lu, zz, nw = (ctx[k] for k in ('br', 'bv', 'wr', 'lu', 'zz', 'nw'))
@@ -979,6 +1041,15 @@ def dorp_html(d, ctx, nu):
         U = '?utm_source=kabar&utm_medium=dorpspagina&utm_campaign=meer-over-dorp'
         kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"] + U)}"><span>{"Kennisbank" if x["soort"] == "kennisbank" else "Lezen"}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in ctx['mz'])
         m.append(f'<section aria-labelledby="h-meer"><h2 id="h-meer">Meer over {e(naam)} op MOZA</h2>{kaartjes}</section>')
+    if ctx.get('fam'):
+        namen = ''.join(f'<li>{e(x)}</li>' for x in ctx['fam'])
+        mail = ('mailto:info@moza.nu?subject=' + quote(f'Familienamen uit {naam}') + '&body=' +
+                quote(f'Dorp: {naam}\nDeze naam mist of klopt niet:\n\nHoe weet je dit? (bijvoorbeeld: mijn familie komt hier vandaan)\n'))
+        m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>'
+                 f'<ul class="famlijst">{namen}</ul>'
+                 f'<p class="fambron">Bron: <a href="{D.FAM_BRON["ambon"]}" rel="noopener">Wikipedia, Daftar fam Ambon</a> (CC BY-SA). '
+                 f'Deze lijst is door vrijwilligers gemaakt en kan fouten bevatten. '
+                 f'<a href="{e(mail)}">Klopt dit niet of mis je een naam? Vul aan</a></p></section>')
 
     # ---- brand
     lijst = ''
@@ -1584,6 +1655,7 @@ def main():
     for x in rows:
         per_kec.setdefault((x['kab'], x['kec']), []).append(x)
     eilandnamen = OG.eilandnamen(rows, lambda x: eiland_van(x, kust), D.GROEPEN)
+    fam_per_slug, famidx = familienamen_koppelen(rows)
     for i, d in enumerate(rows):
         ook = d['officieel'] if d['officieel'] != d['naam'] else ''
         for stad, _, _ in STEDEN:  # stad zonder eigen desa (bv. Masohi): vindbaar via de kelurahan
@@ -1617,6 +1689,7 @@ def main():
                              (d['kec'], eilandnamen.get(d['code']), D.GROEPEN.get(d['groep'], ''))),
             'laatst': sorted(items or [], key=lambda x: x['t'], reverse=True)[:5],
             'mz': [],
+            'fam': fam_per_slug.get(d['slug'], []),
             'bos': bosdata.get(d['code']), 'bosjaar': int(str(bosdata.get('_versie', 'GFC-2001')).split('-')[1]),
             'buren': buren, 'kust': kust.get(d['kab'], []), 'buurlinks': buurlinks, 'zelfde_kec': zelfde_kec,
             'kust_dorp': aan_kust(d, kust, g), 'eiland': eiland_van(d, kust), 'eilandnaam': eilandnamen.get(d['code']),
@@ -1639,6 +1712,8 @@ def main():
         f.write_text(eiland_html(g, [d for d in rows if d['groep'] == g], nu, brandset))
     (uit / 'index.html').write_text(start_html(D.GROEPEN, brandlijst, nu, bevlijst))
     (uit / 'zoek.json').write_text(json.dumps(zoek, ensure_ascii=False, separators=(',', ':')))
+    if famidx:
+        (uit / 'fam.json').write_text(json.dumps(famidx, ensure_ascii=False, separators=(',', ':')))
     # Index van de kennisbank voor 'Verder lezen' op moza.nu (pad, titel, categorie, inhoudelijke tags)
     if kbitems and any('tags' in x for x in kbitems):
         kbidx = [{'u': x['url'].replace('https://www.moza.nu', ''), 't': x['titel'], 'c': x.get('cat') or '',
