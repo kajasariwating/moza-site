@@ -2298,6 +2298,9 @@ html.moza-dark body .mz-vv .vv-list .vv-lab{color:#E9F25A!important;-webkit-text
     c.cats.forEach(function(t){if(cur.cats.indexOf(t)>-1)s+=0.6;});
     var cw=words(c.t),ce=words(c.ex);
     cur.kw.forEach(function(w){if(cw.indexOf(w)>-1)s+=2;else if(ce.indexOf(w)>-1)s+=0.7;});
+    /* zelfde woord, ander onderwerp (visum voor je reis vs. visum voor familie): heeft een kennisbankartikel een ander thema, dan telt de match veel minder */
+    var th=function(L){return L.filter(function(t){return /^thema:/i.test(t);}).map(function(t){return t.toLowerCase();});},ct=th(c.tags),ut=th(cur.tags);
+    if(c.kind==='kennisbank'&&ct.length&&ut.length&&!ct.some(function(t){return ut.indexOf(t)>-1;}))s*=0.3;
     var ageDays=(Date.now()-c.pub)/864e5;if(c.kind==='lezen'&&ageDays<60)s+=0.5;
     return s;
   }
