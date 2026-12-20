@@ -7,6 +7,7 @@
  *
  * POST (vanaf moza.nu en live.moza.nu): zet een regel in tabblad "Aanvullingen".
  * GET ?a=tel: geeft alleen aantallen en datums per dorp terug, nooit namen of contactgegevens.
+ * GET ?a=bevestigd: alleen [dorp, familienaam] van rijen met 'ja' in "Bevestigd door redactie".
  * Geen geheime sleutels nodig.
  */
 var TAB = 'Aanvullingen';
@@ -45,8 +46,34 @@ function doPost(e) {
   return antwoord_({ok: true});
 }
 
+// Namen met 'ja' in kolom "Bevestigd door redactie" (beide familietabbladen). Geeft alleen [dorp, naam] terug.
+var FAM_TABS = ['Wikipedia, gemeenschap en Zuidoost', 'Kumpulans en Nunusaku'];
+function bevestigd_() {
+  var c = CacheService.getScriptCache(), v = c.get('bev');
+  if (v) return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), uit = [];
+  FAM_TABS.forEach(function (t) {
+    var sh = ss.getSheetByName(t);
+    if (!sh) return;
+    var w = sh.getDataRange().getValues(), kop = w[0].map(String);
+    var iD = kop.indexOf('Dorp'), iN = kop.indexOf('Familienaam'), iB = kop.indexOf('Bevestigd door redactie');
+    var iS = kop.indexOf('Status (alleen redactie)');
+    if (iD < 0 || iN < 0 || iB < 0) return;
+    for (var r = 1; r < w.length; r++) {
+      if (String(w[r][iB]).trim().toLowerCase() !== 'ja') continue;
+      if (iS >= 0 && /lenyap|uitgestorv/i.test(String(w[r][iS]))) continue; // uitgestorven: nooit openbaar
+      var d = String(w[r][iD]).trim(), n = String(w[r][iN]).trim();
+      if (d && n) uit.push([d.slice(0, 80), n.slice(0, 60)]);
+    }
+  });
+  v = JSON.stringify(uit);
+  c.put('bev', v, 300);
+  return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doGet(e) {
   var a = (e && e.parameter && e.parameter.a) || '';
+  if (a === 'bevestigd') return bevestigd_();
   if (a !== 'tel') return antwoord_({ok: true});
   var c = CacheService.getScriptCache(), v = c.get('tel');
   if (v) return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);

@@ -939,7 +939,7 @@ FAM_EILAND = {'Ambon': 'Ambon', 'Haruku (Lease)': 'Haruku', 'Saparua (Lease)': '
               'Seram dan sekitarnya': 'Seram en omgeving'}
 
 
-def familienamen_koppelen(rows):
+def familienamen_koppelen(dorpen_lijst):
     """Familienamen per dorp uit dorp/familienamen_publiek.csv (afgeleid van de redactiesheet, zie
     tools/familienamen_publiek.py) plus losse namen uit Wikipedia (Daftar fam Maluku).
     Geeft (per slug: {'namen', 'bronnen'}, index voor de zoekers)."""
@@ -948,29 +948,52 @@ def familienamen_koppelen(rows):
     if not pad.exists():
         return {}, None
     per_slug, namen, bronnen = {}, {}, {}
-    for r in csv.DictReader(open(pad, encoding='utf8')):
+    rijen = list(csv.DictReader(open(pad, encoding='utf8')))
+    rijen += bevestigd_redactie(rijen, dorpen_lijst)
+    # een weergavenaam per familie: de meest voorkomende spelling (zelfde in zoeker en op de dorpspagina)
+    telling = {}
+    for r in rijen:
+        k = D.fam_sleutel(r['familienaam'])
+        if k:
+            telling.setdefault(k, {})
+            telling[k][r['familienaam']] = telling[k].get(r['familienaam'], 0) + 1
+    weergave = {k: sorted(v, key=lambda n: (-v[n], n))[0] for k, v in telling.items()}
+    # bevestigd of in de hoofdlijst wint van 'genoemd' in hetzelfde dorp
+    hoofd = {(r['slug'] or r['dorp'], D.fam_sleutel(r['familienaam'])) for r in rijen if r.get('niveau') != 'genoemd'}
+    for r in rijen:
         dk = r['slug'] or r['dorp']
         k = D.fam_sleutel(r['familienaam'])
         if not k:
             continue
-        gn = r.get('niveau') == 'genoemd'
-        item = namen.setdefault(k, {'n': r['familienaam'], 'k': k, 'd': [], 'g': set(), 'a': set()})
+        gn = r.get('niveau') == 'genoemd' and (dk, k) not in hoofd
+        if r.get('niveau') == 'genoemd' and not gn:
+            continue
+        item = namen.setdefault(k, {'n': weergave[k], 'k': k, 'd': [], 'g': set(), 'a': set()})
         plek = [r['dorp'], r['slug'], r['eiland']]
         if plek not in item['d']:
             item['d'].append(plek)
         if gn:
             item['g'].add(tuple(plek))
-        ak = D.fam_sleutel(r['schrijfwijze'])
-        if ak and ak != k:
-            item['a'].add(ak)
+        else:
+            item['g'].discard(tuple(plek))
+        for sw in (r['schrijfwijze'], r['familienaam']):
+            ak = D.fam_sleutel(sw)
+            if ak and ak != k:
+                item['a'].add(ak)
         b = bronnen.setdefault(dk, [])
         if [r['bron'], r['bron_url']] not in b:
             b.append([r['bron'], r['bron_url']])
         if r['slug']:
-            ps = per_slug.setdefault(r['slug'], {'namen': [], 'genoemd': [], 'bronnen': b, 'twee': r.get('twee_bronnen') == 'ja'})
+            ps = per_slug.setdefault(r['slug'], {'namen': [], 'genoemd': [], 'bronnen': b, 'b_uit': [], 'b_gen': [],
+                                                 'twee': r.get('twee_bronnen') == 'ja'})
+            if r.get('twee_bronnen') == 'ja':
+                ps['twee'] = True
             lijst = ps['genoemd'] if gn else ps['namen']
-            if r['familienaam'] not in lijst:
-                lijst.append(r['familienaam'])
+            if weergave[k] not in lijst:
+                lijst.append(weergave[k])
+            bb = ps['b_gen'] if gn else ps['b_uit']
+            if [r['bron'], r['bron_url']] not in bb:
+                bb.append([r['bron'], r['bron_url']])
     for v in per_slug.values():
         v['namen'].sort(key=str.lower)
         v['genoemd'].sort(key=str.lower)
@@ -1011,13 +1034,68 @@ def familienamen_koppelen(rows):
     return per_slug, idx
 
 
+def aanvul_post():
+    pad = HIER / 'aanvul_endpoint.txt'
+    post = pad.read_text().strip() if pad.exists() else ''
+    return post if re.match(r'^https://script\.google\.com/macros/s/[\w-]+/exec$', post) else ''
+
+
+REDACTIE = ['MOZA-redactie', 'https://www.moza.nu/']
+
+
+def bevestigd_redactie(rijen, dorpen_lijst=()):
+    """Namen met 'ja' in 'Bevestigd door redactie' (redactiesheet), via de web-app (?a=bevestigd: alleen dorp en
+    naam). Ze staan altijd in de hoofdlijst van dat dorp, met bron MOZA-redactie."""
+    post = aanvul_post()
+    if not post:
+        return []
+    try:
+        ruw = json.loads(D.get(post + '?a=bevestigd') or b'[]')
+    except Exception as ex:  # noqa
+        print('  bevestigde namen ophalen mislukt:', ex)
+        return []
+    if not isinstance(ruw, list):
+        return []
+    import sys
+    sys.path.insert(0, str(HIER.parent / 'tools'))
+    try:
+        from familienamen_publiek import dorpnaam, namen as naam_ok, WP_NAAM
+    except Exception:  # noqa
+        dorpnaam, naam_ok, WP_NAAM = (lambda s: s.strip()), (lambda s: (s.strip(), [])), {}
+    per_dorp = {}
+    for r in rijen:
+        per_dorp.setdefault(r['dorp'].lower(), r)
+    zoek = {}
+    for z in dorpen_lijst:
+        for nm in (z['naam'], z['officieel']):
+            zoek.setdefault(nm.lower(), z)
+    uit = []
+    for x in ruw[:5000]:
+        if not isinstance(x, list) or len(x) < 2:
+            continue
+        d = dorpnaam(str(x[0])[:80])
+        d = WP_NAAM.get(d.lower(), d)
+        n = naam_ok(str(x[1])[:60])
+        if not d or not n:
+            continue
+        r = per_dorp.get(d.lower())
+        if r:
+            slug, eil, d = r['slug'], r['eiland'], r['dorp']
+        elif d.lower() in zoek:
+            z = zoek[d.lower()]
+            slug, eil, d = z['slug'], '', z['naam']
+        else:
+            slug, eil = '', ''
+        uit.append({'dorp': d, 'slug': slug, 'eiland': eil, 'familienaam': n[0], 'schrijfwijze': n[0],
+                    'bron': REDACTIE[0], 'bron_url': REDACTIE[1], 'twee_bronnen': '', 'niveau': 'uit'})
+    print(f'  bevestigd door redactie: {len(uit)} namen')
+    return uit
+
+
 def aanvul_json(uit):
     """aanvul.json: adres van de web-app voor aanvullingen (openbaar, geen sleutel) en per dorp alleen
     [aantal open, laatste verwerkdatum]. Nooit ingestuurde namen of contactgegevens."""
-    pad = HIER / 'aanvul_endpoint.txt'
-    post = pad.read_text().strip() if pad.exists() else ''
-    if post and not re.match(r'^https://script\.google\.com/macros/s/[\w-]+/exec$', post):
-        post = ''
+    post = aanvul_post()
     tel = {}
     if post:
         try:
@@ -1077,18 +1155,25 @@ def dorp_html(d, ctx, nu):
     vak = (f'<div class="fam-vak" data-mza data-dorp="{e(naam)}" data-slug="{e(d["slug"])}"{"" if fam.get("namen") or fam.get("genoemd") else " data-leeg"}>'
            f'<noscript><p>Ken jij families uit {e(naam)}? Mail ze naar <a href="mailto:info@moza.nu">info@moza.nu</a>.</p></noscript></div>')
     gen = ''
+    def bronlinks(lijst):
+        return ', '.join(f'<a href="{e(u)}" rel="noopener">{e(b)}</a>' if u else e(b) for b, u in lijst)
     if fam.get('genoemd'):
+        bg = fam.get('b_gen') or []
         gen = (f'<h3 class="famgen-kop">Ook genoemd bij {e(naam)}</h3>'
                f'<p class="famgen-uitleg">Deze namen staan in één bron. Klopt het? Laat het weten.</p>'
-               f'<ul class="famlijst famgen">{"".join(f"<li>{e(x)}</li>" for x in fam["genoemd"])}</ul>')
+               f'<ul class="famlijst famgen">{"".join(f"<li>{e(x)}</li>" for x in fam["genoemd"])}</ul>'
+               + (f'<p class="fambron">{"Bronnen" if len(bg) > 1 else "Bron"} bij deze namen: {bronlinks(bg)}.</p>' if bg else ''))
     if fam.get('namen') or fam.get('genoemd'):
         namen = ''.join(f'<li>{e(x)}</li>' for x in fam.get('namen', []))
-        bron = ', '.join(f'<a href="{e(u)}" rel="noopener">{e(b)}</a>' for b, u in fam['bronnen'])
+        bu = (fam.get('b_uit') or fam['bronnen']) if fam.get('namen') else fam['bronnen']
+        bron = bronlinks(bu)
         m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>'
                  + (f'<ul class="famlijst">{namen}</ul>' if namen else '') + gen +
-                 f'<p class="fambron">{"Bronnen" if len(fam["bronnen"]) > 1 else "Bron"}: {bron}. Deze lijsten zijn door anderen gemaakt en kunnen fouten bevatten.'
-                 + (' Bij "Familienamen uit" tonen we alleen namen die in minstens twee bronnen staan.' if fam.get('twee') and fam.get('genoemd')
-                    else ' We tonen alleen namen die in minstens twee bronnen staan.' if fam.get('twee') else '') + f'</p>{vak}</section>')
+                 f'<p class="fambron">{"Bronnen" if len(bu) > 1 else "Bron"}: {bron}. Deze lijsten zijn door anderen gemaakt en kunnen fouten bevatten.'
+                 + ((' Bij "Familienamen uit" tonen we alleen namen die in minstens twee bronnen staan' if fam.get('genoemd')
+                     else ' We tonen alleen namen die in minstens twee bronnen staan')
+                    + (' of die de MOZA-redactie heeft bevestigd.' if any(b == REDACTIE[0] for b, _ in bu) else '.')
+                    if fam.get('twee') else '') + f'</p>{vak}</section>')
     else:
         m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>{vak}</section>')
     m.append(f'<script src="/aanvul.js?v={VERSIE}" defer></script><script>document.addEventListener("DOMContentLoaded",function(){{var v=document.querySelector("[data-mza]");if(v&&window.MZA)MZA.vak(v,{{dorp:v.dataset.dorp,slug:v.dataset.slug,plek:"dorpspagina",leeg:v.hasAttribute("data-leeg")}})}})</script>')

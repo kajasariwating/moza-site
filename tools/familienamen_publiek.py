@@ -12,6 +12,10 @@ Wikipedia (lijst en dorpspagina's) telt samen als een bron. Atlas Maluku gebruik
 
 Gebruik: python3 tools/familienamen_publiek.py redactie.csv extra.csv bartels.txt
 Daarna:  python3 tools/familienamen_publiek.py --genoemd redactie.csv extra.csv
+Zonder pdf-tekst: python3 tools/familienamen_publiek.py --herzie [nunu.csv]  (70%-regel op de bestaande csv)
+
+Bevestigd door redactie: rijen met 'ja' in die kolom van de redactiesheet haalt de live-bouw elk uur op
+via de web-app (?a=bevestigd, alleen dorp en naam) en zet ze altijd in de hoofdlijst, met bron MOZA-redactie.
 
 Tweede niveau (--genoemd): in dorpen waar de twee-bronnenregel geldt, komen namen die maar
 een bron noemt erbij met niveau 'genoemd' ("Ook genoemd bij [dorp]"). Bartels' veldwerk
@@ -31,6 +35,7 @@ sys.path.insert(0, str(ROOT / 'dorp'))
 from data import fam_sleutel  # noqa: E402
 
 MIN_LIJST = 5
+VOL = 0.7  # een bron is een volledige dorpslijst bij minstens 70% van de grootste lijst
 # Bron-URL's die in hun adres een indeling (asli, pendatang) noemen: op de site de hoofdpagina.
 URL_PUBLIEK = {'tihulale': 'https://www.tihulale.com/'}
 NUNU_URL = 'https://www.nunusaku.com/pdfs/LastNamesbyVillage05_28_07.pdf'
@@ -217,6 +222,47 @@ def genoemd(redactie, extra):
           f'({len({(r["dorp"], r["familienaam"]) for r in nieuw})} namen in {len({r["dorp"] for r in nieuw})} dorpen)')
 
 
+def herzie(nunu=None):
+    """Pas de 70%-regel toe op de bestaande dorp/familienamen_publiek.csv (zonder de pdf-tekst van Bartels).
+    Omvang van Bartels' lijst per dorp: het grootste van (namen van Bartels in de csv, namen in nunu.csv).
+    Valt een dorp terug naar een volledige lijst, dan gaan alle 'genoemd'-namen naar de hoofdlijst."""
+    doel = ROOT / 'dorp' / 'familienamen_publiek.csv'
+    rijen = [dict(r, niveau=r.get('niveau') or 'uit') for r in csv.DictReader(open(doel, encoding='utf8'))]
+    omvang = defaultdict(lambda: defaultdict(set))
+    for r in rijen:
+        omvang[r['dorp']][r['bron']].add(fam_sleutel(r['familienaam']))
+    if nunu:
+        b = defaultdict(set)
+        for t in csv.reader(open(nunu, encoding='utf8')):
+            if len(t) < 2 or re.search(r'len', ' '.join(t), re.I):
+                continue
+            d = dorpnaam(t[0])
+            d = WP_NAAM.get(d.lower(), d)
+            x = namen(t[1])
+            if x:
+                b[d].add(fam_sleutel(x[0]))
+        for d, ks in b.items():
+            nb = next((k for k in omvang[d] if k.startswith('Nunusaku')), None)
+            if nb and len(ks) > len(omvang[d][nb]):
+                omvang[d][nb] = ks
+    terug, omhoog = [], 0
+    for d in sorted({r['dorp'] for r in rijen if r['twee_bronnen'] == 'ja'}):
+        om = {g: len(v) for g, v in omvang[d].items()}
+        groot = max(om.values())
+        if sum(1 for v in om.values() if v >= MIN_LIJST and v >= VOL * groot) >= 2:
+            continue
+        terug.append(d)
+        for r in rijen:
+            if r['dorp'] == d:
+                omhoog += r['niveau'] == 'genoemd'
+                r['niveau'], r['twee_bronnen'] = 'uit', ''
+    with open(doel, 'w', newline='', encoding='utf8') as f:
+        w = csv.DictWriter(f, fieldnames=VELDEN)
+        w.writeheader()
+        w.writerows(rijen)
+    print(f'{len(terug)} dorpen zonder twee-bronnenregel: {", ".join(terug)}; {omhoog} regels van genoemd naar uit')
+
+
 def VOLGORDE(g):
     # bij gelijke stand: de schrijfwijze van de dorpsbron, dan Wikipedia, dan Bartels' veldwerk
     return {'wikipedia': 1, 'nunusaku': 2}.get(g, 0)
@@ -276,11 +322,12 @@ def main(redactie, extra, bart):
     uit, stat = [], []
     for d in sorted(per_dorp):
         groepen = {g for v in per_dorp[d].values() for _, g, _, _ in v}
-        # Een bron telt pas mee voor de twee-bronnenregel als hij een echte lijst voor dit dorp heeft (5+ namen).
-        # en minstens 40% van de grootste lijst. Anders zou een korte deellijst een hele lijst van een andere bron wegstrepen.
+        # Een bron telt pas mee voor de twee-bronnenregel als hij een volledige lijst voor dit dorp heeft: 5+ namen
+        # en minstens 70% van de grootste lijst. Kortere lijsten bevestigen alleen (een naam erin + in een andere
+        # bron telt als twee), maar laten nooit namen van een andere bron zakken naar 'genoemd'.
         omvang = {g: sum(1 for v in per_dorp[d].values() if any(x[1] == g for x in v)) for g in groepen}
         groot = max(omvang.values())
-        drempel = 2 if sum(1 for g in groepen if omvang[g] >= MIN_LIJST and omvang[g] >= 0.4 * groot) >= 2 else 1
+        drempel = 2 if sum(1 for g in groepen if omvang[g] >= MIN_LIJST and omvang[g] >= VOL * groot) >= 2 else 1
         wn = wp_naam.get(d.lower(), d)
         slug = '' if d in GEEN_SLUG else (SLUG_EXTRA.get(d) or slug_van.get(wn) or slug_van.get(d) or '')
         eil = eiland_van.get(wn) or eiland_van.get(d) or (gebied.get(slug) if slug else '') or eilanden.get(d, '')
@@ -329,7 +376,9 @@ def main(redactie, extra, bart):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--genoemd':
+    if sys.argv[1] == '--herzie':
+        herzie(*sys.argv[2:3])
+    elif sys.argv[1] == '--genoemd':
         genoemd(*sys.argv[2:4])
     else:
         main(*sys.argv[1:4])
