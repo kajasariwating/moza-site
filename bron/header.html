@@ -4108,7 +4108,9 @@ html.moza-dark .mzag-all{border-color:#E9F25A;color:#111!important}
 var P=location.pathname.replace(/\/+$/,'')||'/';
 function esc(s){return MZ.esc(s)}
 function wait(sel,cb,n){n=n||0;var e=document.querySelector(sel);if(e)return cb(e);if(n<150)setTimeout(function(){wait(sel,cb,n+1)},100)}
-var PEILINGEN=2; /* aantal open peilingen: aanpassen als er een peiling bij komt of stopt */
+var PEILINGEN=1; /* reserve: het echte aantal komt uit MZPOLL.list (open = geen einddatum of einddatum nog niet voorbij) */
+function nPeil(){var L=window.MZPOLL&&MZPOLL.list;if(!L)return PEILINGEN;var n=Date.now();return L.filter(function(p){return !p.end||n<p.end}).length}
+function tPeil(){var n=nPeil();return n===1?'1 peiling':n?n+' peilingen':'Uitslagen'}
 var EV=null;function ev(){return EV||(EV=fetch('/evenementen?format=json').then(function(r){return r.json()}).catch(function(){return {}}))}
 function dag0(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
 function komend(j){var t=dag0(new Date()).getTime();return (j.upcoming||[]).filter(function(e){return e.startDate>=t}).sort(function(a,b){return a.startDate-b.startDate})}
@@ -4129,7 +4131,7 @@ function tegels(){return '<section class="mzvt" aria-label="Verder op MOZA"><div
 '<a href="/weten">'+SV(IC.boek)+'<b>Kennisbank</b></a>'+
 '<a href="/kaarten"><span class="bd">LIVE</span>'+SV(IC.kaart)+'<b>Live kaarten</b></a>'+
 '<a href="/store">'+SV(IC.tas)+'<b>Toko Buku</b><small data-tk></small></a>'+
-'<a href="/peilingen">'+SV(IC.poll)+'<b>Jouw mening</b><small>'+PEILINGEN+' peilingen</small></a>'+
+'<a href="/peilingen">'+SV(IC.poll)+'<b>Jouw mening</b><small>'+tPeil()+'</small></a>'+
 '</div></section>'}
 function weer(box){var k=0;(function cp(){var t=document.querySelector('#mztabs [data-wt]'),c=document.querySelector('#mztabs [data-wc]');if(t&&t.textContent){box.querySelector('[data-mzw]').textContent=t.textContent;if(c)box.querySelector('[data-mzc]').textContent=c.textContent;return}if(++k<40)setTimeout(cp,300)})()}
 var TK=null;function toko(){if(!matchMedia('(max-width:979px)').matches)return;if(TK)return;TK=1;fetch('/store?format=json').then(function(r){return r.json()}).then(function(j){var n=(j.items||[]).filter(function(i){var v=(i.structuredContent&&i.structuredContent.variants)||[];return !v.length||v.some(function(x){return x.unlimited||x.qtyInStock>0})}).length;if(n)[].forEach.call(document.querySelectorAll('[data-tk]'),function(s){s.textContent=n+' te koop'})}).catch(function(){TK=null})}
