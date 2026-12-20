@@ -957,7 +957,17 @@ def familienamen_koppelen(dorpen_lijst):
         if k:
             telling.setdefault(k, {})
             telling[k][r['familienaam']] = telling[k].get(r['familienaam'], 0) + 1
-    weergave = {k: sorted(v, key=lambda n: (-v[n], n))[0] for k, v in telling.items()}
+    for r in rijen:  # andere schrijfwijzen van dezelfde naam tellen mee als kandidaat
+        k = D.fam_sleutel(r['familienaam'])
+        if k and D.fam_sleutel(r['schrijfwijze']) == k:
+            telling[k].setdefault(r['schrijfwijze'], 0)
+    moza = moza_spelling(set(telling))
+    for k, w in moza.items():
+        telling[k].setdefault(w, 0)
+
+    def nl(n):  # Nederlands-Molukse schrijfwijze: eind op -y, dubbele s, oe
+        return bool(re.search(r'y$|ss|oe', n, re.I))
+    weergave = {k: sorted(v, key=lambda n: (n[:1].islower(), not nl(n), n != moza.get(k), -v[n], n))[0] for k, v in telling.items()}
     # bevestigd of in de hoofdlijst wint van 'genoemd' in hetzelfde dorp
     hoofd = {(r['slug'] or r['dorp'], D.fam_sleutel(r['familienaam'])) for r in rijen if r.get('niveau') != 'genoemd'}
     for r in rijen:
@@ -1041,6 +1051,21 @@ def aanvul_post():
 
 
 REDACTIE = ['MOZA-redactie', 'https://www.moza.nu/']
+
+
+def moza_spelling(sleutels):
+    """Schrijfwijze van familienamen zoals MOZA ze zelf gebruikt (kennisbank-zoekindex): sleutel -> woord."""
+    uit = {}
+    try:
+        kb = json.loads(D.get('https://live.moza.nu/kbzoek.json') or b'[]')
+    except Exception:  # noqa
+        return uit
+    for a in kb:
+        for w in re.findall(r"[A-Z][a-z'’-]{3,}", ' '.join(str(a.get(x, '')) for x in ('t', 'x', 'w'))):
+            k = D.fam_sleutel(w)
+            if k in sleutels and len(k) >= 5:
+                uit.setdefault(k, w)
+    return uit
 
 
 def bevestigd_redactie(rijen, dorpen_lijst=()):
