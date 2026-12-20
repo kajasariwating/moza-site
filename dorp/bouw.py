@@ -1659,12 +1659,16 @@ function een(a,b){{if(Math.abs(a.length-b.length)>1)return false;if(a.length>b.l
 function famZoek(w){{var k=fk(w),h=[],seen=new Set();if(!F||k.length<4||/\\s/.test(w.trim()))return {{k:k,h:h}};function add(x){{if(x&&!seen.has(x)&&h.length<4){{seen.add(x);h.push(x)}}}}
 add(F.by.get(k));if(!h.length&&k.length>=5)F.keys.forEach(function(x){{if(x.indexOf(k)===0)add(F.by.get(x))}});if(!h.length&&k.length>=6)F.keys.forEach(function(x){{if(een(x,k))add(F.by.get(x))}});return {{k:k,h:h}}}}
 function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+var mt2=null,meet2={{}};function ev(n,p){{try{{if(window.plausible)window.plausible(n,{{props:p}})}}catch(e){{}}}}
+function pd(v,u){{clearTimeout(mt2);mt2=setTimeout(function(){{if(meet2[v])return;meet2[v]=1;ev('Dorp gezocht',{{uitkomst:u,plek:'live'}})}},1500)}}
+res.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a.rij');if(!a||/\\/eiland\\//.test(a.getAttribute('href')||''))return;ev('Dorp gekozen',{{via:a.classList.contains('rij-fam')?'familienaam':'zoeken'}})}});
 function pl(k,u){{clearTimeout(mt);mt=setTimeout(function(){{if(meet[k])return;meet[k]=1;try{{if(window.plausible)window.plausible('Familienaam',{{props:{{uitkomst:u,plek:'live'}}}})}}catch(e){{}}}},1500)}}
 var gs={json.dumps({g: n for g, n in D.GROEPEN.items()}, ensure_ascii=False)},kw={json.dumps(EILAND_WOORDEN, ensure_ascii=False)};
 function teken(){{var ruw=q.value,v=n(ruw);if(v.length<2){{res.innerHTML='';return}}
 var gh='';Object.keys(gs).forEach(function(g){{if(kw[g].some(function(w){{return w.indexOf(v)===0||v.indexOf(w)===0}}))gh+='<a class="rij" style="background:#1F3BD1;color:#fff" href="/eiland/'+g+'/"><b>'+esc(gs[g])+'<small style="color:#fff">Alle dorpen in deze eilandgroep</small></b><span aria-hidden="true">→</span></a>'}});
 var r=L?L.filter(function(x){{return x.k.indexOf(v)===0}}).concat(L.filter(function(x){{return x.k.indexOf(v)>0}})).slice(0,12):[];
 var dh=gh+r.map(function(x){{return '<a class="rij" href="/'+x.s+'/"><b>'+esc(x.n)+'<small>'+esc(x.c)+' · '+esc(x.g)+'</small></b>'+(x.b?'<span class="badge">BRAND</span>':'<span aria-hidden="true">→</span>')+'</a>'}}).join('');
+if(L)pd(v,(r.length||gh)?'gevonden':'niets');
 var fz=famZoek(ruw),fh='',los=F&&F.z.get(fz.k);
 if(fz.h.length){{pl(fz.k,'dorp');fh=fz.h.map(function(x){{return x[1].map(function(i){{var g=i<0;if(g)i=-i-1;var d=F.d[i]||['','',''],t='<b>'+esc(x[0])+'<small>'+(g?'genoemd bij ':'familie uit ')+esc(d[0])+(d[2]?' · '+esc(d[2]):'')+'</small></b>';return d[1]?'<a class="rij rij-fam'+(g?' rij-gen':'')+'" href="/'+encodeURIComponent(d[1])+'/?utm_source=kabar&amp;utm_medium=zoek-familienaam#h-fam">'+t+'<span aria-hidden="true">→</span></a>':'<div class="rij rij-fam'+(g?' rij-gen':'')+'">'+t+'</div>'}}).join('')}}).join('')+'<p class="fam-mis">Mis je een dorp of klopt er iets niet? <a href="#" data-mza-open>Vul aan</a></p>'}}
 else if(los&&fz.k.length>=4){{pl(fz.k,'zonder dorp');fh='<p class="fam-los"><b>'+esc(los)+'</b> is een Molukse familienaam. Uit welk dorp de familie komt, weten we nog niet.</p>'}}
