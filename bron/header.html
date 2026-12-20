@@ -5430,7 +5430,7 @@ html.moza-dark .mzb-rol.mzb-zw{background:#ECECF1;color:#111}
   function bio(by,k,naam){var c=by.closest('.blog-item-content')||document.querySelector('.blog-item-content');if(!c||c.querySelector('.mzb-bio'))return;
     var a=document.createElement('aside');a.className='mzb-bio';
     a.innerHTML='<span class="mzb-bio-av" aria-hidden="true">'+esc(ini(naam))+'</span><div><span class="mzb-bio-k">Over de auteur</span><p>'+esc(BIO[k])+'</p>'+(PAG[k]?'<a href="'+PAG[k]+'">Meer over '+esc(woorden(naam)[0])+' →</a>':'')+'</div>';
-    c.appendChild(a);}
+    var dn=c.querySelector(':scope > .mzda');if(dn)c.insertBefore(a,dn);else c.appendChild(a);}
   function run(){[].forEach.call(document.querySelectorAll('.moza-byline'),function(by){try{een(by);}catch(e){}});}
   var k=0,iv=setInterval(function(){run();if(++k>60)clearInterval(iv);},250);
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
