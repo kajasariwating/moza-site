@@ -13,6 +13,7 @@ Wikipedia (lijst en dorpspagina's) telt samen als een bron. Atlas Maluku gebruik
 Gebruik: python3 tools/familienamen_publiek.py redactie.csv extra.csv bartels.txt
 Daarna:  python3 tools/familienamen_publiek.py --genoemd redactie.csv extra.csv
 Zonder pdf-tekst: python3 tools/familienamen_publiek.py --herzie [nunu.csv]  (70%-regel op de bestaande csv)
+Opgeschoonde Bartels: python3 tools/familienamen_publiek.py --bartels bartels_schoon.csv
 
 Bevestigd door redactie: rijen met 'ja' in die kolom van de redactiesheet haalt de live-bouw elk uur op
 via de web-app (?a=bevestigd, alleen dorp en naam) en zet ze altijd in de hoofdlijst, met bron MOZA-redactie.
@@ -263,6 +264,67 @@ def herzie(nunu=None):
     print(f'{len(terug)} dorpen zonder twee-bronnenregel: {", ".join(terug)}; {omhoog} regels van genoemd naar uit')
 
 
+# Combinaties die de redactie heeft afgewezen (verschoven kolommen in de pdf van Bartels).
+NIET = {('hulaliu', 'kiriwenno'), ('hulaliu', 'lessiputty')}
+
+
+def bartels_schoon(pad):
+    """Namen van Bartels (nieuwe, opgeschoonde parse) als bevestiging en als 'Ook genoemd bij'.
+    Alleen rijen met zeker=ja waarvan de ruwe pdf-regel precies die ene familienaam was. Alleen in dorpen
+    waar de twee-bronnenregel geldt. Bartels blijft een bron per dorp (geen dubbele regels)."""
+    doel = ROOT / 'dorp' / 'familienamen_publiek.csv'
+    rijen = list(csv.DictReader(open(doel, encoding='utf8')))
+    per_slug = defaultdict(list)
+    for r in rijen:
+        per_slug[r['slug'] or r['dorp']].append(r)
+    alle = list(csv.DictReader(open(pad, encoding='utf8')))
+    zeker = [x for x in alle if x['zeker'] == 'ja']
+    goed = [x for x in zeker if len(x['ruw'].split()) == 1 and x['ruw'].strip().lower() == x['familienaam'].strip().lower()]
+    tel = defaultdict(int)
+    tel['afgevallen (twijfel)'] = len(alle) - len(zeker)
+    tel['afgevallen (geen losse naam in pdf)'] = len(zeker) - len(goed)
+    for x in goed:
+        sl = x['slug'] or x['dorp']
+        if (sl.lower(), fam_sleutel(x['familienaam'])) in NIET or (x['dorp'].lower(), fam_sleutel(x['familienaam'])) in NIET:
+            tel['afgewezen door redactie'] += 1
+            continue
+        lijst = per_slug.get(sl)
+        if not lijst:
+            tel['geen dorp in de lijst'] += 1
+            continue
+        if lijst[0]['twee_bronnen'] != 'ja':
+            tel['dorp zonder twee-bronnenregel'] += 1
+            continue
+        k = fam_sleutel(x['familienaam'])
+        zelfde = [r for r in lijst if fam_sleutel(r['familienaam']) == k or fam_sleutel(r['schrijfwijze']) == k
+                  or (min(len(k), len(fam_sleutel(r['familienaam']))) >= 4 and een_verschil(k, fam_sleutel(r['familienaam'])))]
+        if any(r['bron'].startswith('Nunusaku') for r in zelfde):
+            tel['al van Bartels'] += 1
+            continue
+        i = lijst[0]
+        nieuw = {'dorp': i['dorp'], 'slug': i['slug'], 'eiland': i['eiland'], 'familienaam': zelfde[0]['familienaam'] if zelfde else x['familienaam'],
+                 'schrijfwijze': x['familienaam'], 'bron': 'Nunusaku, Bartels (veldwerk 1974-75)', 'bron_url': NUNU_URL,
+                 'twee_bronnen': 'ja', 'niveau': 'genoemd'}
+        if zelfde and all(r['niveau'] == 'genoemd' for r in zelfde):
+            for r in zelfde:
+                r['niveau'] = 'uit'
+            nieuw['niveau'] = 'uit'
+            tel['genoemd -> uit (bevestigd door Bartels)'] += 1
+        elif zelfde:
+            nieuw['niveau'] = 'uit'
+            tel['extra bevestiging'] += 1
+        else:
+            tel['nieuw onder genoemd'] += 1
+        rijen.append(nieuw)
+        lijst.append(nieuw)
+    with open(doel, 'w', newline='', encoding='utf8') as f:
+        w = csv.DictWriter(f, fieldnames=VELDEN)
+        w.writeheader()
+        w.writerows(rijen)
+    for k, v in tel.items():
+        print(f'  {k}: {v}')
+
+
 def VOLGORDE(g):
     # bij gelijke stand: de schrijfwijze van de dorpsbron, dan Wikipedia, dan Bartels' veldwerk
     return {'wikipedia': 1, 'nunusaku': 2}.get(g, 0)
@@ -376,7 +438,9 @@ def main(redactie, extra, bart):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--herzie':
+    if sys.argv[1] == '--bartels':
+        bartels_schoon(sys.argv[2])
+    elif sys.argv[1] == '--herzie':
         herzie(*sys.argv[2:3])
     elif sys.argv[1] == '--genoemd':
         genoemd(*sys.argv[2:4])
