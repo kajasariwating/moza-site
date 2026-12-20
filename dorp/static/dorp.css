@@ -58,7 +58,7 @@ h2{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02e
 .drie span.heet{background:var(--rood);color:#111}
 .drie b{font-size:16px;display:block}
 .drie b.g{font-size:20px}
-.c-gezond{background:var(--blauw)}.c-rook{background:var(--roze)}.c-ongezond{background:#8EE6C4}.c-zeerongezond{background:#7a1d0e}.c-leeg{background:transparent;border:1px dashed var(--mut)}
+.c-gezond{background:var(--blauw)}.c-rook{background:var(--roze)}.c-ongezond{background:#FF4D2E}.c-zeerongezond{background:#7a1d0e}.c-leeg{background:transparent;border:1px dashed var(--mut)}
 .staaf{display:flex;align-items:flex-end;gap:2px;height:80px;border-bottom:2px solid #111}
 .staaf i{flex:1;background:#111;display:block}.staaf i.max{background:var(--rood)}
 .as{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
@@ -124,7 +124,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 #mz-onder .ag{display:flex;background:#FF7AB6;color:#111;padding:0 6px}
 #mz-onder .dl{display:flex;background:#1F3BD1;color:#fff;padding:0 6px}
 #mz-onder button.deel{color:#1F3BD1;font-weight:900}
-#mz-onder .ld{position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#FF4D2E}
+#mz-onder .ld{position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#8EE6C4}
 html.moza-dark #mz-onder{background:#17181D;border-top-color:#ECECF1}
 html.moza-dark #mz-onder a,html.moza-dark #mz-onder button{color:#ECECF1}
 html.moza-dark #mz-onder .ag{background:#E06FA3;color:#111}
