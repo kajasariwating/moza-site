@@ -2414,7 +2414,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 function esc(s){return MZ.esc(s)}
 function titles(cb){cb()}
 function short(s){return T[s]||s.replace(/-/g,' ')}
-function weten(){
+function weten(){return; /* 20 dec 2026: startroute-blokken van /weten gehaald (131 starts, 2 keer afgemaakt). De balk in artikelen blijft voor wie al in een route zit. */
  var tools=document.querySelector('.kb-tools');if(!tools||document.querySelector('.mz-routes'))return;
  var w=document.createElement('section');w.className='mz-routes';w.setAttribute('aria-label','Startroutes');
  w.innerHTML='<h2>Waar begin je?</h2><p class="rt-sub">Kies een startroute. Je leest zes artikelen op volgorde, van basis naar verdieping.</p><div class="rt-row">'+R.map(function(r){return '<a class="rt-card" href="'+B+r.s[0]+'" data-rt="'+r.id+'"><span class="rt-k">Startroute</span><span class="rt-t">'+esc(r.t)+'</span><span class="rt-d">'+esc(r.d)+'</span><span class="rt-n">'+r.s.length+' stappen →</span></a>'}).join('')+'</div>';
