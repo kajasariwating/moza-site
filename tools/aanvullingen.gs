@@ -10,7 +10,7 @@
  * Geen geheime sleutels nodig.
  */
 var TAB = 'Aanvullingen';
-var KOP = ['Tijd', 'Dorp', 'Slug', 'Familienamen', 'Hoe bekend', 'Contact', 'Soort', 'Plek', 'Verwerkt'];
+var KOP = ['Tijd', 'Dorp', 'Slug', 'Familienamen', 'Bron', 'Hoe bekend', 'Contact', 'Soort', 'Plek', 'Verwerkt'];
 
 function tab_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -39,7 +39,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    tab_().appendRow([new Date(), schoon_(p.dorp, 80), schoon_(p.slug, 80), namen, schoon_(p.hoe, 300),
+    tab_().appendRow([new Date(), schoon_(p.dorp, 80), schoon_(p.slug, 80), namen, schoon_(p.bron, 300), schoon_(p.hoe, 300),
       schoon_(p.contact, 120), p.soort === 'correctie' ? 'correctie' : 'aanvulling', schoon_(p.plek, 20), '']);
   } finally { lock.releaseLock(); }
   return antwoord_({ok: true});
@@ -55,7 +55,7 @@ function doGet(e) {
     var k = String(r[2] || r[1] || '').trim();
     if (!k) return;
     var o = uit[k] || (uit[k] = [0, '']);
-    var verwerkt = r[8];
+    var verwerkt = r[9];
     if (verwerkt === '' || verwerkt === null || verwerkt === false) { o[0]++; return; }
     var d = verwerkt instanceof Date ? verwerkt : (verwerkt === true ? null : new Date(verwerkt));
     if (!d || isNaN(d)) d = r[0] instanceof Date ? r[0] : new Date();

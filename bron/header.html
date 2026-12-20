@@ -2024,8 +2024,8 @@ function famSleutel(s){return String(s||'').toLowerCase().normalize('NFD').repla
 function famZet(j){if(!j||j.v!==3)return;var by=new Map(),z=new Map();(j.n||[]).forEach(function(x){var k=famSleutel(x[0]);if(!by.has(k))by.set(k,x);(x[2]||[]).forEach(function(a){if(!by.has(a))by.set(a,x);});});(j.z||[]).forEach(function(x){var k=famSleutel(x);if(!z.has(k))z.set(k,x);});FAM={by:by,z:z,d:j.d||[],s:j.s||[],b:j.b||[],keys:Array.from(by.keys())};onPage();}
 function famLoad(){if(FAMP)return FAMP;var v=null;try{v=JSON.parse(localStorage.getItem(FAMK)||'null');}catch(e){}
  if(v&&v.j){famZet(v.j);}
- var vers=!v||!v.t||Date.now()-v.t>6*36e5;
- FAMP=vers?fetch('https://live.moza.nu/fam.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf('mz:fam1:')===0)localStorage.removeItem(x);}localStorage.setItem(FAMK,JSON.stringify({t:Date.now(),j:j}));}catch(e){}famZet(j);}).catch(function(){}):Promise.resolve();return FAMP;}
+ var vers=!v||!v.t||!v.j||v.j.v!==3||Date.now()-v.t>6*36e5;
+ FAMP=vers?fetch('https://live.moza.nu/fam.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf('mz:fam1:')===0)localStorage.removeItem(x);}if(j&&j.v===3)localStorage.setItem(FAMK,JSON.stringify({t:Date.now(),j:j}));}catch(e){}famZet(j);}).catch(function(){}):Promise.resolve();return FAMP;}
 (function(){var vooraf=function(){famLoad();};if(window.requestIdleCallback)requestIdleCallback(vooraf,{timeout:4000});else setTimeout(vooraf,2500);})();
 var famGez={},famT=null;function famMeet(t,u){clearTimeout(famT);famT=setTimeout(function(){if(famGez[t])return;famGez[t]=1;try{if(window.plausible)window.plausible('Familienaam',{props:{uitkomst:u,plek:'moza'}})}catch(e){}},1500);}
 var MZAP=null;function mza(cb){if(window.MZA){cb();return;}if(!MZAP)MZAP=new Promise(function(ok){var s=document.createElement('script');s.src='https://live.moza.nu/aanvul.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s);});MZAP.then(function(){if(window.MZA)cb();});}
