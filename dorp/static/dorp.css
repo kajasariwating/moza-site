@@ -444,3 +444,11 @@ div.rij.rij-fam{cursor:default}
 .fam .fambron{margin:10px 0 0}
 .fam-vak{margin-top:6px}
 html.moza-dark .rij.rij-fam{background:#8EE6C4;color:#111}
+/* Ook genoemd bij (een bron): rustiger dan de hoofdlijst */
+.famgen-kop{font-size:18px;margin:18px 0 4px}
+.famgen-uitleg{margin:0 0 8px;font-size:15px}
+.famlijst.famgen li{background:#fff;border-width:2px;border-style:dashed;font-weight:700;font-size:14px;padding:3px 9px}
+html.moza-dark .famlijst.famgen li{background:transparent;color:#ECECF1;border-color:#ECECF1}
+.rij.rij-fam.rij-gen{background:#fff}
+html.moza-dark .rij.rij-fam.rij-gen{background:#1E2026;color:#ECECF1}
+html.moza-dark .rij.rij-fam.rij-gen small{color:#ECECF1}

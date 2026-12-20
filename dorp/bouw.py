@@ -953,10 +953,13 @@ def familienamen_koppelen(rows):
         k = D.fam_sleutel(r['familienaam'])
         if not k:
             continue
-        item = namen.setdefault(k, {'n': r['familienaam'], 'k': k, 'd': [], 'a': set()})
+        gn = r.get('niveau') == 'genoemd'
+        item = namen.setdefault(k, {'n': r['familienaam'], 'k': k, 'd': [], 'g': set(), 'a': set()})
         plek = [r['dorp'], r['slug'], r['eiland']]
         if plek not in item['d']:
             item['d'].append(plek)
+        if gn:
+            item['g'].add(tuple(plek))
         ak = D.fam_sleutel(r['schrijfwijze'])
         if ak and ak != k:
             item['a'].add(ak)
@@ -964,11 +967,13 @@ def familienamen_koppelen(rows):
         if [r['bron'], r['bron_url']] not in b:
             b.append([r['bron'], r['bron_url']])
         if r['slug']:
-            ps = per_slug.setdefault(r['slug'], {'namen': [], 'bronnen': b, 'twee': r.get('twee_bronnen') == 'ja'})
-            if r['familienaam'] not in ps['namen']:
-                ps['namen'].append(r['familienaam'])
+            ps = per_slug.setdefault(r['slug'], {'namen': [], 'genoemd': [], 'bronnen': b, 'twee': r.get('twee_bronnen') == 'ja'})
+            lijst = ps['genoemd'] if gn else ps['namen']
+            if r['familienaam'] not in lijst:
+                lijst.append(r['familienaam'])
     for v in per_slug.values():
         v['namen'].sort(key=str.lower)
+        v['genoemd'].sort(key=str.lower)
     los = {}
     try:
         f = D.cached('familienamen2', 168, D.familienamen)
@@ -981,7 +986,7 @@ def familienamen_koppelen(rows):
         if k and k not in namen and k not in alias and k not in los:
             los[k] = n
     print(f'  familienamen: {len(namen)} namen in {len(bronnen)} dorpen ({len(per_slug)} met pagina), {len(los)} zonder dorp')
-    # compact (v3): dorpenlijst en bronnenlijst een keer, namen verwijzen met nummers. Sleutels rekent de browser zelf uit.
+    # compact (v4): dorpenlijst en bronnenlijst een keer, namen verwijzen met nummers. Sleutels rekent de browser zelf uit.
     dorpen, didx, bl, bidx = [], {}, [], {}
     for v in namen.values():
         for pl in v['d']:
@@ -995,8 +1000,12 @@ def familienamen_koppelen(rows):
                 bidx[tuple(x)] = len(bl)
                 bl.append(x)
     db = [[bidx[tuple(x)] for x in bronnen.get(dp[1] or dp[0], [])] for dp in dorpen]
-    idx = {'v': 3, 'd': dorpen, 's': bl, 'b': db,
-           'n': [[v['n'], [didx[tuple(p)] for p in v['d']]] + ([sorted(v['a'])] if v['a'] else [])
+    # dorpnummer i = familie uit dat dorp; -(i+1) = alleen genoemd bij dat dorp (een bron). Eerst 'familie uit'.
+    def refs(v):
+        a = [didx[tuple(p)] for p in v['d'] if tuple(p) not in v['g']]
+        return a + [-(didx[tuple(p)] + 1) for p in v['d'] if tuple(p) in v['g']]
+    idx = {'v': 4, 'd': dorpen, 's': bl, 'b': db,
+           'n': [[v['n'], refs(v)] + ([sorted(v['a'])] if v['a'] else [])
                  for v in sorted(namen.values(), key=lambda v: v['k'])],
            'z': [n for k, n in sorted(los.items())]}
     return per_slug, idx
@@ -1065,15 +1074,21 @@ def dorp_html(d, ctx, nu):
         kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"] + U)}"><span>{"Kennisbank" if x["soort"] == "kennisbank" else "Lezen"}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in ctx['mz'])
         m.append(f'<section aria-labelledby="h-meer"><h2 id="h-meer">Meer over {e(naam)} op MOZA</h2>{kaartjes}</section>')
     fam = ctx.get('fam') or {}
-    vak = (f'<div class="fam-vak" data-mza data-dorp="{e(naam)}" data-slug="{e(d["slug"])}"{"" if fam.get("namen") else " data-leeg"}>'
+    vak = (f'<div class="fam-vak" data-mza data-dorp="{e(naam)}" data-slug="{e(d["slug"])}"{"" if fam.get("namen") or fam.get("genoemd") else " data-leeg"}>'
            f'<noscript><p>Ken jij families uit {e(naam)}? Mail ze naar <a href="mailto:info@moza.nu">info@moza.nu</a>.</p></noscript></div>')
-    if fam.get('namen'):
-        namen = ''.join(f'<li>{e(x)}</li>' for x in fam['namen'])
+    gen = ''
+    if fam.get('genoemd'):
+        gen = (f'<h3 class="famgen-kop">Ook genoemd bij {e(naam)}</h3>'
+               f'<p class="famgen-uitleg">Deze namen staan in één bron. Klopt het? Laat het weten.</p>'
+               f'<ul class="famlijst famgen">{"".join(f"<li>{e(x)}</li>" for x in fam["genoemd"])}</ul>')
+    if fam.get('namen') or fam.get('genoemd'):
+        namen = ''.join(f'<li>{e(x)}</li>' for x in fam.get('namen', []))
         bron = ', '.join(f'<a href="{e(u)}" rel="noopener">{e(b)}</a>' for b, u in fam['bronnen'])
         m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>'
-                 f'<ul class="famlijst">{namen}</ul>'
+                 + (f'<ul class="famlijst">{namen}</ul>' if namen else '') + gen +
                  f'<p class="fambron">{"Bronnen" if len(fam["bronnen"]) > 1 else "Bron"}: {bron}. Deze lijsten zijn door anderen gemaakt en kunnen fouten bevatten.'
-                 + (' We tonen alleen namen die in minstens twee bronnen staan.' if fam.get('twee') else '') + f'</p>{vak}</section>')
+                 + (' Bij "Familienamen uit" tonen we alleen namen die in minstens twee bronnen staan.' if fam.get('twee') and fam.get('genoemd')
+                    else ' We tonen alleen namen die in minstens twee bronnen staan.' if fam.get('twee') else '') + f'</p>{vak}</section>')
     else:
         m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>{vak}</section>')
     m.append(f'<script src="/aanvul.js?v={VERSIE}" defer></script><script>document.addEventListener("DOMContentLoaded",function(){{var v=document.querySelector("[data-mza]");if(v&&window.MZA)MZA.vak(v,{{dorp:v.dataset.dorp,slug:v.dataset.slug,plek:"dorpspagina",leeg:v.hasAttribute("data-leeg")}})}})</script>')
@@ -1529,7 +1544,7 @@ function n(s){{return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f
 function fk(s){{return String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/oe/g,'u').replace(/ij/g,'i').replace(/y/g,'i').replace(/j/g,'i').replace(/[^a-z]/g,'').replace(/c/g,'k').replace(/(.)\\1+/g,'$1').replace(/([aeiou])w$/,'$1')}}
 function load(){{if(LP)return LP;return LP=fetch('/zoek.json').then(function(r){{return r.json()}}).then(function(j){{L=j.map(function(x){{x.k=n(x.n+' '+(x.o||''));return x}});return L}})}}
 function zetF(j){{var by=new Map(),z=new Map();(j.n||[]).forEach(function(x){{var k=fk(x[0]);if(!by.has(k))by.set(k,x);(x[2]||[]).forEach(function(a){{if(!by.has(a))by.set(a,x)}})}});(j.z||[]).forEach(function(x){{var k=fk(x);if(!z.has(k))z.set(k,x)}});F={{by:by,z:z,d:j.d||[],keys:Array.from(by.keys())}}}}
-function fam(){{if(FP)return FP;return FP=fetch('/fam.json').then(function(r){{return r.json()}}).then(zetF).catch(function(){{zetF({{}})}})}}
+function fam(){{if(FP)return FP;return FP=fetch('/fam.json?v=4').then(function(r){{return r.json()}}).then(zetF).catch(function(){{zetF({{}})}})}}
 function een(a,b){{if(Math.abs(a.length-b.length)>1)return false;if(a.length>b.length){{var t=a;a=b;b=t}}var i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1)}}
 function famZoek(w){{var k=fk(w),h=[],seen=new Set();if(!F||k.length<4||/\\s/.test(w.trim()))return {{k:k,h:h}};function add(x){{if(x&&!seen.has(x)&&h.length<4){{seen.add(x);h.push(x)}}}}
 add(F.by.get(k));if(!h.length&&k.length>=5)F.keys.forEach(function(x){{if(x.indexOf(k)===0)add(F.by.get(x))}});if(!h.length&&k.length>=6)F.keys.forEach(function(x){{if(een(x,k))add(F.by.get(x))}});return {{k:k,h:h}}}}
@@ -1541,7 +1556,7 @@ var gh='';Object.keys(gs).forEach(function(g){{if(kw[g].some(function(w){{return
 var r=L?L.filter(function(x){{return x.k.indexOf(v)===0}}).concat(L.filter(function(x){{return x.k.indexOf(v)>0}})).slice(0,12):[];
 var dh=gh+r.map(function(x){{return '<a class="rij" href="/'+x.s+'/"><b>'+esc(x.n)+'<small>'+esc(x.c)+' · '+esc(x.g)+'</small></b>'+(x.b?'<span class="badge">BRAND</span>':'<span aria-hidden="true">→</span>')+'</a>'}}).join('');
 var fz=famZoek(ruw),fh='',los=F&&F.z.get(fz.k);
-if(fz.h.length){{pl(fz.k,'dorp');fh=fz.h.map(function(x){{return x[1].map(function(i){{var d=F.d[i]||['','',''],t='<b>'+esc(x[0])+'<small>familie uit '+esc(d[0])+(d[2]?' · '+esc(d[2]):'')+'</small></b>';return d[1]?'<a class="rij rij-fam" href="/'+encodeURIComponent(d[1])+'/?utm_source=kabar&amp;utm_medium=zoek-familienaam#h-fam">'+t+'<span aria-hidden="true">→</span></a>':'<div class="rij rij-fam">'+t+'</div>'}}).join('')}}).join('')+'<p class="fam-mis">Mis je een dorp of klopt er iets niet? <a href="#" data-mza-open>Vul aan</a></p>'}}
+if(fz.h.length){{pl(fz.k,'dorp');fh=fz.h.map(function(x){{return x[1].map(function(i){{var g=i<0;if(g)i=-i-1;var d=F.d[i]||['','',''],t='<b>'+esc(x[0])+'<small>'+(g?'genoemd bij ':'familie uit ')+esc(d[0])+(d[2]?' · '+esc(d[2]):'')+'</small></b>';return d[1]?'<a class="rij rij-fam'+(g?' rij-gen':'')+'" href="/'+encodeURIComponent(d[1])+'/?utm_source=kabar&amp;utm_medium=zoek-familienaam#h-fam">'+t+'<span aria-hidden="true">→</span></a>':'<div class="rij rij-fam'+(g?' rij-gen':'')+'">'+t+'</div>'}}).join('')}}).join('')+'<p class="fam-mis">Mis je een dorp of klopt er iets niet? <a href="#" data-mza-open>Vul aan</a></p>'}}
 else if(los&&fz.k.length>=4){{pl(fz.k,'zonder dorp');fh='<p class="fam-los"><b>'+esc(los)+'</b> is een Molukse familienaam. Uit welk dorp de familie komt, weten we nog niet.</p>'}}
 var html='';if(dh)html+=(fh?'<p class="zk-l">Dorpen</p>':'')+dh;if(fh)html+='<p class="zk-l">Familienaam</p>'+fh;
 var klaar=L&&F,leeg=!dh&&!fh;

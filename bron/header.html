@@ -1979,6 +1979,8 @@ return intro(lab,'Boekentips','Boeken over Molukkers en de Molukken op een rij, 
 .mz-search .ms-fam-d>span{background:#fff}
 .mz-search .ms-fam-d a:hover,.mz-search .ms-fam-d a.sel{background:#E9F25A}
 .mz-search .ms-fam-d small{font-weight:600;font-size:12px;opacity:.8}
+.mz-search .ms-fam-d .ms-fam-g{background:#fff;border-style:dashed;font-weight:700}
+.mz-search .ms-fam-d .ms-fam-g i{font-style:normal;font-weight:600;font-size:13px}
 .mz-search .ms-fam-b,.mz-search .ms-fam-x p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#5c5a55}
 .mz-search .ms-fam-x p{color:#111;font-size:16px}
 .mz-search .ms-fam-m{margin:10px 0 0;font-size:15px;font-weight:700;color:#111}html.moza-dark .mz-search .ms-fam-m{color:#ECECF1}.mz-search .ms-fam .mza{margin:12px 0 4px}
@@ -1987,6 +1989,7 @@ html.moza-dark .mz-search .ms-fam{background:#1E2026;border-color:#ECECF1;box-sh
 html.moza-dark .mz-search .ms-fam-b{color:#B9BCC6}html.moza-dark .mz-search .ms-fam-x p{color:#ECECF1}
 html.moza-dark .mz-search .ms-fam a.ms-fam-v,html.moza-dark .mz-search .ms-fam-b a{color:#AEB9F2}
 html.moza-dark .mz-search .ms-fam-d>span{background:#2a2c33;color:#ECECF1!important;border-color:#ECECF1}
+html.moza-dark .mz-search .ms-fam-d .ms-fam-g{background:#1E2026;color:#ECECF1!important;border-color:#ECECF1}
 </style>
 <script id="mz-search-js">
 (function(){
@@ -2017,15 +2020,15 @@ function bewaar(key,maak,all){var k=key+':'+new Date().toISOString().slice(0,10)
 function add(L){L.forEach(function(o){o.nt=norm(o.t);o.na=norm(o.t+' '+(o.k!=null?o.k:o.x+' '+o.g));all.push(o);});onPage();}
 if(L&&L.length){add(L);return Promise.resolve();}
 return maak().then(function(L){if(!L||!L.length)return;try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf(key+':')===0)localStorage.removeItem(x);}localStorage.setItem(k,JSON.stringify(L));}catch(e){}add(L);}).catch(function(){});}
-/* Familienamen (20-12-2026): live.moza.nu/fam.json (v3, compact), uit de redactiesheet: Wikipedia, Bartels/Nunusaku en dorpsbronnen.
+/* Familienamen (20-12-2026): live.moza.nu/fam.json (v4, compact; dorpnummer <0 = alleen genoemd bij, een bron), uit de redactiesheet: Wikipedia, Bartels/Nunusaku en dorpsbronnen.
    Sleutel gelijk aan fam_sleutel() in dorp/data.py. Bewaard in localStorage, ververst op de achtergrond. Oproep en formulier: live.moza.nu/aanvul.js. */
-var FAM=null,FAMP=null,FAMK='mz:fam3';
+var FAM=null,FAMP=null,FAMK='mz:fam4';
 function famSleutel(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/oe/g,'u').replace(/ij/g,'i').replace(/y/g,'i').replace(/j/g,'i').replace(/[^a-z]/g,'').replace(/c/g,'k').replace(/(.)\1+/g,'$1').replace(/([aeiou])w$/,'$1');}
-function famZet(j){if(!j||j.v!==3)return;var by=new Map(),z=new Map();(j.n||[]).forEach(function(x){var k=famSleutel(x[0]);if(!by.has(k))by.set(k,x);(x[2]||[]).forEach(function(a){if(!by.has(a))by.set(a,x);});});(j.z||[]).forEach(function(x){var k=famSleutel(x);if(!z.has(k))z.set(k,x);});FAM={by:by,z:z,d:j.d||[],s:j.s||[],b:j.b||[],keys:Array.from(by.keys())};onPage();}
+function famZet(j){if(!j||j.v!==4)return;var by=new Map(),z=new Map();(j.n||[]).forEach(function(x){var k=famSleutel(x[0]);if(!by.has(k))by.set(k,x);(x[2]||[]).forEach(function(a){if(!by.has(a))by.set(a,x);});});(j.z||[]).forEach(function(x){var k=famSleutel(x);if(!z.has(k))z.set(k,x);});FAM={by:by,z:z,d:j.d||[],s:j.s||[],b:j.b||[],keys:Array.from(by.keys())};onPage();}
 function famLoad(){if(FAMP)return FAMP;var v=null;try{v=JSON.parse(localStorage.getItem(FAMK)||'null');}catch(e){}
  if(v&&v.j){famZet(v.j);}
- var vers=!v||!v.t||!v.j||v.j.v!==3||Date.now()-v.t>6*36e5;
- FAMP=vers?fetch('https://live.moza.nu/fam.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&x.indexOf('mz:fam1:')===0)localStorage.removeItem(x);}if(j&&j.v===3)localStorage.setItem(FAMK,JSON.stringify({t:Date.now(),j:j}));}catch(e){}famZet(j);}).catch(function(){}):Promise.resolve();return FAMP;}
+ var vers=!v||!v.t||!v.j||v.j.v!==4||Date.now()-v.t>6*36e5;
+ FAMP=vers?fetch('https://live.moza.nu/fam.json?v=4').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{for(var i=localStorage.length-1;i>=0;i--){var x=localStorage.key(i);if(x&&(x.indexOf('mz:fam1:')===0||x==='mz:fam3'))localStorage.removeItem(x);}if(j&&j.v===4)localStorage.setItem(FAMK,JSON.stringify({t:Date.now(),j:j}));}catch(e){}famZet(j);}).catch(function(){}):Promise.resolve();return FAMP;}
 (function(){var vooraf=function(){famLoad();};if(window.requestIdleCallback)requestIdleCallback(vooraf,{timeout:4000});else setTimeout(vooraf,2500);})();
 var famGez={},famT=null;function famMeet(t,u){clearTimeout(famT);famT=setTimeout(function(){if(famGez[t])return;famGez[t]=1;try{if(window.plausible)window.plausible('Familienaam',{props:{uitkomst:u,plek:'moza'}})}catch(e){}},1500);}
 var MZAP=null;function mza(cb){if(window.MZA){cb();return;}if(!MZAP)MZAP=new Promise(function(ok){var s=document.createElement('script');s.src='https://live.moza.nu/aanvul.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s);});MZAP.then(function(){if(window.MZA)cb();});}
@@ -2036,9 +2039,9 @@ function famVak(q,naam){setTimeout(function(){var el=out&&out.querySelector('.ms
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ms-fam-v');if(!a)return;e.preventDefault();var p=a.closest('p');var d=document.createElement('div');d.className='ms-fam-vak';p.parentNode.insertBefore(d,p.nextSibling);p.remove();d.__mza=1;mza(function(){MZA.vak(d,{plek:'zoeker',vrijDorp:true,klein:true,naam:a.getAttribute('data-n')||''});});},true);
 function famBlok(q,niets){if(!FAM)return '';var r=famHits(q),k=r.k,hits=r.h;if(k.length<4||/\s/.test(q.trim()))return '';
  var U='?utm_source=moza&utm_medium=zoek&utm_campaign=familienaam';
- if(hits.length){famMeet(k,'dorp');var br={};hits.forEach(function(h){h[1].forEach(function(i){(FAM.b[i]||[]).forEach(function(b){br[b]=1;});});});
+ if(hits.length){famMeet(k,'dorp');var br={};hits.forEach(function(h){h[1].forEach(function(i){if(i<0)i=-i-1;(FAM.b[i]||[]).forEach(function(b){br[b]=1;});});});
   var bron=Object.keys(br).map(function(b){var x=FAM.s[b];return x?'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>':'';}).filter(Boolean).join(', ');
-  return '<div class="ms-fam"><span class="ms-l">Familienaam</span>'+hits.map(function(h){return '<div class="ms-fam-r"><b>'+esc(h[0])+'</b><span class="ms-fam-d">'+h[1].map(function(i){var d=FAM.d[i]||['','',''];var t=esc(d[0])+(d[2]?'<small>'+esc(d[2])+'</small>':'');return d[1]?'<a href="https://live.moza.nu/'+encodeURIComponent(d[1])+'/'+U+'#h-fam">'+t+'</a>':'<span>'+t+'</span>';}).join('')+'</span></div>';}).join('')+(bron?'<p class="ms-fam-b">'+(Object.keys(br).length>1?'Bronnen: ':'Bron: ')+bron+'.</p>':'')+'<p class="ms-fam-m">Mis je een dorp of klopt er iets niet? <a class="ms-fam-v" href="#" data-n="'+esc(hits[0][0])+'">Vul aan</a></p></div>';}
+  return '<div class="ms-fam"><span class="ms-l">Familienaam</span>'+hits.map(function(h){return '<div class="ms-fam-r"><b>'+esc(h[0])+'</b><span class="ms-fam-d">'+h[1].map(function(i){var g=i<0;if(g)i=-i-1;var d=FAM.d[i]||['','',''];var t=(g?'<i>genoemd bij</i> ':'')+esc(d[0])+(d[2]?'<small>'+esc(d[2])+'</small>':'');return d[1]?'<a'+(g?' class="ms-fam-g"':'')+' href="https://live.moza.nu/'+encodeURIComponent(d[1])+'/'+U+'#h-fam">'+t+'</a>':'<span'+(g?' class="ms-fam-g"':'')+'>'+t+'</span>';}).join('')+'</span></div>';}).join('')+(bron?'<p class="ms-fam-b">'+(Object.keys(br).length>1?'Bronnen: ':'Bron: ')+bron+'.</p>':'')+'<p class="ms-fam-m">Mis je een dorp of klopt er iets niet? <a class="ms-fam-v" href="#" data-n="'+esc(hits[0][0])+'">Vul aan</a></p></div>';}
  var z=FAM.z.get(k);if(!z&&!niets)return '';
  famMeet(k,z?'zonder dorp':'onbekend');famVak(q,z||q.trim());
  return '<div class="ms-fam ms-fam-x"><span class="ms-l">Familienaam</span><p>'+(z?'<b>'+esc(z)+'</b> is een Molukse familienaam. Uit welk dorp de familie komt, weten we nog niet.':'Deze naam kennen we nog niet als familienaam bij een dorp.')+'</p><div class="ms-fam-vak"></div></div>';}

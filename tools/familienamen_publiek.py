@@ -11,6 +11,11 @@ minstens twee bronnen noemen erin. Heeft een dorp een bron, dan staan al die nam
 Wikipedia (lijst en dorpspagina's) telt samen als een bron. Atlas Maluku gebruiken we niet.
 
 Gebruik: python3 tools/familienamen_publiek.py redactie.csv extra.csv bartels.txt
+Daarna:  python3 tools/familienamen_publiek.py --genoemd redactie.csv extra.csv
+
+Tweede niveau (--genoemd): in dorpen waar de twee-bronnenregel geldt, komen namen die maar
+een bron noemt erbij met niveau 'genoemd' ("Ook genoemd bij [dorp]"). Bartels' veldwerk
+wordt hier niet als enige bron gebruikt (de pdf-tekst is niet altijd eenduidig over lenyap).
 """
 import csv
 import json
@@ -120,6 +125,98 @@ def een_verschil(a, b):
     return a[i + (len(a) == len(b)):] == b[i + 1:]
 
 
+VELDEN = ['dorp', 'slug', 'eiland', 'familienaam', 'schrijfwijze', 'bron', 'bron_url', 'twee_bronnen', 'niveau']
+WP_NAAM = {'galala–hative kecil': 'Galala', 'rumahtiga': 'Rumah Tiga', 'lumapelu': 'Lumahpelu',
+           "matarumah nuaulu": 'Matarumah Nuaulu', 'tengah-tengah': 'Tengah Tengah', 'hila': 'Hila',
+           'seith': 'Seith', 'kulur': 'Kulur', 'laha': 'Laha', 'liang': 'Liang', 'iha': 'Iha'}
+
+
+def sheet_rijen(redactie, extra):
+    rijen = []
+    for pad in (redactie, extra):
+        for x in csv.DictReader(open(pad, encoding='utf8')):
+            if x['Bron'].startswith('Nunusaku'):
+                continue
+            if x['Openbaar tonen'].strip().lower() != 'ja':
+                continue
+            if re.search(r'lenyap|uitgestorv|geen nakomelingen|vertrokken', x['Status (alleen redactie)'] + x['Opmerking'], re.I):
+                continue
+            g = next((b for b in BRONNEN if x['Bron'].startswith(b[0])), None)
+            if not g:
+                continue
+            rijen.append({'Dorp': x['Dorp'], 'Familienaam': x['Familienaam'], 'groep': g[1], 'bron': g[2],
+                          'url': URL_PUBLIEK.get(g[1], x['Bron-URL'])})
+    return rijen
+
+
+def genoemd(redactie, extra):
+    """Voeg niveau 'genoemd' toe aan dorp/familienamen_publiek.csv (oude 'genoemd'-regels eerst weg)."""
+    doel = ROOT / 'dorp' / 'familienamen_publiek.csv'
+    oud = [dict(r, niveau=r.get('niveau') or 'uit') for r in csv.DictReader(open(doel, encoding='utf8'))]
+    oud = [r for r in oud if r['niveau'] != 'genoemd']
+    info, bekend = {}, defaultdict(set)
+    for r in oud:
+        info.setdefault(r['dorp'], r)
+        for n in (r['familienaam'], r['schrijfwijze']):
+            bekend[r['dorp']].add(fam_sleutel(n))
+    per_dorp = defaultdict(lambda: defaultdict(list))
+    for x in sheet_rijen(redactie, extra):
+        d = dorpnaam(x['Dorp'])
+        if d.lower() in OVERSLAAN:
+            continue
+        wn = WP_NAAM.get(d.lower(), d)
+        dd = wn if wn in info else d
+        if dd not in info or info[dd]['twee_bronnen'] != 'ja':
+            continue
+        r = namen(x['Familienaam'])
+        if not r:
+            continue
+        n, alt = r
+        k = fam_sleutel(n)
+        if len(k) < 3:
+            continue
+        for m in [n] + alt:
+            per_dorp[dd][k].append((m, x['groep'], x['bron'], x['url']))
+    nieuw = []
+    for d in sorted(per_dorp):
+        sl = sorted(per_dorp[d])
+        ouder = {k: k for k in sl}
+        def wortel(k):
+            while ouder[k] != k:
+                k = ouder[k]
+            return k
+        for i, a in enumerate(sl):
+            for b in sl[i + 1:]:
+                if min(len(a), len(b)) >= 5 and een_verschil(a, b):
+                    ouder[wortel(b)] = wortel(a)
+        fams = defaultdict(list)
+        for k in sl:
+            fams[wortel(k)].append(k)
+        for ks in fams.values():
+            # al in de hoofdlijst (ook als schrijfwijze die een letter verschilt)? dan niet nog eens
+            if any(k in bekend[d] or any(min(len(k), len(b)) >= 5 and een_verschil(k, b) for b in bekend[d]) for k in ks):
+                continue
+            v = [t for k in ks for t in per_dorp[d][k]]
+            tel = defaultdict(int)
+            for n, g, _, _ in v:
+                tel[n] += 1
+            hoofd = sorted(tel, key=lambda n: (-tel[n], n))[0]
+            gezien = set()
+            for n, g, b, u in v:
+                if (n, b) in gezien:
+                    continue
+                gezien.add((n, b))
+                i = info[d]
+                nieuw.append({'dorp': d, 'slug': i['slug'], 'eiland': i['eiland'], 'familienaam': hoofd,
+                              'schrijfwijze': n, 'bron': b, 'bron_url': u, 'twee_bronnen': 'ja', 'niveau': 'genoemd'})
+    with open(doel, 'w', newline='', encoding='utf8') as f:
+        w = csv.DictWriter(f, fieldnames=VELDEN)
+        w.writeheader()
+        w.writerows(oud + nieuw)
+    print(f'{len(oud)} regels hoofdlijst, {len(nieuw)} regels genoemd '
+          f'({len({(r["dorp"], r["familienaam"]) for r in nieuw})} namen in {len({r["dorp"] for r in nieuw})} dorpen)')
+
+
 def VOLGORDE(g):
     # bij gelijke stand: de schrijfwijze van de dorpsbron, dan Wikipedia, dan Bartels' veldwerk
     return {'wikipedia': 1, 'nunusaku': 2}.get(g, 0)
@@ -222,9 +319,9 @@ def main(redactie, extra, bart):
         stat.append((d, drempel, len(groepen), len(per_dorp[d]), getoond))
     doel = ROOT / 'dorp' / 'familienamen_publiek.csv'
     with open(doel, 'w', newline='', encoding='utf8') as f:
-        w = csv.DictWriter(f, fieldnames=['dorp', 'slug', 'eiland', 'familienaam', 'schrijfwijze', 'bron', 'bron_url', 'twee_bronnen'])
+        w = csv.DictWriter(f, fieldnames=VELDEN)
         w.writeheader()
-        w.writerows(uit)
+        w.writerows([dict(r, niveau='uit') for r in uit])
     print(f'{len(uit)} regels, {len(stat)} dorpen -> {doel}')
     for s in stat:
         if s[1] >= 2:
@@ -232,4 +329,7 @@ def main(redactie, extra, bart):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    if sys.argv[1] == '--genoemd':
+        genoemd(*sys.argv[2:4])
+    else:
+        main(*sys.argv[1:4])
