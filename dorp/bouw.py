@@ -1549,7 +1549,7 @@ def main():
         print('lucht…', len(cl)); lcel = D.cached('lucht', 2.9, lambda: D.lucht(cl))
         print('zee…'); zcel = D.cached('zee', 2.9, lambda: D.zee(cw))
         print('nieuws…'); items = D.cached('nieuws', 5.9, D.nieuws)
-        print('kennisbank…'); kbitems = D.cached('kennisbank2', 23.9, D.kennisbank)
+        print('kennisbank…'); kbitems = D.cached('kennisbank3', 23.9, D.kennisbank)
         begrip = D.cached('begrippen', 23.9, D.begrippen) or {}
         print('  kennisbank:', None if kbitems is None else len(kbitems))
     bosdata = {}
@@ -1644,6 +1644,21 @@ def main():
         kbidx = [{'u': x['url'].replace('https://www.moza.nu', ''), 't': x['titel'], 'c': x.get('cat') or '',
                   'g': [g for g in x.get('tags') or [] if not g.startswith('gen:')]} for x in kbitems]
         (uit / 'kb.json').write_text(json.dumps(kbidx, ensure_ascii=False, separators=(',', ':')))
+        # Zoekindex voor het zoekvak: ook de inleiding en kenmerkende woorden uit de tekst (namen, plaatsen, getallen)
+        def kenwoorden(x):
+            tw = set(re.findall(r'\w+', x['titel'].lower()))
+            uit_, gez = [], set()
+            for w in re.findall(r"(?<=[a-z,;:)] )[A-Z][\w'-]{3,}\b|\b\d+\s(?:dagen|jaar)\b|\b\d{4}\b", x.get('tekst') or ''):
+                k = w.lower()
+                if k in gez or k in tw:
+                    continue
+                gez.add(k); uit_.append(k)
+                if len(uit_) >= 40:
+                    break
+            return ' '.join(uit_)
+        kbzoek = [{'u': x['url'].replace('https://www.moza.nu', ''), 't': x['titel'], 'x': (x.get('x') or '')[:220],
+                   'g': ' '.join(g for g in x.get('tags') or [] if ':' not in g), 'd': x.get('d') or 0, 'w': kenwoorden(x)} for x in kbitems]
+        (uit / 'kbzoek.json').write_text(json.dumps(kbzoek, ensure_ascii=False, separators=(',', ':')))
     ek = uit / 'eilandkort'
     ek.mkdir(parents=True, exist_ok=True)
     for naam, sleutel, groep, rx, hoofd in EILANDEN:
