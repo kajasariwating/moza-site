@@ -1,0 +1,145 @@
+<div class="reading-time"></div>
+<!-- MOZA "Lees ook" voor Kennisbank-artikelen
+     Plaats: Kennisbank (blog) → Instellingen → Advanced → Post Blog Item Code Injection -->
+<style>
+.moza-leesook{margin:64px auto 32px;max-width:1100px;padding:0 4vw;font-family:inherit}
+.moza-leesook__bar{display:block;height:6px;background:#111;margin-bottom:18px}
+.moza-leesook h2{margin:0 0 24px;font-size:32px;line-height:1.1}
+.moza-leesook__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px}
+.moza-leesook a{color:#111;text-decoration:none;display:flex;flex-direction:column;gap:10px;border-top:6px solid #111;padding-top:14px}
+.moza-leesook a:hover{opacity:.75}
+.moza-leesook__cat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c8553d}
+.moza-leesook__title{font-size:18px;line-height:1.25;font-weight:600}
+/* geen foto's in Kennisbank-artikelen */
+.blog-item-content img,.blog-item-content figure,.blog-item-content .sqs-block-image,.blog-item-content .image-block-outer-wrapper,.blog-item-top-wrapper img,.blog-item-wrapper .blog-item-image,.blog-item-content .summary-thumbnail-outer-container{display:none!important}
+</style>
+<script>
+(function(){
+  /* Handmatig gekozen "Lees ook" per artikel (pad → drie paden). Overige artikelen krijgen automatisch passende suggesties. */
+  var CURATED = {
+    '/kennisbank/subsidie-moluks-project-cewin-regeling': [
+      '/kennisbank/wat-is-de-collectieve-erkenning',
+      '/kennisbank/backpay-aanvragen-als-weduwe-van-een-knil-militair-hoe-werkt-het'
+    ],
+    '/kennisbank/wat-is-het-verschil-tussen-molukkers-en-indos': [
+      '/kennisbank/de-schepen-waarmee-de-molukse-militairen-en-hun-gezinnen-in-1951-naar-nederland-zijn-vervoerd',
+      '/kennisbank/waar-staan-alle-molukse-wijken-in-nederland',
+      '/sejarah-maluku/republik-maluku-selatan-rms-longread'
+    ],
+    '/kennisbank/waar-staan-alle-molukse-wijken-in-nederland': [
+      '/kennisbank/de-schepen-waarmee-de-molukse-militairen-en-hun-gezinnen-in-1951-naar-nederland-zijn-vervoerd',
+      '/lezen/bestuurlijke-mist-rond-afspraken-molukse-wijken',
+      '/kennisbank/wat-is-het-verschil-tussen-molukkers-en-indos'
+    ],
+    '/kennisbank/de-schepen-waarmee-de-molukse-militairen-en-hun-gezinnen-in-1951-naar-nederland-zijn-vervoerd': [
+      '/kennisbank/waar-staan-alle-molukse-wijken-in-nederland',
+      '/kennisbank/wat-is-het-verschil-tussen-molukkers-en-indos',
+      '/sejarah-maluku/republik-maluku-selatan-rms-longread'
+    ]
+  };
+  var BLOG = '/kennisbank';
+
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function card(i){
+    var cat=(i.categories||[])[0]||'Kennisbank';
+    return '<a href="'+i.fullUrl+'"><span class="moza-leesook__cat">'+esc(cat)+'</span><span class="moza-leesook__title">'+esc(i.title)+'</span></a>';
+  }
+  function getItem(path){
+    return fetch(path+'?format=json').then(function(r){return r.json();}).then(function(j){return j.item;}).catch(function(){return null;});
+  }
+
+  function run(){
+    var here=location.pathname.replace(/\/$/,'');
+    if(here.indexOf(BLOG+'/')!==0 || document.querySelector('.moza-leesook')) return;
+    /* oude, automatische "Lees ook"-blokken verbergen */
+    document.querySelectorAll('.sqs-block-summary-v2').forEach(function(b){
+      var h=b.querySelector('.summary-heading, .summary-header-text');
+      if(h && /lees ook/i.test(h.textContent)) b.style.display='none';
+    });
+    var anchor=document.querySelector('.blog-item-content') || document.querySelector('article.entry');
+    if(!anchor) return;
+
+    var picks;
+    if(CURATED[here]){
+      picks=Promise.all(CURATED[here].map(getItem)).then(function(a){return a.filter(Boolean);});
+    } else {
+      picks=Promise.all([getItem(here), fetch(BLOG+'?format=json').then(function(r){return r.json();})]).then(function(res){
+        var me=res[0]||{}, all=(res[1].items||[]).filter(function(i){return i.fullUrl.replace(/\/$/,'')!==here;});
+        /* alleen inhoudelijke tags tellen: thema weegt zwaar, gen: en categorie tellen niet mee */
+        var mine=(me.tags||[]).filter(function(x){return !/^gen:/.test(x);});
+        var w=function(x){return /^thema:/.test(x)?3:/^doel:/.test(x)?1:2;};
+        var score=function(i){return (i.tags||[]).filter(function(x){return mine.indexOf(x)!==-1;}).reduce(function(s,x){return s+w(x);},0);};
+        return all.map(function(i,k){return {i:i,s:score(i),k:k};}).filter(function(x){return x.s>=3;}).sort(function(a,b){return b.s-a.s||a.k-b.k;}).slice(0,3).map(function(x){return x.i;});
+      });
+    }
+    picks.then(function(items){
+      if(!items.length) return;
+      var box=document.createElement('section'); box.className='moza-leesook';
+      box.innerHTML='<span class="moza-leesook__bar"></span><h2>Lees ook</h2><div class="moza-leesook__grid">'+items.slice(0,3).map(card).join('')+'</div>';
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('mercury:load', run);
+})();
+</script>
+<style id="mz-artkop-css">
+/* Artikelkop compact + werkbalk (nov 2026) */
+html body #siteWrapper #page .blog-item-top-wrapper:has(.mkb-dossier) .mz-terug-wrap{display:none!important}
+html body #siteWrapper #page .blog-item-top-wrapper .mkb-dossier{order:1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font:800 12px/1 "Hanken Grotesk",system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+html body #siteWrapper #page .mkb-dossier .kb{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:28px!important;margin:0!important;padding:0!important;color:#111!important;text-decoration:none!important;font:inherit!important;letter-spacing:inherit!important}
+html body #siteWrapper #page .mkb-dossier .kb::before{content:"\2190";color:#1F3BD1;font-weight:900;letter-spacing:0}
+html body #siteWrapper #page .mkb-dossier .kb:hover{text-decoration:underline!important}
+html body #siteWrapper #page .mkb-dossier .sep{color:#767676!important;margin:0!important}
+html body #siteWrapper #page .mkb-dossier .tag{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:28px!important;margin:0!important;padding:0 10px!important;background:#1F3BD1!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-decoration:none!important;font:inherit!important;letter-spacing:inherit!important}
+html body #siteWrapper #page .mkb-dossier .tag small{display:none!important}
+html body #siteWrapper #page .mkb-dossier .tag .mkb-th{color:#fff!important;font:inherit!important;letter-spacing:inherit!important}
+html body #siteWrapper #page .blog-item-top-wrapper .blog-item-title{order:2!important;margin:0!important}
+html body #siteWrapper #page .blog-item-top-wrapper .blog-item-meta-wrapper{order:3!important;margin:12px 0 0!important;padding:0!important}
+html body #siteWrapper #page .blog-item-author-date-wrapper{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important}
+html body #siteWrapper #page .blog-item-author-date-wrapper span.moza-leestijd.blog-meta-item{margin:0!important;padding:4px 7px!important;border:0!important;border-radius:0!important;background:#FF4D2E!important;color:#111!important;-webkit-text-fill-color:#111!important;font:800 12px/1 "Hanken Grotesk",system-ui,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+html body #siteWrapper #page .blog-item-meta-wrapper .mz-upd{margin:0!important;flex-basis:auto!important;font:800 12px/1 "Hanken Grotesk",system-ui,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#555!important}
+html.moza-dark body #siteWrapper #page .mkb-dossier .kb{color:#ECECF1!important}
+html.moza-dark body #siteWrapper #page .mkb-dossier .kb::before{color:#E9F25A}
+html.moza-dark body #siteWrapper #page .mkb-dossier .sep{color:#8B8D96!important}
+html.moza-dark body #siteWrapper #page .blog-item-meta-wrapper .mz-upd{color:#A9ABB4!important}
+/* werkbalk */
+@media (min-width:641px){html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap)>.mzh-wrap .mzh-panel{left:-2px!important;right:auto!important}}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap){display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:0!important;max-width:520px!important;margin:0 0 28px!important;border:2px solid #111!important;box-shadow:4px 4px 0 #FF7AB6!important;background:#fff!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap)>.mzd-top{display:contents!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap)>.mzh-wrap{display:block!important;position:relative!important;margin:0!important;border-right:2px solid #111!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-wa,.mzd-sh){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;width:100%!important;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;font-size:0!important;line-height:1!important;text-decoration:none!important;cursor:pointer}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mz-save,.mzd-wa){border-right:2px solid #111!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-wa,.mzd-sh) svg{width:20px!important;height:20px!important;flex:none!important;margin:0!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mzd-wa>span{display:none!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-wa,.mzd-sh)::after{display:block;margin-top:5px;font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.04em;color:inherit}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mzh-btn::after{content:"Lezen"}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mz-save::after{content:"Bewaar"}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mz-save[aria-pressed="true"]::after{content:"Bewaard"}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mzd-wa::after{content:"WhatsApp"}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mzd-sh::after{content:"Delen"}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mzd-wa{background:#1F3BD1!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):hover{background:#F4F2EC!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mzd-wa:hover{background:#1A32B3!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mz-save[aria-pressed="true"]{background:#E9F25A!important;color:#111!important}
+html body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-wa,.mzd-sh):focus-visible{outline:3px solid #E9F25A!important;outline-offset:-5px!important}
+html.moza-dark body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap){border-color:#ECECF1!important;background:#17181D!important}
+html.moza-dark body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap)>.mzh-wrap,html.moza-dark body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mz-save,.mzd-wa){border-right-color:#ECECF1!important}
+html.moza-dark body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh){background:#17181D!important;color:#ECECF1!important}
+html.moza-dark body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):hover{background:#22242B!important}
+html.moza-dark body #siteWrapper #page .blog-item-content>div:has(>.mzh-wrap) .mz-save[aria-pressed="true"]{background:#E9F25A!important;color:#111!important}
+</style>
+<script id="mz-artkop-js">
+(function(){
+  var M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  function kort(){
+    var l=document.querySelectorAll('.blog-item-author-date-wrapper span.moza-leestijd');
+    for(var i=0;i < l.length;i++){var t=l[i].textContent;if(/leestijd/i.test(t)){l[i].setAttribute('aria-label',t.trim());l[i].textContent=t.replace(/\s*leestijd\s*/i,'').trim();}}
+    var u=document.querySelectorAll('.blog-item-meta-wrapper .mz-upd');
+    for(var j=0;j < u.length;j++){var s=u[j].textContent;if(/ op /i.test(s)){u[j].setAttribute('aria-label',s.trim());u[j].textContent=s.replace(/\s+op\s+/i,' ').replace(new RegExp('\\b('+M.join('|')+')\\b','i'),function(m){return m.slice(0,3);}).trim();}}
+  }
+  kort();
+  var n=0,iv=setInterval(function(){kort();if(++n>20)clearInterval(iv);},500);
+  document.addEventListener('DOMContentLoaded',kort);
+})();
+</script>

@@ -1,0 +1,183 @@
+<!-- MOZA Lezen-overzicht — blog "Laatste nieuws" (/lezen) → Instellingen → Advanced → Page Header Code Injection.
+     Vervangt de standaardlijst door de nieuwe opmaak (zoals Kennisbank en Podium). Alleen actief in voorbeeldmodus / na lancering. -->
+<style>
+.moza-lezen-list #page article > section.page-section{display:none!important}
+#moza-lz{--field:#1F3BD1;--sun:#E9F25A;--echo1:#FF7AB6;--echo2:#FF4D2E;--ink:#111;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;width:100%}
+#moza-lz *{box-sizing:border-box}
+#moza-lz a{color:inherit;text-decoration:none}
+#moza-lz .lz-hero{background:var(--echo1);padding:72px 48px 64px;display:flex;flex-direction:column;gap:22px}
+#moza-lz .lz-label{font-size:15px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+#moza-lz .lz-echo{margin:0;font-weight:900;font-size:clamp(64px,10vw,150px);line-height:.85;letter-spacing:-.04em;color:var(--sun);text-shadow:6px 6px 0 var(--ink),12px 12px 0 var(--field)}
+#moza-lz .lz-serif{font-family:'Fraunces',serif;font-style:italic;font-weight:900;font-size:clamp(28px,3.4vw,46px);line-height:1.05;color:var(--ink)}
+#moza-lz .lz-intro{max-width:660px;font-size:20px;line-height:1.5;margin:0}
+#moza-lz .lz-tools{padding:28px 48px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#moza-lz .lz-chip{border:2px solid var(--ink);background:#fff;padding:9px 14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#moza-lz .lz-chip.is-on{background:var(--ink);color:#fff}
+#moza-lz .lz-search{flex:1 1 240px;max-width:360px;margin-left:auto;border:2px solid var(--ink);padding:11px 16px;font:inherit;font-size:17px}
+#moza-lz .lz-count{padding:22px 48px 0;font-size:17px;color:#444}
+#moza-lz .lz-grid{padding:20px 48px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:48px 36px}
+#moza-lz .lz-card{display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--ink);padding-top:16px}
+#moza-lz .lz-card:hover .lz-title{text-decoration:underline}
+#moza-lz .lz-cat{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--field)}
+#moza-lz .lz-title{font-size:25px;line-height:1.2;font-weight:600}
+#moza-lz .lz-ex{font-size:17px;line-height:1.5;color:#333}
+#moza-lz .lz-date{font-size:14px;color:#555}
+#moza-lz .lz-card.is-top{grid-column:1/-1;border-top-width:12px;gap:14px}
+#moza-lz .lz-card.is-top .lz-title,#moza-lz .lz-card.is-top .lz-ex{max-width:900px}
+#moza-lz .lz-card.is-top .lz-ex{font-size:19px}
+#moza-lz .lz-card.is-top .lz-title{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#moza-lz .lz-more{display:block;margin:0 48px 88px;border:2px solid var(--ink);background:#fff;padding:16px;width:calc(100% - 96px);font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+#moza-lz .lz-more:hover{background:var(--sun)}
+@media (max-width:640px){
+  #moza-lz .lz-hero{padding:48px 20px 44px}
+  #moza-lz .lz-tools,#moza-lz .lz-count{padding-left:20px;padding-right:20px}
+  #moza-lz .lz-grid{padding:20px 20px 32px;grid-template-columns:1fr}
+  #moza-lz .lz-search{max-width:none;margin-left:0}
+  #moza-lz .lz-more{margin:0 20px 60px;width:calc(100% - 40px)}
+}
+</style>
+<script>
+(function(){
+  var BLOG='/lezen', PAGE=24;
+  var CHIPS=['community','Maluku','van de redactie','politiek','nieuws','erkenning','cultuur','tentoonstelling'];
+  var MONTHS=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var items=[], cat='', q='', shown=PAGE;
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function strip(h){var d=document.createElement('div'); d.innerHTML=h||''; return (d.textContent||'').replace(/\s+/g,' ').trim();}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+  function date(ts){var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
+  function list(){return items.filter(function(i){return (!cat || (i.categories||[]).indexOf(cat)!==-1) && (!q || i._s.indexOf(q)!==-1);});}
+  function render(){
+    var el=document.getElementById('moza-lz'); if(!el) return;
+    var l=list(), top=!cat && !q;
+    el.querySelector('.lz-count').textContent=l.length+(l.length===1?' artikel':' artikelen');
+    el.querySelector('.lz-grid').innerHTML=l.slice(0,shown).map(function(i,k){
+      var ex=k===0&&top?strip(i.excerpt):''; if(ex.length>260) ex=ex.slice(0,257)+'…';
+      return '<a class="lz-card'+(k===0&&top?' is-top':'')+'" href="'+i.fullUrl+'"><span class="lz-cat">'+esc(cap((i.categories||[])[0]||'Lezen'))+'</span><span class="lz-title">'+esc(i.title)+'</span>'+(ex?'<span class="lz-ex">'+esc(ex)+'</span>':'')+'<span class="lz-date">'+date(i.publishOn||i.addedOn)+'</span></a>';
+    }).join('') || '<p style="font-size:20px">Geen artikelen gevonden.</p>';
+    el.querySelector('.lz-more').style.display=l.length>shown?'':'none';
+    el.querySelectorAll('.lz-chip').forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-c')===cat);});
+  }
+  function build(){
+    var path=location.pathname.replace(/\/$/,'');
+    if(path!==BLOG || !document.documentElement.classList.contains('moza-new') || document.getElementById('moza-lz')) return;
+    document.documentElement.classList.add('moza-lezen-list');
+    var host=document.querySelector('#page article') || document.querySelector('main'); if(!host) return;
+    var el=document.createElement('div'); el.id='moza-lz';
+    el.innerHTML='<section class="lz-hero"><span class="lz-label">Nieuws, achtergrond en opinie</span><h1 class="lz-echo">Lezen</h1><span class="lz-serif">wat er speelt in de gemeenschap</span><p class="lz-intro">Het laatste nieuws over Molukkers in Nederland en de Molukken, met achtergrond en verdieping van de redactie.</p></section>'+
+      '<div class="lz-tools"><button class="lz-chip is-on" data-c="">Alles</button>'+CHIPS.map(function(c){return '<button class="lz-chip" data-c="'+esc(c)+'">'+esc(cap(c))+'</button>';}).join('')+'<input class="lz-search" type="search" placeholder="Zoek in Lezen" aria-label="Zoek in Lezen"></div>'+
+      '<div class="lz-count">Artikelen laden…</div><div class="lz-grid"></div><button class="lz-more" style="display:none">Meer artikelen</button>';
+    host.insertBefore(el, host.firstChild);
+    el.addEventListener('click',function(e){
+      var c=e.target.closest('.lz-chip'); if(c){cat=c.getAttribute('data-c'); shown=PAGE; render();}
+      if(e.target.closest('.lz-more')){shown+=PAGE; render();}
+    });
+    el.querySelector('.lz-search').addEventListener('input',function(e){q=norm(e.target.value.trim()); shown=PAGE; render();});
+    var url=BLOG+'?format=json';
+    (function next(n){
+      fetch(url).then(function(r){return r.json();}).then(function(j){
+        (j.items||[]).forEach(function(i){i._s=norm(i.title+' '+strip(i.excerpt)+' '+(i.categories||[]).join(' ')+' '+(i.tags||[]).join(' ')); items.push(i);});
+        render();
+        if(j.pagination&&j.pagination.nextPage&&n<30){url=j.pagination.nextPageUrl+'&format=json'; next(n+1);}
+      }).catch(function(){});
+    })(0);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', build); else build();
+  window.addEventListener('mercury:load', build);
+})();
+</script>
+<style id="mz-tag-css">
+html.mzt-on #page #sections>section.page-section{display:none!important}
+#mzt-v{--b:#1F3BD1;--y:#E9F25A;--r:#FF4D2E;--p:#FF7AB6;--fg:#111;--bg:#fff;--mute:#4a4a4a;--line:#111;--card:#F4F2EC;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--fg);background:var(--bg);width:100%;overflow-x:clip}
+html.moza-dark #mzt-v{--fg:#F1F1EC;--bg:#12151F;--mute:#C9CBD3;--line:#F1F1EC;--card:#1A1E2B;--b:#6F86FF}
+#mzt-v *{box-sizing:border-box}
+#mzt-v a{color:inherit;text-decoration:none!important}
+#mzt-v .w{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+#mzt-v .hero{background:#111;color:#fff}
+#mzt-v .hero .w{padding-top:64px;padding-bottom:56px}
+#mzt-v .lbl{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin:0 0 14px}
+#mzt-v .lbl a{text-decoration:underline!important}
+#mzt-v h1{margin:0!important;font-family:inherit!important;font-size:clamp(46px,7.4vw,112px)!important;line-height:.92!important;font-weight:900!important;letter-spacing:-.04em!important;color:var(--y)!important;text-shadow:5px 5px 0 var(--p),10px 10px 0 var(--r);text-wrap:balance;overflow-wrap:anywhere}
+#mzt-v .hero p{margin:24px 0 0!important;font-size:19px!important;line-height:1.5!important;color:#EDEDE8!important;max-width:56ch}
+#mzt-v .rule{height:14px;background:repeating-linear-gradient(90deg,var(--b) 0 33.33%,var(--y) 33.33% 66.66%,var(--p) 66.66% 100%)}
+#mzt-v .body{padding:48px 0 72px}
+#mzt-v .cnt{font-size:16px;font-weight:800;color:var(--mute);margin:0 0 24px}
+#mzt-v .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+#mzt-v .c{display:flex;flex-direction:column;gap:10px;min-width:0}
+#mzt-v .c .im{display:block;aspect-ratio:3/2;background:var(--card);border:3px solid var(--line);overflow:hidden;transition:transform .15s,box-shadow .15s}
+#mzt-v .c .im img{width:100%;height:100%;object-fit:cover;display:block}
+#mzt-v .c:hover .im{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--y)}
+#mzt-v .c .k{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+#mzt-v .c .t{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+#mzt-v .c:hover .t{text-decoration:underline}
+#mzt-v .c .e{font-size:16px;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#mzt-v .c .d{font-size:14px;color:var(--mute)}
+#mzt-v .c.top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+#mzt-v .c.top .im{box-shadow:10px 10px 0 var(--p)}
+#mzt-v .c.top .t{font-size:clamp(28px,3.4vw,44px);line-height:1.05;font-weight:900;letter-spacing:-.03em}
+#mzt-v .c.top .tx{display:flex;flex-direction:column;gap:12px}
+#mzt-v .more{display:block;margin:40px auto 0;font:inherit;font-weight:900;font-size:17px;padding:15px 26px;border:3px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+#mzt-v .more:hover{background:var(--y);color:#111}
+#mzt-v .oth{border-top:3px solid var(--line);margin-top:56px;padding-top:28px}
+#mzt-v .oth h2{margin:0 0 16px!important;font-family:inherit!important;font-size:26px!important;font-weight:900!important;color:var(--fg)!important}
+#mzt-v .chips{display:flex;flex-wrap:wrap;gap:10px}
+#mzt-v .chips a{font-size:15px;font-weight:800;border:2px solid var(--line);padding:8px 14px}
+#mzt-v .chips a:hover{background:var(--fg);color:var(--bg)}
+#mzt-v .empty{font-size:19px}
+@media (max-width:900px){#mzt-v .grid{grid-template-columns:1fr 1fr}#mzt-v .c.top{grid-template-columns:1fr}}
+@media (max-width:600px){#mzt-v .grid{grid-template-columns:1fr}#mzt-v .hero .w{padding-top:44px;padding-bottom:40px}#mzt-v h1{text-shadow:3px 3px 0 var(--p),6px 6px 0 var(--r)}#mzt-v .hero p{font-size:17px!important}}
+</style>
+<script id="mz-tag-js">
+(function(){
+var path=location.pathname.replace(/\/$/,''),qs=new URLSearchParams(location.search);
+var m=/^\/lezen\/(tag|category)\/(.+)$/.exec(path),type,val;
+if(m){type=m[1];val=decodeURIComponent(m[2].replace(/\+/g,' '))}
+else if(path==='/lezen'&&(qs.get('tag')||qs.get('category'))){type=qs.get('tag')?'tag':'category';val=qs.get(type)}
+if(!type)return;
+document.documentElement.classList.add('mzt-on');
+var MON=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+var TOP=['Maluku','community','politiek','cultuur','erkenning','van de redactie','erfgoed','opinie','onderzoek','tentoonstelling'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function strip(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').replace(/\s+/g,' ').trim()}
+function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1)}
+function dt(ts){var d=new Date(ts);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
+function enc(s){return encodeURIComponent(s).replace(/%20/g,'+')}
+var items=[],seen={},shown=12,root=null;
+function card(i,top){var img=i.assetUrl&&!/\/$/.test(i.assetUrl)?'<span class="im"><img src="'+esc(i.assetUrl)+'?format='+(top?'1000w':'750w')+'" alt="'+esc(i.title)+'" loading="lazy"></span>':'<span class="im"></span>';var ex=strip(i.excerpt);if(ex.length>220)ex=ex.slice(0,217)+'…';var k=cap((i.categories||[])[0]||'Lezen');
+ var tx='<span class="k">'+esc(k)+'</span><span class="t">'+esc(i.title)+'</span>'+(ex?'<span class="e">'+esc(ex)+'</span>':'')+'<span class="d">'+dt(i.publishOn||i.addedOn)+'</span>';
+ return top?'<a class="c top" href="'+esc(i.fullUrl)+'">'+img+'<span class="tx">'+tx+'</span></a>':'<a class="c" href="'+esc(i.fullUrl)+'">'+img+tx+'</a>'}
+function render(){if(!root)return;var g=root.querySelector('.grid');items.sort(function(a,b){return (b.publishOn||b.addedOn)-(a.publishOn||a.addedOn)});
+ root.querySelector('.cnt').textContent=items.length+(items.length===1?' artikel':' artikelen');
+ g.innerHTML=items.length?items.slice(0,shown).map(function(i,k){return card(i,k===0)}).join(''):'<p class="empty">Er zijn (nog) geen artikelen over dit onderwerp. Kijk bij <a href="/lezen" style="text-decoration:underline!important">alle verhalen</a>.</p>';
+ root.querySelector('.more').hidden=items.length<=shown}
+function add(list){(list||[]).forEach(function(i){if(seen[i.id])return;seen[i.id]=1;items.push(i)})}
+function load(url,n){return fetch(url).then(function(r){return r.json()}).then(function(j){add(j.items);render();var p=j.pagination;if(p&&p.nextPage&&n<15){var u=p.nextPageUrl;return load(u+(u.indexOf('?')<0?'?':'&')+'format=json',n+1)}}).catch(function(){})}
+function build(){var host=document.querySelector('#page #sections')||document.querySelector('#page');if(!host||document.getElementById('mzt-v'))return !!host;
+ var nice=cap(val),isTag=type==='tag';
+ root=document.createElement('div');root.id='mzt-v';
+ root.innerHTML='<section class="hero"><div class="w"><span class="lbl"><a href="/lezen">Lezen</a> · '+(isTag?'Onderwerp':'Rubriek')+'</span><h1>'+esc(nice)+'</h1><p>Alle nieuwsberichten, verhalen en achtergronden van MOZA over '+esc(val)+'.</p></div></section><div class="rule"></div>'+
+ '<section class="body"><div class="w"><p class="cnt">Artikelen laden…</p><div class="grid"></div><button type="button" class="more" hidden>Meer artikelen</button>'+
+ '<div class="oth"><h2>Meer onderwerpen</h2><div class="chips">'+TOP.filter(function(t){return t.toLowerCase()!==String(val).toLowerCase()}).map(function(t){return '<a href="/lezen/category/'+enc(t)+'">'+esc(cap(t))+'</a>'}).join('')+'<a href="/weten">Kennisbank</a></div></div></div></section>';
+ host.parentNode.insertBefore(root,host);
+ root.querySelector('.more').addEventListener('click',function(){shown+=12;render()});
+ var vs=[val];var lo=String(val).toLowerCase(),up=cap(lo);[lo,up].forEach(function(v){if(vs.indexOf(v)<0)vs.push(v)});
+ vs.forEach(function(v){load('/lezen?'+type+'='+encodeURIComponent(v)+'&format=json',0)});
+ return true}
+var t=0;(function loop(){if(build()||++t>60)return;setTimeout(loop,100)})();
+})();
+</script>
+<style id="mz-tl-mob">
+/* Snelknoppen (tegels) ook op telefoon tonen, zoals op de voorpagina (02-11-2026). Tijdelijk per onderdeel; later naar de algemene injectie. */
+@media (max-width:979px){
+html body #mztabs .row{flex-wrap:wrap!important;gap:0!important}
+html body #mztabs .row>.tb{flex:1 1 100%}
+html body #mztabs .row>.tl{display:flex!important;align-items:stretch;flex:1 1 100%;order:3;gap:8px;margin:0;padding:12px 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:16px;border-top:1px solid var(--ln,#E4E1D8)}
+html body #mztabs .row>.tl::-webkit-scrollbar{display:none}
+html body #mztabs .row>.tl>a{position:relative;flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:96px;height:74px;padding:0 2px;text-align:center;text-decoration:none;scroll-snap-align:start;box-sizing:border-box}
+html body #mztabs .row>.tl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html body #mztabs .row>.tl b{font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap}
+html body #mztabs .row>.tl small{font-size:10px;font-weight:800;line-height:1}
+html body #mztabs .row>.tl .bd{position:absolute;top:4px;right:8px;background:#FF4D2E;color:#fff;font-size:8px;font-weight:900;letter-spacing:.08em;padding:1px 3px;line-height:1.2}
+}
+</style>

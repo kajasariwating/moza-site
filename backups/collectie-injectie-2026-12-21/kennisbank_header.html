@@ -1,0 +1,564 @@
+<script src="https://stevenlevithan.com/assets/misc/date.format.js"></script>
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+      var dateformat = "dd-mm-yyyy";
+      var pubdate = document.querySelectorAll("time[datetime], time[pubdate], time.blog-meta-item--date");
+      for (var i = 0; i < pubdate.length; i++) {
+          var d = new Date(pubdate[i].getAttribute("datetime") || pubdate[i].innerText);
+          if ( pubdate[i].classList.contains('blog-meta-item--date') ) {
+              d = new Date(document.querySelector('[itemprop="datePublished"]').getAttribute("content").split("T")[0]);
+          }
+          pubdate[i].innerHTML = d.format(dateformat); 
+      }
+  });
+
+
+</script>
+
+
+
+
+
+
+<div class="progress-bar-background">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script>
+window.onscroll = function() {myFunction()};
+
+function myFunction() {
+  var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var scrolled = (winScroll / height) * 100;
+  document.getElementById("progressBar").style.width = scrolled + "%";
+}
+</script>
+
+<link rel="stylesheet" href="//assets.squarewebsites.org/custom-filter/custom-filter.min.css"/>
+<script>
+window.customFilterSettings = {
+    'targets': [{
+        container: '.view-list .page-section[class*="collection-type-blog-"] div[data-controller]',// css selector for filter container
+        items: 'article',// css selector for items to filter
+        settings: {
+            position: 'left',//set the position for filter to appear. May be: top, left, right
+            align: 'left',// align filter options, may be: left, center, right, space-between
+            showItemsCount: false, // show (true) or hide (false) Items count
+            collectionUrl: '',// you need to set source collection url slug (like /blog) if your items have external links (not linked to themselves)
+            wrapFilterContainer: true,// needed to prevent 7.1 Grid CSS styles for filter options
+            itemsCount: {
+                enabled: false, // same as showItemsCount
+                text: '', // set the items text before counter, it is Items: by default and you may set your own text
+                positionOrder: 1 // items counter position, higher means last
+            },
+            keepDropdownsOpenOnInit: false, // if set to true, dropdowns will be opened initially
+            customClasses: 'lite-dropdowns',
+            /* Add any custom classes to filter container if you want to have your own to use in CSS styling,
+            available: cf-sort-right (move sorting element right), cf-sort-left (move sort left), lite-dropdowns(gives lighter dropdowns stylings), cf-ctrls-inline (makes dropdowns fit one line space)*/
+            view: 'modern', // available: dropdowns, breadcrumbs, modern, buttons, buttons-round, buttons-pill, buttons-inline
+            sticky: {// if enabled: true - trying enable sticky position of Filter to be seen on scroll
+                enabled: false,
+                top: '6%'
+            },
+            simpleFilter: {
+                show: {
+                    effect: 'fade',
+                    transitionDuration: 300,
+                    stagger: 60
+                },
+                hide: {
+                    effect: 'fade',
+                    transitionDuration: 100,
+                    stagger: 18
+                }
+            },
+            pagination: {
+              enabled: true, // enable pagination
+              pageSize: 30, // set the page size to 30
+            },
+            /*----Mobile Panel Section----*/
+            mobilePanel: {// control if you want to have separate offscreen panel with filters on small screens
+                enabled: false,// if set to false, no filter buttons on mobiles will be showed
+                triggerButtonName: 'Filter', // trigger button text
+                keepDropdownsOpen: null, // if false it overrides desktop settings, if true - dropdowns opened
+                closeOnSelect: false, // mobile panel closed just after user selected something
+                closeOnSearch: false, // mobile panel closed if user searced something in searc field
+                closeOnOutsideClick: false // if true, mobile panel will be closed if user clicks outside it
+            },
+            /*----Filters Section----*/
+            filter: { // here you define all filters you need and name them
+                category: false, // disabling default Category dropdown
+                tag: false, // disabling default Tag dropdown
+                items: [{
+                    name: 'Categorie', // give the dropdown (fiter entity) name you want
+ 					allLabel: '',
+ 					allOption: 'Alles',
+                    multiple: true, // if true, allow to select multiple options
+                    logic: 'and', // how to combine dropdown options with other dropdowns logic. Other value is or
+                    multipleLogic: 'or',// combine each selected option with OR or AND logic within one dropdown
+                    closedSubOptions: false, // works for Products 7.1 subcategories onl
+                    sort: 'asc', // may be asc, desc, asAllowed (need define options list in allowedOptions), or your own custom function
+                    getAttr: 'categories'// here you say Filter to look for options in items categories
+                }, {
+					name: "Tags",
+ 					allLabel: '',
+ 					allOption: 'Alles',
+					multiple: true,
+					getAttr: "tags",
+				}]
+            },
+            sort: {// define the sorters
+                enabled: true,// if false - no sorters visible/working
+ 			
+                //defined: 'date_desc',// select which of defined sorters will work initially
+                items: [{
+                    name: 'Alphabetical',
+                    order: 'asc|desc',
+                    orderTexts: 'A-Z|Z-A',
+                    hideName: true,
+                    sort: 'title'
+                },{
+                    name: 'Date',// name your sorter
+                    order: 'asc|desc',// apply the orders you want to use
+                    orderTexts: 'Ouder|Nieuwer',// name the orders in format you need
+                    hideName: true,// if true, you will not see Date name
+                    sort: '[data-publish-on] parseInt'//if properly configured, each Squarespace item will have publish date as data attribute. parseInt saysFilter operate it as integer number
+                }]
+            },
+            search: {
+                enabled: true,// if false, no Search input will be showed
+                text: 'Zoek', //set the placeholder to your search field, otherwise Search will be used
+            }
+        }
+    }]
+};
+</script>
+<script src="//assets.squarewebsites.org/custom-filter/custom-filter.min.js"></script>
+
+<script src="//assets.squarewebsites.org/custom-filter/custom-filter.min.js"></script>
+
+<!-- Add Breadcrumb to Blog Collection Page -->
+<script>
+  (function () {
+    /*
+     *  Function to build breadcrumb on Tab & Category Pages
+     */
+    function addCrumb() {
+      /*Get the URL path of the current page*/
+      let pathname = document.location.pathname;
+
+      /*If Page is a Category Page*/
+      if (pathname.includes("/category/")) {
+        let category = decodeURIComponent(pathname.split("/category/")[1].replaceAll("+", " ")),
+          el = document.querySelector("#filter-results"),
+          filter = `<h4 id="crumb" class="category">
+             <span class="text">Meer artikelen over het onderwerp: </span>
+             <span class="filter">${category}</span>
+           </h4>`;
+
+        el.innerHTML = filter;
+      }
+
+      /*If Page is a Tag Page*/
+      if (pathname.includes("/tag/")) {
+        let tag = decodeURIComponent(pathname.split("/tag/")[1].replaceAll("+", " ")),
+          el = document.querySelector("#filter-results"),
+          filter = `<h4 id="crumb" class="tag">
+             <span class="text">Meer artikelen met de tag: </span>
+             <span class="filter">${tag}</span>
+           </h4>`;
+
+        el.innerHTML = filter;
+      }
+    }
+
+    /*
+     *  Listens for the page to load.
+     */
+    window.addEventListener("DOMContentLoaded", addCrumb);
+  })();
+</script>
+
+<!-- Add Breadcrumb to Blog Collection Page -->
+<script>
+  (function () {
+    /*
+     *  Function to build breadcrumb on Tab & Category Pages
+     */
+    function addCrumb() {
+      /*Get the URL path of the current page*/
+      let pathname = document.location.pathname;
+
+      /*If Page is a Category Page*/
+      if (pathname.includes("/category/")) {
+        let category = decodeURIComponent(pathname.split("/category/")[1].replaceAll("+", " ")),
+          el = document.querySelector("#filter-results"),
+          filter = `<h4 id="crumb" class="category">
+             <span class="text">Meer artikelen over het onderwerp: </span>
+             <span class="filter">${category}</span>
+           </h4>`;
+
+        el.innerHTML = filter;
+      }
+
+      /*If Page is a Tag Page*/
+      if (pathname.includes("/tag/")) {
+        let tag = decodeURIComponent(pathname.split("/tag/")[1].replaceAll("+", " ")),
+          el = document.querySelector("#filter-results"),
+          filter = `<h4 id="crumb" class="tag">
+             <span class="text">Meer artikelen met de tag: </span>
+             <span class="filter">${tag}</span>
+           </h4>`;
+
+        el.innerHTML = filter;
+      }
+    }
+
+    /*
+     *  Listens for the page to load.
+     */
+    window.addEventListener("DOMContentLoaded", addCrumb);
+  })();
+</script>
+
+<!-- Blog Post Banner Image Ghost -->
+<link rel="stylesheet" href="https://www.ghostplugins.dev/assets/blog-banner/blog-banner.css">
+<!-- Blog Post Banner Image Ghost -->
+<!-- mz-moved:kb -->
+<script>(function(){if(/^\/kennisbank\/./.test(location.pathname))document.documentElement.classList.add('moza-kb-item');})();</script>
+<style id="moza-v3e-css">html.moza-kb-item body .blog-item-author-date-wrapper span.moza-leestijd.blog-meta-item,html.moza-kb-item body span.moza-leestijd{background:#FF4D2E!important;color:#fff!important;box-shadow:none!important}</style>
+<style id="moza-v3k-css">
+/* uitverkocht: geen Klarna-regel tonen */
+html.moza-soldout.moza-new .product-detail .moza-klarna.moza-pay,html.moza-soldout.moza-new .product-detail .moza-pay{display:none!important}
+html.moza-soldout.moza-new .product-detail .product-mark.sold-out{display:none!important}
+/* ---------- kennisartikel met zijkolommen ---------- */
+html.mkb-on .blog-item-inner-wrapper{max-width:1440px!important;width:100%!important;margin:0 auto!important;padding:0 48px!important;box-sizing:border-box}
+html.mkb-on .blog-item-top-wrapper{max-width:calc(100% - 632px)!important;margin-left:auto!important;margin-right:auto!important}
+html.mkb-on .blog-item-content-wrapper.mkb-grid{display:grid!important;grid-template-columns:260px minmax(0,1fr) 260px;grid-template-areas:"left main right";gap:56px;align-items:start;max-width:none!important;width:100%!important}
+html.mkb-on .mkb-grid>.blog-item-content{grid-area:main;width:100%!important;max-width:none!important;margin:0!important}
+.mkb-left{grid-area:left;position:sticky;top:150px;font-family:'Hanken Grotesk',system-ui,sans-serif}
+.mkb-right{grid-area:right;display:flex;flex-direction:column;gap:40px;font-family:'Hanken Grotesk',system-ui,sans-serif}
+.mkb-poll{background:#E9F25A;color:#111;padding:28px 24px;min-height:420px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.mkb-poll .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.mkb-poll .lbl:before{content:'';width:10px;height:10px;border-radius:50%;background:#FF4D2E}
+.mkb-poll q{display:block;font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.01em;quotes:none}
+.mkb-poll p{margin:0!important;font-size:15px!important;line-height:1.45!important;color:#111!important}
+.mkb-btn{display:block;background:#111;color:#fff!important;font-weight:800;font-size:15px;padding:13px 14px;text-align:center;text-decoration:none!important;transition:background .15s}
+.mkb-btn:hover{background:#1F3BD1}
+.mkb-h{margin:0 0 14px!important;font-size:13px!important;font-weight:800!important;letter-spacing:.1em!important;text-transform:uppercase!important;border-top:6px solid currentColor;padding-top:12px;line-height:1.3!important}
+.mkb-covers{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:0 0 14px}
+.mkb-cv{position:relative;display:block;aspect-ratio:2/3;background:#F2F0EC center/cover no-repeat;box-shadow:5px 5px 0 #1F3BD1;transition:transform .12s,box-shadow .12s}
+.mkb-cv:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #1F3BD1}
+.mkb-cv b{position:absolute;top:6px;left:6px;background:#E9F25A;color:#111;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 5px;line-height:1.2}
+.mkb-shelf p{margin:0 0 12px!important;font-size:15px!important;line-height:1.45!important}
+.mkb-link{font-weight:800;font-size:15px;color:inherit!important;text-decoration:none!important;border-bottom:2px solid #1F3BD1}
+.mkb-link:hover{border-bottom-color:currentColor}
+.mkb-don{background:#1F3BD1;color:#fff;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.mkb-don .lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E9F25A}
+.mkb-don .big{margin:0!important;font-size:21px!important;font-weight:800!important;line-height:1.2!important;color:#fff!important}
+.mkb-don p{margin:0!important;font-size:15px!important;line-height:1.45!important;color:#fff!important}
+.mkb-don .mkb-btn{background:#E9F25A;color:#111!important}
+.mkb-don .mkb-btn:hover{background:#fff}
+html.moza-dark .mkb-cv{box-shadow:5px 5px 0 #E9F25A}
+html.moza-dark .mkb-link{border-bottom-color:#E9F25A}
+@media (max-width:1199px){
+  html.mkb-on .blog-item-content-wrapper.mkb-grid{grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"main right" "main left";gap:28px 48px}
+  html.mkb-on .blog-item-top-wrapper{max-width:calc(100% - 308px)!important;margin-left:0!important}
+  .mkb-left{position:static}
+}
+@media (max-width:900px){
+  html.mkb-on .blog-item-inner-wrapper{padding:0!important}
+  html.mkb-on .blog-item-top-wrapper{max-width:none!important}
+  html.mkb-on .blog-item-content-wrapper.mkb-grid{display:flex!important;flex-direction:column;gap:0}
+  html.mkb-on .mkb-grid>.blog-item-content{order:1}
+  .mkb-right{order:2;margin:56px 0 0}
+  .mkb-left{order:3;margin:40px 0 0}
+  .mkb-poll{min-height:0}
+  .mkb-covers{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:480px){.mkb-covers{grid-template-columns:1fr 1fr}}
+</style>
+<script id="moza-v3k-js">
+(function(){
+  /* ---------- Engelse winkellabels naar Nederlands ---------- */
+  var TR={'sold out':'Uitverkocht','sale':'Aanbieding','add to cart':'In winkelwagen','out of stock':'Uitverkocht'};
+  function nl(){
+    [].forEach.call(document.querySelectorAll('.product-mark,.add-to-cart-text,.product-list-item-status,.sqs-add-to-cart-button-inner'),function(e){
+      if(e.children.length)return;var k=e.textContent.trim().toLowerCase();if(TR[k]&&e.textContent!==TR[k])e.textContent=TR[k];
+    });
+    var pd=document.querySelector('.product-detail');
+    document.documentElement.classList.toggle('moza-soldout',!!(pd&&pd.querySelector('.product-mark.sold-out')));
+  }
+  var nt=0;function nlSoon(){if(nt)return;nt=setTimeout(function(){nt=0;nl();},60);}
+  function nlInit(){nl();new MutationObserver(nlSoon).observe(document.body,{childList:true,subtree:true,characterData:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nlInit);else nlInit();
+
+  /* ---------- kennisartikelen: peiling links, Boekenplank + donatie rechts ---------- */
+  if(!/^\/kennisbank\/[^\/]+\/?$/.test(location.pathname))return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var FALLBACK_POLL={month:'de maand',q:'Waar moet het onderzoek naar 75 jaar Molukkers in Nederland over gaan?',d:'De Tweede Kamer wil een onafhankelijk onderzoek. Geef in drie minuten jouw mening. De uitslag lees je op MOZA.',url:'/peiling-75-jaar-molukkers'};
+  function shelf(right){
+    if(!window.mozaStore)return;
+    window.mozaStore().then(function(list){
+      var months={};list.forEach(function(x){(x.tags||[]).forEach(function(t){var m=/^boekenplank:(\d{4}-\d{2})$/i.exec(t.trim());if(m)months[m[1]]=1;});});
+      var k=Object.keys(months).sort().pop();
+      var pick=k?list.filter(function(x){return (x.tags||[]).some(function(t){return t.trim().toLowerCase()==='boekenplank:'+k;});}):[];
+      if(!pick.length)pick=list.filter(function(x){return x.isbn&&x.img&&!(x.tags||[]).some(function(t){return /steun moza/i.test(t);});}).slice(0,4);
+      pick=pick.filter(function(x){return x.img;}).slice(0,4);
+      var box=right.querySelector('.mkb-shelf');if(!box||!pick.length){if(box)box.remove();return;}
+      box.querySelector('.mkb-covers').innerHTML=pick.map(function(x){var lab='';(x.tags||[]).some(function(t){var m=/^label:\s*(.+)$/i.exec(t);if(m){lab=m[1];return true;}});
+        return '<a class="mkb-cv" href="'+esc(x.u)+'" title="'+esc(x.t)+'" aria-label="'+esc(x.t)+'" style="background-image:url(\''+esc(String(x.img).split('?')[0])+'?format=300w\')">'+(lab?'<b>'+esc(lab)+'</b>':'')+'</a>';}).join('');
+      box.style.display='';
+    }).catch(function(){});
+  }
+  function build(){
+    var wrap=document.querySelector('.blog-item-content-wrapper'),content=wrap&&wrap.querySelector('.blog-item-content');
+    if(!wrap||!content)return false;if(wrap.querySelector('.mkb-left'))return true;
+    var P=window.MOZA_POLL||FALLBACK_POLL;
+    document.documentElement.classList.add('mkb-on');wrap.classList.add('mkb-grid');
+    var left=document.createElement('aside');left.className='mkb-left';left.setAttribute('aria-label','Peiling');
+    left.innerHTML='<div class="mkb-poll"><span class="lbl">Peiling van '+esc(P.month||'de maand')+'</span><q>'+esc(P.q)+'</q><p>'+esc(P.d||FALLBACK_POLL.d)+'</p>'+(P.url?'<a class="mkb-btn" href="'+esc(P.url)+'">Doe mee →</a>':'')+'</div>';
+    var right=document.createElement('aside');right.className='mkb-right';right.setAttribute('aria-label','Boekenplank en steun MOZA');
+    right.innerHTML='<section class="mkb-shelf" style="display:none"><h3 class="mkb-h">Deze maand op de Boekenplank</h3><div class="mkb-covers"></div><p>Elke maand kiest de redactie een paar boeken uit de Toko Buku.</p><a class="mkb-link" href="/boekenplank">Bekijk de Boekenplank →</a></section>'+
+      '<section class="mkb-don"><span class="lbl">Steun MOZA</span><p class="big">Kennis over Molukkers, gratis voor iedereen.</p><p>De Kennisbank is onafhankelijk en blijft vrij toegankelijk. Met een donatie vanaf € 10 help je ons daarbij.</p><a class="mkb-btn" href="/doneer">Doneer →</a></section>';
+    wrap.insertBefore(left,content);wrap.appendChild(right);
+    shelf(right);
+    return true;
+  }
+  var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(iv);},200);
+})();
+</script>
+<style id="moza-v3s-css">
+@media (max-width:767px){
+html.moza-kb-item .blog-item-top-wrapper{padding-top:42px!important;margin-bottom:0!important;padding-bottom:0!important}
+html.moza-kb-item .blog-item-top-wrapper .blog-item-meta-wrapper{margin-bottom:0!important;padding-bottom:0!important}
+html.moza-kb-item .blog-item-content-wrapper{margin-top:28px!important;padding-top:0!important}
+html.moza-kb-item .blog-item-content > .sqs-layout:first-child > .sqs-row:first-child > .sqs-col-12 > .sqs-block:first-child{padding-top:0!important}
+html.moza-kb-item .blog-item-content > .sqs-layout:first-child .sqs-block:first-child .sqs-html-content > :first-child{margin-top:0!important}
+}
+</style>
+<style id="mz-kb-top">body.collection-62a6e3615157e12f849f80ce.view-item #sections > .page-section:first-child{padding-top:88px!important}body.collection-62a6e3615157e12f849f80ce.view-item article.entry{padding-top:0!important}</style>
+<style id="mz-wl-css">
+.mz-wl-bar{position:sticky;top:var(--mz-wl-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:2px solid #111;padding:10px 12px;margin:8px 0 20px;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.mz-wl-bar input{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;border:0;border-bottom:2px solid #1F3BD1;padding:6px 2px;background:transparent;color:#111;outline:none}
+.mz-wl-bar .wl-n{font-size:13px;font-weight:700;color:#333}
+.mz-wl-li{list-style:none;margin-left:-1.2em!important;display:flex;gap:10px;align-items:flex-start}
+.mz-wl-say{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid #111;background:#E9F25A;color:#111;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-top:-2px}
+.mz-wl-say:hover,.mz-wl-say:focus-visible{background:#1F3BD1;color:#fff;border-color:#1F3BD1}
+.mz-wl-say.on{background:#FF7AB6}
+.mz-wl-say svg{width:15px;height:15px}
+.mz-wl-hide{display:none!important}
+.mz-wl-li .moza-term{all:unset;font:inherit;color:inherit;cursor:text;pointer-events:none}
+.mz-wl-li .moza-term::before,.mz-wl-li .moza-term::after{display:none!important;content:none!important}
+.mz-wl-none{font-weight:700;padding:12px 0}
+html.moza-dark .mz-wl-bar{background:#111;border-color:#fff}
+html.moza-dark .mz-wl-bar input{color:#fff;border-bottom-color:#E9F25A}
+html.moza-dark .mz-wl-bar .wl-n{color:#ddd}
+html.moza-dark .mz-wl-say{border-color:#fff}
+</style>
+<script id="mz-wl-js">
+(function(){
+if(!/^\/kennisbank\/woordenlijst-moluks-maleis\/?$/.test(location.pathname))return;
+var V=null;function pick(){try{var vs=speechSynthesis.getVoices();V=vs.filter(function(v){return /^id/i.test(v.lang)})[0]||vs.filter(function(v){return /^ms/i.test(v.lang)})[0]||null}catch(e){}}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function gc(p){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,event:true})}catch(e){}}
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+var P={'dong':['dong','nl'],'nyong':['njong','nl'],'pela':['péla','nl'],'panas pela':['panas péla','nl']};function nlv(){try{return speechSynthesis.getVoices().filter(function(v){return /^nl/i.test(v.lang)})[0]||null}catch(e){return null}}
+function say(t,btn){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var k=t.toLowerCase().trim(),o=P[k],u=new SpeechSynthesisUtterance(o?o[0]:t.replace(/\.\.\./g,'').replace(/\?/g,''));if(o&&o[1]==='nl'){var nv=nlv();u.lang=nv?nv.lang:'nl-NL';if(nv)u.voice=nv}else{u.lang=V?V.lang:'id-ID';if(V)u.voice=V}u.rate=.85;
+ document.querySelectorAll('.mz-wl-say.on').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');u.onend=u.onerror=function(){btn.classList.remove('on')};speechSynthesis.speak(u);gc('woordenlijst-voorlezen')}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function init(){
+ var body=document.querySelector('.blog-item-content .sqs-html-content')||document.querySelector('.blog-item-content');if(!body||body.querySelector('.mz-wl-bar'))return false;
+ var h3s=[].slice.call(body.querySelectorAll('h3'));var first=h3s[0];if(!first)return false;
+ var items=[];
+ h3s.forEach(function(h){if(/Goed om te weten|Bronnen/.test(h.textContent))return;var ul=h.nextElementSibling;if(!ul||ul.tagName!=='UL')return;var more=ul.nextElementSibling&&ul.nextElementSibling.tagName==='P'?ul.nextElementSibling:null;var g={h:h,ul:ul,p:more,li:[]};
+  [].slice.call(ul.children).forEach(function(li){var st=li.querySelector('strong');if(!st)return;var w=st.textContent.trim();li.classList.add('mz-wl-li');var wrap=document.createElement('span');while(li.firstChild)wrap.appendChild(li.firstChild);
+   if('speechSynthesis' in window){var b=document.createElement('button');b.type='button';b.className='mz-wl-say';b.innerHTML=ICON;b.setAttribute('aria-label','Laat horen: '+w);b.addEventListener('click',function(){say(w,b)});li.appendChild(b)}
+   li.appendChild(wrap);g.li.push({el:li,t:norm(li.textContent)})});items.push(g)});
+ var total=items.reduce(function(a,g){return a+g.li.length},0);
+ var bar=document.createElement('div');bar.className='mz-wl-bar';bar.setAttribute('role','search');
+ bar.innerHTML='<input type="search" placeholder="Zoek een woord, bijv. dangke of oma" aria-label="Zoek in de woordenlijst"><span class="wl-n" aria-live="polite">'+total+' woorden</span>';
+ first.parentNode.insertBefore(bar,first);
+ var none=document.createElement('p');none.className='mz-wl-none mz-wl-hide';none.textContent='Geen woord gevonden. Probeer een andere spelling, bijvoorbeeld zonder h of met e in plaats van a.';bar.parentNode.insertBefore(none,bar.nextSibling);
+ var inp=bar.querySelector('input'),n=bar.querySelector('.wl-n'),tm;
+ inp.addEventListener('input',function(){var q=norm(inp.value.trim()),c=0;items.forEach(function(g){var k=0;g.li.forEach(function(x){var hit=!q||x.t.indexOf(q)>-1;x.el.classList.toggle('mz-wl-hide',!hit);if(hit)k++});c+=k;[g.h,g.ul,g.p].forEach(function(e){if(e)e.classList.toggle('mz-wl-hide',!k)})});
+  n.textContent=q?(c+' van '+total+' woorden'):(total+' woorden');none.classList.toggle('mz-wl-hide',c>0);clearTimeout(tm);if(q)tm=setTimeout(function(){gc('woordenlijst-zoek')},1500)});
+ var hd=document.querySelector('#header');if(hd)bar.style.setProperty('--mz-wl-top',(hd.getBoundingClientRect().height||0)+'px');
+ return true}
+var t=0;(function loop(){if(init()||++t>30)return;setTimeout(loop,300)})();
+})();
+</script>
+<style id="mz-vraag-css">
+.mz-ask{margin:36px 0 8px;border:2px solid #111;padding:18px;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#111;background:#fff}
+.mz-ask .ak-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.mz-ask .ak-t{font-size:19px;font-weight:800;line-height:1.25;margin:0}
+.mz-ask .ak-s{margin:4px 0 0;font-size:15px;line-height:1.45;color:#333}
+.mz-ask button.ak-open,.mz-ask button.ak-send{font:inherit;font-weight:800;font-size:15px;background:#1F3BD1;color:#fff;border:2px solid #1F3BD1;padding:10px 16px;cursor:pointer;border-radius:0}
+.mz-ask button.ak-open:hover,.mz-ask button.ak-send:hover{background:#111;border-color:#111}
+.mz-ask .ak-f{display:grid;gap:10px;margin-top:14px}
+.mz-ask label{font-size:14px;font-weight:700}
+.mz-ask textarea,.mz-ask input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;border:2px solid #111;padding:10px;background:#fff;color:#111;border-radius:0}
+.mz-ask textarea{min-height:110px;resize:vertical}
+.mz-ask .ak-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mz-ask .ak-note{font-size:13px;color:#444;line-height:1.4}
+.mz-ask .ak-ok{background:#E9F25A;padding:10px 12px;font-size:14px;line-height:1.45}
+.mz-ask .ak-ok b{user-select:all}
+.mz-ask [hidden]{display:none!important}
+html.moza-dark .mz-ask{background:#111;color:#fff;border-color:#fff}
+html.moza-dark .mz-ask .ak-s,html.moza-dark .mz-ask .ak-note{color:#ddd}
+html.moza-dark .mz-ask textarea,html.moza-dark .mz-ask input{background:#111;color:#fff;border-color:#fff}
+html.moza-dark .mz-ask .ak-ok{color:#111}
+html.moza-dark .mz-ask button.ak-open:hover,html.moza-dark .mz-ask button.ak-send:hover{background:#E9F25A;border-color:#E9F25A;color:#111}
+</style>
+<script id="mz-vraag-js">
+(function(){
+var m=location.pathname.match(/^\/kennisbank\/([^\/]+)\/?$/);if(!m)return;
+var MAIL='info@moza.nu';
+function gc(p){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,event:true})}catch(e){}}
+function init(){
+ var body=document.querySelector('.blog-item-content');if(!body)return false;if(body.querySelector('.mz-ask'))return true;
+ var title=(document.querySelector('.blog-item-title h1,h1.entry-title,.blog-item-title')||{}).textContent||document.title.replace(/ — MOZA$/,'');title=title.trim();
+ var wl=/woordenlijst/.test(m[1]);
+ var box=document.createElement('section');box.className='mz-ask';box.setAttribute('aria-label','Stel je vraag');
+ box.innerHTML='<div class="ak-h"><div><p class="ak-t">'+(wl?'Mis je een woord?':'Staat jouw vraag er niet bij?')+'</p><p class="ak-s">'+(wl?'Stuur het woord en wat het betekent. We voegen het toe als we het met een bron kunnen controleren.':'Stel je vraag aan de redactie. Met jouw vragen vullen we de Kennisbank aan.')+'</p></div><button type="button" class="ak-open" aria-expanded="false">Stel je vraag</button></div>'+
+ '<form class="ak-f" hidden><label for="ak-q">Jouw vraag</label><textarea id="ak-q" required maxlength="1500" placeholder="'+(wl?'Bijvoorbeeld: wat betekent ...?':'Schrijf je vraag zo duidelijk mogelijk.')+'"></textarea>'+
+ '<div class="ak-row"><button type="submit" class="ak-send">Verstuur via je e-mail</button><span class="ak-note">Je mailprogramma opent met je vraag erin. Je verstuurt hem zelf naar '+MAIL+'.</span></div><div class="ak-ok" hidden></div></form>';
+ var anchor=body.querySelector('.mz-rend')||body.querySelector('.mz-next');if(anchor)body.insertBefore(box,anchor);else body.appendChild(box);
+ var open=box.querySelector('.ak-open'),f=box.querySelector('form'),q=box.querySelector('textarea'),ok=box.querySelector('.ak-ok');
+ open.addEventListener('click',function(){f.hidden=!f.hidden;open.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden){q.focus();gc('vraag-open')}});
+ f.addEventListener('submit',function(e){e.preventDefault();var v=q.value.trim();if(!v){q.focus();return}
+  var sub='Vraag voor de Kennisbank: '+title;var txt=v+'\n\n---\nGesteld bij: '+title+'\n'+location.origin+location.pathname;
+  var href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
+  gc('vraag-verstuur');location.href=href;
+  ok.hidden=false;ok.innerHTML='Opent je mailprogramma niet? Mail je vraag dan naar <b>'+MAIL+'</b>.';});
+ return true}
+var t=0;(function loop(){if(init()||++t>30)return;setTimeout(loop,400)})();
+})();
+</script>
+<style id="mz-upd-css">.mz-upd{display:inline-block;align-self:center;margin:0 0 0 14px;font-size:13px;font-weight:600;color:#333;font-family:"Hanken Grotesk",system-ui,sans-serif;vertical-align:middle}html.moza-dark .mz-upd{color:#ddd}@media(max-width:600px){.mz-upd{margin-left:10px;font-size:12px}}</style>
+<script id="mz-upd-js">
+(function(){var U={"2026-10-17":["de-schepen-waarmee-de-molukse-militairen-en-hun-gezinnen-in-1951-naar-nederland-zijn-vervoerd", "hoe-kwamen-de-molukkers-in-1951-naar-nederland", "hoelang-is-het-vliegen-naar-de-molukken", "hoeveel-mensen-met-een-molukse-achtergrond-wonen-er-in-nederland", "hoeveel-molukkers-zijn-nog-staatloos", "kregen-molukkers-op-staande-voet-ontslag-bij-aankomst-in-nederland", "krijgen-molukkers-vaker-diabetes", "maleise-les-op-school-wat-was-het-en-waarom-is-het-er-niet-meer", "martha-christina-tiahahu", "overzicht-met-organisaties-kennis-en/of-expertise-over-molukse-zaken", "waar-ligt-de-eilandengroep-molukken-precies", "waar-staan-alle-molukse-wijken-in-nederland", "waar-werden-de-molukkers-in-1951-tijdelijk-gehuisvest", "waarom-hangt-de-rms-vlag-halfstok-op-12-april-op-veel-plekken", "waarom-is-een-groep-molukkers-staatloos", "waarom-zijn-er-molukse-wijken", "wanneer-begon-het-gedeelde-verleden-van-nederland-en-de-molukken", "was-nederland-blij-met-de-mogelijk-komst-van-molukkers-naar-nederland", "wat-betekent-de-naam-maluku", "wat-betekent-kawin", "wat-betekent-sidi", "wat-herdenken-de-papoeas-ieder-jaar-op-1-juli", "wat-is-de-beschermde-of-bijzondere-status-voor-graven-de-molukse-1e-generatie", "wat-is-de-collectieve-erkenning", "wat-is-de-gemiddelde-leeftijd-van-molukkers-in-nederland", "wat-is-de-geschiedenis-van-molukkers-in-nederland", "wat-is-de-jongerendag-waves4maluku", "wat-is-de-kvr", "wat-is-de-landelijke-samenwerking-molukse-wijken-lsmw", "wat-is-de-rietkerk-uitkering", "wat-is-een-tifa", "wat-is-het-landelijk-moluks-monument", "wat-is-het-moluks-historisch-museum", "wat-is-het-verschil-tussen-molukkers-en-indos", "wat-is-lagu-lagu", "wat-is-landelijk-overleg-minderheden", "wat-is-papeda", "wat-staat-er-in-de-wet-betreffende-de-positie-van-molukkers", "wat-zijn-alfoeren", "wat-zijn-molukkers", "wat-zijn-molukse-wijken", "welke-afspraken-zijn-er-gemaakt-over-de-molukse-wijken", "welke-taal-spreken-molukkers", "wie-is-pattimura"]};var p=decodeURIComponent(location.pathname).replace(/^\/kennisbank\//,'').replace(/\/$/,'');var d=null;for(var k in U)if(U[k].indexOf(p)>-1)d=k;if(!d||!/^\/kennisbank\//.test(location.pathname))return;
+var M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];var x=d.split('-');var txt='Bijgewerkt op '+(+x[2])+' '+M[+x[1]-1]+' '+x[0];
+var t=0;(function loop(){if(document.querySelector('.mz-upd'))return;var rt=document.querySelector('.moza-leestijd')||document.querySelector('.mz-rt');if(rt){var s=document.createElement('time');s.className='mz-upd';s.setAttribute('datetime',d);s.textContent=txt;rt.parentNode.insertBefore(s,rt.nextSibling);return}if(++t<40)setTimeout(loop,300)})();})();
+</script>
+<style id="mz-terug-css">.mz-terug{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:6px 0;font:700 14px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:#1F3BD1!important;text-decoration:none!important;background:none;border:0;cursor:pointer}.mz-terug:hover{text-decoration:underline!important}.mz-terug-wrap{display:block}html.moza-dark .mz-terug{color:#E9F25A!important}</style>
+<script id="mz-terug-js">
+(function(){if(!/^\/kennisbank\/[^\/]+\/?$/.test(location.pathname))return;
+function go(e){e.preventDefault();var same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname}catch(x){}if(same&&history.length>1){history.back()}else{location.href='/weten'}try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'kennis-terug',event:true})}catch(x){}}
+function init(){var top=document.querySelector('.blog-item-top-wrapper');if(!top)return false;if(top.querySelector('.mz-terug'))return true;var w=document.createElement('div');w.className='mz-terug-wrap';var a=document.createElement('a');a.className='mz-terug';a.href='/weten';var same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}a.innerHTML='<span aria-hidden="true">←</span> '+(same?'Terug':'Naar de Kennisbank');a.addEventListener('click',go);w.appendChild(a);top.insertBefore(w,top.firstChild);return true}
+var t=0;(function loop(){if(init()||++t>30)return;setTimeout(loop,300)})();})();
+</script>
+<style id="mz-kbdeel-css">
+.mzd-top{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle;margin:0 0 0 8px}
+.mzd-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;background:#1F3BD1;border:2px solid #111;border-radius:999px;font:800 14px/1 "Hanken Grotesk",system-ui,sans-serif;box-sizing:border-box;cursor:pointer}
+html body .mzd-wa,html body .mzd-wa *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important}
+.mzd-sh{width:44px;height:44px;padding:0;border:2px solid #111;border-radius:50%;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mzd-vr{display:flex;flex-direction:column;margin:24px 6px 28px 0;padding:16px;border:3px solid #111;box-shadow:6px 6px 0 #E9F25A;background:#fff;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.mzd-lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1F3BD1}
+html body .mzd-vr a{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid #111;color:#111!important;-webkit-text-fill-color:#111!important;text-decoration:none!important;font-size:16px;line-height:1.25;font-weight:900}
+html body .mzd-vr a:last-child{border-bottom:0;padding-bottom:2px}
+.mzd-vr a span{flex:1}.mzd-vr a i{font-style:normal;font-size:18px}
+.mzd-vr a:hover span,.mzd-vr a:focus-visible span{text-decoration:underline}
+.mzd-w{margin-left:auto;flex-shrink:0;width:40px;height:40px;margin-top:-8px;padding:0;border:0;background:transparent;color:#8A867C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mzd-w:hover,.mzd-w:focus-visible{background:#1F3BD1;color:#fff}
+.mzd-hit{background:#FBFCE0}
+.mzd-sheet{position:fixed;inset:0;z-index:100000}
+.mzd-bg{position:absolute;inset:0;background:rgba(17,17,17,.45)}
+.mzd-box{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:20px 20px calc(24px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid #111;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#111;box-sizing:border-box}
+.mzd-hd{display:flex;align-items:center;justify-content:space-between}
+.mzd-hd .mzd-lab{color:#111}
+.mzd-x{width:44px;height:44px;margin:-10px -10px -10px 0;border:0;background:transparent;font-size:18px;cursor:pointer;color:#111}
+.mzd-card{display:flex;flex-direction:column;gap:8px;margin-right:6px;padding:18px;background:#E9F25A;border:3px solid #111;box-shadow:6px 6px 0 #FF7AB6;color:#111}
+.mzd-card b{font-size:30px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.mzd-card span{font-size:16px;line-height:1.4}
+.mzd-card small{font-size:13px;font-weight:800}
+.mzd-big{border-radius:0;min-height:52px;font-size:16px;font-weight:900;width:100%}
+.mzd-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mzd-2 button,.mzd-copy{min-height:48px;border:2px solid #111;background:#fff;color:#111;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.mzd-inv{display:flex;flex-direction:column;gap:14px;margin:36px 6px 36px 0;padding:20px;background:#EDDCB8;border:3px solid #111;box-shadow:6px 6px 0 #1F3BD1;color:#111;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.mzd-inv h2{margin:0;font-size:24px;line-height:1.12;font-weight:900;letter-spacing:-.02em;color:#111}
+.mzd-inv p{margin:0;font-size:16px;line-height:1.5;color:#111}
+.mzd-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100001;padding:12px 18px;background:#111;color:#fff;font:800 14px "Hanken Grotesk",sans-serif}
+html.moza-dark .mzd-vr{background:#17181D;border-color:#ECECF1}
+html.moza-dark body .mzd-vr a{color:#ECECF1!important;-webkit-text-fill-color:#ECECF1!important;border-color:#ECECF1}
+html.moza-dark .mzd-sh{background:transparent;color:#ECECF1;border-color:#ECECF1}
+html.moza-dark .mzd-box{background:#17181D;color:#ECECF1;border-color:#ECECF1}
+html.moza-dark .mzd-hd .mzd-lab,html.moza-dark .mzd-x{color:#ECECF1}
+html.moza-dark .mzd-2 button{background:transparent;color:#ECECF1;border-color:#ECECF1}
+html.moza-dark .mzd-hit{background:#2A2C35}
+</style>
+<script id="mz-kbdeel-js">
+(function(){
+  var path=location.pathname.replace(/\/$/,'');
+  if(!/^\/kennisbank\/[^\/]+$/.test(path))return;
+  var Q=String.fromCharCode(63),EQ=String.fromCharCode(61),AMP=String.fromCharCode(38);
+  var URL0=location.origin+path;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+  function track(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true});}catch(e){}}
+  function title(){var h=document.querySelector('h1.entry-title')||document.querySelector('h1');return h?h.textContent.replace(/\s+/g,' ').trim():document.title.split(' — ')[0];}
+  function wa(text){return 'https://wa.me/'+Q+'text'+EQ+encodeURIComponent(text);}
+  var WA='<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 2a7 7 0 00-6 10.6L2 16l3.5-1A7 7 0 109 2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var SH='<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 11V2M5.5 5.5L9 2l3.5 3.5M3 10v6h12v-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  function toast(m){var t=document.createElement('div');t.className='mzd-toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2200);}
+  function copy(u){var ok=function(){toast('Link gekopieerd');};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Kopieer de link:',u);});else window.prompt('Kopieer de link:',u);}
+  function share(t,u){if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});}else copy(u);}
+  function top(){if(document.querySelector('.mzd-top'))return true;var w=document.querySelector('.mzh-wrap');if(!w)return false;
+    var t=title(),box=document.createElement('span');box.className='mzd-top';
+    box.innerHTML='<a class="mzd-wa" href="'+esc(wa(t+' '+URL0))+'" target="_blank" rel="noopener" data-mzd="top-wa">'+WA+'<span>Stuur via WhatsApp</span></a><button type="button" class="mzd-sh" aria-label="Delen" data-mzd="top-delen">'+SH+'</button>';
+    box.querySelector('.mzd-sh').addEventListener('click',function(){share(t,URL0);});
+    w.parentNode.insertBefore(box,w.nextSibling);return true;}
+  var BREED=('educatie|nieuws|community|van de redactie|actueel|cultuur|identiteit|geschiedenis|politiek|familie|maluku|molukse verhalen|korte verhalen|archief|2020 en daarna|onderzoek|agenda|webshop|opinie|terugblik|boeken|rotterdam|amsterdam|den haag|utrecht|begrijpen|meedoen|uitleggen|rechten').split('|');
+  function kset(tags,cats){var o={};(tags||[]).concat(cats||[]).forEach(function(t){t=String(t).toLowerCase().trim();if(/^(gen|doel):|^beeld\b|^kb:/.test(t))return;t=t.replace(/^thema:/,'');if(t&&BREED.indexOf(t)<0)o[t]=1;});return o;}
+  function pool(){try{var c=JSON.parse(localStorage.getItem('mzNx3:/kennisbank')||'null');if(c&&Date.now()-c.at<6*36e5&&c.items&&c.items.length>100)return Promise.resolve(c.items.map(function(i){return {t:i.t,u:i.u,tags:i.tags,cats:i.cats};}));}catch(e){}
+    var all=[];function step(off,n){return fetch('/kennisbank'+Q+'format'+EQ+'json'+(off?AMP+'offset'+EQ+off:'')).then(function(r){return r.json();}).then(function(d){(d.items||[]).forEach(function(it){all.push({t:it.title||'',u:it.fullUrl,tags:it.tags||[],cats:it.categories||[]});});if(d.pagination&&d.pagination.nextPage&&n<12)return step(d.pagination.nextPageOffset,n+1);});}
+    return step(null,1).catch(function(){}).then(function(){return all;});}
+  var vrDone=false;
+  function vroegen(cur){if(vrDone)return;var k=document.querySelector('.moza-kort');if(!k)return;vrDone=true;
+    pool().then(function(P){var a=kset(cur.tags,cur.cats),L=[];
+      P.forEach(function(c){if(!c.u||c.u.replace(/\/$/,'')===path)return;var b=kset(c.tags,c.cats),n=0;for(var x in b)if(a[x])n++;if(n>0)L.push({c:c,n:n});});
+      L.sort(function(x,y){return y.n-x.n;});L=L.slice(0,3);if(L.length<2)return;
+      var s=document.createElement('section');s.className='mzd-vr';s.setAttribute('aria-label','Mensen vroegen ook');
+      s.innerHTML='<span class="mzd-lab">Mensen vroegen ook</span>'+L.map(function(o){return '<a href="'+esc(o.c.u)+'" data-mzd="vroegen"><span>'+esc(o.c.t)+'</span><i aria-hidden="true">→</i></a>';}).join('');
+      k.parentNode.insertBefore(s,k.nextSibling);});}
+  function slug(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+  function sheet(w,mean,u){var o=document.createElement('div');o.className='mzd-sheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Deel dit woord');
+    var txt=w+(mean?' = '+mean:'')+'. Luister hoe je het zegt: '+u;
+    o.innerHTML='<div class="mzd-bg" data-x="1"></div><div class="mzd-box"><div class="mzd-hd"><span class="mzd-lab">Deel dit woord</span><button type="button" class="mzd-x" aria-label="Sluiten" data-x="1">✕</button></div><div class="mzd-card"><b>'+esc(w)+'</b>'+(mean?'<span>'+esc(mean)+'</span>':'')+'<small>Luister hoe je het zegt op moza.nu →</small></div><a class="mzd-wa mzd-big" href="'+esc(wa(txt))+'" target="_blank" rel="noopener" data-mzd="woord-wa">'+WA+'<span>Stuur via WhatsApp</span></a><div class="mzd-2"><button type="button" data-k="kopie">Kopieer link</button><button type="button" data-k="meer">Meer opties</button></div></div>';
+    function close(){o.remove();document.removeEventListener('keydown',kd);}
+    function kd(e){if(e.key==='Escape')close();}
+    o.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-x],[data-k]');if(!t)return;if(t.hasAttribute('data-x')){close();return;}var k=t.getAttribute('data-k');track('deel-kb-woord-'+k);if(k==='kopie')copy(u);else share(w,u);});
+    document.addEventListener('keydown',kd);document.body.appendChild(o);var x=o.querySelector('.mzd-x');if(x)x.focus();}
+  function woorden(){var lis=document.querySelectorAll('li.mz-wl-li');if(!lis.length)return;
+    [].forEach.call(lis,function(li){if(li.querySelector('.mzd-w'))return;var st=li.querySelector('strong');if(!st)return;var w=st.textContent.trim();var sp=st.closest('span')||li;
+      var mean=sp.textContent.replace(w,'').replace(/^\s*[–-]\s*/,'').replace(/\s+/g,' ').trim();
+      if(!li.id)li.id='w-'+slug(w);
+      var b=document.createElement('button');b.type='button';b.className='mzd-w';b.setAttribute('aria-label','Deel: '+w);b.innerHTML=SH;
+      b.addEventListener('click',function(){track('deel-kb-woord-open');sheet(w,mean,URL0+'#'+li.id);});li.appendChild(b);});
+    if(/^#w-/.test(location.hash)&&!woorden.hit){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){woorden.hit=1;el.classList.add('mzd-hit');setTimeout(function(){el.scrollIntoView({block:'center'});},500);}}}
+  function uitn(){if(document.querySelector('.mzd-inv'))return;var c=document.querySelector('.blog-item-content');if(!c)return;
+    var t=title(),s=document.createElement('section');s.className='mzd-inv';
+    s.innerHTML='<h2>Ken je iemand die dit ook wil weten?</h2><p>Stuur dit antwoord door. Met één tik staat het in WhatsApp.</p><a class="mzd-wa mzd-big" href="'+esc(wa(t+' '+URL0))+'" target="_blank" rel="noopener" data-mzd="eind-wa">'+WA+'<span>Stuur via WhatsApp</span></a><button type="button" class="mzd-copy">Kopieer link</button>';
+    s.querySelector('.mzd-copy').addEventListener('click',function(){track('deel-kb-eind-kopie');copy(URL0);});
+    var nx=c.querySelector('.mz-next');if(nx)c.insertBefore(s,nx);else c.appendChild(s);}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-mzd]');if(a)track('deel-kb-'+a.getAttribute('data-mzd'));},true);
+  function init(){var tries=0;(function go(){var ok=top();woorden();uitn();if(!ok&&tries++<20)setTimeout(go,300);})();
+    fetch(path+Q+'format'+EQ+'json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var cur={tags:it.tags||[],cats:it.categories||[]};var n=0;(function g(){vroegen(cur);if(!vrDone&&n++<20)setTimeout(g,300);})();}).catch(function(){});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<style id="mz-tl-mob">
+/* Snelknoppen (tegels) ook op telefoon tonen, zoals op de voorpagina (02-11-2026). Tijdelijk per onderdeel; later naar de algemene injectie. */
+@media (max-width:979px){
+html body #mztabs .row{flex-wrap:wrap!important;gap:0!important}
+html body #mztabs .row>.tb{flex:1 1 100%}
+html body #mztabs .row>.tl{display:flex!important;align-items:stretch;flex:1 1 100%;order:3;gap:8px;margin:0;padding:12px 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:16px;border-top:1px solid var(--ln,#E4E1D8)}
+html body #mztabs .row>.tl::-webkit-scrollbar{display:none}
+html body #mztabs .row>.tl>a{position:relative;flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:96px;height:74px;padding:0 2px;text-align:center;text-decoration:none;scroll-snap-align:start;box-sizing:border-box}
+html body #mztabs .row>.tl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html body #mztabs .row>.tl b{font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap}
+html body #mztabs .row>.tl small{font-size:10px;font-weight:800;line-height:1}
+html body #mztabs .row>.tl .bd{position:absolute;top:4px;right:8px;background:#FF4D2E;color:#fff;font-size:8px;font-weight:900;letter-spacing:.08em;padding:1px 3px;line-height:1.2}
+}
+</style>
