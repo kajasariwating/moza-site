@@ -87,6 +87,56 @@ def inkorten(html, label):
     print(f'  {label}: {len(werk)} blokken ingekort, {fout} ongewijzigd')
     return html
 
+# Paginabundels: blokken die alleen op één pagina (of alleen op computers) iets doen, laden we pas daar.
+# test = JavaScript-voorwaarde (P = pad zonder slash op het eind, kleine letters); klasse = html-klasse die het blok
+# meteen zette (de loader zet hem alvast, en haalt hem weg als de bundel niet laadt).
+BUNDELS = [
+    {'naam': 'reizen', 'ids': ['mz-reizen'], 'test': "P==='/reizen'", 'klasse': 'mzrz'},
+    {'naam': 'agenda', 'ids': ['mz-agenda-js'], 'test': "P==='/evenementen'"},
+    {'naam': 'mijnmoza', 'ids': ['mz-mijnmoza-js'], 'test': "P==='/mijn-moza'", 'klasse': 'mzmm-on'},
+    {'naam': 'peilingen', 'ids': ['mz-pls'], 'test': "P==='/peilingen'", 'klasse': 'mzpl'},
+    {'naam': 'bedankt', 'ids': ['mz-bedankt'], 'test': "P==='/bedankt-voor-je-donatie'", 'klasse': 'mzd'},
+    {'naam': 'advertorial', 'ids': ['mz-adv-js'], 'test': "P==='/advertorial'", 'klasse': 'mz-adv-pre', 'kort': 1},
+    {'naam': 'stap', 'ids': ['mz-stap-js'], 'test': "P==='/lezen/kabinet-erkenningstraject-molukkers-kitlv'"},
+    {'naam': 'mega', 'ids': ['mz-mega-js'], 'test': "!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)"},
+]
+
+BUNDEL_JS = """/* MOZA bundel %(naam)s — gebouwd uit bron/header.html. Niet hier bewerken. */
+(function(){var d=document,w=window,ad=d.addEventListener,aw=w.addEventListener,klaar=d.readyState!=='loading',geladen=d.readyState==='complete';
+function laat(f,doel,t){setTimeout(function(){try{typeof f==='function'?f.call(doel,new Event(t)):f.handleEvent(new Event(t))}catch(e){setTimeout(function(){throw e})}},0)}
+d.addEventListener=function(t,f,o){if(klaar&&t==='DOMContentLoaded'){laat(f,d,t);return}return ad.call(this,t,f,o)};
+w.addEventListener=function(t,f,o){if((klaar&&t==='DOMContentLoaded')||(geladen&&t==='load')){laat(f,w,t);return}return aw.call(this,t,f,o)};
+try{%(blokken)s.forEach(function(c){var s=d.createElement('script');s.text=c;(d.head||d.documentElement).appendChild(s)})}
+finally{d.addEventListener=ad;w.addEventListener=aw}})();
+"""
+
+def bundels_maken(html):
+    """Haalt de bundelblokken uit de header-html, schrijft dist/bundel-*.js en geeft (html, loader-js) terug."""
+    loader = []
+    for b in BUNDELS:
+        codes = []
+        for i in b['ids']:
+            m = re.search(r'<script(\b[^>]*\bid="' + re.escape(i) + r'"[^>]*)>(.*?)</script>', html, re.S)
+            if not m:
+                raise SystemExit(f'bundel {b["naam"]}: blok {i} niet gevonden')
+            codes.append(m.group(2)); html = html[:m.start()] + html[m.end():]
+        pathlib.Path(f'dist/bundel-{b["naam"]}.js').write_text(BUNDEL_JS % {'naam': b['naam'], 'blokken': js_string(codes)})
+        k = b.get('klasse', '')
+        loader.append("if(%s)laad(%s,%s,%s);" % (b['test'], json.dumps(b['naam']), json.dumps(k), 'true' if b.get('kort') else 'false'))
+    js = ("\n/* paginabundels (zie BUNDELS in bouw.py) */\ntry{(function(){var B=(cs.src||'').replace(/header\\.js(\\?.*)?$/,''),H=document.documentElement,"
+          "P=location.pathname.replace(/\\/+$/,'').toLowerCase()||'/';if(!B)return;"
+          "function laad(n,k,kort){if(k){H.classList.add(k);if(kort)setTimeout(function(){H.classList.remove(k)},3000)}"
+          "var s=document.createElement('script');s.src=B+'bundel-'+n+'.js';s.async=true;s.onerror=function(){if(k)H.classList.remove(k)};document.head.appendChild(s)}"
+          + ''.join(loader) + "})()}catch(e){}\n")
+    return html, js
+
+# header.css hoort bij dezelfde commit als header.js. Staat de <link> in de injectie op een andere commit (of ontbreekt hij),
+# dan zet header.js hem goed. Bijwerken van de pin: zet header.css en header.js samen op de nieuwe commit.
+CSS_WACHT = """
+try{(function(){var B=(cs.src||'').replace(/header\\.js(\\?.*)?$/,'');if(!B)return;var u=B+'header.css',l=document.querySelector('link[href*="/dist/header.css"]');
+ if(!l){l=document.createElement('link');l.rel='stylesheet';l.href=u;p.insertBefore(l,cs)}else if(l.href!==u){l.href=u}})()}catch(e){}
+"""
+
 blijft = []
 LIVE_SHA = 'fe26dc2b2dbc581f6e1bcfb684156376612971e3'  # commit met nieuw/balk.js en nieuw/live.js
 LIVE_CSS = pathlib.Path('nieuw/balk.css').read_text() + '\n' + pathlib.Path('nieuw/live.css').read_text() + '''
@@ -105,6 +155,16 @@ for naam in ('header', 'footer'):
                 if m.group(0) not in blijft: blijft.append(m.group(0))
             html = re.sub(pat, '', html, flags=re.S)
     html = inkorten(html, naam)
-    pathlib.Path(f'dist/{naam}.js').write_text(LOADER % {'naam': naam, 'html': js_string(html), 'extra': SCHAKELAAR if naam == 'header' else ''})
+    bundel_loader = ''
+    if naam == 'header' and not os.environ.get('MZ_GEEN_BUNDELS'):
+        html, bundel_loader = bundels_maken(html)
+    if naam == 'header':
+        # opmaak als apart bestand (dist/header.css), via <link> vlak voor header.js in de injectie
+        stijlen = []
+        def weg(m):
+            stijlen.append(m.group(2)); return ''
+        html = re.sub(r'<style(\b[^>]*)>(.*?)</style>', weg, html, flags=re.S)
+        pathlib.Path('dist/header.css').write_text('/* MOZA header-opmaak, gebouwd uit bron/header.html. Niet hier bewerken. */\n' + '\n'.join(stijlen) + '\n')
+    pathlib.Path(f'dist/{naam}.js').write_text(LOADER % {'naam': naam, 'html': js_string(html), 'extra': (CSS_WACHT + SCHAKELAAR + bundel_loader) if naam == 'header' else ''})
 pathlib.Path('dist/blijft-in-header.html').write_text('\n'.join(blijft) + '\n')
 print('klaar', [ (p.name, p.stat().st_size) for p in pathlib.Path('dist').iterdir()])

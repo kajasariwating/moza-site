@@ -17,4 +17,6 @@ De code-injectie heeft vijf velden: Header, Footer, Lock Page, **Order Confirmat
 
 De meeste code staat in `bron/header.html` en `bron/footer.html`. Bouw met `python3 bouw.py`, commit en push. Zet daarna in de header-injectie de pin `moza-site@<commit>/dist/header.js` (of footer) op de nieuwe commit, volgens de regels hierboven.
 
+Sinds 21-12-2026 maakt `bouw.py` ook `dist/header.css` (alle opmaak uit de header) en `dist/bundel-*.js` (code die maar op één pagina nodig is). In de header-injectie staat vlak boven het header.js-script een `<link rel="stylesheet" href="…moza-site@<commit>/dist/header.css">`. Zet bij een nieuwe pin **header.css en header.js samen** op dezelfde commit. Voor het inkorten is esbuild nodig: `npm install --prefix tools` (zonder esbuild bouwt bouw.py zonder inkorten).
+
 Kleine losse blokken in de code-injectie (zoals `mz-verborgen-*`, `mz-gc-shim` en `mz-rustig-css`) mogen blijven staan. Laat blokken van anderen ongemoeid.
