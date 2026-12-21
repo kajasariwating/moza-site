@@ -1022,10 +1022,23 @@ def familienamen_koppelen(dorpen_lijst):
         print('  losse familienamen mislukt:', ex)
         f = None
     alias = {a for v in namen.values() for a in v['a']}
+    # dorpsnamen zijn geen losse familienamen (bv. Kaibobo): alleen tonen als ze echt bij een dorp als familie staan
+    dorpk = set()
+    for z in dorpen_lijst:
+        for nm in (z.get('naam') or '', z.get('officieel') or ''):
+            nm = nm.strip().lower()
+            if nm:
+                dorpk |= {nm, re.sub(r'\s+(besar|kecil|lama|baru)$', '', nm)}
+    weg = []
     for n in (f or {}).get('los', []):
         k = D.fam_sleutel(n)
+        if n.strip().lower() in dorpk and k not in namen and k not in alias:
+            weg.append(n)
+            continue
         if k and k not in namen and k not in alias and k not in los:
             los[k] = n
+    if weg:
+        print(f'  losse namen weg omdat het een dorpsnaam is ({len(weg)}):', ', '.join(sorted(set(weg))))
     print(f'  familienamen: {len(namen)} namen in {len(bronnen)} dorpen ({len(per_slug)} met pagina), {len(los)} zonder dorp')
     # compact (v4): dorpenlijst en bronnenlijst een keer, namen verwijzen met nummers. Sleutels rekent de browser zelf uit.
     dorpen, didx, bl, bidx = [], {}, [], {}
