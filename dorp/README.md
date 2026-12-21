@@ -23,7 +23,7 @@ Een pagina per dorp op de Molukken (2.420 dorpen): brand, weer, lucht, zee, aard
 - Aardbevingen: USGS. De gevoelde kracht is een schatting (zie `taal.py`).
 - Bos: Hansen et al., Global Forest Change.
 - Nieuws: moza.nu/lezen.
-- Foto's: de beeldbank van moza.nu. Afspraak: de **eerste tag** van een foto is het dorp waar hij gemaakt is (bijvoorbeeld Porto, Saparua, Lease-eilanden, Kerk). Heeft een dorpsnaam meer dorpen, dan moet de streek (eiland of kecamatan) ook in de tags of de titel staan. Verborgen foto's en foto's die 'niet beschikbaar' zijn komen niet op de dorpspagina.
+- Foto's: de beeldbank van moza.nu. Afspraak: de **eerste tag** van een foto is het dorp waar hij gemaakt is (bijvoorbeeld Porto, Saparua, Lease-eilanden, Kerk). Heeft een dorpsnaam meer dorpen, dan moet de streek (eiland of kecamatan) ook in de tags of de titel staan. Verborgen foto's komen niet op de dorpspagina. Foto's die 'niet beschikbaar' zijn (geen licentie te koop) wel.
 
 ## Lokaal testen
 ```
