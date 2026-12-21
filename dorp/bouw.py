@@ -1820,6 +1820,7 @@ def main():
         print('zee…'); zcel = D.cached('zee', 2.9, lambda: D.zee(cw))
         print('nieuws…'); items = D.cached('nieuws', 5.9, D.nieuws)
         print('kennisbank…'); kbitems = D.cached('kennisbank3', 23.9, D.kennisbank)
+        print('lijsten…'); lijsten = {c: D.cached('lijst-' + c, 0.9, lambda c=c: D.lijst(c)) for c in ('lezen', 'kennisbank')}
         begrip = D.cached('begrippen', 23.9, D.begrippen) or {}
         print('  kennisbank:', None if kbitems is None else len(kbitems))
     bosdata = {}
@@ -1911,6 +1912,10 @@ def main():
         f.write_text(eiland_html(g, [d for d in rows if d['groep'] == g], nu, brandset))
     (uit / 'index.html').write_text(start_html(D.GROEPEN, brandlijst, nu, bevlijst))
     (uit / 'zoek.json').write_text(json.dumps(zoek, ensure_ascii=False, separators=(',', ':')))
+    # Lichte lijsten voor moza.nu (zonder body en per-artikel-code): de site leest lijsten hieruit (zie nieuw/lijst.js)
+    for c, lj in (locals().get('lijsten') or {}).items():
+        if lj and lj.get('items'):
+            (uit / f'lijst-{c}.json').write_text(json.dumps(lj, ensure_ascii=False, separators=(',', ':')))
     if famidx:
         (uit / 'fam.json').write_text(json.dumps(famidx, ensure_ascii=False, separators=(',', ':')))
     # Index van de kennisbank voor 'Verder lezen' op moza.nu (pad, titel, categorie, inhoudelijke tags)

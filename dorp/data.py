@@ -298,6 +298,41 @@ def kennisbank(paginas=30):
     return items or None
 
 
+LIJST_VELDEN = ('id', 'collectionId', 'recordType', 'recordTypeLabel', 'addedOn', 'updatedOn', 'publishOn', 'starred',
+                'passthrough', 'sourceUrl', 'tags', 'categories', 'authorId', 'urlId', 'title', 'excerpt', 'fullUrl', 'assetUrl',
+                'contentType', 'mediaFocalPoint', 'originalSize', 'systemDataId', 'systemDataVariants', 'systemDataSourceType',
+                'filename', 'likeCount', 'commentCount', 'publicCommentCount')
+LIJST_COLL = ('id', 'title', 'navigationTitle', 'urlId', 'fullUrl', 'itemCount', 'pageSize', 'tags', 'categories', 'typeName')
+
+
+def lijst(collectie, paginas=40):
+    """Lichte lijst van een blog op moza.nu (zonder body en per-artikel-code) voor moza.nu zelf:
+    de site haalt lijsten hieruit in plaats van uit /lezen?format=json (dat is 700 kB per 20 artikelen)."""
+    items, coll, url = [], None, f'https://www.moza.nu/{collectie}?format=json'
+    for _ in range(paginas):
+        j = get_json(url, timeout=90)
+        if not j:
+            return None
+        if coll is None:
+            c = j.get('collection') or {}
+            coll = {k: c[k] for k in LIJST_COLL if k in c}
+        for it in j.get('items', []):
+            x = {k: it[k] for k in LIJST_VELDEN if k in it and it[k] not in (None, '')}
+            a = it.get('author') or {}
+            if a:
+                x['author'] = {k: a[k] for k in ('id', 'displayName', 'firstName', 'lastName') if a.get(k)}
+            if it.get('items'):
+                x['items'] = [{k: g[k] for k in ('id', 'title', 'assetUrl', 'originalSize') if k in g} for g in it['items'][:12]]
+            items.append(x)
+        pg = j.get('pagination') or {}
+        if not pg.get('nextPage'):
+            break
+        url = 'https://www.moza.nu' + pg['nextPageUrl'] + '&format=json'
+    if not items:
+        return None
+    return {'collection': coll or {}, 'items': items, 'gebouwd': int(datetime.now(timezone.utc).timestamp() * 1000)}
+
+
 def begrippen():
     """Begrippenlijst van moza.nu: {term: uitleg} (h3 met de alinea erna)."""
     b = get('https://www.moza.nu/begrippen', timeout=60)
