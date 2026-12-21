@@ -1,0 +1,6 @@
+{
+  "name": "moza-site-tools",
+  "private": true,
+  "description": "Alleen voor bouw.py (inkorten van dist). Installeer met: npm install --prefix tools",
+  "devDependencies": { "esbuild": "0.24.2" }
+}
