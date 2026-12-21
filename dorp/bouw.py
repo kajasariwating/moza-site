@@ -227,6 +227,51 @@ def nieuws_bij(d, items, dubbel=False, plekken=()):
 
 
 
+# ---------------------------------------------------------------- foto's uit de beeldbank
+
+def fotos_bij(d, items, dubbel=False, plekken=()):
+    """Foto's uit de beeldbank van dit dorp. Afspraak: de EERSTE tag van een foto is het dorp waar hij gemaakt is
+    (Porto, Saparua, ...). Zo komt een foto uit Porto met een bordje 'Haria' niet bij Haria. Hebben meer dorpen
+    deze naam (dubbel), dan moet de streek (kecamatan, eiland of eilandgroep) ook in de tags of de titel staan."""
+    if not items:
+        return []
+    namen = {d['naam'].lower(), d['officieel'].lower()}
+    uit = [it for it in items if it['tags'] and it['tags'][0].strip().lower() in namen]
+    if dubbel:
+        streek = set()
+        for s in plekken:
+            s = re.sub(r'^(Kepulauan|Pulau-Pulau|Pulau|Kec\.?)\s+', '', (s or '').strip(), flags=re.I)
+            for v in (s, re.sub(r'-eilanden$', '', s)):
+                if len(v) >= 3:
+                    streek.add(v.lower())
+        def heeft(it):
+            if streek & {t.strip().lower() for t in it['tags']}:
+                return True
+            return any(re.search(r'(?<![\w-])' + re.escape(v) + r'(?![\w-])', it['titel'], re.I) for v in streek)
+        uit = [it for it in uit if heeft(it)]
+    uit.sort(key=lambda x: -(x.get('d') or 0))
+    return uit
+
+
+def foto_blok(naam, fotos):
+    """Blok 'Foto's uit X' met hooguit 6 foto's uit de beeldbank en altijd de oproep om foto's in te sturen."""
+    U = 'utm_source=kabar&utm_medium=dorpspagina&utm_campaign=fotos-uit-dorp'
+    oproep = (f'<p class="foto-oproep"><b>Heb jij foto\'s uit {e(naam)}?</b> Stuur ze in voor de beeldbank van MOZA.nu. '
+              f'Je naam staat er altijd bij. <a href="https://www.moza.nu/uploaden?{e(U)}" data-ev="Kabar: foto insturen">Foto\'s insturen voor de beeldbank</a></p>')
+    if not fotos:
+        return f'<section aria-labelledby="h-foto" class="fotos"><h2 id="h-foto">Foto\'s uit {e(naam)}</h2>{oproep}</section>'
+    tegels = ''.join(
+        f'<a class="foto" href="{e(x["url"])}?{e(U)}" data-ev="Kabar: foto beeldbank">'
+        f'<img src="{e(x["img"])}?format=500w" alt="{e(x["titel"])}" loading="lazy" width="500" height="333"></a>'
+        for x in fotos[:6])
+    tag = next((t for t in fotos[0]['tags'] if t.strip().lower() == naam.lower()), naam)
+    n = len(fotos)
+    tekst = f'Alle {n} foto\'s uit {e(naam)} in de beeldbank' if n > 1 else f'De foto uit {e(naam)} in de beeldbank'
+    meer = f'<p class="foto-meer"><a href="https://www.moza.nu/beeldbank?tag={quote(tag)}&amp;{e(U)}">{tekst}</a></p>'
+    return (f'<section aria-labelledby="h-foto" class="fotos"><h2 id="h-foto">Foto\'s uit {e(naam)}</h2>'
+            f'<div class="fotogrid">{tegels}</div>{meer}{oproep}</section>')
+
+
 # ---------------------------------------------------------------- ligt het dorp aan zee?
 
 _LAND = {}
@@ -1223,6 +1268,7 @@ def dorp_html(d, ctx, nu):
     else:
         m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>{vak}</section>')
     m.append(f'<script src="/aanvul.js?v={VERSIE}" defer></script><script>document.addEventListener("DOMContentLoaded",function(){{var v=document.querySelector("[data-mza]");if(v&&window.MZA)MZA.vak(v,{{dorp:v.dataset.dorp,slug:v.dataset.slug,plek:"dorpspagina",leeg:v.hasAttribute("data-leeg")}})}})</script>')
+    m.append(foto_blok(naam, ctx.get('fotos')))
 
     # ---- brand
     lijst = ''
@@ -1806,7 +1852,7 @@ def main():
     if a.zonder_live:
         punten = bev = None
         wcel = lcel = zcel = None
-        items = kbitems = None
+        items = kbitems = bbitems = None
         begrip = {}
     else:
         print('brand…'); punten = D.cached('branden-v2', 0.9, D.branden)
@@ -1821,6 +1867,8 @@ def main():
         print('nieuws…'); items = D.cached('nieuws', 5.9, D.nieuws)
         print('kennisbank…'); kbitems = D.cached('kennisbank3', 23.9, D.kennisbank)
         print('lijsten…'); lijsten = {c: D.cached('lijst-' + c, 0.9, lambda c=c: D.lijst(c)) for c in ('lezen', 'kennisbank')}
+        print('beeldbank…'); bbitems = D.cached('beeldbank', 5.9, D.beeldbank)
+        print('  beeldbank:', None if bbitems is None else len(bbitems))
         begrip = D.cached('begrippen', 23.9, D.begrippen) or {}
         print('  kennisbank:', None if kbitems is None else len(kbitems))
     bosdata = {}
@@ -1890,6 +1938,8 @@ def main():
             'laatst': sorted(items or [], key=lambda x: x['t'], reverse=True)[:5],
             'mz': [],
             'fam': fam_per_slug.get(d['slug'], {}),
+            'fotos': fotos_bij(d, bbitems, naam_telling[d['naam'].lower()] > 1,
+                               (d['kec'], eilandnamen.get(d['code']), D.GROEPEN.get(d['groep'], ''))),
             'bos': bosdata.get(d['code']), 'bosjaar': int(str(bosdata.get('_versie', 'GFC-2001')).split('-')[1]),
             'buren': buren, 'kust': kust.get(d['kab'], []), 'buurlinks': buurlinks, 'zelfde_kec': zelfde_kec,
             'kust_dorp': aan_kust(d, kust, g), 'eiland': eiland_van(d, kust), 'eilandnaam': eilandnamen.get(d['code']),

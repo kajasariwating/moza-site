@@ -452,3 +452,14 @@ html.moza-dark .famlijst.famgen li{background:transparent;color:#ECECF1;border-c
 .rij.rij-fam.rij-gen{background:#fff}
 html.moza-dark .rij.rij-fam.rij-gen{background:#1E2026;color:#ECECF1}
 html.moza-dark .rij.rij-fam.rij-gen small{color:#ECECF1}
+/* Foto's uit het dorp (beeldbank van moza.nu) */
+.fotogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.fotogrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.foto{display:block;border:2px solid #111;box-shadow:4px 4px 0 var(--geel);background:#111;aspect-ratio:3/2;overflow:hidden}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto:hover,.foto:focus-visible{box-shadow:4px 4px 0 var(--blauw)}
+.foto-meer{margin:4px 0 0;font-weight:800}
+.foto-oproep{margin:0;padding:14px;background:var(--geel);color:#111;border:2px solid #111;box-shadow:4px 4px 0 var(--blauw);font-size:16px;line-height:1.45}
+.foto-oproep a{display:inline-block;margin-top:6px;color:#111;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+html.moza-dark .foto{border-color:#ECECF1}
+html.moza-dark .foto-oproep,html.moza-dark .foto-oproep a{color:#111}

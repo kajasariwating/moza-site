@@ -276,6 +276,27 @@ def nieuws(paginas=10):
     return items or None
 
 
+def beeldbank(paginas=30):
+    """Zichtbare foto's uit de beeldbank van moza.nu, met tags (dorpsnaam als tag koppelt de foto aan het dorp).
+    Verborgen producten staan niet in de feed; foto's die 'niet beschikbaar' zijn laten we weg."""
+    items, url = [], 'https://www.moza.nu/beeldbank?format=json'
+    for _ in range(paginas):
+        j = get_json(url, timeout=60)
+        if not j:
+            break
+        for it in j.get('items', []):
+            x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', it.get('excerpt') or ''))).lower()
+            if 'niet beschikbaar' in x or not it.get('assetUrl'):
+                continue
+            items.append({'titel': it.get('title') or '', 'url': 'https://www.moza.nu' + (it.get('fullUrl') or ''),
+                          'img': it.get('assetUrl'), 'tags': it.get('tags') or [], 'd': it.get('addedOn') or 0})
+        pg = j.get('pagination') or {}
+        if not pg.get('nextPage'):
+            break
+        url = 'https://www.moza.nu' + pg['nextPageUrl'] + '&format=json'
+    return items or None
+
+
 def kennisbank(paginas=30):
     """Alle kennisbankartikelen met platte tekst (voor 'Meer over dit dorp op MOZA')."""
     items, url = [], 'https://www.moza.nu/kennisbank?format=json'
