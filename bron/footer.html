@@ -3006,3 +3006,41 @@ html.zp-on .sqs-search-page-output .mzs-more{position:absolute!important;left:-9
 <style id="mz-hero-hoek-css">/* Telefoon: grote foto op de voorpagina loopt tot de rand; de harde schaduw (8px naar rechts) liet links onder een wit hoekje over */
 @media (max-width:1024px){html:not(#mz0):not(#mz1) body #mzmob a.hero{box-shadow:none!important;-webkit-box-shadow:none!important}}
 </style>
+<style id="mz-bb-dorp-css">/* Beeldbank: link van de foto naar de dorpspagina op Kabar Maluku Live (21-12-2026) */
+.mz-bb-dorp{display:flex;align-items:center;gap:12px;margin:18px 0 6px;padding:12px 14px;background:#8EE6C4;color:#111!important;border:2px solid #111;box-shadow:4px 4px 0 #1F3BD1;text-decoration:none!important;font-weight:800;line-height:1.3}
+.mz-bb-dorp:hover{background:#E9F25A}
+.mz-bb-dorp i{flex:none;width:30px;height:30px;background:#1F3BD1;border:2px solid #111;position:relative}
+.mz-bb-dorp i::after{content:"";position:absolute;left:8px;top:6px;width:10px;height:10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E9F25A;border:1px solid #111}
+.mz-bb-dorp small{display:block;font-weight:400;font-size:14px}
+</style>
+<script id="mz-bb-dorp-js">
+/* Op een fotopagina van de beeldbank: is de eerste tag een dorp op Kabar Maluku Live, dan een link naar die dorpspagina.
+   Heeft de naam meer dorpen, dan moet de streek (kecamatan of eilandgroep) ook in de tags of de titel staan. */
+(function(){
+  if(!/^\/beeldbank\/p\//.test(location.pathname))return;
+  function low(s){return String(s||'').toLowerCase().trim()}
+  function run(){
+    if(document.querySelector('.mz-bb-dorp'))return;
+    var meta=document.querySelector('.product-meta');if(!meta)return;
+    fetch(location.pathname+'?format=json',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){
+      var it=j.item||{},tags=it.tags||[];if(!tags.length)return;
+      var eerste=low(tags[0]),rest=tags.map(low).join(' ')+' '+low(it.title);
+      return fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(Z){
+        var hit=Z.filter(function(d){return low(d.n)===eerste||(d.o&&low(d.o)===eerste)});
+        if(hit.length>1)hit=hit.filter(function(d){return [d.c,d.g].some(function(s){s=low(s).replace(/-eilanden$/,'');return s.length>2&&rest.indexOf(s)>-1})});
+        if(hit.length!==1)return;
+        var d=hit[0],a=document.createElement('a');
+        a.className='mz-bb-dorp';a.href='https://live.moza.nu/'+encodeURIComponent(d.s)+'/?utm_source=moza&utm_medium=beeldbank&utm_campaign=foto-naar-dorp';
+        a.setAttribute('data-ev','Beeldbank: naar dorpspagina');
+        var i=document.createElement('i');i.setAttribute('aria-hidden','true');
+        var s=document.createElement('span');s.textContent='Meer over '+d.n+' op Kabar Maluku Live';
+        var sm=document.createElement('small');sm.textContent='Weer, zee, familienamen en meer foto\u2019s uit '+d.n+(d.c?' ('+d.c+')':'');
+        s.appendChild(sm);a.appendChild(i);a.appendChild(s);
+        var na=meta.querySelector('.product-add-to-cart')||meta.lastElementChild;meta.insertBefore(a,na?na.nextSibling:null);
+      });
+    }).catch(function(){});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('mercury:load',run);
+})();
+</script>
