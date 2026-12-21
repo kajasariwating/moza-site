@@ -4941,6 +4941,24 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
 </script>
 
 <!-- ===== mz-bb-thema-arch: bij een thema in de beeldbank ook de foto's uit het archief (niet te koop) tonen ===== -->
+<script id="mz-bb-fotograaf-js">
+/* Beeldbank: de paginacode leest de naam van de fotograaf alleen goed als er een bekend kopje achter staat. Anders plakt "MOZA" eraan vast
+   of valt de naam weg (en komt de foto op naam van Kaja). Daarom zetten we in de opgehaalde gegevens zo'n kopje direct achter de naam. */
+(function(){
+  if(!/^\/beeldbank(\/(?!p\/)[^\/]+)?\/?$/.test(location.pathname)||!window.fetch)return;
+  var F=window.fetch;
+  window.fetch=function(u){
+    var p=F.apply(this,arguments);
+    if(typeof u!=='string'||!/^\/beeldbank\?(.*&)?format=json/.test(u))return p;
+    return p.then(function(r){
+      var lees=r.json.bind(r);
+      r.json=function(){return lees().then(function(j){
+        (j.items||[]).forEach(function(i){if(i.excerpt)i.excerpt=i.excerpt.replace(/(fotograaf:[^<]*[^<\s])\s*</i,'$1 Beeldinformatie<');});
+        return j;});};
+      return r;});
+  };
+})();
+</script>
 <script id="mz-bb-thema-arch-js">
 (function(){
   var path=location.pathname.replace(/\/$/,'');
