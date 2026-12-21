@@ -340,7 +340,7 @@ def lijst(collectie, paginas=40):
             x = {k: it[k] for k in LIJST_VELDEN if k in it and it[k] not in (None, '')}
             a = it.get('author') or {}
             if a:
-                x['author'] = {k: a[k] for k in ('id', 'displayName', 'firstName', 'lastName') if a.get(k)}
+                x['author'] = {k: a[k] for k in ('id', 'displayName', 'firstName', 'lastName', 'avatarUrl') if a.get(k)}
             if it.get('items'):
                 x['items'] = [{k: g[k] for k in ('id', 'title', 'assetUrl', 'originalSize') if k in g} for g in it['items'][:12]]
             items.append(x)

@@ -308,7 +308,10 @@
     content.setAttribute('data-moza-v2','1');
     var html=content.querySelector('.sqs-html-content'), lead=html&&[].filter.call(html.querySelectorAll('p'),function(p){var t=p.textContent.trim(); return t.length>60 && !p.classList.contains('sqsrte-small') && !/©|^deze (foto)?serie\b/i.test(t) && !/^(©|alle foto|foto[’']?s\s*©|(beeld|foto|bron|tekst|video)\s*©?\s*:|(foto|beeld)\s+(uit|van|door|gemaakt|gebruikt)\b)/i.test(t);})[0];
     if(lead) lead.classList.add('moza-lead');
-    fetch(location.pathname+'?format=json').then(function(r){return r.json();}).then(function(j){
+    /* eerst uit de lichte lijst (live.moza.nu, meestal al in de cache), anders het artikel zelf: zo staan byline en datum er sneller (minder verspringen) */
+    var pad=location.pathname.replace(/\/+$/,'');
+    (window.MZ&&MZ.lijst?MZ.lijst('lezen').then(function(l){var x=(l.items||[]).filter(function(i){return i.fullUrl===pad;})[0];if(!x)throw 0;return {item:x};}):Promise.reject(0))
+    .catch(function(){return fetch(location.pathname+'?format=json').then(function(r){return r.json();});}).then(function(j){
       var it=j.item||{}, au=it.author||{}, n=it.publicCommentCount||0;
       var name=(au.displayName && au.displayName!=='MOZA')?au.displayName:'Redactie MOZA';
       var av=(au.displayName && au.displayName!=='MOZA' && au.avatarUrl)?'<img src="'+esc(au.avatarUrl)+'" alt="">':'MOZA';

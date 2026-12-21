@@ -9,7 +9,12 @@
 html.moza-dark .mz-search .ms-bb small{color:#E9F25A!important}
 html.moza-dark .mz-search .ms-bb img{border-color:#ECECF1}
 </style>
-<script id="mz-helpers-js">/* Gedeelde hulpfuncties voor alle MOZA-blokken: MZ.esc, MZ.gc, MZ.MAANDEN, MZ.MND */window.MZ=window.MZ||{};(function(M){var E={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};M.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return E[c]})};M.gc=function(p,t){try{if(window.goatcounter&&goatcounter.count){var o={path:p,event:true};if(t)o.title=t;goatcounter.count(o)}}catch(e){}};M.MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];M.MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec']})(window.MZ);</script>
+<style id="mz-cls-css">
+/* Minder verspringen tijdens het laden (telefoon). 1) De voettekst begint altijd onder het scherm, zodat hij niet omhoog/omlaag schiet terwijl de pagina zich vult. 2) Op nieuwsartikelen met kopfoto staat er al een vlak van dezelfde maat tot de foto er is. */
+html body #siteWrapper main#page{min-height:100vh}
+@media (max-width:767px){html.mz-krijgt-hero article.h-entry .blog-item-content:not(:has(> .moza-hero))::before{content:"";display:block;margin:0 0 0 -20px;width:calc(100% + 40px);aspect-ratio:16/9;background:#E6E3DA}
+html.moza-dark.mz-krijgt-hero article.h-entry .blog-item-content:not(:has(> .moza-hero))::before{background:#1E2026}}
+</style><script id="mz-cls-js">(function(){try{if(!/^\/lezen\/[^\/]+\/?$/.test(location.pathname))return;var m=document.querySelector('meta[property="og:image"]');if(m&&/\/628d4ae5a71fbc76c99a5d3b\//.test(m.getAttribute('content')||''))document.documentElement.classList.add('mz-krijgt-hero')}catch(e){}})();</script><script id="mz-helpers-js">/* Gedeelde hulpfuncties voor alle MOZA-blokken: MZ.esc, MZ.gc, MZ.MAANDEN, MZ.MND */window.MZ=window.MZ||{};(function(M){var E={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};M.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return E[c]})};M.gc=function(p,t){try{if(window.goatcounter&&goatcounter.count){var o={path:p,event:true};if(t)o.title=t;goatcounter.count(o)}}catch(e){}};M.MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];M.MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec']})(window.MZ);</script>
 <script id="mz-watch-js">
 /* Eén gedeelde MutationObserver: functies die op nieuwe elementen wachten draaien alleen als de pagina verandert (vervangt eeuwige setIntervals) */
 (function(){if(window.mzWatch)return;var F=[],t=0,o=null,last=0,self=0,GAP=200;
