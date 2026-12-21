@@ -14,7 +14,13 @@ html.moza-dark .mz-search .ms-bb img{border-color:#ECECF1}
 html body #siteWrapper main#page{min-height:100vh}
 @media (max-width:767px){html.mz-krijgt-hero article.h-entry .blog-item-content:not(:has(> .moza-hero))::before{content:"";display:block;margin:0 0 0 -20px;width:calc(100% + 40px);aspect-ratio:16/9;background:#E6E3DA}
 html.moza-dark.mz-krijgt-hero article.h-entry .blog-item-content:not(:has(> .moza-hero))::before{background:#1E2026}}
-</style><script id="mz-cls-js">(function(){try{if(!/^\/lezen\/[^\/]+\/?$/.test(location.pathname))return;var m=document.querySelector('meta[property="og:image"]');if(m&&/\/628d4ae5a71fbc76c99a5d3b\//.test(m.getAttribute('content')||''))document.documentElement.classList.add('mz-krijgt-hero')}catch(e){}})();</script><script id="mz-helpers-js">/* Gedeelde hulpfuncties voor alle MOZA-blokken: MZ.esc, MZ.gc, MZ.MAANDEN, MZ.MND */window.MZ=window.MZ||{};(function(M){var E={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};M.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return E[c]})};M.gc=function(p,t){try{if(window.goatcounter&&goatcounter.count){var o={path:p,event:true};if(t)o.title=t;goatcounter.count(o)}}catch(e){}};M.MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];M.MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec']})(window.MZ);</script>
+/* 3) Voorpagina telefoon: agendastrook pas tonen op zijn vaste plek (anders springt hij eerst bovenaan in beeld), en ruimte voor het lijstje onder de hero. */
+@media (max-width:767px){html body #mzmob > #mz-agtop{display:none!important}html body #mzmob .col.l > ul.mzx-list:empty{min-height:594px}html.mz-tw body #mzmob > .cols{margin-top:56px!important}}
+/* 4) Ruimte voor de strook Op deze dag in de vaste kop, tot hij er is (klas mz-tw wordt weggehaald zodra de strook staat, uiterlijk na 30 s). */
+@media (max-width:979px){html.mz-tw #mz-kop .zv-mw:not(.mz-toen-in)::after{content:"";display:block;height:52px}html.mz-tw.zv-top #mz-kop .zv-mw:not(.mz-toen-in){max-height:150px}}
+/* 5) Kennisartikel: Verder lezen hoort onderaan, ook als het blok binnen het raster terechtkomt. */
+html.mkb-on .mkb-grid > .moza-leesook{order:9;grid-column:1/-1}
+</style><script id="mz-cls-js">(function(){try{var P=location.pathname;if(innerWidth<980&&P!=='/test-mobiel'&&!/^\/(checkout|cart|config|search)(\/|$)/.test(P)){document.documentElement.classList.add('mz-tw');setTimeout(function(){document.documentElement.classList.remove('mz-tw')},30000)}}catch(e){}try{if(!/^\/lezen\/[^\/]+\/?$/.test(location.pathname))return;var m=document.querySelector('meta[property="og:image"]');if(m&&/\/628d4ae5a71fbc76c99a5d3b\//.test(m.getAttribute('content')||''))document.documentElement.classList.add('mz-krijgt-hero')}catch(e){}})();</script><script id="mz-helpers-js">/* Gedeelde hulpfuncties voor alle MOZA-blokken: MZ.esc, MZ.gc, MZ.MAANDEN, MZ.MND */window.MZ=window.MZ||{};(function(M){var E={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};M.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return E[c]})};M.gc=function(p,t){try{if(window.goatcounter&&goatcounter.count){var o={path:p,event:true};if(t)o.title=t;goatcounter.count(o)}}catch(e){}};M.MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];M.MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec']})(window.MZ);</script>
 <script id="mz-watch-js">
 /* Eén gedeelde MutationObserver: functies die op nieuwe elementen wachten draaien alleen als de pagina verandert (vervangt eeuwige setIntervals) */
 (function(){if(window.mzWatch)return;var F=[],t=0,o=null,last=0,self=0,GAP=200;
@@ -3697,14 +3703,15 @@ function maak(cls){var b=document.createElement('section');b.className='mz-toen 
  zet(b);boxes.push(b);return b}
 var dsk=null,mob=null;
 /* Computer: bovenin #mztabs (dat zet zichzelf al onder de gele balk). Niet zelf naast .moza-toko schuiven: dan vechten de twee scripts en flikkert de kop. */
+var H0=document.documentElement;
 function plaats(){
  var tb=document.getElementById('mztabs');
  if(tb&&!dsk){dsk=maak('dsk')}
  if(dsk&&tb&&dsk.parentNode!==tb){tb.insertBefore(dsk,tb.firstChild);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
  /* Telefoon: voorpagina onder de rubrieken, andere pagina's onder het zoekveld in de vaste kop (klapt mee in bij scrollen) */
  var nv=document.querySelector('#mzmob nav.tabs'),zv=!nv&&document.querySelector('#mz-kop .zv-mw');
- if(!mob&&nv){mob=maak('mob');nv.parentNode.insertBefore(mob,nv.nextSibling)}
- if(!mob&&zv){mob=maak('mob');zv.classList.add('mz-toen-in');zv.appendChild(mob);[50,350,900].forEach(function(t){setTimeout(function(){try{if(window.mzZvHH)window.mzZvHH();window.dispatchEvent(new Event('resize'))}catch(e){}},t)}) /* na het uitklappen (0,2 s) opnieuw meten */}
+ if(!mob&&nv){mob=maak('mob');nv.parentNode.insertBefore(mob,nv.nextSibling);H0.classList.remove('mz-tw')}
+ if(!mob&&zv){mob=maak('mob');zv.classList.add('mz-toen-in');zv.appendChild(mob);H0.classList.remove('mz-tw');[50,350,900].forEach(function(t){setTimeout(function(){try{if(window.mzZvHH)window.mzZvHH();window.dispatchEvent(new Event('resize'))}catch(e){}},t)}) /* na het uitklappen (0,2 s) opnieuw meten */}
  return !!(dsk&&dsk.parentNode&&mob)
 }
 var n=0;(function lus(){if(plaats())return;if(++n<40)setTimeout(lus,250)})();
