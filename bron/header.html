@@ -4946,6 +4946,8 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
    of valt de naam weg (en komt de foto op naam van Kaja). Daarom zetten we in de opgehaalde gegevens zo'n kopje direct achter de naam. */
 (function(){
   if(!/^\/beeldbank(\/(?!p\/)[^\/]+)?\/?$/.test(location.pathname)||!window.fetch)return;
+  /* de lijst die de browser nog bewaarde van voor deze verbetering eenmalig weggooien */
+  try{if(sessionStorage.getItem('mz-bb-fotograaf')!=='1'){sessionStorage.removeItem('bb-items-v4');sessionStorage.setItem('mz-bb-fotograaf','1');}}catch(e){}
   var F=window.fetch;
   window.fetch=function(u){
     var p=F.apply(this,arguments);
