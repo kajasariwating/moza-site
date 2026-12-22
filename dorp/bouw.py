@@ -1117,6 +1117,7 @@ def aanvul_post():
 
 
 REDACTIE = ['MOZA-redactie', 'https://www.moza.nu/']
+LEZER = ['Aanvulling van een lezer, bevestigd door de MOZA-redactie', 'https://www.moza.nu/']
 
 
 def moza_spelling(sleutels):
@@ -1178,7 +1179,7 @@ def bevestigd_redactie(rijen, dorpen_lijst=()):
         else:
             slug, eil = '', ''
         uit.append({'dorp': d, 'slug': slug, 'eiland': eil, 'familienaam': n[0], 'schrijfwijze': n[0],
-                    'bron': REDACTIE[0], 'bron_url': REDACTIE[1], 'twee_bronnen': '', 'niveau': 'uit'})
+                    'bron': (LEZER if len(x) > 2 and x[2] == 'lezer' else REDACTIE)[0], 'bron_url': (LEZER if len(x) > 2 and x[2] == 'lezer' else REDACTIE)[1], 'twee_bronnen': '', 'niveau': 'uit'})
     print(f'  bevestigd door redactie: {len(uit)} namen')
     return uit
 
@@ -1263,7 +1264,7 @@ def dorp_html(d, ctx, nu):
                  f'<p class="fambron">{"Bronnen" if len(bu) > 1 else "Bron"}: {bron}. Deze lijsten zijn door anderen gemaakt en kunnen fouten bevatten.'
                  + ((' Bij "Familienamen uit" tonen we alleen namen die in minstens twee bronnen staan' if fam.get('genoemd')
                      else ' We tonen alleen namen die in minstens twee bronnen staan')
-                    + (' of die de MOZA-redactie heeft bevestigd.' if any(b == REDACTIE[0] for b, _ in bu) else '.')
+                    + (' of die de MOZA-redactie heeft bevestigd.' if any(b in (REDACTIE[0], LEZER[0]) for b, _ in bu) else '.')
                     if fam.get('twee') else '') + f'</p>{vak}</section>')
     else:
         m.append(f'<section aria-labelledby="h-fam" class="fam"><h2 id="h-fam">Familienamen uit {e(naam)}</h2>{vak}</section>')

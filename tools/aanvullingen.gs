@@ -7,7 +7,8 @@
  *
  * POST (vanaf moza.nu en live.moza.nu): zet een regel in tabblad "Aanvullingen".
  * GET ?a=tel: geeft alleen aantallen en datums per dorp terug, nooit namen of contactgegevens.
- * GET ?a=bevestigd: alleen [dorp, familienaam] van rijen met 'ja' in "Bevestigd door redactie".
+ * GET ?a=bevestigd: alleen [dorp, familienaam] van rijen met 'ja' in "Bevestigd door redactie",
+ *   met als derde 'lezer' als de Herkomst een aanvulling van een lezer is.
  * Geen geheime sleutels nodig.
  */
 var TAB = 'Aanvullingen';
@@ -58,12 +59,13 @@ function bevestigd_() {
     var w = sh.getDataRange().getValues(), kop = w[0].map(String);
     var iD = kop.indexOf('Dorp'), iN = kop.indexOf('Familienaam'), iB = kop.indexOf('Bevestigd door redactie');
     var iS = kop.indexOf('Status (alleen redactie)');
+    var iH = kop.indexOf('Herkomst');
     if (iD < 0 || iN < 0 || iB < 0) return;
     for (var r = 1; r < w.length; r++) {
       if (String(w[r][iB]).trim().toLowerCase() !== 'ja') continue;
       if (iS >= 0 && /lenyap|uitgestorv/i.test(String(w[r][iS]))) continue; // uitgestorven: nooit openbaar
       var d = String(w[r][iD]).trim(), n = String(w[r][iN]).trim();
-      if (d && n) uit.push([d.slice(0, 80), n.slice(0, 60)]);
+      if (d && n) uit.push(iH >= 0 && /lezer/i.test(String(w[r][iH])) ? [d.slice(0, 80), n.slice(0, 60), 'lezer'] : [d.slice(0, 80), n.slice(0, 60)]);
     }
   });
   v = JSON.stringify(uit);
