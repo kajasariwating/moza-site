@@ -43,36 +43,8 @@ function doPost(e) {
     tab_().appendRow([new Date(), schoon_(p.dorp, 80), schoon_(p.slug, 80), namen, schoon_(p.bron, 300), schoon_(p.hoe, 300),
       schoon_(p.contact, 120), p.soort === 'correctie' ? 'correctie' : 'aanvulling', schoon_(p.plek, 20), '']);
   } finally { lock.releaseLock(); }
-  try { meld_(p, namen); } catch (x) {} // een mislukte melding mag de inzending niet tegenhouden
   return antwoord_({ok: true});
 }
-
-// Melding per mail naar de redactie, net als bij een bestelling. Stuurt nooit iets naar de inzender.
-var MELD_AAN = 'info@moza.nu';
-function meld_(p, namen) {
-  var dorp = schoon_(p.dorp, 80) || 'onbekend dorp';
-  var soort = p.soort === 'correctie' ? 'Correctie' : 'Aanvulling';
-  var url = SpreadsheetApp.getActiveSpreadsheet().getUrl() + '#gid=' + tab_().getSheetId();
-  var regels = [
-    soort + ' op de familienamen van ' + dorp + '.',
-    '',
-    'Familienamen:',
-    namen,
-    '',
-    'Bron: ' + (schoon_(p.bron, 300) || '-'),
-    'Hoe bekend: ' + (schoon_(p.hoe, 300) || '-'),
-    'Contact: ' + (schoon_(p.contact, 120) || '-'),
-    'Ingestuurd via: ' + (schoon_(p.plek, 20) || '-'),
-    '',
-    'Bekijk en verwerk het in de sheet:',
-    url
-  ];
-  MailApp.sendEmail({to: MELD_AAN, subject: 'Nieuwe ' + soort.toLowerCase() + ' familienamen: ' + dorp,
-    body: regels.join('\n'), name: 'MOZA familienamen'});
-}
-
-// Draai deze functie een keer in de editor (knop Uitvoeren) om toestemming voor mail te geven. Er gaat geen mail uit.
-function toestemming() { MailApp.getRemainingDailyQuota(); }
 
 // Namen met 'ja' in kolom "Bevestigd door redactie" (beide familietabbladen). Geeft alleen [dorp, naam] terug.
 var FAM_TABS = ['Wikipedia, gemeenschap en Zuidoost', 'Kumpulans en Nunusaku'];
