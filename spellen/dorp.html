@@ -261,7 +261,7 @@ a{color:inherit}
     var r = RONDES[S.ronde], doel = bySlug(r.s);
     $("modusTekst").textContent = OEFEN ? "Oefenen: foto " + (S.ronde + 1) + " van " + RONDES.length : "Dorp nr. " + (S.dag + 1);
     $("knopDag").hidden = !OEFEN;
-    var img = $("foto"); if (img.getAttribute("src") !== BRON + r.f){ img.hidden = true; $("laad").hidden = false; img.src = BRON + r.f; }
+    var img = $("foto"), src = fotoUrl(r); if (img.getAttribute("src") !== src){ img.hidden = true; $("laad").hidden = false; img.dataset.reserve = BRON + r.f; img.src = src; }
     var h = "";
     for (var i = 0; i < 3; i++){
       var g = S.gokken[i];
@@ -283,6 +283,7 @@ a{color:inherit}
     $("invoer").disabled = $("knopGok").disabled = S.klaar;
     $("invoer").placeholder = S.klaar ? "Morgen weer een nieuw dorp" : "Typ een dorp, bijv. Haria";
   }
+  function fotoUrl(r){ return r.img ? r.img + "?format=1000w" : BRON + r.f; }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
   /* zoeken */
@@ -341,7 +342,7 @@ a{color:inherit}
     $("eTitel").textContent = S.gewonnen ? (S.gokken.length === 1 ? "In één keer goed!" : "Goed geraden!") : "Helaas";
     $("eTekst").textContent = (S.gewonnen ? "Het was inderdaad " : "Het dorp was ") + doel[0] + ", " + eilandZin(doel[3]) + (norm(doel[2]) === norm(doel[3]) ? "" : " (" + doel[2] + ")") + ".";
     $("eBlokjes").innerHTML = S.gokken.map(function(g){ return g === r.s ? '<span class="blok goed">' + VINK + '</span>' : '<span class="blok ' + klasse(km(bySlug(g), doel)) + '"></span>'; }).join("");
-    $("eFoto").src = BRON + r.f; $("eFoto").alt = r.t;
+    $("eFoto").src = $("foto").src || fotoUrl(r); $("eFoto").alt = r.t;
     $("eBron").textContent = r.t + ".";
     $("eDorp").textContent = "Bekijk " + doel[0] + " op Kabar Maluku Live";
     $("eDorp").href = "https://live.moza.nu/" + doel[1] + "/?utm_source=moza&utm_medium=spel&utm_campaign=raad-het-dorp";
@@ -459,6 +460,7 @@ a{color:inherit}
   }
 
   $("foto").addEventListener("load", function(){ this.hidden = false; $("laad").hidden = true; });
+  $("foto").addEventListener("error", function(){ var r = this.dataset.reserve; if (r && this.getAttribute("src") !== r){ this.src = r; } else $("laad").textContent = "De foto kon niet laden. Probeer het later opnieuw."; });
   $("invoer").addEventListener("input", function(){ $("fout").textContent = ""; toonLijst(); });
   $("invoer").addEventListener("keydown", function(e){
     if ($("lijst").hidden) return;
