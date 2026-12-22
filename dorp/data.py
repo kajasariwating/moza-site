@@ -285,10 +285,13 @@ def beeldbank(paginas=30):
         if not j:
             break
         for it in j.get('items', []):
-            if not it.get('assetUrl'):
+            # Producten uit de csv-import hebben een assetUrl zonder bestandsnaam (geeft een grijs vlak);
+            # de echte foto staat dan in items[0].assetUrl.
+            img = ((it.get('items') or [{}])[0] or {}).get('assetUrl') or it.get('assetUrl') or ''
+            if not img or img.endswith('/'):
                 continue
             items.append({'titel': it.get('title') or '', 'url': 'https://www.moza.nu' + (it.get('fullUrl') or ''),
-                          'img': it.get('assetUrl'), 'tags': it.get('tags') or [], 'd': it.get('addedOn') or 0})
+                          'img': img, 'tags': it.get('tags') or [], 'd': it.get('addedOn') or 0})
         pg = j.get('pagination') or {}
         if not pg.get('nextPage'):
             break
