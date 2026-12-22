@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raad het dorp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Hanken+Grotesk:wght@400;800;900&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{--blauw:#1F3BD1;--geel:#E9F25A;--roze:#FF7AB6;--mint:#8EE6C4;--bg:#F4F2EC;--vlak:#fff;--inkt:#111;--zacht:#55524C;--rand:#111;--schaduw:#1F3BD1;--sluier:rgba(17,17,17,.55);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--vlak:#1C1C1C;--inkt:#F4F2EC;--zacht:#BDB9B0;--rand:#F4F2EC;--schaduw:#FF7AB6;--sluier:rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121212;--vlak:#1C1C1C;--inkt:#F4F2EC;--zacht:#BDB9B0;--rand:#F4F2EC;--schaduw:#FF7AB6;--sluier:rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;border-radius:0;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--inkt);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;padding:0 max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top)}
+.kop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:3px solid var(--rand)}
+.titel{margin:0;font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1}
+.titel em,.accent{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}
+.titel em{color:var(--blauw)}
+:root[data-theme=dark] .titel em{color:var(--geel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .titel em{color:var(--geel)}}
+.kopknoppen{display:flex;gap:8px}
+.ikoon{width:44px;height:44px;display:grid;place-items:center;background:var(--vlak);border:2px solid var(--rand);box-shadow:3px 3px 0 var(--schaduw);font-weight:900;font-size:20px;padding:0}
+.ikoon:active,.knop:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--schaduw)}
+.ikoon svg{width:20px;height:20px;fill:currentColor}
+:focus-visible{outline:3px solid var(--roze);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="kop">
+    <h1 class="titel">Raad het <em>dorp</em></h1>
+    <div class="kopknoppen">
+      <button class="ikoon" id="knopUitleg" type="button" aria-label="Uitleg">?</button>
+      <button class="ikoon" id="knopRang" type="button" aria-label="Ranglijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4V3zm10 4v3.9A3 3 0 0 0 19 8V7h-2zM5 7v1a3 3 0 0 0 2 2.9V7H5z"/></svg></button>
+      <button class="ikoon" id="knopStats" type="button" aria-label="Statistieken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11h4v10H3zm7 0V4h4v17h-4zm7 0v-7h4v7h-4z"/></svg></button>
+    </div>
+  </header>
+
+  <style>
+  .info{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 10px;text-align:center}
+  .modus{font-size:13px;font-weight:800;color:var(--zacht);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .vraag{font-weight:900;font-size:20px;line-height:1.15}
+  .linkknop{background:none;border:0;padding:0;text-decoration:underline;font-weight:800;font-size:13px;color:var(--zacht);min-height:24px}
+  .proef{background:var(--geel);color:#111;font-size:12px;font-weight:800;padding:2px 8px;border:2px solid #111}
+  .foto{position:relative;border:3px solid var(--rand);box-shadow:6px 6px 0 var(--schaduw);background:var(--vlak);aspect-ratio:3/2;overflow:hidden}
+  .foto img{display:block;width:100%;height:100%;object-fit:cover}
+  .foto .laad{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--zacht)}
+  </style>
+  <section class="info" aria-live="polite">
+    <div class="modus"><span id="modusTekst">Dorp nr. 1</span><button class="linkknop" id="knopDag" type="button" hidden>Naar het dorp van vandaag</button></div>
+    <div class="vraag">In welk dorp is deze foto gemaakt?</div>
+  </section>
+  <figure class="foto" style="margin:0"><div class="laad" id="laad">Foto laden…</div><img id="foto" alt="Foto uit een dorp op de Molukken. Raad welk dorp het is." hidden></figure>
+
+  <style>
+  .pogingen{display:grid;gap:8px;margin:20px 0 12px}
+  .poging{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:2px solid var(--rand);background:var(--vlak);font-weight:800}
+  .poging .nr{color:var(--zacht);font-size:13px}
+  .poging .naam{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .poging .naam small{display:block;font-weight:400;font-size:13px;color:var(--zacht);overflow:hidden;text-overflow:ellipsis}
+  .poging .km{font-variant-numeric:tabular-nums}
+  .poging .pijl{width:34px;height:34px;display:grid;place-items:center;border:2px solid #111;background:#fff;color:#111}.poging .pijl svg{width:20px;height:20px;fill:currentColor}.poging.goed .pijl{background:var(--geel)}
+  .poging.leeg{border-style:dashed;color:var(--zacht);font-weight:400}
+  .poging.ver{background:var(--roze);color:#111}
+  .poging.mid{background:var(--geel);color:#111}
+  .poging.dicht{background:var(--mint);color:#111}
+  .poging.goed{background:var(--blauw);color:#fff}
+  .poging.ver small,.poging.mid small,.poging.dicht small{color:#333}.poging.goed small{color:#dfe4ff}
+  .hint{border:2px solid var(--rand);background:var(--vlak);padding:12px 14px;margin:0 0 12px;font-size:16px}
+  .hint b{font-weight:900}
+  </style>
+  <div class="pogingen" id="pogingen"></div>
+  <p class="hint" id="hint" hidden></p>
+
+  <style>
+  .zoek{position:relative;margin-bottom:16px}
+  .zoek label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+  .rij{display:flex;gap:8px}
+  .rij input{flex:1;height:52px;font-size:17px;padding:0 14px;border:3px solid var(--rand);background:var(--vlak);outline:none}
+  .rij input:focus{box-shadow:4px 4px 0 var(--schaduw)}
+  .knop{height:52px;padding:0 18px;border:3px solid var(--rand);background:var(--vlak);font-weight:900;box-shadow:4px 4px 0 var(--schaduw)}
+  .knop.hoofd{background:var(--blauw);color:#fff;border-color:var(--rand)}
+  .knop:disabled{opacity:.5;cursor:default}
+  .lijst{position:absolute;left:0;right:0;top:100%;z-index:5;margin:6px 0 0;padding:0;list-style:none;background:var(--vlak);border:3px solid var(--rand);box-shadow:5px 5px 0 var(--schaduw);max-height:min(320px,45dvh);overflow:auto}
+  .lijst li{min-height:48px;padding:8px 14px;border-bottom:1px solid color-mix(in srgb,var(--rand) 25%,transparent);cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+  .lijst li b{font-weight:900}
+  .lijst li small{font-size:13px;color:var(--zacht)}
+  .lijst li[aria-selected=true]{background:var(--geel);color:#111}.lijst li[aria-selected=true] small{color:#333}
+  .fout{color:var(--roze);font-weight:800;font-size:14px;margin:6px 0 0;min-height:20px}
+  </style>
+  <form class="zoek" id="zoek" autocomplete="off">
+    <label for="invoer">Jouw gok</label>
+    <div class="rij">
+      <input id="invoer" type="text" inputmode="search" enterkeyhint="go" placeholder="Typ een dorp, bijv. Haria" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lijst" spellcheck="false" autocapitalize="words">
+      <button class="knop hoofd" id="knopGok" type="submit">Raad</button>
+    </div>
+    <ul class="lijst" id="lijst" role="listbox" hidden></ul>
+    <p class="fout" id="fout" aria-live="polite"></p>
+  </form>
+
+  <style>
+  .voet{font-size:13px;color:var(--zacht);border-top:2px solid var(--rand);padding-top:10px;margin-top:8px}
+  </style>
+  <p class="voet">Foto's uit de <a href="https://www.moza.nu/beeldbank">beeldbank van MOZA.nu</a>. Dorpen en afstanden van <a href="https://live.moza.nu/">Kabar Maluku Live</a>. Elke dag om 06:00 een nieuw dorp.</p>
+</div>
+
+<style>
+.sluier{position:fixed;inset:0;background:var(--sluier);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.paneel{position:relative;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border:3px solid var(--rand);box-shadow:8px 8px 0 var(--schaduw);padding:22px 20px 20px}
+.paneel h2{margin:0 40px 12px 0;font-weight:900;font-size:28px;line-height:1.05}
+.paneel ul{padding-left:20px;margin:0 0 12px}.paneel li{margin:6px 0}
+.sluit{position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid var(--rand);background:var(--vlak);font-size:24px;font-weight:900;line-height:1}
+.klein{font-size:13px;color:var(--zacht)}
+.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.knoppen .knop{flex:1 1 160px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
+.knoppen a.knop.hoofd{color:#fff}
+.uitslag{display:flex;gap:8px;margin:10px 0}.blok{width:40px;height:40px;border:2px solid #111;box-shadow:3px 3px 0 var(--schaduw);display:grid;place-items:center}.blok.ver{background:var(--roze)}.blok.mid{background:var(--geel)}.blok.dicht{background:var(--mint)}.blok.goed{background:var(--blauw);color:#fff}.blok svg{width:26px;height:26px;fill:currentColor}
+.eindfoto{border:2px solid var(--rand);margin:10px 0;display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:8px 0 14px}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.stats span{font-size:12px;color:var(--zacht)}
+.balk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.balk i{display:block;height:26px;background:var(--zacht);color:#fff;font-style:normal;font-weight:800;text-align:right;padding:2px 8px;min-width:28px}
+.balk i.nu{background:var(--blauw)}
+.aftel{font-weight:800}
+.tabs{display:flex;gap:0;margin:0 0 10px;border:2px solid var(--rand)}
+.tabs button{flex:1;min-height:44px;border:0;background:var(--vlak);font-weight:900}
+.tabs button[aria-selected=true]{background:var(--blauw);color:#fff}
+.rang{list-style:none;margin:0 0 8px;padding:0;counter-reset:r}
+.rang li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:6px 10px;border:2px solid var(--rand);background:var(--vlak);margin-bottom:6px;font-weight:800}
+.rang li.ik{background:var(--geel);color:#111}
+.rang .pl{font-weight:900;font-size:18px}
+.rang .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rang .sc{display:flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.rang .mini{width:18px;height:18px;border:2px solid #111}.mini.ver{background:var(--roze)}.mini.mid{background:var(--geel)}.mini.dicht{background:var(--mint)}.mini.goed{background:var(--blauw)}
+.rang .leeg{display:block;border-style:dashed;font-weight:400;color:var(--zacht)}
+.naamform{border-top:2px solid var(--rand);padding-top:10px;margin-top:6px}.naamform label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}.naamform input{flex:1;height:48px;font-size:16px;padding:0 12px;border:3px solid var(--rand);background:var(--vlak)}.naamform .knop{height:48px}
+.goedtel{font-weight:800;background:var(--mint);color:#111;border:2px solid #111;padding:6px 10px;display:inline-block}
+.kaartje{margin:12px 0 4px;border:2px solid var(--rand);background:#B9DDF0}
+.kaartje svg{display:block;width:100%;aspect-ratio:4/3}
+.kaartje figcaption{padding:6px 8px;background:var(--vlak);border-top:2px solid var(--rand)}
+.dorpinfo{border:2px solid var(--rand);background:var(--vlak);padding:12px 14px;margin:10px 0}
+.dorpinfo h3,.oproep h3{margin:0 0 6px;font-weight:900;font-size:18px;line-height:1.2}
+.dorpinfo p,.oproep p{margin:0 0 8px}
+.dorpinfo a{font-weight:800}
+.oproep{background:var(--geel);color:#111;border:3px solid #111;padding:14px;margin:14px 0 10px}
+.oproep a{color:#111;font-weight:800}
+.oproep .knop{display:flex;align-items:center;justify-content:center;text-align:center;height:auto;min-height:52px;padding:8px 14px;line-height:1.2;color:#fff;text-decoration:none;width:100%;margin-top:4px;box-shadow:4px 4px 0 #111}
+.gekopieerd{font-weight:800;color:var(--blauw);min-height:22px;margin:8px 0 0}
+</style>
+<div class="sluier" id="vensterUitleg" hidden>
+  <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="uTitel">
+    <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
+    <h2 id="uTitel">Zo <span class="accent">speel je</span></h2>
+    <ul>
+      <li>Je ziet een foto uit een dorp op de Molukken. Raad welk dorp het is.</li>
+      <li>Je hebt drie pogingen. Typ een dorp en kies het uit de lijst.</li>
+      <li>Fout? Dan zie je hoeveel kilometer je ernaast zit en welke kant het dorp op ligt.</li>
+      <li>Na je tweede poging krijg je een extra hint: op welk eiland het dorp ligt.</li>
+      <li>Elke dag om 06:00 staat er een nieuwe foto klaar. Deel je uitslag in de familie-app of kijk op de ranglijst hoe je het deed.</li>
+    </ul>
+    <p class="klein">De pijl wijst naar het goede dorp. Roze: meer dan 100 km ernaast. Geel: 25 tot 100 km. Mint: minder dan 25 km. Blauw: goed geraden.</p>
+    <p class="klein">Je voortgang wordt bewaard op dit apparaat. Je hoeft niet in te loggen.</p>
+    <div class="knoppen"><button class="knop hoofd" type="button" data-sluit>Speel</button></div>
+  </div>
+</div>
+
+<div class="sluier" id="vensterRang" hidden>
+  <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="rTitel">
+    <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
+    <h2 id="rTitel">Ranglijst</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tabVandaag" aria-selected="true">Vandaag</button><button type="button" role="tab" id="tabTotaal" aria-selected="false">Totaal</button></div>
+    <ol class="rang" id="rangLijst"></ol>
+    <form class="naamform" id="naamForm" hidden>
+      <label for="naamIn">Jouw naam op de ranglijst</label>
+      <div class="rij"><input id="naamIn" type="text" maxlength="20" autocomplete="off" spellcheck="false"><button class="knop" type="submit">Bewaar</button></div>
+      <p class="klein" id="naamMelding">Iedereen krijgt automatisch een naam. Je kunt hem veranderen. Gebruik geen achternaam als je dat niet wilt.</p>
+    </form>
+    <p class="klein" id="rangUitleg">Vandaag: wie het dorp in de minste pogingen raadt, staat bovenaan. Bij gelijke stand telt hoe dicht je eerdere gokken bij het dorp lagen. Totaal: 3 punten voor goed in één keer, 2 in twee keer, 1 in drie keer.</p>
+    <div class="knoppen"><button class="knop" type="button" data-sluit>Sluiten</button></div>
+  </div>
+</div>
+
+<div class="sluier" id="vensterStats" hidden>
+  <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="sTitel">
+    <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
+    <h2 id="sTitel">Statistieken</h2>
+    <div id="statsBlok"></div>
+    <div class="knoppen"><button class="knop" type="button" data-sluit>Sluiten</button></div>
+  </div>
+</div>
+
+<div class="sluier" id="vensterEinde" hidden>
+  <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="eTitel">
+    <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
+    <h2 id="eTitel">Goed geraden!</h2>
+    <p id="eTekst"></p>
+    <div class="uitslag" id="eBlokjes" aria-hidden="true"></div>
+    <p class="goedtel" id="eTel" hidden></p>
+    <figure class="kaartje" style="margin:0"><svg id="eKaart" role="img" aria-label="Kaart met je gokken en het goede dorp"></svg><figcaption class="klein" id="eKaartTekst"></figcaption></figure>
+    <img class="eindfoto" id="eFoto" alt="">
+    <p class="klein" id="eBron"></p>
+    <div class="dorpinfo" id="eInfo"></div>
+    <div class="knoppen">
+      <a class="knop hoofd" id="eDorp" href="https://live.moza.nu/">Bekijk het dorp</a>
+      <a class="knop" id="eBeeld" href="https://www.moza.nu/beeldbank">Foto in de beeldbank</a>
+    </div>
+    <div class="knoppen">
+      <button class="knop" type="button" id="knopKopieer">Kopieer uitslag</button>
+      <a class="knop" id="knopWa" href="https://wa.me/">Deel via WhatsApp</a>
+    </div>
+    <p class="gekopieerd" id="gekopieerd" aria-live="polite"></p>
+    <div class="knoppen"><button class="knop" type="button" id="knopRang2">Bekijk de ranglijst</button></div>
+    <div class="oproep"><h3>Herken jij een plek uit jouw dorp?</h3><p>Stuur je foto's in voor de <a href="https://www.moza.nu/beeldbank">beeldbank van MOZA.nu</a>. Zo komt jouw dorp misschien ook in het spel. Je naam staat er altijd bij.</p><a class="knop hoofd" href="https://www.moza.nu/uploaden?utm_source=moza&amp;utm_medium=spel&amp;utm_campaign=raad-het-dorp">Foto's insturen voor de beeldbank</a></div>
+    <p id="eMorgen">Over <span class="aftel" id="aftel">--</span> staat er een nieuw dorp klaar.</p>
+    <p><button class="linkknop" type="button" id="knopOefen">Oefen met een andere foto</button></p>
+  </div>
+</div>
+
+<script>
+{
+  var $ = function(i){ return document.getElementById(i); };
+  var DORPEN = [], RONDES = [];
+  var BRON = (window.MZ_BASE || "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@main/spellen/") + "dorp/";
+  var API = "https://script.google.com/macros/s/AKfycbwjmaPkNRV1v0t4MBKPfEfSOjPbZGjWCz_yK9UoBpMgRIVhFp0E67U2K60AeQTi8tcysw/exec";
+  var START = Date.UTC(2026, 11, 22);
+  function dagNummer(){ var nu = new Date(Date.now() - 6 * 3600000); return Math.floor((Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) - START) / 86400000); }
+
+  var GEHEUGEN = {};
+  function lees(k, d){ try { var v = localStorage.getItem(k); if (v) return JSON.parse(v); } catch (e){} return (k in GEHEUGEN) ? JSON.parse(GEHEUGEN[k]) : d; }
+  function schrijf(k, v){ GEHEUGEN[k] = JSON.stringify(v); try { localStorage.setItem(k, GEHEUGEN[k]); } catch (e){} }
+  var K_STATS = "mozaDorp.stats.v1", K_DAG = "mozaDorp.dag.v1", K_GEZIEN = "mozaDorp.uitleg.v1";
+
+  function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, ""); }
+  function km(a, b){ var R = 6371, r = Math.PI / 180, dla = (b[4] - a[4]) * r, dlo = (b[5] - a[5]) * r;
+    var x = Math.sin(dla / 2) ** 2 + Math.cos(a[4] * r) * Math.cos(b[4] * r) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+  var RICHTING = [["noorden","⬆️"],["noordoosten","↗️"],["oosten","➡️"],["zuidoosten","↘️"],["zuiden","⬇️"],["zuidwesten","↙️"],["westen","⬅️"],["noordwesten","↖️"]];
+  function richting(a, b){ var r = Math.PI / 180, y = Math.sin((b[5] - a[5]) * r) * Math.cos(b[4] * r),
+    x = Math.cos(a[4] * r) * Math.sin(b[4] * r) - Math.sin(a[4] * r) * Math.cos(b[4] * r) * Math.cos((b[5] - a[5]) * r);
+    var g = (Math.atan2(y, x) / r + 360) % 360, d = RICHTING[Math.round(g / 45) % 8]; return [d[0], d[1], g]; }
+  function kmTekst(k){ return k < 10 ? k.toFixed(1).replace(".", ",") + " km" : Math.round(k).toLocaleString("nl-NL") + " km"; }
+  function klasse(k){ return k > 100 ? "ver" : k > 25 ? "mid" : "dicht"; }
+  var BLOK = {ver:"🟥", mid:"🟨", dicht:"🟩", goed:"✅"};
+  var VINK = '<svg viewBox="0 0 24 24"><path d="M9.5 16.2 4.8 11.5 2.7 13.6l6.8 6.8L21.3 8.6l-2.1-2.1z"/></svg>';
+  function bySlug(s){ for (var i = 0; i < DORPEN.length; i++) if (DORPEN[i][1] === s) return DORPEN[i]; return null; }
+  function onderschrift(d){ return norm(d[2]) === norm(d[3]) ? d[3] : d[2] + ", " + d[3]; }
+  function eilandZin(e){ return /^de |^Kei/.test(e) ? "in " + e : "op " + e; }
+
+  var S = null, OEFEN = false;
+  function nieuweStaat(dag, idx){ return {dag: dag, ronde: idx, gokken: [], klaar: false, gewonnen: false}; }
+  function rondeVan(d){ var n = RONDES.length; return ((d % n) + n) % n; }
+
+  function teken(){
+    var r = RONDES[S.ronde], doel = bySlug(r.s);
+    $("modusTekst").textContent = OEFEN ? "Oefenen: foto " + (S.ronde + 1) + " van " + RONDES.length : "Dorp nr. " + (S.dag + 1);
+    $("knopDag").hidden = !OEFEN;
+    var img = $("foto"); if (img.getAttribute("src") !== BRON + r.f){ img.hidden = true; $("laad").hidden = false; img.src = BRON + r.f; }
+    var h = "";
+    for (var i = 0; i < 3; i++){
+      var g = S.gokken[i];
+      if (!g){ h += '<div class="poging leeg"><span class="nr">' + (i + 1) + '</span><span class="naam">Poging ' + (i + 1) + '</span><span></span><span></span></div>'; continue; }
+      var d = bySlug(g), goed = g === r.s, k = km(d, doel), rc = richting(d, doel);
+      h += '<div class="poging ' + (goed ? "goed" : klasse(k)) + '"><span class="nr">' + (i + 1) + '</span><span class="naam"></span><span class="km">' + (goed ? "Goed!" : kmTekst(k)) + '</span><span class="pijl" aria-label="' + (goed ? "goed" : "richting " + rc[0]) + '">' + (goed ? VINK : '<svg viewBox="0 0 24 24" style="transform:rotate(' + Math.round(rc[2]) + 'deg)"><path d="M12 2 5 11h5v11h4V11h5z"/></svg>') + '</span></div>';
+    }
+    $("pogingen").innerHTML = h;
+    var rijen = $("pogingen").children;
+    S.gokken.forEach(function(g, i){ var d = bySlug(g), n = rijen[i].querySelector(".naam"); n.textContent = d[0]; var sm = document.createElement("small"); sm.textContent = onderschrift(d); n.appendChild(sm); });
+    var hint = $("hint"), laatste = S.gokken[S.gokken.length - 1];
+    if (!S.klaar && laatste){
+      var d = bySlug(laatste), k = km(d, doel), rc = richting(d, doel);
+      var t = "<b>Nee, niet " + esc(d[0]) + ".</b> Het dorp ligt " + kmTekst(k) + " naar het " + rc[0] + ".";
+      if (S.gokken.length >= 2) t += " <b>Hint:</b> het dorp ligt " + esc(eilandZin(doel[3])) + ".";
+      t += " Je hebt nog " + (3 - S.gokken.length) + (3 - S.gokken.length === 1 ? " poging." : " pogingen.");
+      hint.innerHTML = t; hint.hidden = false;
+    } else hint.hidden = true;
+    $("invoer").disabled = $("knopGok").disabled = S.klaar;
+    $("invoer").placeholder = S.klaar ? "Morgen weer een nieuw dorp" : "Typ een dorp, bijv. Haria";
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* zoeken */
+  var keuze = -1, treffers = [];
+  function zoek(q){
+    var n = norm(q); if (n.length < 2) return [];
+    var a = [], b = [];
+    for (var i = 0; i < DORPEN.length; i++){ var m = norm(DORPEN[i][0]); if (m.indexOf(n) === 0) a.push(DORPEN[i]); else if (m.indexOf(n) > 0) b.push(DORPEN[i]); }
+    a.sort(function(x, y){ return x[0].length - y[0].length || x[0].localeCompare(y[0]); });
+    return a.concat(b).slice(0, 30);
+  }
+  function toonLijst(){
+    var l = $("lijst"); treffers = zoek($("invoer").value); keuze = treffers.length ? 0 : -1;
+    l.innerHTML = treffers.map(function(d, i){ return '<li role="option" id="opt' + i + '" data-i="' + i + '" aria-selected="' + (i === keuze) + '"><b></b><small></small></li>'; }).join("");
+    treffers.forEach(function(d, i){ var li = l.children[i]; li.firstChild.textContent = d[0]; li.lastChild.textContent = onderschrift(d); });
+    l.hidden = !treffers.length; $("invoer").setAttribute("aria-expanded", String(!l.hidden));
+  }
+  function markeer(){ var l = $("lijst"); for (var i = 0; i < l.children.length; i++) l.children[i].setAttribute("aria-selected", String(i === keuze)); var c = l.children[keuze]; if (c) c.scrollIntoView({block:"nearest"}); }
+  function gok(d){
+    if (!d || S.klaar) return;
+    if (S.gokken.indexOf(d[1]) >= 0){ $("fout").textContent = d[0] + " heb je al geprobeerd."; return; }
+    $("fout").textContent = ""; $("invoer").value = ""; $("lijst").hidden = true;
+    S.gokken.push(d[1]);
+    var r = RONDES[S.ronde];
+    if (d[1] === r.s){ S.klaar = true; S.gewonnen = true; }
+    else if (S.gokken.length >= 3){ S.klaar = true; }
+    bewaar(); teken();
+    if (S.klaar){ if (!OEFEN){ telStats(); stuurScore(); } setTimeout(einde, 500); }
+  }
+  function bewaar(){ if (!OEFEN) schrijf(K_DAG, S); }
+
+  function leegStats(){ return {gespeeld:0, gewonnen:0, reeks:0, langste:0, laatste:null, verdeling:[0,0,0]}; }
+  function telStats(){
+    var s = lees(K_STATS, leegStats()); if (s.laatste === S.dag) return;
+    s.gespeeld++;
+    if (S.gewonnen){ s.gewonnen++; s.verdeling[S.gokken.length - 1]++; s.reeks = (s.laatsteWinst === S.dag - 1) ? s.reeks + 1 : 1; s.laatsteWinst = S.dag; s.langste = Math.max(s.langste, s.reeks); }
+    else s.reeks = 0;
+    s.laatste = S.dag; schrijf(K_STATS, s);
+  }
+  function statsHtml(){
+    var s = lees(K_STATS, leegStats()), max = Math.max(1, Math.max.apply(null, s.verdeling));
+    var h = '<div class="stats"><div><b>' + s.gespeeld + '</b><span>Gespeeld</span></div><div><b>' + (s.gespeeld ? Math.round(100 * s.gewonnen / s.gespeeld) : 0) + '</b><span>% geraden</span></div><div><b>' + s.reeks + '</b><span>Reeks</span></div><div><b>' + s.langste + '</b><span>Langste reeks</span></div></div><p class="klein">Geraden in:</p>';
+    for (var i = 0; i < 3; i++){ var nu = !OEFEN && S && S.gewonnen && S.gokken.length === i + 1;
+      h += '<div class="balk"><span>' + (i + 1) + (i ? ' pogingen' : ' poging') + '</span><i class="' + (nu ? "nu" : "") + '" style="width:' + Math.max(8, Math.round(100 * s.verdeling[i] / max)) + '%">' + s.verdeling[i] + '</i></div>'; }
+    return h;
+  }
+
+  function deelTekst(){
+    var r = RONDES[S.ronde], doel = bySlug(r.s);
+    var regels = S.gokken.map(function(g){ if (g === r.s) return BLOK.goed; var d = bySlug(g), k = km(d, doel); return BLOK[klasse(k)] + " " + kmTekst(k) + " " + richting(d, doel)[1]; });
+    var kop = "Raad het dorp" + (OEFEN ? "" : " #" + (S.dag + 1)) + " " + (S.gewonnen ? S.gokken.length : "X") + "/3";
+    return kop + "\n" + regels.join("\n") + "\nSpeel mee op moza.nu/spellen";
+  }
+  function einde(){
+    var r = RONDES[S.ronde], doel = bySlug(r.s);
+    $("eTitel").textContent = S.gewonnen ? (S.gokken.length === 1 ? "In één keer goed!" : "Goed geraden!") : "Helaas";
+    $("eTekst").textContent = (S.gewonnen ? "Het was inderdaad " : "Het dorp was ") + doel[0] + ", " + eilandZin(doel[3]) + (norm(doel[2]) === norm(doel[3]) ? "" : " (" + doel[2] + ")") + ".";
+    $("eBlokjes").innerHTML = S.gokken.map(function(g){ return g === r.s ? '<span class="blok goed">' + VINK + '</span>' : '<span class="blok ' + klasse(km(bySlug(g), doel)) + '"></span>'; }).join("");
+    $("eFoto").src = BRON + r.f; $("eFoto").alt = r.t;
+    $("eBron").textContent = r.t + ".";
+    $("eDorp").textContent = "Bekijk " + doel[0] + " op Kabar Maluku Live";
+    $("eDorp").href = "https://live.moza.nu/" + doel[1] + "/?utm_source=moza&utm_medium=spel&utm_campaign=raad-het-dorp";
+    $("eBeeld").href = r.u;
+    $("knopWa").href = "https://wa.me/?text=" + encodeURIComponent(deelTekst());
+    $("gekopieerd").textContent = "";
+    $("eMorgen").hidden = OEFEN; toonTel(); kaart(); info();
+    toon($("vensterEinde"));
+  }
+
+  var KUST = null;
+  function kaart(){
+    var svg = $("eKaart"), r = RONDES[S.ronde], doel = bySlug(r.s), pts = S.gokken.map(bySlug).concat([doel]);
+    var la = pts.map(function(p){ return p[4]; }), lo = pts.map(function(p){ return p[5]; });
+    var mla = (Math.min.apply(null, la) + Math.max.apply(null, la)) / 2, mlo = (Math.min.apply(null, lo) + Math.max.apply(null, lo)) / 2;
+    var cos = Math.cos(mla * Math.PI / 180), W = 400, H = 300;
+    var span = Math.max(0.5, (Math.max.apply(null, lo) - Math.min.apply(null, lo)) * 1.35, (Math.max.apply(null, la) - Math.min.apply(null, la)) * 1.35 * W / H / cos);
+    var sc = W / (span * cos);
+    function xy(a, o){ return [(W / 2 + (o - mlo) * cos * sc).toFixed(1), (H / 2 - (a - mla) * sc).toFixed(1)]; }
+    var h = "";
+    if (KUST) KUST.forEach(function(ring){
+      var inb = ring.some(function(q){ var p = xy(q[0], q[1]); return p[0] > -40 && p[0] < W + 40 && p[1] > -40 && p[1] < H + 40; });
+      if (inb) h += '<path d="M' + ring.map(function(q){ return xy(q[0], q[1]).join(","); }).join("L") + 'Z" fill="#F4F2EC" stroke="#111" stroke-width="1"/>';
+    });
+    var t = xy(doel[4], doel[5]);
+    S.gokken.forEach(function(g, i){ if (g === r.s) return; var d = bySlug(g), p = xy(d[4], d[5]);
+      h += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + t[0] + '" y2="' + t[1] + '" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>'; });
+    S.gokken.forEach(function(g, i){ if (g === r.s) return; var d = bySlug(g), p = xy(d[4], d[5]), k = klasse(km(d, doel));
+      var kl = k === "ver" ? "#FF7AB6" : k === "mid" ? "#E9F25A" : "#8EE6C4";
+      h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="' + kl + '" stroke="#111" stroke-width="2"/><text x="' + p[0] + '" y="' + (+p[1] + 4.5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#111">' + (i + 1) + '</text>'; });
+    h += '<rect x="' + (t[0] - 10) + '" y="' + (t[1] - 10) + '" width="20" height="20" fill="#1F3BD1" stroke="#111" stroke-width="2"/>';
+    var lbl = esc(doel[0]), lx = Math.min(W - 8, Math.max(8, +t[0] + 14)), anch = +t[0] > W - 110 ? "end" : "start"; if (anch === "end") lx = +t[0] - 14;
+    h += '<text x="' + lx + '" y="' + (+t[1] + 5) + '" text-anchor="' + anch + '" font-size="15" font-weight="900" fill="#111" stroke="#fff" stroke-width="4" paint-order="stroke">' + lbl + '</text>';
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = h;
+    $("eKaartTekst").textContent = "Blauw vierkant: " + doel[0] + ". De cijfers zijn je gokken.";
+  }
+  function info(){
+    var r = RONDES[S.ronde], doel = bySlug(r.s), el = $("eInfo"), h = "<h3>Over " + esc(doel[0]) + "</h3><p>";
+    if (r.inw) h += esc(doel[0]) + " ligt " + esc(eilandZin(doel[3])) + " en heeft ongeveer " + Number(r.inw).toLocaleString("nl-NL") + " inwoners. ";
+    if (r.fam && r.fam.length) h += "Families uit " + esc(doel[0]) + " zijn onder anderen " + r.fam.slice(0, -1).map(esc).join(", ") + (r.fam.length > 1 ? " en " : "") + esc(r.fam[r.fam.length - 1]) + ".";
+    h += '</p><p>Mist jouw familienaam? <a href="https://live.moza.nu/' + esc(doel[1]) + '/?utm_source=moza&amp;utm_medium=spel&amp;utm_campaign=raad-het-dorp#h-fam">Vul hem aan op de dorpspagina</a>.</p>';
+    el.innerHTML = h;
+  }
+  function toon(v){ v.hidden = false; var b = v.querySelector("[data-sluit]"); if (b) b.focus(); }
+  function verberg(v){ v.hidden = true; }
+  document.querySelectorAll(".sluier").forEach(function(v){
+    v.addEventListener("click", function(e){ if (e.target === v || e.target.closest("[data-sluit]")) verberg(v); });
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") document.querySelectorAll(".sluier").forEach(verberg); });
+
+  function aftel(){ var nu = new Date(), m = new Date(nu); m.setHours(6, 0, 0, 0); if (m <= nu) m.setDate(m.getDate() + 1);
+    var s = Math.floor((m - nu) / 1000), u = Math.floor(s / 3600), mi = Math.floor(s % 3600 / 60);
+    $("aftel").textContent = u + " uur en " + mi + " minuten"; }
+  setInterval(aftel, 30000);
+
+  /* ranglijst: gedeeld via de MOZA-server (Google Apps Script) */
+  var DB = null, MIJN = null, SLEUTEL = null, ALLE = [], TAB = "vandaag";
+  function rnd(n){ var a = new Uint8Array(n), t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", o = ""; (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < n; i++) o += t[a[i] % 62]; return o; }
+  function post(o){ return fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(o)}).then(function(r){ return r.json(); }); }
+  function haal(){ return fetch(API + "?a=dorp&t=" + Math.floor(Date.now() / 20000)).then(function(r){ return r.json(); }).then(function(l){
+      ALLE = (l || []).map(function(x){ return {id: x[0], data: {naam: x[1], dagen: x[2] || {}}}; });
+      if (!$("vensterRang").hidden) rang(); if (!$("vensterEinde").hidden) toonTel(); }); }
+  function verbind(){
+    var ik = lees("mozaDorp.speler.v1", null);
+    if (!ik || !ik.id){ ik = {id: rnd(16), sleutel: rnd(32), naam: nieuweNaam()}; schrijf("mozaDorp.speler.v1", ik); }
+    MIJN = ik.id; SLEUTEL = ik.sleutel; DB = {naam: ik.naam};
+    haal().then(function(){ stuurScore(); }).catch(function(){});
+    setInterval(function(){ if (!document.hidden && (!$("vensterRang").hidden || !$("vensterEinde").hidden)) haal().catch(function(){}); }, 30000);
+  }
+  var WOORDEN = ["Kakatua","Kora-kora","Tifa","Sagu","Papeda","Kenari","Pala","Salawaku","Baileo","Totobuang","Lompa","Kapata","Kasbi","Lenso","Suling","Ukulele","Gaba-gaba","Sopi","Kelapa","Mangga"];
+  function nieuweNaam(){ return WOORDEN[Math.floor(Math.random() * WOORDEN.length)] + " " + (100 + Math.floor(Math.random() * 900)); }
+  function mijnDoc(){ return ALLE.filter(function(a){ return a.id === MIJN; })[0]; }
+  function aantalGoed(dag){ return ALLE.filter(function(a){ var x = a.data && a.data.dagen && a.data.dagen[dag]; return x && x.g; }).length; }
+  function toonTel(){
+    var t = $("eTel"); if (!DB || OEFEN || !S){ t.hidden = true; return; }
+    var n = aantalGoed(S.dag); t.textContent = n === 1 ? "1 speler had dit dorp vandaag goed." : n + " spelers hadden dit dorp vandaag goed."; t.hidden = false;
+  }
+  var VERSTUURD = {};
+  function stuurScore(){
+    if (!DB || !MIJN || OEFEN || !S || !S.klaar || VERSTUURD[S.dag]) return;
+    var mijn = mijnDoc(); if (mijn && mijn.data.dagen[S.dag]){ VERSTUURD[S.dag] = 1; return; }
+    var r = RONDES[S.ronde], doel = bySlug(r.s), som = 0, kl = [];
+    S.gokken.forEach(function(g){ if (g === r.s){ kl.push("goed"); return; } var k = km(bySlug(g), doel); som += k; kl.push(klasse(k)); });
+    var x = {g: S.gewonnen, p: S.gokken.length, km: Math.round(som * 10) / 10, k: kl.join(","), t: Date.now()};
+    VERSTUURD[S.dag] = 1;
+    if (mijn) mijn.data.dagen[S.dag] = x; else ALLE.push({id: MIJN, data: {naam: DB.naam, dagen: (function(){ var o = {}; o[S.dag] = x; return o; })()}});
+    toonTel();
+    post({soort: "dorpscore", id: MIJN, sleutel: SLEUTEL, naam: DB.naam, dag: S.dag, g: x.g, p: x.p, km: x.km, k: x.k}).then(function(){ haal(); }, function(){ VERSTUURD[S.dag] = 0; });
+  }
+  function rang(){
+    var l = $("rangLijst"), dag = dagNummer(), rijen = [];
+    $("tabVandaag").setAttribute("aria-selected", String(TAB === "vandaag")); $("tabTotaal").setAttribute("aria-selected", String(TAB === "totaal"));
+    if (!DB){ l.innerHTML = '<li class="leeg">De ranglijst laadt. Probeer het zo nog eens.</li>'; return; }
+    ALLE.forEach(function(a){ var d = a.data && a.data.dagen || {};
+      if (TAB === "vandaag"){ var x = d[dag]; if (x) rijen.push({id: a.id, x: x}); }
+      else { var pt = 0, n = 0; for (var k in d){ n++; if (d[k].g) pt += 4 - d[k].p; } if (n) rijen.push({id: a.id, pt: pt, n: n}); } });
+    if (TAB === "vandaag") rijen.sort(function(a, b){ return (b.x.g - a.x.g) || (a.x.p - b.x.p) || (a.x.km - b.x.km) || (a.x.t - b.x.t); });
+    else rijen.sort(function(a, b){ return (b.pt - a.pt) || (b.n - a.n); });
+    rijen = rijen.slice(0, 20);
+    if (!rijen.length){ l.innerHTML = '<li class="leeg">' + (TAB === "vandaag" ? "Nog niemand heeft het dorp van vandaag gespeeld." : "Nog geen uitslagen.") + '</li>'; return; }
+    l.innerHTML = rijen.map(function(r, i){
+      var sc = TAB === "vandaag" ? String(r.x.k || "").split(",").map(function(c){ return '<span class="mini ' + (/^(ver|mid|dicht|goed)$/.test(c) ? c : "") + '"></span>'; }).join("") : '<span>' + r.pt + ' pt</span>';
+      return '<li class="' + (r.id === MIJN ? "ik" : "") + '"><span class="pl">' + (i + 1) + '</span><span class="nm"></span><span class="sc">' + sc + '</span></li>'; }).join("");
+    var nmn = l.querySelectorAll(".nm");
+    rijen.forEach(function(r, i){ var a = ALLE.filter(function(x){ return x.id === r.id; })[0], nm = (a && a.data.naam) || "Speler"; nmn[i].textContent = r.id === MIJN ? nm + " (jij)" : nm; });
+  }
+  function toonRang(){ rang(); $("naamForm").hidden = !DB; $("naamIn").value = (DB && DB.naam) || ""; toon($("vensterRang")); haal().catch(function(){}); }
+
+  function start(){
+    var dag = dagNummer(), opgeslagen = lees(K_DAG, null);
+    S = (opgeslagen && opgeslagen.dag === dag) ? opgeslagen : nieuweStaat(dag, rondeVan(dag));
+    OEFEN = false; teken(); aftel();
+    if (!lees(K_GEZIEN, false)){ schrijf(K_GEZIEN, true); toon($("vensterUitleg")); }
+    else if (S.klaar) setTimeout(einde, 300);
+  }
+
+  $("foto").addEventListener("load", function(){ this.hidden = false; $("laad").hidden = true; });
+  $("invoer").addEventListener("input", function(){ $("fout").textContent = ""; toonLijst(); });
+  $("invoer").addEventListener("keydown", function(e){
+    if ($("lijst").hidden) return;
+    if (e.key === "ArrowDown"){ e.preventDefault(); keuze = Math.min(treffers.length - 1, keuze + 1); markeer(); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); keuze = Math.max(0, keuze - 1); markeer(); }
+  });
+  $("lijst").addEventListener("click", function(e){ var li = e.target.closest("li"); if (li) gok(treffers[+li.dataset.i]); });
+  $("zoek").addEventListener("submit", function(e){ e.preventDefault();
+    if (keuze >= 0 && treffers[keuze]) gok(treffers[keuze]);
+    else $("fout").textContent = $("invoer").value.trim() ? "Kies een dorp uit de lijst." : "Typ eerst een dorp."; });
+  document.addEventListener("click", function(e){ if (!e.target.closest(".zoek")) $("lijst").hidden = true; });
+  $("knopUitleg").addEventListener("click", function(){ toon($("vensterUitleg")); });
+  $("knopStats").addEventListener("click", function(){ $("statsBlok").innerHTML = statsHtml(); toon($("vensterStats")); });
+  $("knopKopieer").addEventListener("click", function(){
+    var t = deelTekst();
+    try { navigator.clipboard.writeText(t).then(function(){ $("gekopieerd").textContent = "Gekopieerd. Plak het in je familie-app."; }, function(){ $("gekopieerd").textContent = t; }); }
+    catch (e){ $("gekopieerd").textContent = t; }
+  });
+  $("knopOefen").addEventListener("click", function(){
+    verberg($("vensterEinde")); OEFEN = true;
+    var volgende = (S.ronde + 1) % RONDES.length; S = nieuweStaat(S.dag, volgende); teken(); $("invoer").focus();
+  });
+  $("knopDag").addEventListener("click", start);
+  $("knopRang").addEventListener("click", toonRang);
+  $("naamForm").addEventListener("submit", function(e){ e.preventDefault();
+    var n = $("naamIn").value.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 20);
+    if (n.length < 2){ $("naamMelding").textContent = "Kies een naam van minstens 2 tekens."; return; }
+    if (!DB || !MIJN) return;
+    post({soort: "dorpnaam", id: MIJN, sleutel: SLEUTEL, naam: n}).then(function(o){
+      if (!o || !o.ok) throw 0;
+      DB.naam = n; var ik = lees("mozaDorp.speler.v1", {}); ik.naam = n; schrijf("mozaDorp.speler.v1", ik);
+      var m = mijnDoc(); if (m) m.data.naam = n; rang();
+      $("naamMelding").textContent = "Bewaard. Je heet nu " + n + ".";
+    }).catch(function(){ $("naamMelding").textContent = "Bewaren lukte niet. Probeer het later opnieuw."; });
+  });
+  $("knopRang2").addEventListener("click", function(){ verberg($("vensterEinde")); toonRang(); });
+  $("tabVandaag").addEventListener("click", function(){ TAB = "vandaag"; rang(); });
+  $("tabTotaal").addEventListener("click", function(){ TAB = "totaal"; rang(); });
+
+  Promise.all([fetch(BRON + "dorpen.json").then(function(r){ return r.json(); }), fetch(BRON + "rondes.json").then(function(r){ return r.json(); })])
+    .then(function(x){ fetch(BRON + "kust.json").then(function(r){ return r.json(); }).then(function(k){ KUST = k; if (!$("vensterEinde").hidden) kaart(); }).catch(function(){}); return x; })
+    .then(function(x){ DORPEN = x[0]; RONDES = x[1]; start(); verbind(); })
+    .catch(function(){ $("laad").textContent = "Het spel kon niet laden. Probeer het later opnieuw."; });
+}
+</script>
+</body>
+</html>

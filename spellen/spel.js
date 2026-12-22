@@ -2,7 +2,7 @@
    Gebruik in een Squarespace-codeblok:
      <div class="mz-spel" data-spel="woord"></div>
      <script src="https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@COMMIT/spellen/spel.js"></script>
-   data-spel is de naam van het bestand in spellen/ zonder .html (woord, puzzel).
+   data-spel is de naam van het bestand in spellen/ zonder .html (woord, puzzel, dorp).
    Het spel draait in een iframe, zodat de opmaak van de site en het spel elkaar niet raken.
    Dit script zorgt dat de iframe meegroeit, nachtmodus volgt, vensters in beeld komen
    en het toetsenbord werkt zonder eerst in het spel te klikken. */
@@ -22,7 +22,8 @@
   /* Titel en intro staan al in het bericht zelf: in het spel verbergen. */
   var DUBBEL = {
     puzzel: 'header.kop,header.kop+p.intro{display:none!important}',
-    woord: '.kop .titel{display:none!important}.kop{justify-content:flex-end!important}'
+    woord: '.kop .titel{display:none!important}.kop{justify-content:flex-end!important}',
+    dorp: '.kop .titel{display:none!important}.kop{justify-content:flex-end!important}'
   };
 
   function start(el){
@@ -37,7 +38,7 @@
   }
 
   /* ---------- Telefoon: spel opent schermvullend, als een app ---------- */
-  var NAMEN = {woord:'Raad het woord', puzzel:'Kruiswoordpuzzel'};
+  var NAMEN = {woord:'Raad het woord', puzzel:'Kruiswoordpuzzel', dorp:'Raad het dorp'};
   var APP_CSS = {
     puzzel:
       'html.mz-app .wrap{padding-block:8px 8px!important}' +
@@ -109,7 +110,7 @@
     ov.innerHTML = '<div class="bar"><span>MOZA</span><b>' + (NAMEN[naam] || 'Spel') + '</b><button type="button" aria-label="Spel sluiten">✕</button></div>';
     var f = document.createElement('iframe'); f.title = NAMEN[naam] || 'Spel'; f.setAttribute('allow', 'web-share; clipboard-write');
     f.srcdoc = '<!doctype html><html class="mz-app"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
-      '<style>[hidden]{display:none!important}' + (DUBBEL[naam] || '') + (APP_CSS[naam] || '') + '</style></head><body>' + html + '</body></html>';
+      '<style>[hidden]{display:none!important}' + (DUBBEL[naam] || '') + (APP_CSS[naam] || '') + '</style><script>window.MZ_BASE=' + JSON.stringify(BASE) + '<\/script></head><body>' + html + '</body></html>';
     ov.appendChild(f); document.body.appendChild(ov);
     H.classList.add('mzsp-open');
     var dicht = false;
@@ -139,7 +140,7 @@
     f.setAttribute('allow', 'web-share; clipboard-write');
     f.style.cssText = 'display:block;width:100%;border:0;height:700px;overflow:hidden;background:transparent';
     f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<style>[hidden]{display:none!important}' + SHIM_CSS + (DUBBEL[naam] || '') + '</style></head><body>' + html + '</body></html>';
+      '<style>[hidden]{display:none!important}' + SHIM_CSS + (DUBBEL[naam] || '') + '</style><script>window.MZ_BASE=' + JSON.stringify(BASE) + '<\/script></head><body>' + html + '</body></html>';
     el.innerHTML = '';
     el.appendChild(f);
 
@@ -201,7 +202,7 @@
       }
       return h + '</div>';
     }
-    var rij = [['mi','ge','mi','mi'], ['bl','mi','ge','mi'], ['bl','bl','bl','bl']], woord = 'MOZA';
+    var rij = [['mi','ge','mi','mi'], ['bl','mi','ge','mi'], ['bl','bl','bl','bl']], woord = spel === 'dorp' ? 'DORP' : 'MOZA';
     h = '<div class="tg tg-w">';
     rij.forEach(function(k, r){ k.forEach(function(x, c){ h += '<i class="' + x + '">' + (r === 2 ? woord[c] : '') + '</i>'; }); });
     return h + '</div>';
@@ -268,7 +269,10 @@
       feiten:['Elke dag nieuw om 06:00', 'Duurt een paar minuten', 'Daag je vrienden uit']},
     'kruiswoordpuzzel': {cover:'cover/cover-puzzel.png', tekst:'Test je kennis van de Molukken en Molukkers in Nederland. Elke dag een makkelijke en een moeilijke puzzel, met bij elk woord een weetje.', knop:'Test je kennis',
       label:'Puzzel van vandaag', titel:'Kruiswoord<em>puzzel</em>', belofte:'Hoeveel weet jij van de Molukken? Kies makkelijk of moeilijk en leer bij elk woord iets nieuws.',
-      feiten:['Elke dag nieuw om 06:00', 'Makkelijk of moeilijk', 'Bij elk woord een weetje']}
+      feiten:['Elke dag nieuw om 06:00', 'Makkelijk of moeilijk', 'Bij elk woord een weetje']},
+    'raad-het-dorp': {cover:'cover/cover-dorp.png', tekst:'Je ziet een foto uit een dorp op de Molukken. Raad in drie pogingen welk dorp het is. Na elke gok zie je hoe ver je ernaast zit.', knop:'Raad het dorp',
+      label:'Foto van vandaag', titel:'Raad het <em>dorp</em>', belofte:'Eén foto, drie pogingen. Herken jij het dorp?',
+      feiten:['Elke dag nieuw om 06:00', 'Met afstand en richting', 'Ranglijst met andere spelers']}
   };
   var HELD_CSS =
     /* Lege ruimte boven het bericht weg, de eigen kop vervangt titel en datum */

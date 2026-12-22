@@ -36,6 +36,7 @@ function doPost(e) {
   var p = {};
   try { p = JSON.parse(e.postData.contents); } catch (x) { p = e.parameter || {}; }
   if (p.website) return antwoord_({ok: true}); // honeypot: bots vullen dit in
+  if (p.soort === 'dorpscore' || p.soort === 'dorpnaam') return dorpPost_(p);
   var namen = schoon_(p.namen, 2000);
   if (!namen) return antwoord_({ok: false});
   var lock = LockService.getScriptLock();
@@ -76,6 +77,7 @@ function bevestigd_() {
 function doGet(e) {
   var a = (e && e.parameter && e.parameter.a) || '';
   if (a === 'bevestigd') return bevestigd_();
+  if (a === 'dorp') return dorpLijst_();
   if (a !== 'tel') return antwoord_({ok: true});
   var c = CacheService.getScriptCache(), v = c.get('tel');
   if (v) return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
@@ -94,4 +96,71 @@ function doGet(e) {
   v = JSON.stringify(uit);
   c.put('tel', v, 300);
   return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* ---------- Raad het dorp: ranglijst ----------
+ * Tabblad "Raad het dorp". Elke speler heeft een willekeurige id en een geheime sleutel die alleen
+ * in zijn eigen browser staat. In de sheet staat alleen een hash van die sleutel.
+ * POST {soort:'dorpscore', id, sleutel, naam, dag, g, p, km, k}  of  {soort:'dorpnaam', id, sleutel, naam}
+ * GET ?a=dorp: [[id, naam, {dag:{g,p,km,k,t}}], ...] (geen sleutels, geen andere gegevens).
+ */
+var DORP_TAB = 'Raad het dorp';
+var DORP_KOP = ['Tijd', 'Soort', 'Id', 'Sleutel (hash)', 'Naam', 'Dag', 'Goed', 'Pogingen', 'Km', 'Blokjes'];
+function dorpTab_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(DORP_TAB) || ss.insertSheet(DORP_TAB);
+  if (sh.getLastRow() === 0) sh.appendRow(DORP_KOP);
+  return sh;
+}
+function hash_(s) {
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s))).slice(0, 24);
+}
+function dorpLees_() {
+  var w = dorpTab_().getDataRange().getValues().slice(1), sp = {};
+  w.forEach(function (r) {
+    var id = String(r[2]); if (!id) return;
+    var o = sp[id] || (sp[id] = {h: String(r[3]), naam: '', dagen: {}});
+    if (String(r[3]) !== o.h) return; // andere sleutel: negeren
+    if (r[4]) o.naam = String(r[4]);
+    if (r[1] === 'score') {
+      var d = String(r[5]);
+      if (!o.dagen[d]) o.dagen[d] = {g: r[6] === true || r[6] === 'TRUE', p: Number(r[7]) || 0, km: Number(r[8]) || 0, k: String(r[9] || ''), t: r[0] instanceof Date ? r[0].getTime() : 0};
+    }
+  });
+  return sp;
+}
+function dorpLijst_() {
+  var c = CacheService.getScriptCache(), v = c.get('dorp');
+  if (!v) {
+    var sp = dorpLees_(), uit = [];
+    for (var id in sp) uit.push([id, sp[id].naam || 'Speler', sp[id].dagen]);
+    v = JSON.stringify(uit);
+    c.put('dorp', v, 30);
+  }
+  return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
+}
+function dorpPost_(p) {
+  var id = String(p.id || ''), sl = String(p.sleutel || '');
+  if (!/^[A-Za-z0-9_-]{8,40}$/.test(id) || sl.length < 16 || sl.length > 80) return antwoord_({ok: false});
+  var naam = schoon_(p.naam, 20).replace(/^'/, '');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sp = dorpLees_(), h = hash_(sl), ik = sp[id];
+    if (ik && ik.h !== h) return antwoord_({ok: false});
+    if (p.soort === 'dorpnaam') {
+      if (naam.length < 2) return antwoord_({ok: false});
+      dorpTab_().appendRow([new Date(), 'naam', id, h, naam, '', '', '', '', '']);
+    } else {
+      var dag = Math.floor(Number(p.dag));
+      if (!(dag >= 0 && dag < 100000)) return antwoord_({ok: false});
+      if (ik && ik.dagen[String(dag)]) return antwoord_({ok: true, al: true});
+      var pg = Math.max(1, Math.min(3, Math.floor(Number(p.p) || 0))), km = Math.max(0, Math.min(5000, Number(p.km) || 0));
+      var k = String(p.k || '').split(',').filter(function (x) { return /^(ver|mid|dicht|goed)$/.test(x); }).slice(0, 3).join(',');
+      dorpTab_().appendRow([new Date(), 'score', id, h, naam || (ik && ik.naam) || '', dag, p.g === true, pg, Math.round(km * 10) / 10, k]);
+    }
+    CacheService.getScriptCache().remove('dorp');
+  } finally { lock.releaseLock(); }
+  return antwoord_({ok: true});
 }
