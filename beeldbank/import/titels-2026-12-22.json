@@ -1,0 +1,794 @@
+[
+{
+"id": "6b29516c516c9940b53908bf",
+"oud": "Molukse wijk, Tiel (2022) 2",
+"nieuw": "Tas met een RMS-vlaggetje, Tiel (2022)",
+"slug": "tas-met-een-rms-vlaggetje-tiel-2022",
+"oudtag": "Molukse wijk",
+"tag": "Tas met een RMS-vlaggetje",
+"om": "Tas met een RMS-vlaggetje, Tiel (2022)."
+},
+{
+"id": "6b295169b8b9e11d73c74e3f",
+"oud": "Molukse wijk, Tiel (2022) 1",
+"nieuw": "Molukse wijk, Tiel (2022)",
+"slug": "molukse-wijk-tiel-2022",
+"oudtag": "Molukse wijk",
+"tag": "Molukse wijk",
+"om": "Molukse wijk, Tiel (2022)."
+},
+{
+"id": "6b2950b7b2dce440996e8d19",
+"oud": "Molukkers, Tiel (2023)",
+"nieuw": "Baret en plunjezak van het KNIL op een graf, Tiel (2023)",
+"slug": "baret-en-plunjezak-van-het-knil-op-een-graf-tiel-2023",
+"oudtag": "Molukkers",
+"tag": "Baret en plunjezak van het KNIL op een graf",
+"om": "Baret en plunjezak van het KNIL op een graf, Tiel (2023)."
+},
+{
+"id": "6b2950383a07493291bd0048",
+"oud": "Expositie in Amsterdam (2023) 12",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 12",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-12",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b295035b2dce440996e8c75",
+"oud": "Expositie in Amsterdam (2023) 11",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 11",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-11",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b295032b8b9e11d73c74c95",
+"oud": "Expositie in Amsterdam (2023) 10",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 10",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-10",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b29502f3a07493291bd003a",
+"oud": "Expositie in Amsterdam (2023) 9",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 9",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-9",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b29502c3a07493291bd0039",
+"oud": "Expositie in Amsterdam (2023) 8",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 8",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-8",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b295029516c9940b539074e",
+"oud": "Expositie in Amsterdam (2023) 7",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 7",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-7",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b2950263a07493291bd002e",
+"oud": "Expositie in Amsterdam (2023) 6",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 6",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-6",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b295023b8b9e11d73c74c88",
+"oud": "Expositie in Amsterdam (2023) 5",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 5",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-5",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b295021b2dce440996e8c5f",
+"oud": "Expositie in Amsterdam (2023) 4",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 4",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-4",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b29501e3a07493291bd0025",
+"oud": "Expositie in Amsterdam (2023) 3",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 3",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-3",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b29501b3a07493291bd001f",
+"oud": "Expositie in Amsterdam (2023) 2",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 2",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-2",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b295018b2dce440996e8c54",
+"oud": "Expositie in Amsterdam (2023) 1",
+"nieuw": "Bezoek aan het Stedelijk Museum, Amsterdam (2023) 1",
+"slug": "bezoek-aan-het-stedelijk-museum-amsterdam-2023-1",
+"oudtag": "Expositie in Amsterdam",
+"tag": "Bezoek aan het Stedelijk Museum",
+"om": "Bezoek aan het Stedelijk Museum, Amsterdam (2023)."
+},
+{
+"id": "6b294ff23a07493291bcffed",
+"oud": "Moluks theater, Utrecht (2023) 4",
+"nieuw": "Theaterevent Stille Kracht, Utrecht (2023) 4",
+"slug": "theaterevent-stille-kracht-utrecht-2023-4",
+"oudtag": "Moluks theater",
+"tag": "Theaterevent Stille Kracht",
+"om": "Theaterevent Stille Kracht, Utrecht (2023)."
+},
+{
+"id": "6b294fef516c9940b539070e",
+"oud": "Moluks theater, Utrecht (2023) 3",
+"nieuw": "Theaterevent Stille Kracht, Utrecht (2023) 3",
+"slug": "theaterevent-stille-kracht-utrecht-2023-3",
+"oudtag": "Moluks theater",
+"tag": "Theaterevent Stille Kracht",
+"om": "Theaterevent Stille Kracht, Utrecht (2023)."
+},
+{
+"id": "6b294fec3a07493291bcffe5",
+"oud": "Moluks theater, Utrecht (2023) 2",
+"nieuw": "Theaterevent Stille Kracht, Utrecht (2023) 2",
+"slug": "theaterevent-stille-kracht-utrecht-2023-2",
+"oudtag": "Moluks theater",
+"tag": "Theaterevent Stille Kracht",
+"om": "Theaterevent Stille Kracht, Utrecht (2023)."
+},
+{
+"id": "6b294fea516c9940b5390707",
+"oud": "Moluks theater, Utrecht (2023) 1",
+"nieuw": "Theaterevent Stille Kracht, Utrecht (2023) 1",
+"slug": "theaterevent-stille-kracht-utrecht-2023-1",
+"oudtag": "Moluks theater",
+"tag": "Theaterevent Stille Kracht",
+"om": "Theaterevent Stille Kracht, Utrecht (2023)."
+},
+{
+"id": "6b294fc9b8b9e11d73c74c0e",
+"oud": "Molukse weduwen, Tiel (2023)",
+"nieuw": "Baret en plunjezak van een Molukse KNIL-militair, Tiel (2023) 1",
+"slug": "baret-en-plunjezak-van-een-molukse-knil-militair-tiel-2023-1",
+"oudtag": "Molukse weduwen",
+"tag": "Baret en plunjezak van een Molukse KNIL-militair",
+"om": "Baret en plunjezak van een Molukse KNIL-militair, Tiel (2023)."
+},
+{
+"id": "6b294e62b8b9e11d73c74992",
+"oud": "Molukse herdenking in Zevenaar (2023) 21",
+"nieuw": "We Are All Stars, Zevenaar (2023) 21",
+"slug": "we-are-all-stars-zevenaar-2023-21",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294e603a07493291bcfdf3",
+"oud": "Molukse herdenking in Zevenaar (2023) 20",
+"nieuw": "We Are All Stars, Zevenaar (2023) 20",
+"slug": "we-are-all-stars-zevenaar-2023-20",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294e5d3a07493291bcfdee",
+"oud": "Molukse herdenking in Zevenaar (2023) 19",
+"nieuw": "We Are All Stars, Zevenaar (2023) 19",
+"slug": "we-are-all-stars-zevenaar-2023-19",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294e5ab8b9e11d73c7498f",
+"oud": "Molukse herdenking in Zevenaar (2023) 18",
+"nieuw": "We Are All Stars, Zevenaar (2023) 18",
+"slug": "we-are-all-stars-zevenaar-2023-18",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294e573a07493291bcfdec",
+"oud": "Molukse herdenking in Zevenaar (2023) 17",
+"nieuw": "We Are All Stars, Zevenaar (2023) 17",
+"slug": "we-are-all-stars-zevenaar-2023-17",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294e53b8b9e11d73c7498a",
+"oud": "Molukse herdenking in Zevenaar (2023) 16",
+"nieuw": "We Are All Stars, Zevenaar (2023) 16",
+"slug": "we-are-all-stars-zevenaar-2023-16",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294dc3b8b9e11d73c74917",
+"oud": "Molukse herdenking in Zevenaar (2023) 15",
+"nieuw": "We Are All Stars, Zevenaar (2023) 15",
+"slug": "we-are-all-stars-zevenaar-2023-15",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294dc0b8b9e11d73c74913",
+"oud": "Molukse herdenking in Zevenaar (2023) 14",
+"nieuw": "We Are All Stars, Zevenaar (2023) 14",
+"slug": "we-are-all-stars-zevenaar-2023-14",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294dbd516c9940b53904a8",
+"oud": "Molukse herdenking in Zevenaar (2023) 13",
+"nieuw": "We Are All Stars, Zevenaar (2023) 13",
+"slug": "we-are-all-stars-zevenaar-2023-13",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294dbab8b9e11d73c7490e",
+"oud": "Molukse herdenking in Zevenaar (2023) 12",
+"nieuw": "We Are All Stars, Zevenaar (2023) 12",
+"slug": "we-are-all-stars-zevenaar-2023-12",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294db7b2dce440996e89e1",
+"oud": "Molukse herdenking in Zevenaar (2023) 11",
+"nieuw": "We Are All Stars, Zevenaar (2023) 11",
+"slug": "we-are-all-stars-zevenaar-2023-11",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294db4b2dce440996e89dc",
+"oud": "Molukse herdenking in Zevenaar (2023) 10",
+"nieuw": "We Are All Stars, Zevenaar (2023) 10",
+"slug": "we-are-all-stars-zevenaar-2023-10",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294db1b8b9e11d73c74902",
+"oud": "Molukse herdenking in Zevenaar (2023) 9",
+"nieuw": "We Are All Stars, Zevenaar (2023) 9",
+"slug": "we-are-all-stars-zevenaar-2023-9",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294daeb2dce440996e89d5",
+"oud": "Molukse herdenking in Zevenaar (2023) 8",
+"nieuw": "We Are All Stars, Zevenaar (2023) 8",
+"slug": "we-are-all-stars-zevenaar-2023-8",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294dabb2dce440996e89d1",
+"oud": "Molukse herdenking in Zevenaar (2023) 7",
+"nieuw": "We Are All Stars, Zevenaar (2023) 7",
+"slug": "we-are-all-stars-zevenaar-2023-7",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294da8b2dce440996e89cf",
+"oud": "Molukse herdenking in Zevenaar (2023) 6",
+"nieuw": "We Are All Stars, Zevenaar (2023) 6",
+"slug": "we-are-all-stars-zevenaar-2023-6",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294da5b2dce440996e89ca",
+"oud": "Molukse herdenking in Zevenaar (2023) 5",
+"nieuw": "We Are All Stars, Zevenaar (2023) 5",
+"slug": "we-are-all-stars-zevenaar-2023-5",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294da3b8b9e11d73c748f8",
+"oud": "Molukse herdenking in Zevenaar (2023) 4",
+"nieuw": "We Are All Stars, Zevenaar (2023) 4",
+"slug": "we-are-all-stars-zevenaar-2023-4",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294da03a07493291bcfd3c",
+"oud": "Molukse herdenking in Zevenaar (2023) 3",
+"nieuw": "We Are All Stars, Zevenaar (2023) 3",
+"slug": "we-are-all-stars-zevenaar-2023-3",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294d9d516c9940b5390483",
+"oud": "Molukse herdenking in Zevenaar (2023) 2",
+"nieuw": "We Are All Stars, Zevenaar (2023) 2",
+"slug": "we-are-all-stars-zevenaar-2023-2",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294d9ab8b9e11d73c748ed",
+"oud": "Molukse herdenking in Zevenaar (2023) 1",
+"nieuw": "We Are All Stars, Zevenaar (2023) 1",
+"slug": "we-are-all-stars-zevenaar-2023-1",
+"oudtag": "Molukse herdenking in Zevenaar",
+"tag": "We Are All Stars",
+"om": "Sportevenement We Are All Stars van Gayle Mahulette in Zevenaar, 2023."
+},
+{
+"id": "6b294d97b8b9e11d73c748ec",
+"oud": "Molukse muziek, Tiel (2023) 3",
+"nieuw": "Gastles van MOZA.nu, Tiel (2023) 3",
+"slug": "gastles-van-moza-nu-tiel-2023-3",
+"oudtag": "Molukse muziek",
+"tag": "Gastles van MOZA.nu",
+"om": "Gastles van MOZA.nu, Tiel (2023)."
+},
+{
+"id": "6b294d943a07493291bcfd2e",
+"oud": "Molukse muziek, Tiel (2023) 2",
+"nieuw": "Gastles van MOZA.nu, Tiel (2023) 2",
+"slug": "gastles-van-moza-nu-tiel-2023-2",
+"oudtag": "Molukse muziek",
+"tag": "Gastles van MOZA.nu",
+"om": "Gastles van MOZA.nu, Tiel (2023)."
+},
+{
+"id": "6b294d923a07493291bcfd29",
+"oud": "Molukse muziek, Tiel (2023) 1",
+"nieuw": "Gastles van MOZA.nu, Tiel (2023) 1",
+"slug": "gastles-van-moza-nu-tiel-2023-1",
+"oudtag": "Molukse muziek",
+"tag": "Gastles van MOZA.nu",
+"om": "Gastles van MOZA.nu, Tiel (2023)."
+},
+{
+"id": "6b294d723a07493291bcfcfd",
+"oud": "De weg omhoog, Ambon (2023) 22",
+"nieuw": "Straatkunst in Kota Ambon (2023) 22",
+"slug": "straatkunst-in-kota-ambon-2023-22",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d6fb2dce440996e8987",
+"oud": "De weg omhoog, Ambon (2023) 21",
+"nieuw": "Straatkunst in Kota Ambon (2023) 21",
+"slug": "straatkunst-in-kota-ambon-2023-21",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d6cb2dce440996e8985",
+"oud": "De weg omhoog, Ambon (2023) 20",
+"nieuw": "Straatkunst in Kota Ambon (2023) 20",
+"slug": "straatkunst-in-kota-ambon-2023-20",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d68b8b9e11d73c748ae",
+"oud": "De weg omhoog, Ambon (2023) 19",
+"nieuw": "Straatkunst in Kota Ambon (2023) 19",
+"slug": "straatkunst-in-kota-ambon-2023-19",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d65b8b9e11d73c748a8",
+"oud": "De weg omhoog, Ambon (2023) 18",
+"nieuw": "Straatkunst in Kota Ambon (2023) 18",
+"slug": "straatkunst-in-kota-ambon-2023-18",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d62b8b9e11d73c748a6",
+"oud": "De weg omhoog, Ambon (2023) 17",
+"nieuw": "Straatkunst in Kota Ambon (2023) 17",
+"slug": "straatkunst-in-kota-ambon-2023-17",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d5fb8b9e11d73c7489e",
+"oud": "De weg omhoog, Ambon (2023) 16",
+"nieuw": "Straatkunst in Kota Ambon (2023) 16",
+"slug": "straatkunst-in-kota-ambon-2023-16",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d5c516c9940b5390447",
+"oud": "De weg omhoog, Ambon (2023) 15",
+"nieuw": "Straatkunst in Kota Ambon (2023) 15",
+"slug": "straatkunst-in-kota-ambon-2023-15",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d58b8b9e11d73c74892",
+"oud": "De weg omhoog, Ambon (2023) 14",
+"nieuw": "Straatkunst in Kota Ambon (2023) 14",
+"slug": "straatkunst-in-kota-ambon-2023-14",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d533a07493291bcfcde",
+"oud": "De weg omhoog, Ambon (2023) 13",
+"nieuw": "Straatkunst in Kota Ambon (2023) 13",
+"slug": "straatkunst-in-kota-ambon-2023-13",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d4f3a07493291bcfcdb",
+"oud": "De weg omhoog, Ambon (2023) 12",
+"nieuw": "Straatkunst in Kota Ambon (2023) 12",
+"slug": "straatkunst-in-kota-ambon-2023-12",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d4b516c9940b5390435",
+"oud": "De weg omhoog, Ambon (2023) 11",
+"nieuw": "Straatkunst in Kota Ambon (2023) 11",
+"slug": "straatkunst-in-kota-ambon-2023-11",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d48516c9940b539042a",
+"oud": "De weg omhoog, Ambon (2023) 10",
+"nieuw": "Straatkunst in Kota Ambon (2023) 10",
+"slug": "straatkunst-in-kota-ambon-2023-10",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d44b8b9e11d73c74881",
+"oud": "De weg omhoog, Ambon (2023) 9",
+"nieuw": "Straatkunst in Kota Ambon (2023) 9",
+"slug": "straatkunst-in-kota-ambon-2023-9",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d41b8b9e11d73c74878",
+"oud": "De weg omhoog, Ambon (2023) 8",
+"nieuw": "Straatkunst in Kota Ambon (2023) 8",
+"slug": "straatkunst-in-kota-ambon-2023-8",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d3d3a07493291bcfcc2",
+"oud": "De weg omhoog, Ambon (2023) 7",
+"nieuw": "Straatkunst in Kota Ambon (2023) 7",
+"slug": "straatkunst-in-kota-ambon-2023-7",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d3ab2dce440996e8941",
+"oud": "De weg omhoog, Ambon (2023) 6",
+"nieuw": "Straatkunst in Kota Ambon (2023) 6",
+"slug": "straatkunst-in-kota-ambon-2023-6",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d37516c9940b539041f",
+"oud": "De weg omhoog, Ambon (2023) 5",
+"nieuw": "Straatkunst in Kota Ambon (2023) 5",
+"slug": "straatkunst-in-kota-ambon-2023-5",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d34b2dce440996e893c",
+"oud": "De weg omhoog, Ambon (2023) 4",
+"nieuw": "Straatkunst in Kota Ambon (2023) 4",
+"slug": "straatkunst-in-kota-ambon-2023-4",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d31b8b9e11d73c74865",
+"oud": "De weg omhoog, Ambon (2023) 3",
+"nieuw": "Straatkunst in Kota Ambon (2023) 3",
+"slug": "straatkunst-in-kota-ambon-2023-3",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d2db8b9e11d73c74861",
+"oud": "De weg omhoog, Ambon (2023) 2",
+"nieuw": "Straatkunst in Kota Ambon (2023) 2",
+"slug": "straatkunst-in-kota-ambon-2023-2",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294d2a516c9940b539040a",
+"oud": "De weg omhoog, Ambon (2023) 1",
+"nieuw": "Straatkunst in Kota Ambon (2023) 1",
+"slug": "straatkunst-in-kota-ambon-2023-1",
+"oudtag": "De weg omhoog",
+"tag": "Straatkunst in Kota Ambon",
+"om": "Straatkunst in Kota Ambon (2023)."
+},
+{
+"id": "6b294acdb8b9e11d73c74623",
+"oud": "Mazmur, Capelle aan den IJssel (2023) 3",
+"nieuw": "Liedbundel in de Molukse kerk, Capelle aan den IJssel (2023)",
+"slug": "liedbundel-in-de-molukse-kerk-capelle-aan-den-ijssel-2023",
+"oudtag": "Mazmur",
+"tag": "Liedbundel in de Molukse kerk",
+"om": "Liedbundel in de Molukse kerk, Capelle aan den IJssel (2023)."
+},
+{
+"id": "6b294aca516c9940b53901e6",
+"oud": "Mazmur, Capelle aan den IJssel (2023) 2",
+"nieuw": "Molukse kerk, Capelle aan den IJssel (2023)",
+"slug": "molukse-kerk-capelle-aan-den-ijssel-2023",
+"oudtag": "Mazmur",
+"tag": "Molukse kerk",
+"om": "Molukse kerk, Capelle aan den IJssel (2023)."
+},
+{
+"id": "6b294ac7516c9940b53901e3",
+"oud": "Mazmur, Capelle aan den IJssel (2023) 1",
+"nieuw": "Meisje in voorbereiding voor haar geloofsbelijdenis, Capelle aan den IJssel (2023)",
+"slug": "meisje-in-voorbereiding-voor-haar-geloofsbelijdenis-capelle-aan-den-ijssel-2023",
+"oudtag": "Mazmur",
+"tag": "Meisje in voorbereiding voor haar geloofsbelijdenis",
+"om": "Meisje in voorbereiding voor haar geloofsbelijdenis, Capelle aan den IJssel (2023)."
+},
+{
+"id": "6b294a93516c9940b53901b8",
+"oud": "Den Haag (2023)",
+"nieuw": "Man met een brandende fakkel, Den Haag (2023)",
+"slug": "man-met-een-brandende-fakkel-den-haag-2023",
+"oudtag": "Den Haag",
+"tag": "Man met een brandende fakkel",
+"om": "Man met een brandende fakkel, Den Haag (2023)."
+},
+{
+"id": "6b2947423a07493291bcf6f2",
+"oud": "MOZA.nu, Amsterdam (2023)",
+"nieuw": "Molukse Dag op Kwaku, Amsterdam (2023) 21",
+"slug": "molukse-dag-op-kwaku-amsterdam-2023-21",
+"oudtag": "MOZA.nu",
+"tag": "Molukse Dag op Kwaku",
+"om": "Molukse Dag op Kwaku, Amsterdam (2023)."
+},
+{
+"id": "6b293fb3b2dce440996e7c8b",
+"oud": "Moluks erfgoed, Tiel (2023)",
+"nieuw": "Portret van Kaja Sariwating voor de expositie MENA (1)",
+"slug": "portret-van-kaja-sariwating-voor-de-expositie-mena-1",
+"oudtag": "Moluks erfgoed",
+"tag": "Portret van Kaja Sariwating voor de expositie MENA",
+"om": "Portret van Kaja Sariwating voor de expositie MENA (1)."
+},
+{
+"id": "6b293d8cb2dce440996e7b1f",
+"oud": "Moluks ambacht, Tiel (2023) 2",
+"nieuw": "Project Zolang de tifa klinkt, Tiel (2023) 2",
+"slug": "project-zolang-de-tifa-klinkt-tiel-2023-2",
+"oudtag": "Moluks ambacht",
+"tag": "Project Zolang de tifa klinkt",
+"om": "Project Zolang de tifa klinkt, Tiel (2023)."
+},
+{
+"id": "6b293d89b8b9e11d73c739e5",
+"oud": "Moluks ambacht, Tiel (2023) 1",
+"nieuw": "Project Zolang de tifa klinkt, Tiel (2023) 1",
+"slug": "project-zolang-de-tifa-klinkt-tiel-2023-1",
+"oudtag": "Moluks ambacht",
+"tag": "Project Zolang de tifa klinkt",
+"om": "Project Zolang de tifa klinkt, Tiel (2023)."
+},
+{
+"id": "6b293d6e516c9940b538f603",
+"oud": "Molukse stichtingen, Tiel (2024)",
+"nieuw": "Portret van Kaja Sariwating voor de expositie MENA (2)",
+"slug": "portret-van-kaja-sariwating-voor-de-expositie-mena-2",
+"oudtag": "Molukse stichtingen",
+"tag": "Portret van Kaja Sariwating voor de expositie MENA",
+"om": "Portret van Kaja Sariwating voor de expositie MENA (2)."
+},
+{
+"id": "6b293d4d3a07493291bcee38",
+"oud": "Molukse wijk, Tiel (2024) 2",
+"nieuw": "Antwoord van ChatGPT op een laptop (2024) 2",
+"slug": "antwoord-van-chatgpt-op-een-laptop-2024-2",
+"oudtag": "Molukse wijk",
+"tag": "Antwoord van ChatGPT op een laptop",
+"om": "Antwoord van ChatGPT op een laptop (2024)."
+},
+{
+"id": "6b293d4a516c9940b538f5de",
+"oud": "Molukse wijk, Tiel (2024) 1",
+"nieuw": "Antwoord van ChatGPT op een laptop (2024) 1",
+"slug": "antwoord-van-chatgpt-op-een-laptop-2024-1",
+"oudtag": "Molukse wijk",
+"tag": "Antwoord van ChatGPT op een laptop",
+"om": "Antwoord van ChatGPT op een laptop (2024)."
+},
+{
+"id": "6b293d3db2dce440996e7ae4",
+"oud": "MOZA.nu, Tiel (2024)",
+"nieuw": "Werkplek van MOZA.nu (2024)",
+"slug": "werkplek-van-moza-nu-2024",
+"oudtag": "MOZA.nu",
+"tag": "Werkplek van MOZA.nu",
+"om": "Werkplek van MOZA.nu (2024)."
+},
+{
+"id": "6b293c29516c9940b538f502",
+"oud": "MOZA.nu op SAGU Festival, Tiel (2024)",
+"nieuw": "Portret van een vrouw met schelp en tifa voor de expositie MENA",
+"slug": "portret-van-een-vrouw-met-schelp-en-tifa-voor-de-expositie-mena",
+"oudtag": "MOZA.nu op SAGU Festival",
+"tag": "Portret van een vrouw met schelp en tifa voor de expositie MENA",
+"om": "Portret van een vrouw met schelp en tifa voor de expositie MENA."
+},
+{
+"id": "6b293b66b2dce440996e7971",
+"oud": "Badmintonclinic voor de Molukse gemeenschap, Tiel (2024)",
+"nieuw": "Portret van Gayle Mahulette (2024)",
+"slug": "portret-van-gayle-mahulette-2024",
+"oudtag": "Badmintonclinic voor de Molukse gemeenschap",
+"tag": "Portret van Gayle Mahulette",
+"om": "Portret van Gayle Mahulette (2024)."
+},
+{
+"id": "6b293b63516c9940b538f457",
+"oud": "Moluks-Maleis leren, Den Haag (2024)",
+"nieuw": "Lancering van Totaal Moluks, Den Haag (2024) 98",
+"slug": "lancering-van-totaal-moluks-den-haag-2024-98",
+"oudtag": "Moluks-Maleis leren",
+"tag": "Lancering van Totaal Moluks",
+"om": "Lancering van Totaal Moluks, Den Haag (2024)."
+},
+{
+"id": "6b292bdfb2dce440996e6e47",
+"oud": "Latuhalat (2024)",
+"nieuw": "Man speelt totobuang, Latuhalat (2024)",
+"slug": "man-speelt-totobuang-latuhalat-2024",
+"oudtag": "Latuhalat",
+"tag": "Man speelt totobuang",
+"om": "Man speelt totobuang, Latuhalat (2024)."
+},
+{
+"id": "6b292bc4516c9940b538e932",
+"oud": "Molukse festivals en pasar malams, Amsterdam (2025)",
+"nieuw": "Molukse Dag op Kwaku, Amsterdam (2024) 84",
+"slug": "molukse-dag-op-kwaku-amsterdam-2024-84",
+"oudtag": "Molukse festivals en pasar malams",
+"tag": "Molukse Dag op Kwaku",
+"om": "Molukse Dag op Kwaku, Amsterdam (2024)."
+},
+{
+"id": "6b292bc2516c9940b538e931",
+"oud": "Expositie over traditionele lichaamsversiering, Tiel (2025)",
+"nieuw": "Portret voor de expositie Tanda Mata (2025)",
+"slug": "portret-voor-de-expositie-tanda-mata-2025",
+"oudtag": "Expositie over traditionele lichaamsversiering",
+"tag": "Portret voor de expositie Tanda Mata",
+"om": "Portret voor de expositie Tanda Mata (2025)."
+},
+{
+"id": "6b292b9c516c9940b538e920",
+"oud": "Molukse herinneringen, Breda (2025)",
+"nieuw": "Atha Salampessy-Taihuttu bij het gedenkmonument in de Molukse wijk, Breda (2025)",
+"slug": "atha-salampessy-taihuttu-bij-het-gedenkmonument-in-de-molukse-wijk-breda-2025",
+"oudtag": "Molukse herinneringen",
+"tag": "Atha Salampessy-Taihuttu bij het gedenkmonument in de Molukse wijk",
+"om": "Atha Salampessy-Taihuttu bij het gedenkmonument in de Molukse wijk, Breda (2025)."
+},
+{
+"id": "6b292b83d72bcc09887a1b83",
+"oud": "Molukkers die terugkeerden, Seram (2025)",
+"nieuw": "Palmbomen aan de kust, Seram (2025)",
+"slug": "palmbomen-aan-de-kust-seram-2025",
+"oudtag": "Molukkers die terugkeerden",
+"tag": "Palmbomen aan de kust",
+"om": "Palmbomen aan de kust, Seram (2025)."
+},
+{
+"id": "6b292b42b2dce440996e6dc2",
+"oud": "Graven van de eerste generatie, Tiel (2026)",
+"nieuw": "Baret en plunjezak van een Molukse KNIL-militair, Tiel (2023) 2",
+"slug": "baret-en-plunjezak-van-een-molukse-knil-militair-tiel-2023-2",
+"oudtag": "Graven van de eerste generatie",
+"tag": "Baret en plunjezak van een Molukse KNIL-militair",
+"om": "Baret en plunjezak van een Molukse KNIL-militair, Tiel (2023)."
+},
+{
+"id": "6b292b3fd72bcc09887a1b49",
+"oud": "LIMO, Huizen (2026)",
+"nieuw": "Eerste LIMO-informatiedag, Huizen (2023) 32",
+"slug": "eerste-limo-informatiedag-huizen-2023-32",
+"oudtag": "LIMO",
+"tag": "Eerste LIMO-informatiedag",
+"om": "Eerste LIMO-informatiedag, Huizen (2023)."
+}
+]
