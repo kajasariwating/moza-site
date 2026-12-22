@@ -4947,7 +4947,7 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
 (function(){
   if(!/^\/beeldbank(\/(?!p\/)[^\/]+)?\/?$/.test(location.pathname)||!window.fetch)return;
   /* de lijst die de browser nog bewaarde van voor deze verbetering eenmalig weggooien */
-  try{if(sessionStorage.getItem('mz-bb-fotograaf')!=='1'){sessionStorage.removeItem('bb-items-v4');sessionStorage.setItem('mz-bb-fotograaf','1');}}catch(e){}
+  try{if(sessionStorage.getItem('mz-bb-fotograaf')!=='2'){sessionStorage.removeItem('bb-items-v4');sessionStorage.setItem('mz-bb-fotograaf','2');}}catch(e){}
   var F=window.fetch;
   window.fetch=function(u){
     var p=F.apply(this,arguments);
@@ -4955,7 +4955,11 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
     return p.then(function(r){
       var lees=r.json.bind(r);
       r.json=function(){return lees().then(function(j){
-        (j.items||[]).forEach(function(i){if(i.excerpt)i.excerpt=i.excerpt.replace(/(fotograaf:[^<]*[^<\s])\s*</i,'$1 Beeldinformatie<');});
+        (j.items||[]).forEach(function(i){if(!i.excerpt)return;
+          /* publicatiedatum als datum meegeven, anders krijgt elke archieffoto de dag van de import */
+          var d=/datum:/i.test(i.excerpt)?null:/verschenen op MOZA\.nu:\s*(\d{1,2}-\d{1,2}-\d{4})/i.exec(i.excerpt),m=/gemaakt voor: expositie MENA,\s*(\d{4})/i.exec(i.excerpt);
+          var bij=d?'datum: '+d[1]:m?'datum: 1-1-'+m[1]:'';
+          i.excerpt=i.excerpt.replace(/(fotograaf:[^<]*[^<\s])\s*</i,'$1 '+(bij||'Beeldinformatie')+' <');});
         return j;});};
       return r;});
   };
@@ -4966,6 +4970,7 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
   var path=location.pathname.replace(/\/$/,'');
   if(!/^\/beeldbank(\/(?!p\/)[^\/]+)?$/.test(path))return;
   var cache={},busy=false;
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function ids(slug){
     if(cache[slug])return cache[slug];
     var out={},url='/beeldbank/'+slug+'?format=json';
@@ -4976,17 +4981,21 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
     var grid=root.querySelector('.bb-grid:not(.bb-grid-arch)');if(!grid||!window.MZBB||!window.MZ_CARD)return;
     var chip=root.querySelector('.bb-chips button[aria-pressed="true"]'),slug=chip?chip.getAttribute('data-s'):'';
     var tier=root.querySelector('.bb-tier[aria-pressed="true"]'),q=(root.querySelector('.bb-search input')||{}).value||'';
-    if(!slug||tier||q.trim())return;
+    q=norm(q.trim());
+    if((!slug&&q.length<2)||tier)return;
     if(grid.querySelector('.mz-tarch'))return;
-    ids(slug).then(function(m){
-      var chip2=root.querySelector('.bb-chips button[aria-pressed="true"]');if(!chip2||chip2.getAttribute('data-s')!==slug)return;
+    (slug?ids(slug):Promise.resolve(null)).then(function(m){
+      if(norm(((root.querySelector('.bb-search input')||{}).value||'').trim())!==q)return;
+      var chip2=root.querySelector('.bb-chips button[aria-pressed="true"]');if((chip2?chip2.getAttribute('data-s'):'')!==slug)return;
       if(grid.querySelector('.mz-tarch'))return;
-      var list=(MZBB.arch||[]).filter(function(x){return m[x.id];});if(!list.length)return;
+      var or=root.querySelector('.bb-seg button[aria-pressed="true"]'),o=or?or.getAttribute('data-o'):'';
+      var list=(MZBB.arch||[]).filter(function(x){return(!m||m[x.id])&&(!q||norm(x.t+' '+x.ph+' '+(x.tags||[]).join(' ')).indexOf(q)>=0)&&(!q||!o||(o==='l'?x.w>x.h:x.h>x.w));});if(!list.length)return;
+      var tot=list.length;if(q)list=list.slice(0,120);
       busy=true;
       var leeg=grid.querySelector('.bb-empty');if(leeg)leeg.remove();grid.style.columns='';
       var w=document.createElement('div');w.innerHTML=list.map(function(x){return MZ_CARD(x);}).join('');
       [].slice.call(w.children).forEach(function(c){c.classList.add('mz-tarch');grid.appendChild(c);});
-      var cnt=root.querySelector('.bb-count');if(cnt){var n=grid.querySelectorAll('.bb-ph').length;cnt.textContent=n+(n===1?' foto':' foto\'s');}
+      var cnt=root.querySelector('.bb-count');if(cnt){var n=q?(parseInt(cnt.textContent,10)||0)+tot:grid.querySelectorAll('.bb-ph').length;cnt.textContent=n+(n===1?' foto':' foto\'s');}
       setTimeout(function(){busy=false;},50);
     });
   }
