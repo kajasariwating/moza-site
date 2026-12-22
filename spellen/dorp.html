@@ -153,6 +153,10 @@ a{color:inherit}
 .oproep{background:var(--geel);color:#111;border:3px solid #111;padding:14px;margin:14px 0 10px}
 .oproep a{color:#111;font-weight:800}
 .oproep .knop{display:flex;align-items:center;justify-content:center;text-align:center;height:auto;min-height:52px;padding:8px 14px;line-height:1.2;color:#fff;text-decoration:none;width:100%;margin-top:4px;box-shadow:4px 4px 0 #111}
+.plek{border:3px solid #111;background:var(--geel);color:#111;padding:12px 14px;margin:12px 0 4px;font-weight:800;box-shadow:5px 5px 0 #111}.plek b{font-weight:900;font-size:20px;display:block;line-height:1.15}.plek.een{background:var(--roze)}
+.knop.groen{background:#25D366;color:#111}.knoppen a.knop.hoofd.groen{color:#111}
+.winnaar{border:2px solid var(--rand);background:var(--roze);color:#111;padding:8px 10px;margin:0 0 10px;font-weight:800}
+.rang .tijd{font-size:13px;color:var(--zacht);margin-left:4px}.rang li.ik .tijd{color:#333}
 .gekopieerd{font-weight:800;color:var(--blauw);min-height:22px;margin:8px 0 0}
 </style>
 <div class="sluier" id="vensterUitleg" hidden>
@@ -177,13 +181,14 @@ a{color:inherit}
     <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
     <h2 id="rTitel">Ranglijst</h2>
     <div class="tabs" role="tablist"><button type="button" role="tab" id="tabVandaag" aria-selected="true">Vandaag</button><button type="button" role="tab" id="tabTotaal" aria-selected="false">Totaal</button></div>
+    <p class="winnaar" id="winnaarGisteren" hidden></p>
     <ol class="rang" id="rangLijst"></ol>
     <form class="naamform" id="naamForm" hidden>
       <label for="naamIn">Jouw naam op de ranglijst</label>
       <div class="rij"><input id="naamIn" type="text" maxlength="20" autocomplete="off" spellcheck="false"><button class="knop" type="submit">Bewaar</button></div>
       <p class="klein" id="naamMelding">Iedereen krijgt automatisch een naam. Je kunt hem veranderen. Gebruik geen achternaam als je dat niet wilt.</p>
     </form>
-    <p class="klein" id="rangUitleg">Vandaag: wie het dorp in de minste pogingen raadt, staat bovenaan. Bij gelijke stand telt hoe dicht je eerdere gokken bij het dorp lagen. Totaal: 3 punten voor goed in één keer, 2 in twee keer, 1 in drie keer.</p>
+    <p class="klein" id="rangUitleg">Vandaag: wie het dorp in de minste pogingen raadt, staat bovenaan. Bij gelijke stand wint wie het snelst was. Hebben minstens 10 mensen gespeeld, dan is de nummer 1 de beste van de dag. Totaal: 3 punten voor goed in één keer, 2 in twee keer, 1 in drie keer.</p>
     <div class="knoppen"><button class="knop" type="button" data-sluit>Sluiten</button></div>
   </div>
 </div>
@@ -204,6 +209,15 @@ a{color:inherit}
     <p id="eTekst"></p>
     <div class="uitslag" id="eBlokjes" aria-hidden="true"></div>
     <p class="goedtel" id="eTel" hidden></p>
+    <div class="plek" id="ePlek" hidden></div>
+    <div class="knoppen">
+      <a class="knop hoofd groen" id="knopWa" href="https://wa.me/">Daag je familie uit via WhatsApp</a>
+    </div>
+    <div class="knoppen">
+      <button class="knop" type="button" id="knopStory">Deel als story</button>
+      <button class="knop" type="button" id="knopKopieer">Kopieer uitslag</button>
+    </div>
+    <p class="gekopieerd" id="gekopieerd" aria-live="polite"></p>
     <figure class="kaartje" style="margin:0"><svg id="eKaart" role="img" aria-label="Kaart met je gokken en het goede dorp"></svg><figcaption class="klein" id="eKaartTekst"></figcaption></figure>
     <img class="eindfoto" id="eFoto" alt="">
     <p class="klein" id="eBron"></p>
@@ -212,11 +226,6 @@ a{color:inherit}
       <a class="knop hoofd" id="eDorp" href="https://live.moza.nu/">Bekijk het dorp</a>
       <a class="knop" id="eBeeld" href="https://www.moza.nu/beeldbank">Foto in de beeldbank</a>
     </div>
-    <div class="knoppen">
-      <button class="knop" type="button" id="knopKopieer">Kopieer uitslag</button>
-      <a class="knop" id="knopWa" href="https://wa.me/">Deel via WhatsApp</a>
-    </div>
-    <p class="gekopieerd" id="gekopieerd" aria-live="polite"></p>
     <div class="knoppen"><button class="knop" type="button" id="knopRang2">Bekijk de ranglijst</button></div>
     <div class="oproep"><h3>Herken jij een plek uit jouw dorp?</h3><p>Stuur je foto's in voor de <a href="https://www.moza.nu/beeldbank">beeldbank van MOZA.nu</a>. Zo komt jouw dorp misschien ook in het spel. Je naam staat er altijd bij.</p><a class="knop hoofd" href="https://www.moza.nu/uploaden?utm_source=moza&amp;utm_medium=spel&amp;utm_campaign=raad-het-dorp">Foto's insturen voor de beeldbank</a></div>
     <p id="eMorgen">Over <span class="aftel" id="aftel">--</span> staat er een nieuw dorp klaar.</p>
@@ -254,7 +263,7 @@ a{color:inherit}
   function eilandZin(e){ return /^de |^Kei/.test(e) ? "in " + e : "op " + e; }
 
   var S = null, OEFEN = false;
-  function nieuweStaat(dag, idx){ return {dag: dag, ronde: idx, gokken: [], klaar: false, gewonnen: false}; }
+  function nieuweStaat(dag, idx){ return {dag: dag, ronde: idx, gokken: [], klaar: false, gewonnen: false, start: null, sec: null}; }
   function rondeVan(d){ var n = RONDES.length; return ((d % n) + n) % n; }
 
   function teken(){
@@ -311,7 +320,7 @@ a{color:inherit}
     if (d[1] === r.s){ S.klaar = true; S.gewonnen = true; }
     else if (S.gokken.length >= 3){ S.klaar = true; }
     bewaar(); teken();
-    if (S.klaar){ if (!OEFEN){ telStats(); stuurScore(); } setTimeout(einde, 500); }
+    if (S.klaar){ if (S.start) S.sec = Math.min(3600, Math.max(1, Math.round((Date.now() - S.start) / 1000))); bewaar(); if (!OEFEN){ telStats(); stuurScore(); } setTimeout(einde, 500); }
   }
   function bewaar(){ if (!OEFEN) schrijf(K_DAG, S); }
 
@@ -331,11 +340,30 @@ a{color:inherit}
     return h;
   }
 
+  function tijdTekst(sec){ if (!sec) return ""; var m = Math.floor(sec / 60), x = sec % 60; return m + ":" + (x < 10 ? "0" : "") + x; }
+  var LINK = "https://www.moza.nu/spellen/raad-het-dorp";
   function deelTekst(){
     var r = RONDES[S.ronde], doel = bySlug(r.s);
     var regels = S.gokken.map(function(g){ if (g === r.s) return BLOK.goed; var d = bySlug(g), k = km(d, doel); return BLOK[klasse(k)] + " " + kmTekst(k) + " " + richting(d, doel)[1]; });
-    var kop = "Raad het dorp" + (OEFEN ? "" : " #" + (S.dag + 1)) + " " + (S.gewonnen ? S.gokken.length : "X") + "/3";
-    return kop + "\n" + regels.join("\n") + "\nSpeel mee op moza.nu/spellen";
+    var kop = "Raad het dorp" + (OEFEN ? "" : " #" + (S.dag + 1)) + ": " + (S.gewonnen ? S.gokken.length : "X") + "/3" + (S.gewonnen && S.sec ? " in " + tijdTekst(S.sec) : "");
+    var pl = mijnPlek(), eerst = S.gewonnen ? "Ik daag jullie uit! Herken jij het dorp op de foto van vandaag?" : "Ik kwam er vandaag niet uit. Herken jij het dorp wel?";
+    if (S.gewonnen && pl && pl[0] === 1 && pl[1] >= MIN_WINNAAR) eerst = "Ik ben de beste van vandaag bij Raad het dorp! Wie haalt mij in?";
+    return eerst + "\n\n" + kop + "\n" + regels.join("\n") + "\n\nSpeel mee: " + LINK;
+  }
+  function mijnPlek(){
+    if (!DB || OEFEN || !S || !S.klaar) return null;
+    var l = dagRang(S.dag), n = -1;
+    l.forEach(function(r, i){ if (r.id === MIJN) n = i; });
+    return n < 0 ? null : [n + 1, l.length];
+  }
+  function toonPlek(){
+    var el = $("ePlek"), pl = mijnPlek();
+    if (!pl || !S.gewonnen){ el.hidden = true; return; }
+    var best = pl[0] === 1 && pl[1] >= MIN_WINNAAR;
+    el.className = "plek" + (best ? " een" : "");
+    el.innerHTML = best ? "<b>Je bent de beste van vandaag!</b>Van de " + pl[1] + " spelers was jij het snelst. Daag je familie uit om je in te halen."
+      : "<b>Je staat op plek " + pl[0] + " van " + pl[1] + ".</b>" + (pl[1] < MIN_WINNAAR ? "Vanaf " + MIN_WINNAAR + " spelers zie je wie de beste van de dag is. Daag je familie uit!" : "Daag je familie uit en kijk wie er vandaag wint.");
+    el.hidden = false;
   }
   function einde(){
     var r = RONDES[S.ronde], doel = bySlug(r.s);
@@ -347,9 +375,8 @@ a{color:inherit}
     $("eDorp").textContent = "Bekijk " + doel[0] + " op Kabar Maluku Live";
     $("eDorp").href = "https://live.moza.nu/" + doel[1] + "/?utm_source=moza&utm_medium=spel&utm_campaign=raad-het-dorp";
     $("eBeeld").href = r.u;
-    $("knopWa").href = "https://wa.me/?text=" + encodeURIComponent(deelTekst());
     $("gekopieerd").textContent = "";
-    $("eMorgen").hidden = OEFEN; toonTel(); kaart(); info();
+    $("eMorgen").hidden = OEFEN; toonTel(); kaart(); info(); zetDeel();
     toon($("vensterEinde"));
   }
 
@@ -416,7 +443,9 @@ a{color:inherit}
   function nieuweNaam(){ return WOORDEN[Math.floor(Math.random() * WOORDEN.length)] + " " + (100 + Math.floor(Math.random() * 900)); }
   function mijnDoc(){ return ALLE.filter(function(a){ return a.id === MIJN; })[0]; }
   function aantalGoed(dag){ return ALLE.filter(function(a){ var x = a.data && a.data.dagen && a.data.dagen[dag]; return x && x.g; }).length; }
+  function zetDeel(){ if (S && S.klaar){ $("knopWa").href = "https://wa.me/?text=" + encodeURIComponent(deelTekst()); toonPlek(); } }
   function toonTel(){
+    zetDeel();
     var t = $("eTel"); if (!DB || OEFEN || !S){ t.hidden = true; return; }
     var n = aantalGoed(S.dag); t.textContent = n === 1 ? "1 speler had dit dorp vandaag goed." : n + " spelers hadden dit dorp vandaag goed."; t.hidden = false;
   }
@@ -426,12 +455,15 @@ a{color:inherit}
     var mijn = mijnDoc(); if (mijn && mijn.data.dagen[S.dag]){ VERSTUURD[S.dag] = 1; return; }
     var r = RONDES[S.ronde], doel = bySlug(r.s), som = 0, kl = [];
     S.gokken.forEach(function(g){ if (g === r.s){ kl.push("goed"); return; } var k = km(bySlug(g), doel); som += k; kl.push(klasse(k)); });
-    var x = {g: S.gewonnen, p: S.gokken.length, km: Math.round(som * 10) / 10, k: kl.join(","), t: Date.now()};
+    var x = {g: S.gewonnen, p: S.gokken.length, km: Math.round(som * 10) / 10, k: kl.join(","), t: Date.now(), s: S.sec || 0};
     VERSTUURD[S.dag] = 1;
     if (mijn) mijn.data.dagen[S.dag] = x; else ALLE.push({id: MIJN, data: {naam: DB.naam, dagen: (function(){ var o = {}; o[S.dag] = x; return o; })()}});
     toonTel();
-    post({soort: "dorpscore", id: MIJN, sleutel: SLEUTEL, naam: DB.naam, dag: S.dag, g: x.g, p: x.p, km: x.km, k: x.k}).then(function(){ haal(); }, function(){ VERSTUURD[S.dag] = 0; });
+    post({soort: "dorpscore", id: MIJN, sleutel: SLEUTEL, naam: DB.naam, dag: S.dag, g: x.g, p: x.p, km: x.km, k: x.k, s: x.s}).then(function(){ haal(); }, function(){ VERSTUURD[S.dag] = 0; });
   }
+  var MIN_WINNAAR = 10;
+  function sorteerDag(a, b){ return (b.x.g - a.x.g) || (a.x.p - b.x.p) || ((a.x.s || 9999) - (b.x.s || 9999)) || (a.x.km - b.x.km) || (a.x.t - b.x.t); }
+  function dagRang(dag){ var l = []; ALLE.forEach(function(a){ var x = a.data && a.data.dagen && a.data.dagen[dag]; if (x) l.push({id: a.id, naam: a.data.naam, x: x}); }); return l.sort(sorteerDag); }
   function rang(){
     var l = $("rangLijst"), dag = dagNummer(), rijen = [];
     $("tabVandaag").setAttribute("aria-selected", String(TAB === "vandaag")); $("tabTotaal").setAttribute("aria-selected", String(TAB === "totaal"));
@@ -439,12 +471,14 @@ a{color:inherit}
     ALLE.forEach(function(a){ var d = a.data && a.data.dagen || {};
       if (TAB === "vandaag"){ var x = d[dag]; if (x) rijen.push({id: a.id, x: x}); }
       else { var pt = 0, n = 0; for (var k in d){ n++; if (d[k].g) pt += 4 - d[k].p; } if (n) rijen.push({id: a.id, pt: pt, n: n}); } });
-    if (TAB === "vandaag") rijen.sort(function(a, b){ return (b.x.g - a.x.g) || (a.x.p - b.x.p) || (a.x.km - b.x.km) || (a.x.t - b.x.t); });
+    if (TAB === "vandaag") rijen.sort(sorteerDag);
     else rijen.sort(function(a, b){ return (b.pt - a.pt) || (b.n - a.n); });
+    var gl = dagRang(dag - 1), w = gl[0], wg = $("winnaarGisteren");
+    if (w && w.x.g && gl.length >= MIN_WINNAAR){ wg.textContent = "Dagwinnaar gisteren: " + (w.naam || "Speler") + " (" + w.x.p + "/3" + (w.x.s ? ", " + tijdTekst(w.x.s) : "") + ")"; wg.hidden = TAB !== "vandaag"; } else wg.hidden = true;
     rijen = rijen.slice(0, 20);
     if (!rijen.length){ l.innerHTML = '<li class="leeg">' + (TAB === "vandaag" ? "Nog niemand heeft het dorp van vandaag gespeeld." : "Nog geen uitslagen.") + '</li>'; return; }
     l.innerHTML = rijen.map(function(r, i){
-      var sc = TAB === "vandaag" ? String(r.x.k || "").split(",").map(function(c){ return '<span class="mini ' + (/^(ver|mid|dicht|goed)$/.test(c) ? c : "") + '"></span>'; }).join("") : '<span>' + r.pt + ' pt</span>';
+      var sc = TAB === "vandaag" ? String(r.x.k || "").split(",").map(function(c){ return '<span class="mini ' + (/^(ver|mid|dicht|goed)$/.test(c) ? c : "") + '"></span>'; }).join("") + (r.x.g && r.x.s ? '<span class="tijd">' + tijdTekst(r.x.s) + '</span>' : "") : '<span>' + r.pt + ' pt</span>';
       return '<li class="' + (r.id === MIJN ? "ik" : "") + '"><span class="pl">' + (i + 1) + '</span><span class="nm"></span><span class="sc">' + sc + '</span></li>'; }).join("");
     var nmn = l.querySelectorAll(".nm");
     rijen.forEach(function(r, i){ var a = ALLE.filter(function(x){ return x.id === r.id; })[0], nm = (a && a.data.naam) || "Speler"; nmn[i].textContent = r.id === MIJN ? nm + " (jij)" : nm; });
@@ -459,7 +493,7 @@ a{color:inherit}
     else if (S.klaar) setTimeout(einde, 300);
   }
 
-  $("foto").addEventListener("load", function(){ this.hidden = false; $("laad").hidden = true; });
+  $("foto").addEventListener("load", function(){ this.hidden = false; $("laad").hidden = true; if (S && !S.klaar && !S.start){ S.start = Date.now(); bewaar(); } });
   $("foto").addEventListener("error", function(){ var r = this.dataset.reserve; if (r && this.getAttribute("src") !== r){ this.src = r; } else $("laad").textContent = "De foto kon niet laden. Probeer het later opnieuw."; });
   $("invoer").addEventListener("input", function(){ $("fout").textContent = ""; toonLijst(); });
   $("invoer").addEventListener("keydown", function(e){
@@ -474,6 +508,48 @@ a{color:inherit}
   document.addEventListener("click", function(e){ if (!e.target.closest(".zoek")) $("lijst").hidden = true; });
   $("knopUitleg").addEventListener("click", function(){ toon($("vensterUitleg")); });
   $("knopStats").addEventListener("click", function(){ $("statsBlok").innerHTML = statsHtml(); toon($("vensterStats")); });
+  function storyBeeld(){
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; var g = c.getContext("2d");
+    var r = RONDES[S.ronde], doel = bySlug(r.s), pl = mijnPlek(), een = S.gewonnen && pl && pl[0] === 1 && pl[1] >= MIN_WINNAAR;
+    g.fillStyle = een ? "#FF7AB6" : "#1F3BD1"; g.fillRect(0, 0, 1080, 1920);
+    function vak(x, y, w, h, kl, sch){ g.fillStyle = sch || "#111"; g.fillRect(x + 14, y + 14, w, h); g.fillStyle = kl; g.fillRect(x, y, w, h); g.lineWidth = 8; g.strokeStyle = "#111"; g.strokeRect(x, y, w, h); }
+    vak(90, 300, 900, 1250, "#F4F2EC");
+    g.fillStyle = "#111"; g.fillRect(150, 370, 190, 64); g.fillStyle = "#E9F25A"; g.font = "900 40px 'Hanken Grotesk', sans-serif"; g.fillText("MOZA", 178, 417);
+    g.fillStyle = "#111"; g.font = "800 34px 'Hanken Grotesk', sans-serif"; g.fillText("RAAD HET DORP #" + (S.dag + 1), 365, 415);
+    g.font = (een ? "900 78px" : "900 112px") + " 'Hanken Grotesk', sans-serif";
+    var titel = een ? "Beste van vandaag!" : S.gewonnen ? "Geraden!" : "Bijna...";
+    g.fillText(titel, 150, 570);
+    g.font = "800 46px 'Hanken Grotesk', sans-serif"; g.fillStyle = "#333";
+    var sub = S.gewonnen ? "In " + S.gokken.length + (S.gokken.length === 1 ? " poging" : " pogingen") + (S.sec ? ", in " + tijdTekst(S.sec) : "") : "Vandaag niet geraden";
+    g.fillText(sub, 150, 650);
+    if (DB && DB.naam){ g.font = "600 italic 58px Fraunces, Georgia, serif"; g.fillStyle = "#1F3BD1"; g.fillText(DB.naam, 150, 745); }
+    var kl = {ver: "#FF7AB6", mid: "#E9F25A", dicht: "#8EE6C4", goed: "#1F3BD1"};
+    S.gokken.forEach(function(gk, i){ var k = gk === r.s ? "goed" : klasse(km(bySlug(gk), doel)), y = 820 + i * 170;
+      vak(150, y, 760, 130, kl[k]);
+      g.fillStyle = k === "goed" ? "#fff" : "#111"; g.font = "900 54px 'Hanken Grotesk', sans-serif";
+      g.fillText(k === "goed" ? "Goed!" : kmTekst(km(bySlug(gk), doel)) + " ernaast", 190, y + 84); });
+    g.fillStyle = "#111"; g.font = "800 44px 'Hanken Grotesk', sans-serif";
+    g.fillText(pl ? "Plek " + pl[0] + " van " + pl[1] + " vandaag" : "Herken jij het dorp?", 150, 1400);
+    g.font = "400 38px 'Hanken Grotesk', sans-serif"; g.fillText("Wie haalt mij in?", 150, 1460);
+    vak(90, 1650, 900, 150, "#E9F25A");
+    g.fillStyle = "#111"; g.font = "900 56px 'Hanken Grotesk', sans-serif"; g.textAlign = "center"; g.fillText("moza.nu/spellen", 540, 1745);
+    return new Promise(function(ok){ c.toBlob(function(b){ ok(b); }, "image/png"); });
+  }
+  $("knopStory").addEventListener("click", function(){
+    var knop = this; knop.disabled = true;
+    (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("900 40px 'Hanken Grotesk'"), document.fonts.load("italic 600 40px Fraunces")]).catch(function(){}) : Promise.resolve())
+    .then(storyBeeld).then(function(b){
+      knop.disabled = false;
+      var f = new File([b], "raad-het-dorp-" + (S.dag + 1) + ".png", {type: "image/png"});
+      if (navigator.canShare && navigator.canShare({files: [f]})){ return navigator.share({files: [f], text: deelTekst()}).catch(function(){}); }
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+      $("gekopieerd").textContent = "Het plaatje staat in je downloads. Zet het in je Instagram- of Facebook-story.";
+    }).catch(function(){ knop.disabled = false; });
+  });
+  $("knopWa").addEventListener("click", function(e){
+    var t = deelTekst();
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)){ e.preventDefault(); navigator.share({text: t}).catch(function(){}); }
+  });
   $("knopKopieer").addEventListener("click", function(){
     var t = deelTekst();
     try { navigator.clipboard.writeText(t).then(function(){ $("gekopieerd").textContent = "Gekopieerd. Plak het in je familie-app."; }, function(){ $("gekopieerd").textContent = t; }); }

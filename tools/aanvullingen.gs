@@ -106,11 +106,12 @@ function doGet(e) {
  * GET ?a=dorp: [[id, naam, {dag:{g,p,km,k,t}}], ...] (geen sleutels, geen andere gegevens).
  */
 var DORP_TAB = 'Raad het dorp';
-var DORP_KOP = ['Tijd', 'Soort', 'Id', 'Sleutel (hash)', 'Naam', 'Dag', 'Goed', 'Pogingen', 'Km', 'Blokjes'];
+var DORP_KOP = ['Tijd', 'Soort', 'Id', 'Sleutel (hash)', 'Naam', 'Dag', 'Goed', 'Pogingen', 'Km', 'Blokjes', 'Seconden'];
 function dorpTab_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(DORP_TAB) || ss.insertSheet(DORP_TAB);
   if (sh.getLastRow() === 0) sh.appendRow(DORP_KOP);
+  else if (sh.getRange(1, 11).getValue() === '') sh.getRange(1, 11).setValue('Seconden');
   return sh;
 }
 function hash_(s) {
@@ -125,7 +126,7 @@ function dorpLees_() {
     if (r[4]) o.naam = String(r[4]);
     if (r[1] === 'score') {
       var d = String(r[5]);
-      if (!o.dagen[d]) o.dagen[d] = {g: r[6] === true || r[6] === 'TRUE', p: Number(r[7]) || 0, km: Number(r[8]) || 0, k: String(r[9] || ''), t: r[0] instanceof Date ? r[0].getTime() : 0};
+      if (!o.dagen[d]) o.dagen[d] = {g: r[6] === true || r[6] === 'TRUE', p: Number(r[7]) || 0, km: Number(r[8]) || 0, k: String(r[9] || ''), s: Number(r[10]) || 0, t: r[0] instanceof Date ? r[0].getTime() : 0};
     }
   });
   return sp;
@@ -151,14 +152,15 @@ function dorpPost_(p) {
     if (ik && ik.h !== h) return antwoord_({ok: false});
     if (p.soort === 'dorpnaam') {
       if (naam.length < 2) return antwoord_({ok: false});
-      dorpTab_().appendRow([new Date(), 'naam', id, h, naam, '', '', '', '', '']);
+      dorpTab_().appendRow([new Date(), 'naam', id, h, naam, '', '', '', '', '', '']);
     } else {
       var dag = Math.floor(Number(p.dag));
       if (!(dag >= 0 && dag < 100000)) return antwoord_({ok: false});
       if (ik && ik.dagen[String(dag)]) return antwoord_({ok: true, al: true});
       var pg = Math.max(1, Math.min(3, Math.floor(Number(p.p) || 0))), km = Math.max(0, Math.min(5000, Number(p.km) || 0));
       var k = String(p.k || '').split(',').filter(function (x) { return /^(ver|mid|dicht|goed)$/.test(x); }).slice(0, 3).join(',');
-      dorpTab_().appendRow([new Date(), 'score', id, h, naam || (ik && ik.naam) || '', dag, p.g === true, pg, Math.round(km * 10) / 10, k]);
+      var sec = Math.max(0, Math.min(3600, Math.round(Number(p.s) || 0)));
+      dorpTab_().appendRow([new Date(), 'score', id, h, naam || (ik && ik.naam) || '', dag, p.g === true, pg, Math.round(km * 10) / 10, k, sec || '']);
     }
     CacheService.getScriptCache().remove('dorp');
   } finally { lock.releaseLock(); }
