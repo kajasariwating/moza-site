@@ -4965,6 +4965,31 @@ if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>60)clearInterval(
   };
 })();
 </script>
+<script id="mz-bb-artikelfotos-js">
+/* Beeldbank-archief: foto's die rechtstreeks uit artikelen komen (window.MZ_ARCH). Dubbele weg (zelfde bestand staat al als foto in de
+   beeldbank, alleen met + of %2B in de naam), foute weg en een titel die zegt wat er op de foto staat in plaats van de kop van het artikel. */
+(function(){
+  if(!/^\/beeldbank(\/(?!p\/)[^\/]+)?\/?$/.test(location.pathname))return;
+  function nm(s){s=String(s||'').split('?')[0].split('/').pop();for(var i=0;i<3;i++){try{s=decodeURIComponent(s);}catch(e){}}return s.replace(/\+/g,' ').replace(/\s+/g,' ').trim().toLowerCase();}
+  var B=' na de brand op Pasar Mardika, Ambon (2022)';
+  var WEG={'sagu-1.jpg':1,'molukken-3.jpg':1,'1. tanda mata2446.jpg':1,'_jls7762.jpg':1,'_jls7923 kopie.jpg':1};
+  var T={'jazirah-2026-pesta-puisi-ambon.jpg':'Pesta Puisi in de schemering op festival Jazirah, Ambon (2026)','foto7-merah-putih-zon.jpg':'Zon door de rook boven de Merah Putih-brug, Ambon (2026)','foto1-brug-stad.jpg':'De stad in de rook vanaf de Merah Putih-brug, Ambon (2026)','foto4-brug-scooters.jpg':'Scooters op de brug in de rook, Ambon (2026)','foto5-zee.jpg':'Rook boven zee (2026)','img_2269.jpg':'Cakalele bij de opening van Tanda Mata, Tiel (2025)','untitled_1.1.1.jpg':'Beeld uit RINDU: Dromen (2024)','_jls7985.jpg':'Makers bij de rode knop, lancering van Totaal Moluks, Den Haag (2024)','dscf4289.jpg':'Uitgave van het korte verhaal De boom vol schatten (2023)','naamloos 2.jpg':'Mensen in traditionele kleding in de avond met Pasen, Ambon (2023)','kaja-sariwating-vm_ylytmou8-unsplash.jpg':'Paalwoningen aan zee','samen koken.jpg':'Samen eten in de Molukse wijk','5.jpg':'Whiteboard bij een hulppost'+B,'3.jpg':'Vrijwilligers pakken hulpgoederen in'+B,'2.jpg':'Gaarkeuken (dapur umum)'+B,'kaja-sariwating-27owu6w9uds-unsplash.jpg':'Straatbeeld met scooters en een angkot'};
+  function op(v){
+    var M=window.MZ_ARCH;if(!M||!M.S||M.mzk||!v)return;M.mzk=1;
+    var P={},alle=(v.sale||[]).concat(v.arch||[]);if(!alle.length)return;
+    alle.forEach(function(x){P[nm(x.img)]=x.img;});
+    M.S.forEach(function(p,i){
+      var f=nm(p[0]),a=M.A[p[1]]||[],t='';
+      if(P[f]){p[0]=P[f];return;}
+      if(WEG[f]){p[0]=alle[0].img;return;}
+      if(/rumah_tua_2024/.test(f)){var l=String((M.L&&M.L[i])||'').split(/ bij de opening van de tentoonstelling/)[0];t=l?l+', opening van Rumah Tua, Amsterdam (2024)':'Opening van Rumah Tua, Amsterdam (2024)';}
+      else t=T[f]||'';
+      if(t){M.A.push([a[0],t,a[2]]);p[1]=M.A.length-1;}
+    });
+  }
+  var w;try{Object.defineProperty(window,'MZBB',{configurable:true,enumerable:true,get:function(){return w;},set:function(v){w=v;try{op(v);}catch(e){}}});}catch(e){}
+})();
+</script>
 <script id="mz-bb-thema-arch-js">
 (function(){
   var path=location.pathname.replace(/\/$/,'');
