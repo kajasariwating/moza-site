@@ -257,6 +257,7 @@
       '<div class="plek"></div>' +
       '<ul class="feit">' + (info.feiten || []).map(function(f){ return '<li>' + f + '</li>'; }).join('') + '</ul></div>';
     plek.insertBefore(held, plek.firstChild);
+    if (spel === 'dorp') zetDorpFoto(held.querySelector('.beeld'));
     var maat = function(){ held.classList.toggle('breed', held.offsetWidth >= 640); }; maat(); window.addEventListener('resize', maat);
     if (isTelefoon()) { div.style.cssText = ''; held.querySelector('.plek').appendChild(div); }
     else { held.querySelector('.plek').innerHTML = '<a class="mzsp-speel" href="#mzsp-spel">' + (info.knop || 'Speel') + ' <span aria-hidden="true">\u2193</span></a>'; div.id = 'mzsp-spel'; held.parentNode.insertBefore(div, held.nextSibling); }
@@ -281,6 +282,8 @@
     'html.mzsp-post .blog-item-top-wrapper{display:none!important}' +
     '.mzsp-held{margin:0 0 28px;border:3px solid #111;background:#fff;color:#111;box-shadow:8px 8px 0 #1F3BD1;font-family:"Hanken Grotesk",system-ui,sans-serif;display:grid;grid-template-columns:1fr;container-type:inline-size}' +
     '.mzsp-held .beeld{border-bottom:3px solid #111;background:#1F3BD1;display:flex;align-items:center;justify-content:center;padding:14px}.mzsp-held .beeld.b-woord{background:#F4F2EC}' +
+    '.mzsp-held .beeld.b-foto,.mzsp-ov .beeld.b-foto{padding:0;position:relative;display:block;aspect-ratio:3/2;overflow:hidden}.mzsp-held .beeld.b-foto img{display:block;width:100%;height:100%;object-fit:cover}' +
+    '.b-foto .vraag{position:absolute;left:12px;bottom:12px;background:#E9F25A;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;font-weight:900;font-size:18px;padding:6px 12px;transform:rotate(-2deg)}' +
     '.mzsp-held .tg{display:grid;gap:4px}.mzsp-held .tg-p{grid-template-columns:repeat(6,22px);grid-auto-rows:22px;gap:3px}.mzsp-held .tg-p i{font-size:13px}.mzsp-held .tg-w{grid-template-columns:repeat(4,34px);grid-auto-rows:34px;gap:5px}' +
     '.mzsp-held .tg i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:15px;border:2px solid #111;color:#111}' +
     '.mzsp-held .tg-w i{font-size:20px;box-shadow:2px 2px 0 #111}' +
@@ -298,7 +301,7 @@
     '.mzsp-held .mzsp-speel:focus-visible{outline:3px solid #FF7AB6;outline-offset:3px}' +
     '.mzsp-held .feit{list-style:none;margin:2px 0 0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:700;color:#5B5A55}' +
     '.mzsp-held .feit li{margin:0!important;padding:0!important}.mzsp-held .feit li::before{content:"";display:inline-block;width:8px;height:8px;background:#FF7AB6;margin-right:7px;vertical-align:1px}' +
-    '.mzsp-held.breed{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.mzsp-held.breed .beeld{order:2;border-bottom:0;border-left:3px solid #111}.mzsp-held.breed .tekst{padding:28px 30px;justify-content:center}.mzsp-held.breed .mzsp-speel{width:auto;align-self:flex-start}' +
+    '.mzsp-held.breed{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.mzsp-held.breed .beeld{order:2;border-bottom:0;border-left:3px solid #111}.mzsp-held.breed .tekst{padding:28px 30px;justify-content:center}.mzsp-held.breed .mzsp-speel{width:auto;align-self:flex-start}.mzsp-held.breed .beeld.b-foto{aspect-ratio:auto;min-height:300px}' +
     '@media (min-width:1100px){.mzsp-held.breed .tg-p{grid-template-columns:repeat(6,40px);grid-auto-rows:40px;gap:5px}.mzsp-held.breed .tg-p i{font-size:22px}.mzsp-held.breed .tg-w{grid-template-columns:repeat(4,56px);grid-auto-rows:56px;gap:8px}.mzsp-held.breed .tg-w i{font-size:28px}}' +
     'html.moza-dark .mzsp-held{background:#1b1b1b;color:#F4F2EC;border-color:#F4F2EC;box-shadow:8px 8px 0 #FF7AB6}' +
     'html.moza-dark .mzsp-held h1{color:#F4F2EC!important}html.moza-dark .mzsp-held h1 em{color:#8FA0FF}' +
@@ -316,6 +319,7 @@
     '.mzsp-ov a.kaart:focus-visible{outline:3px solid #FF7AB6;outline-offset:3px}' +
     '.mzsp-ov .beeld{aspect-ratio:3/2;border-bottom:3px solid #111;background:#F4F2EC;overflow:hidden}' +
     '.mzsp-ov .beeld img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.mzsp-ov .beeld.b-foto{position:relative}.mzsp-ov .b-foto .vraag{position:absolute;left:12px;bottom:12px;background:#E9F25A;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;font-weight:900;font-size:18px;padding:6px 12px;transform:rotate(-2deg)}' +
     '.mzsp-ov .tekst{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}' +
     '.mzsp-ov h2{font-weight:900;font-size:28px;margin:0;line-height:1.1}' +
     '.mzsp-ov p{margin:0;font-size:16px;line-height:1.5}' +
@@ -327,6 +331,22 @@
     'html.moza-dark .mzsp-ov a.kaart:hover{box-shadow:10px 10px 0 #FF7AB6}html.moza-dark .mzsp-ov .beeld{border-color:#F4F2EC}' +
     '@media (prefers-reduced-motion:reduce){.mzsp-ov a.kaart{transition:none}}';
 
+  /* Raad het dorp: foto van vandaag (zelfde rekenwijze als het spel: nieuwe foto om 06:00). */
+  function dorpFoto(klaar){
+    fetch(BASE + 'dorp/rondes.json').then(function(r){ return r.json(); }).then(function(R){
+      if (!R || !R.length) return;
+      var nu = new Date(Date.now() - 6 * 3600000), dag = Math.floor((Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) - Date.UTC(2026, 11, 22)) / 86400000);
+      var r = R[((dag % R.length) + R.length) % R.length];
+      klaar(r.img ? r.img + '?format=1000w' : BASE + 'dorp/' + r.f, BASE + 'dorp/' + r.f);
+    }).catch(function(){});
+  }
+  function zetDorpFoto(doos){
+    dorpFoto(function(url, reserve){
+      var im = new Image(); im.alt = ''; im.onerror = function(){ if (im.src !== reserve) im.src = reserve; };
+      im.onload = function(){ doos.innerHTML = ''; doos.appendChild(im); var v = document.createElement('span'); v.className = 'vraag'; v.textContent = 'Welk dorp is dit?'; doos.appendChild(v); doos.classList.add('b-foto'); };
+      im.src = url;
+    });
+  }
   function overzicht(){
     var pad = location.pathname.replace(/\/+$/, '');
     if (pad !== '/spellen' || document.querySelector('.mzsp-ov')) return;
@@ -359,6 +379,7 @@
     var lijst = arts[0].closest('.blog-side-by-side-wrapper, .blog-basic-grid, .blog-alternating-side-by-side-wrapper, .blog-list, section') || arts[0].parentNode;
     lijst.parentNode.insertBefore(box, lijst);
     lijst.style.display = 'none';
+    var dk = box.querySelector('a.kaart[href*="raad-het-dorp"] .beeld'); if (dk) zetDorpFoto(dk);
   }
 
   function alles(){ try { auto(); } catch(e){} try { overzicht(); } catch(e){} [].forEach.call(document.querySelectorAll('.mz-spel[data-spel]'), start); }
