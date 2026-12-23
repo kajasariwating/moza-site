@@ -18,7 +18,7 @@ GEBIEDEN = {
     'Halmahera': (128.0, 1.0, 2.6), 'Molukken': (129.5, -4.0, 9.0), 'Zuid-Molukken': (130.3, -5.3, 6.6),
 }
 KLEUR = {0: '#FF4D2E', 1: '#EE6AA4', 2: '#FFDD57'}
-STIJL = {'donker': ('#1A1E45', '#2A2A2E', '#55555C'), 'licht': ('#DCDDE3', '#FFFFFF', '#1A1E45')}
+STIJL = {'donker': ('#16183A', '#23265A', '#8F95C9'), 'licht': ('#D9DCF5', '#FFFFFF', '#1A1E45')}
 
 punten, gebied, uit = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
 stijl = sys.argv[4] if len(sys.argv) > 4 else 'donker'

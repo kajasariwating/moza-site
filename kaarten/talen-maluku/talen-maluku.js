@@ -10,16 +10,16 @@
   var BASE = SRC.replace(/[^\/]*$/, '');
 
   var TG={midden:'Ambon, Lease en Seram',seramlaut:'Oost-Seram en Banda',buru:'Buru en Sula',zuidwest:'Zuidwest-Molukken',kei:'Kei en Tanimbar',aru:'Aru',halmahera:'Zuid-Halmahera',papoea:'Papoea-talen',maleis:'Maleis'};
-  var TCOL={midden:'#FFDD57',seramlaut:'#FFB547',buru:'#EDDCB8',zuidwest:'#B9A8FF',kei:'#8FE3B0',aru:'#EE6AA4',halmahera:'#5ED3E0',papoea:'#1A1E45',maleis:'#2A339C'};
+  var TCOL={midden:'#FFDD57',seramlaut:'#F59A3C',buru:'#D9BE8A',zuidwest:'#A78BFA',kei:'#6FD3A6',aru:'#EE6AA4',halmahera:'#5ED3E0',papoea:'#1A1E45',maleis:'#B9C3F5'};
   var TST=[['Veilig','Kinderen leren de taal nog thuis.'],['Kwetsbaar','Minder kinderen spreken de taal.'],['Bedreigd','Kinderen leren de taal niet meer als moedertaal.'],['Ernstig bedreigd','Vooral ouderen spreken de taal nog.'],['Verdwenen','Niemand spreekt de taal nog als moedertaal.']];
   var TFR=[1,.75,.5,.25,0];
   var START=[[-8.3,124.3],[2.7,135.2]];
 
   var CSS=[
-  '#mzt{--geel:#FFDD57;--bg:#FBF6EE;--fg:#1A1E45;--muted:#55534C;--panel:#fff;--line:#1A1E45;--shadow:#2A339C;--sea:#2A339C;--sea-grid:rgba(255,255,255,.16);--land:#FBF6EE;--edge:#1A1E45;--lab:#1A1E45;--halo:#fff;',
+  '#mzt{--geel:#FFDD57;--bg:#FBF6EE;--fg:#1A1E45;--muted:#55534C;--panel:#fff;--line:#1A1E45;--shadow:#2A339C;--sea:#2A339C;--sea-grid:rgba(255,255,255,.16);--land:#FBF6EE;--edge:#1A1E45;--rel:#EE6AA4;--lab:#1A1E45;--halo:#fff;',
   '--f:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--fa:"Fraunces",Georgia,serif;',
   'position:relative;width:100%;height:min(86vh,860px);min-height:600px;margin:0 0 32px;font-family:var(--f);color:var(--fg);font-size:15px;line-height:1.45;border:3px solid var(--line);box-sizing:border-box}',
-  'html.moza-dark #mzt,html[data-mzdark] #mzt{--bg:#0E0E10;--fg:#FBF6EE;--muted:#B7B4AA;--panel:#17171B;--line:#FBF6EE;--sea:#0A1240;--sea-grid:rgba(255,255,255,.08);--land:#D9D5C9;--edge:#0A0A0A;--lab:#1A1E45;--halo:#ECE9DF}',
+  'html.moza-dark #mzt,html[data-mzdark] #mzt{--bg:#16183A;--fg:#FBF6EE;--muted:#C5C8E4;--panel:#23265A;--line:#8F95C9;--sea:#121433;--sea-grid:rgba(255,255,255,.08);--land:#D9D5C9;--edge:#121433;--rel:#D9488E;--lab:#1A1E45;--halo:#ECE9DF}',
   '#mzt *{box-sizing:border-box}',
   '#mzt .mzt-map{position:absolute;inset:0;background:var(--sea)}',
   '#mzt .leaflet-container{font-family:var(--f);background:var(--sea)}',
@@ -35,6 +35,7 @@
   '#mzt .mzt-stats span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}',
   '#mzt .mzt-lbl,#mzt h3.mzt-t{display:block;margin:0 0 6px;font-family:var(--f);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}',
   '#mzt .mzt-q{width:100%;font:600 16px var(--f);padding:10px 12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);border-radius:0;margin:0}',
+  '#mzt .mzt-q::placeholder{color:var(--muted);opacity:1}',
   '#mzt .mzt-q:focus{outline:3px solid var(--geel);outline-offset:0}',
   '#mzt .mzt-res{list-style:none;margin:0;padding:0;border:2px solid var(--line);border-top:0;background:var(--panel)}',
   '#mzt .mzt-res[hidden]{display:none}#mzt .mzt-res li{margin:0;padding:0}#mzt .mzt-res li:before{display:none}',
@@ -75,7 +76,7 @@
   '#mzt .leaflet-control-zoom a:hover{background:var(--geel)!important}',
   '#mzt .leaflet-control-scale-line{border:2px solid #1A1E45!important;border-top:0!important;background:#fff!important;color:#1A1E45!important;font:700 11px var(--f)!important}',
   '#mzt .leaflet-control-attribution{display:none}',
-  '#mzt .seal{font:italic 600 15px var(--fa);color:rgba(255,255,255,.55);white-space:nowrap;pointer-events:none;letter-spacing:.18em;transform:translate(-50%,-50%)}',
+  '#mzt .seal{font:italic 600 15px var(--fa);color:rgba(255,255,255,.68);white-space:nowrap;pointer-events:none;letter-spacing:.18em;transform:translate(-50%,-50%)}',
   '#mzt .tm{position:relative}',
   '#mzt.mzt-klein .tm .tp{transform:scale(.62)}#mzt.mzt-klein .tm.sel .tp,#mzt.mzt-klein .tm.rel .tp{transform:none}',
   '#mzt .tm .tp{position:absolute;left:-9px;top:-9px;display:block;cursor:pointer}',
@@ -268,9 +269,9 @@
     function clear(){var was=sel;sel=null;relLayer.clearLayers();card.hidden=true;card.innerHTML='';if(was&&!visible[was.g])applyVisibility();else place()}
     function select(t,fly){var was=sel;sel=t;relLayer.clearLayers();
       var rels=t.rel.map(function(id){return byId[id]}).filter(Boolean);
-      rels.forEach(function(r){L.polyline([[t.la,t.lo],[r.la,r.lo]],{interactive:false,color:css('--edge'),weight:2.5,dashArray:'6 5',opacity:1}).addTo(relLayer)});
+      rels.forEach(function(r){L.polyline([[t.la,t.lo],[r.la,r.lo]],{interactive:false,color:css('--rel'),weight:3,dashArray:'6 5',opacity:1}).addTo(relLayer)});
       card.innerHTML='<button class="x" type="button">Sluit</button>'+
-        '<span class="mzt-tag" style="background:'+TCOL[t.g]+';color:'+(t.g==='papoea'||t.g==='maleis'?'#fff':'#1A1E45')+'">'+TG[t.g]+'</span>'+
+        '<span class="mzt-tag" style="background:'+TCOL[t.g]+';color:'+(t.g==='papoea'?'#fff':'#1A1E45')+'">'+TG[t.g]+'</span>'+
         '<div class="nm">'+esc(t.n)+'</div>'+
         '<div class="mzt-st"><span class="tp">'+pie(t.g,t.s,11)+'</span><span><b>'+TST[t.s][0]+'.</b> '+TST[t.s][1]+'</span></div>'+
         '<dl><dt>Familie</dt><dd>'+esc(t.fam)+'</dd>'+

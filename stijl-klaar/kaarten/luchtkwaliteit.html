@@ -1,0 +1,40 @@
+<script id="mzm-cfg">
+(function(){
+var PL=[['Ambon','M',-3.6954,128.1814],['Masohi (Seram)','M',-3.2986,128.9593],['Piru (Seram)','M',-3.0700,128.1900],['Bula (Seram)','M',-3.1000,130.4900],['Namlea (Buru)','M',-3.2700,127.0900],['Banda Neira','M',-4.5250,129.9000],['Tual (Kei)','M',-5.6400,132.7400],['Dobo (Aru)','M',-5.7600,134.2200],['Saumlaki (Tanimbar)','M',-7.9800,131.3000],['Ternate','U',0.7900,127.3800],['Sofifi (Halmahera)','U',0.7400,127.5600],['Tobelo (Halmahera)','U',1.7300,128.0100],['Labuha (Bacan)','U',-0.6300,127.4800],['Sanana (Sula)','U',-2.0600,125.9700],['Daruba (Morotai)','U',2.0400,128.2900]];
+var B=[[10,'#BFD4FF','goed'],[20,'#FFDD57','redelijk'],[25,'#F59A3C','matig'],[50,'#EE6AA4','slecht'],[75,'#FF4D2E','zeer slecht'],[1e9,'#7A1020','extreem slecht']];
+function band(v){for(var i=0;i<B.length;i++)if(v<B[i][0])return B[i];return B[B.length-1]}
+var data=null;
+function draw(X){var L=X.L,esc=X.esc,mode=X.state.tab;X.layer.clearLayers();
+ var rows=PL.map(function(p,i){var d=data[i]||{};var v=mode==='nu'?d.now:d.avg;return {p:p,v:v,d:d}}).filter(function(r){return r.v!=null});
+ rows.forEach(function(r){var b=band(r.v);var m=L.circleMarker([r.p[2],r.p[3]],{radius:Math.max(9,Math.min(22,6+r.v/4)),color:'#1A1E45',weight:1.5,fillColor:b[1],fillOpacity:.92}).addTo(X.layer);
+  m.bindPopup('<b>'+esc(r.p[0])+'</b><br>Fijnstof (PM2,5): <b>'+X.num(r.d.now)+' µg/m³</b> nu<br>Gemiddeld laatste 24 uur: '+X.num(r.d.avg)+' µg/m³<br>PM10 nu: '+X.num(r.d.pm10)+' µg/m³<br>Oordeel nu: '+band(r.d.now)[2]);
+  L.marker([r.p[2],r.p[3]],{icon:L.divIcon({className:'mzm-lab',html:'<span>'+Math.round(r.v)+'</span>',iconSize:[0,0]}),interactive:false}).addTo(X.layer)});
+ var amb=data[0]||{};X.stat(0,amb.now!=null?X.num(amb.now,0)+' µg/m³':'–','Ambon · '+band(amb.now||0)[2]);
+ var top=rows.slice().sort(function(a,b){return b.v-a.v})[0];X.stat(1,top?top.p[0]:'–',top?X.num(top.v,0)+' µg/m³ '+(mode==='nu'?'nu':'gemiddeld'):'');
+ var over=rows.filter(function(r){return r.d.avg!=null&&Math.round(r.d.avg)>15}).length;X.stat(2,over+' van '+rows.length,'plekken boven de WHO-daggrens (15)');
+ X.stat(3,X.data_t?X.ago(X.data_t):'–',X.data_t?X.wit(X.data_t):'');
+ var max=Math.max.apply(null,rows.map(function(r){return r.v}).concat([1]));
+ function list(pv){return rows.filter(function(r){return r.p[1]===pv}).sort(function(a,b){return b.v-a.v}).map(function(r){var b=band(r.v);return '<button type="button" class="row" data-la="'+r.p[2]+'" data-lo="'+r.p[3]+'" data-z="9"><span class="nm">'+esc(r.p[0])+'<small>'+b[2]+'</small></span><span class="n">'+X.num(r.v,0)+' µg/m³</span><span class="bar"><b style="width:'+(r.v/max*100)+'%;background:'+b[1]+'"></b></span></button>'}).join('')}
+ X.side('<div class="prov">Provincie Maluku</div>'+list('M')+'<div class="prov">Provincie Maluku Utara</div>'+list('U'));
+ X.load(null)}
+mzKaart({id:'luchtkwaliteit',path:'/kaarten/luchtkwaliteit',
+ kicker:'Live · Luchtkwaliteit',title:'Rook en fijnstof boven de Molukken',serif:'hoe schoon is de lucht?',
+ lead:'Bij bosbranden hangt er rook boven de eilanden. Deze kaart laat zien hoeveel fijnstof er nu in de lucht zit. Het gaat om de kleinste deeltjes (PM2,5). Die komen diep in je longen.',
+ tabs:[['nu','Nu'],['avg','Gemiddeld 24 uur']],tabLabel:'Kies wat je ziet',
+ stats:['Ambon nu','Meeste fijnstof','Boven de WHO-grens','Laatste cijfers'],
+ legend:B.map(function(b,i){return '<span><i style="background:'+b[1]+'"></i>'+(i===0?'onder 10':i===B.length-1?'75 of meer':B[i-1][0]+' tot '+b[0])+' · '+b[2]+'</span>'}).join(''),
+ sideTitle:'Per plaats',sideNote:'Getal = microgram fijnstof (PM2,5) per kubieke meter lucht. Het oordeel volgt de Europese luchtkwaliteitsindex.',
+ bounds:[[-8.6,124.2],[2.8,135.2]],attr:'Luchtkwaliteit: Copernicus CAMS via Open-Meteo',refresh:60,
+ mapLabel:'Kaart van de Molukken met fijnstof per plaats',
+ update:function(X){var la=PL.map(function(p){return p[2]}).join(','),lo=PL.map(function(p){return p[3]}).join(',');
+  return fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+la+'&longitude='+lo+'&current=pm2_5,pm10&hourly=pm2_5&past_days=1&forecast_days=1&timezone=GMT').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var arr=[].concat(j);var now=Date.now();
+   data=arr.map(function(o){var c=o.current||{};var h=o.hourly||{};var vals=[];(h.time||[]).forEach(function(t,i){var ts=Date.parse(t+'Z');if(ts<=now&&ts>now-864e5&&h.pm2_5[i]!=null)vals.push(h.pm2_5[i])});return {now:c.pm2_5,pm10:c.pm10,avg:vals.length?vals.reduce(function(a,b){return a+b},0)/vals.length:null}});
+   var c0=arr[0]&&arr[0].current;X.data_t=c0&&c0.time?Date.parse(c0.time+'Z'):null;draw(X)})},
+ onTab:function(X){if(data)draw(X)},
+ info:[['Wat zie je hier?',['Het getal is de hoeveelheid fijnstof (PM2,5) in microgram per kubieke meter lucht. De Wereldgezondheidsorganisatie (WHO) raadt aan om gemiddeld over een dag onder de 15 te blijven.','Bij “Gemiddeld 24 uur” zie je het gemiddelde van de afgelopen 24 uur. Dat getal kun je vergelijken met de grens van de WHO.']],
+  ['Wat zie je niet?',['Dit zijn geen metingen op straat. Het zijn berekeningen van een rekenmodel dat werkt met satellietbeelden en weergegevens. In een dorp vlak bij een brand kan de lucht veel slechter zijn dan de kaart laat zien.','Heb je last van rook? Volg het advies van de lokale gezondheidsdienst.']],
+  ['Waar komen de cijfers vandaan?',['De cijfers komen uit het Europese rekenmodel Copernicus (CAMS). Wij halen ze op via <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Tijden staan in Maluku-tijd (WIT).','Bekijk ook de <a href="/kaarten/bosbranden">kaart met bosbranden</a>.']]],
+ reads:{title:'Lees meer over rook en branden',re:/rook|bosbrand|branden|lucht|smog/i},
+ cta:['<b>Ben jij op Maluku en zie je rook?</b> Stuur ons je foto of verhaal.','Stuur je beeld →','/uploaden']});
+})();
+</script>
