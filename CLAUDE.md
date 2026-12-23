@@ -20,3 +20,10 @@ De meeste code staat in `bron/header.html` en `bron/footer.html`. Bouw met `pyth
 Sinds 21-12-2026 maakt `bouw.py` ook `dist/header.css` (alle opmaak uit de header) en `dist/bundel-*.js` (code die maar op één pagina nodig is). In de header-injectie staat vlak boven het header.js-script een `<link rel="stylesheet" href="…moza-site@<commit>/dist/header.css">`. Zet bij een nieuwe pin **header.css en header.js samen** op dezelfde commit. Voor het inkorten is esbuild nodig: `npm install --prefix tools` (zonder esbuild bouwt bouw.py zonder inkorten).
 
 Kleine losse blokken in de code-injectie (zoals `mz-verborgen-*`, `mz-gc-shim` en `mz-rustig-css`) mogen blijven staan. Laat blokken van anderen ongemoeid.
+
+## Nieuwe stijl (sinds 23-12-2026)
+
+Kleuren: blauw #2A339C, geel #FFDD57, roze #EE6AA4, mint #8EE6C4 (alleen voor live en dorpen), ondergrond #FBF6EE, zwart #1A1E45. Uitleg en losse onderdelen staan in `stijl-klaar/README.md`.
+
+- De voorpagina is de pagina "Nieuwe voorpagina" en laadt `https://live.moza.nu/thuis.js` (bron: `thuis/`). De oude pagina "Homepage" bestaat nog.
+- Oude infographics en kennisbankcovers worden in de browser gewisseld voor `beeld/2027/<zelfde bestandsnaam>.webp` (blok `mz-beeld2027-js` in `bron/header.html`). In Squarespace staan nog de oude bestanden. Vervang je er daar een, haal de naam dan uit dat blok.
