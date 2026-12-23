@@ -84,7 +84,7 @@
         var L=A.filter(function(i){return NB.indexOf(i)<0}).slice(0,5);if(L.length<3)return;
         var html=L.map(function(i){
           var rub=rubVan(i),d=new Date(i.publishOn),dag=d.getDate()+' '+MND[d.getMonth()];
-          var k=rub?'<b class="rb" style="background:'+(rub==='Dit weekend'?'#FF7AB6':'#C9D3FF')+';color:#111">'+esc(rub)+'</b>':(((i.categories||[])[0])?'<b class="rb" style="background:#1F3BD1;color:#fff">'+esc((i.categories||[])[0])+'</b>':'');
+          var k=rub?'<b class="rb" style="background:'+(rub==='Dit weekend'?'#EE6AA4':'#D9DCF5')+';color:#1A1E45">'+esc(rub)+'</b>':(((i.categories||[])[0])?'<b class="rb" style="background:#2A339C;color:#fff">'+esc((i.categories||[])[0])+'</b>':'');
           return '<li><a href="'+esc(i.fullUrl)+'"><span class="k">'+k+'</span><span class="t">'+esc(dec(i.title))+'<small class="w">'+dag+'</small></span></a></li>'}).join('');
         var u=document.querySelector('#mzmob ul.mzx-list');if(u&&u.innerHTML!==html)u.innerHTML=html;
         if(tl&&nh&&tl.innerHTML!==nh)tl.innerHTML=nh;

@@ -513,20 +513,20 @@ def kaart_svg(d, geo, buren, kust, brandpunten, wrichting):
         stukken.append(f'<path d="{land}" fill="var(--land)" fill-rule="evenodd"/>')
     if buurlijn:
         stukken.append(f'<path d="{buurlijn}" fill="none" stroke="var(--mut)" stroke-width="1" stroke-opacity=".6"/>')
-    stukken.append(f'<path d="{eigen}" fill="#1F3BD1" fill-opacity=".16" stroke="#1F3BD1" stroke-width="3" fill-rule="evenodd"/>')
+    stukken.append(f'<path d="{eigen}" fill="#2A339C" fill-opacity=".16" stroke="#2A339C" stroke-width="3" fill-rule="evenodd"/>')
     x0, y0 = (0 - minx) * s, (maxy - 0) * s
-    stukken.append(f'<rect x="{x0 - 6:.1f}" y="{y0 - 6:.1f}" width="12" height="12" fill="#111" stroke="#fff" stroke-width="1.5"/>')
+    stukken.append(f'<rect x="{x0 - 6:.1f}" y="{y0 - 6:.1f}" width="12" height="12" fill="#1A1E45" stroke="#fff" stroke-width="1.5"/>')
     stukken.append(f'<text x="{x0 + 10:.1f}" y="{y0 + 4:.1f}" font-size="12" font-weight="800" fill="var(--inkt)" paint-order="stroke" stroke="var(--land)" stroke-width="3">{e(d["naam"])}</text>')
     for i, p in reversed(list(enumerate(brandpunten[:9], 1))):
         x, y = km_xy(p['la'], p['lo'], la0, lo0)
         px, py = (x - minx) * s, (maxy - y) * s
-        kleur = '#8EE6C4' if i == 1 else '#FF7AB6'
-        stukken.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{9 if i == 1 else 7}" fill="{kleur}" stroke="#111" stroke-width="2"/>')
-        stukken.append(f'<text x="{px:.1f}" y="{py + 4:.1f}" font-size="10" font-weight="900" text-anchor="middle" fill="#111">{i}</text>')
+        kleur = '#8EE6C4' if i == 1 else '#EE6AA4'
+        stukken.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{9 if i == 1 else 7}" fill="{kleur}" stroke="#1A1E45" stroke-width="2"/>')
+        stukken.append(f'<text x="{px:.1f}" y="{py + 4:.1f}" font-size="10" font-weight="900" text-anchor="middle" fill="#1A1E45">{i}</text>')
     if wrichting is not None:
         naar = (wrichting + 180) % 360
         stukken.append(f'<g transform="translate({W - 30} {H - 34})"><circle r="20" fill="var(--papier)" stroke="var(--rand)" stroke-width="2"/>'
-                       f'<g transform="rotate({naar:.0f})"><path d="M0 12V-11M-6 -4L0 -11L6 -4" fill="none" stroke="#1F3BD1" stroke-width="3"/></g></g>'
+                       f'<g transform="rotate({naar:.0f})"><path d="M0 12V-11M-6 -4L0 -11L6 -4" fill="none" stroke="#2A339C" stroke-width="3"/></g></g>'
                        f'<text x="{W - 30}" y="{H - 4}" font-size="11" font-weight="800" text-anchor="middle" fill="var(--inkt)">Wind</text>')
     stukken.append('</svg>')
     return ''.join(stukken)
@@ -655,14 +655,14 @@ _IC_INFO = '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
 _IC_AA = '<path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M15 19l3.5-9 3.5 9M16 16.5h5"/>'
 # Meer-menu zoals op moza.nu. Bij Kaarten staat geen Kabar-link, want je bent er al.
 MEER_G = [
-    ('Lezen', '/lezen', '#1F3BD1', '#1F3BD1', _IC_KRANT, [('Net binnen', '/lezen'), ('Nieuws uit Maluku', '/nieuws/maluku'), ('Van de redactie', '/lezen#categorie-van-de-redactie'), ('Erkenning', '/lezen#categorie-erkenning'), ('Molukse wijk', '/lezen#categorie-molukse-wijk'), ('Erfgoed', '/lezen#categorie-erfgoed'), ('Cultuur', '/lezen#categorie-cultuur')]),
-    ('Rubrieken', '/lezen/tag/rubriek', '#111', '#E9F25A', _IC_KAL, [('Alle rubrieken', '/lezen/tag/rubriek'), ('Kabar Maluku Live', '/lezen/tag/Kabar+Maluku+Live'), ('Achter de foto', '/lezen/tag/Achter+de+foto'), ('Leeswijzer', '/lezen/tag/Leeswijzer'), ('Woord van de week', '/lezen/tag/Woord+van+de+week'), ('Dit weekend', '/lezen/tag/Dit+weekend'), ('Deze week toen', '/lezen/tag/Deze+week+toen'), ('Jullie zeiden', '/lezen/tag/Jullie+zeiden'), ('MOZA deze maand', '/lezen/tag/MOZA+deze+maand')]),
-    ('Kennis', '/weten', '#D9468A', '#FF7AB6', _IC_BOEK, [('Kennisbank', '/weten'), ('Begrippenlijst', '/begrippen'), ('Sejarah Maluku', '/sejarah-maluku'), ('Jaartallen', '/jaartallen'), ('Onderzoek', '/onderzoek'), ('Organisaties', '/organisaties')]),
+    ('Lezen', '/lezen', '#2A339C', '#2A339C', _IC_KRANT, [('Net binnen', '/lezen'), ('Nieuws uit Maluku', '/nieuws/maluku'), ('Van de redactie', '/lezen#categorie-van-de-redactie'), ('Erkenning', '/lezen#categorie-erkenning'), ('Molukse wijk', '/lezen#categorie-molukse-wijk'), ('Erfgoed', '/lezen#categorie-erfgoed'), ('Cultuur', '/lezen#categorie-cultuur')]),
+    ('Rubrieken', '/lezen/tag/rubriek', '#1A1E45', '#FFDD57', _IC_KAL, [('Alle rubrieken', '/lezen/tag/rubriek'), ('Kabar Maluku Live', '/lezen/tag/Kabar+Maluku+Live'), ('Achter de foto', '/lezen/tag/Achter+de+foto'), ('Leeswijzer', '/lezen/tag/Leeswijzer'), ('Woord van de week', '/lezen/tag/Woord+van+de+week'), ('Dit weekend', '/lezen/tag/Dit+weekend'), ('Deze week toen', '/lezen/tag/Deze+week+toen'), ('Jullie zeiden', '/lezen/tag/Jullie+zeiden'), ('MOZA deze maand', '/lezen/tag/MOZA+deze+maand')]),
+    ('Kennis', '/weten', '#D9468A', '#EE6AA4', _IC_BOEK, [('Kennisbank', '/weten'), ('Begrippenlijst', '/begrippen'), ('Sejarah Maluku', '/sejarah-maluku'), ('Jaartallen', '/jaartallen'), ('Onderzoek', '/onderzoek'), ('Organisaties', '/organisaties')]),
     ('Kaarten', '/kaarten', '#2E9E78', '#8EE6C4', _IC_KAART, [('Bosbranden', '/kaarten/bosbranden'), ('Weer en zee', '/kaarten/weer-en-zee'), ('Aardbevingen', '/kaarten/aardbevingen'), ('Luchtkwaliteit', '/kaarten/luchtkwaliteit'), ('Bos en ontbossing', '/kaarten/bos-en-ontbossing'), ('Rampen', '/kaarten/rampen'), ('Zeewater', '/kaarten/zeewater'), ('Satellietbeeld', '/kaarten/satelliet'), ('Vulkanen', '/kaarten/vulkanen'), ('Regen', '/kaarten/regen'), ('Eb en vloed', '/kaarten/getij'), ('Koraalriffen', '/kaarten/koraal'), ('Forten en specerijen', '/kaarten/forten'), ('Talen van de Molukken', '/kaarten/talen'), ('Overtochten 1951', '/kaarten/overtochten-1951'), ('Vluchten', '/kaarten/vluchten'), ('Molukse wijken', '/kaarten/molukse-wijken'), ('Grafstatus', '/kaarten/grafstatus')]),
     ('Agenda', '/evenementen', '#2E9E78', '#8EE6C4', _IC_KAL, [('Alle evenementen', '/evenementen'), ('Evenement aanmelden', '/uploaden')]),
-    ('Doe mee', '/podium', '#111', '#E9F25A', _IC_KAL, [('Agenda', '/evenementen'), ('Podium', '/podium'), ('Insturen', '/uploaden'), ('Beeldbank', '/beeldbank')]),
-    ('Winkel en steun', '/store', '#111', '#111', _IC_TAS, [('Toko Buku', '/store'), ('Boekenplank', '/boekenplank'), ('Doneer', '/doneer'), ('Maandelijks doneren', '/maandelijks-doneren')]),
-    ('Over MOZA', '/over-moza', '#111', '#EDDCB8', _IC_INFO, [('Over MOZA', '/over-moza'), ('Team', '/team'), ('Verantwoording', '/verantwoording')]),
+    ('Doe mee', '/podium', '#1A1E45', '#FFDD57', _IC_KAL, [('Agenda', '/evenementen'), ('Podium', '/podium'), ('Insturen', '/uploaden'), ('Beeldbank', '/beeldbank')]),
+    ('Winkel en steun', '/store', '#1A1E45', '#1A1E45', _IC_TAS, [('Toko Buku', '/store'), ('Boekenplank', '/boekenplank'), ('Doneer', '/doneer'), ('Maandelijks doneren', '/maandelijks-doneren')]),
+    ('Over MOZA', '/over-moza', '#1A1E45', '#EDDCB8', _IC_INFO, [('Over MOZA', '/over-moza'), ('Team', '/team'), ('Verantwoording', '/verantwoording')]),
 ]
 
 
@@ -681,9 +681,9 @@ def mozakop_desktop():
               f'<a class="mzlogo dmoza" href="{_mz("/")}" aria-label="MOZA, naar de voorpagina van moza.nu" title="Naar moza.nu">MOZA</a>'
               '</span>')
     def groep(naam, pad, kl, bg, ico, items):
-        donker = bg in ('#E9F25A', '#EDDCB8')
+        donker = bg in ('#FFDD57', '#EDDCB8')
         lijst = ''.join(f'<li><a href="{_mz(u)}">{n}</a></li>' for n, u in items)
-        return (f'<div class="mg"><span class="ico" style="background:{bg};color:{"#111" if donker else "#fff"}">{_sv(ico)}</span>'
+        return (f'<div class="mg"><span class="ico" style="background:{bg};color:{"#1A1E45" if donker else "#fff"}">{_sv(ico)}</span>'
                 f'<h3><a href="{_mz(pad)}" style="color:{kl}">{naam}</a></h3><ul>{lijst}</ul></div>')
     # Zes kolommen; Winkel en steun onder Agenda en Over MOZA onder Doe mee, zodat ze niet ver naar beneden staan
     groepen = ''.join('<div class="mk">' + ''.join(groep(*MEER_G[k]) for k in kol) + '</div>' for kol in [[0], [1], [2], [3], [4, 6], [5, 7]])
@@ -702,7 +702,7 @@ def pagina(titel, omschrijving, pad, body, extra_head='', robots='index,follow',
 <script>(function(){{var d=document.documentElement,t=null;try{{t=localStorage.getItem('moza-theme')}}catch(e){{}}if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('moza-dark');
 try{{if(localStorage.getItem('mzk-groot')==='1')d.classList.add('mzk-groot')}}catch(e){{}}
 window.mzGroot=function(){{var g=d.classList.toggle('mzk-groot');try{{localStorage.setItem('mzk-groot',g?'1':'0')}}catch(e){{}}}};
-window.mzThema=function(){{var dk=!d.classList.contains('moza-dark');d.classList.toggle('moza-dark',dk);try{{localStorage.setItem('moza-theme',dk?'dark':'light')}}catch(e){{}};var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#17181D':'#1F3BD1'}}}})();</script>
+window.mzThema=function(){{var dk=!d.classList.contains('moza-dark');d.classList.toggle('moza-dark',dk);try{{localStorage.setItem('moza-theme',dk?'dark':'light')}}catch(e){{}};var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#16183A':'#2A339C'}}}})();</script>
 <title>{e(titel)}</title>
 <meta name="description" content="{e(omschrijving)}">
 <link rel="canonical" href="{SITE}{pad}">
@@ -717,14 +717,14 @@ window.mzThema=function(){{var dk=!d.classList.contains('moza-dark');d.classList
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1F3BD1">
+<meta name="theme-color" content="#2A339C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800;900&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/dorp.css?v={VERSIE}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#1F3BD1">
+<meta name="theme-color" content="#2A339C">
 <meta name="apple-mobile-web-app-title" content="{e(app_titel)}">
 {extra_head}{PLAUSIBLE}
 </head>
@@ -1276,7 +1276,7 @@ def dorp_html(d, ctx, nu):
     for i, p in enumerate(br[:9], 1):
         t = p['t'].astimezone(WIT)
         kop = f'{tijd_nl(t, nu)} · {T.afstand(p["km"])} naar {p["richting"]}'
-        lijst += (f'<li class="{"eerste" if i == 1 else ""}"><span class="nr" style="background:{"#8EE6C4" if i == 1 else "#FF7AB6"}">{i}</span>'
+        lijst += (f'<li class="{"eerste" if i == 1 else ""}"><span class="nr" style="background:{"#8EE6C4" if i == 1 else "#EE6AA4"}">{i}</span>'
                   f'<span><b>{e(kop)}</b><span class="t">{e(T.brand_plek(p))} {e(T.brand_zekerheid(p))}</span></span></li>')
     if br:
         brandkop = 'Waar brandt het?'
@@ -1397,7 +1397,7 @@ def dorp_html(d, ctx, nu):
         else:
             inhoud = f'<p class="groot">Het afgelopen jaar was er geen beving die je in {e(naam)} kon voelen.</p>'
         m.append(f'''<section aria-labelledby="h-beving">
-<p class="label"><span class="tag" style="background:#111;color:#fff">Aardbevingen</span></p>
+<p class="label"><span class="tag" style="background:#1A1E45;color:#fff">Aardbevingen</span></p>
 <h2 id="h-beving">Heeft de aarde gebeefd?</h2>
 <div class="blok">{inhoud}</div></section>''')
 
@@ -1463,7 +1463,7 @@ def dorp_html(d, ctx, nu):
     laatst = [x for x in (ctx.get('laatst') or []) if x['url'] not in {y['url'] for y in (nw or [])}][:3]
     if laatst:
         kaartjes = ''.join(f'<a class="nieuws" href="{e(x["url"])}?utm_source=kabar"><span>{x["t"].astimezone(WIT).day} {T.MAANDEN[x["t"].astimezone(WIT).month - 1]}</span><b>{e(html.unescape(x["titel"]))}</b></a>' for x in laatst)
-        m.append(f'<section aria-labelledby="h-moza"><p class="label"><span class="tag" style="background:#111;color:#fff">MOZA</span></p><h2 id="h-moza">Nieuw op MOZA</h2>{kaartjes}'
+        m.append(f'<section aria-labelledby="h-moza"><p class="label"><span class="tag" style="background:#1A1E45;color:#fff">MOZA</span></p><h2 id="h-moza">Nieuw op MOZA</h2>{kaartjes}'
                  f'<a href="https://www.moza.nu/lezen?utm_source=kabar">Meer verhalen op moza.nu →</a></section>')
 
     m.append(f'''<section class="weten" aria-labelledby="h-weten">
@@ -1698,7 +1698,7 @@ def start_html(groepen, brandlijst, nu, bevlijst=None):
 <a class="hoogte-k wa-k" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d" target="_blank" rel="noopener" data-ev="Kabar: WhatsApp-kanaal">{ic("wa")}<span><b>Volg MOZA op WhatsApp</b>Het laatste Molukse nieuws op je telefoon. Gebeurt er iets groots op de Molukken, dan lees je het daar.</span></a>
 <a class="hoogte-k nb-k" href="https://www.moza.nu/lezen?utm_source=kabar&amp;utm_medium=nieuwsbrief#mzf-nb" data-ev="Kabar: nieuwsbrief">{ic("post")}<span><b>Elke donderdag de nieuwsbrief</b>Het belangrijkste over Molukkers in Nederland, inclusief wat er speelde op de Molukken.</span></a>
 </div></section>
-<section class="meer-moza" aria-labelledby="h-meer"><p class="label"><span class="tag" style="background:#111;color:#fff">MOZA</span></p><h2 id="h-meer">Meer op MOZA</h2>
+<section class="meer-moza" aria-labelledby="h-meer"><p class="label"><span class="tag" style="background:#1A1E45;color:#fff">MOZA</span></p><h2 id="h-meer">Meer op MOZA</h2>
 <p>Kabar Maluku Live is een dienst van MOZA, het platform voor, door en met Molukkers. Op moza.nu vind je ook:</p>
 <div class="meer-rij">
 <a href="https://www.moza.nu/lezen?utm_source=kabar&amp;utm_medium=start"><b>Nieuws en verhalen</b><span>Over Molukkers in Nederland en op de Molukken</span></a>
@@ -1733,7 +1733,7 @@ res.addEventListener('click',function(e){{var a=e.target.closest&&e.target.close
 function pl(k,u){{clearTimeout(mt);mt=setTimeout(function(){{if(meet[k])return;meet[k]=1;try{{if(window.plausible)window.plausible('Familienaam',{{props:{{uitkomst:u,plek:'live'}}}})}}catch(e){{}}}},1500)}}
 var gs={json.dumps({g: n for g, n in D.GROEPEN.items()}, ensure_ascii=False)},kw={json.dumps(EILAND_WOORDEN, ensure_ascii=False)};
 function teken(){{var ruw=q.value,v=n(ruw);if(v.length<2){{res.innerHTML='';return}}
-var gh='';Object.keys(gs).forEach(function(g){{if(kw[g].some(function(w){{return w.indexOf(v)===0||v.indexOf(w)===0}}))gh+='<a class="rij" style="background:#1F3BD1;color:#fff" href="/eiland/'+g+'/"><b>'+esc(gs[g])+'<small style="color:#fff">Alle dorpen in deze eilandgroep</small></b><span aria-hidden="true">→</span></a>'}});
+var gh='';Object.keys(gs).forEach(function(g){{if(kw[g].some(function(w){{return w.indexOf(v)===0||v.indexOf(w)===0}}))gh+='<a class="rij" style="background:#2A339C;color:#fff" href="/eiland/'+g+'/"><b>'+esc(gs[g])+'<small style="color:#fff">Alle dorpen in deze eilandgroep</small></b><span aria-hidden="true">→</span></a>'}});
 var r=L?L.filter(function(x){{return x.k.indexOf(v)===0}}).concat(L.filter(function(x){{return x.k.indexOf(v)>0}})).slice(0,12):[];
 var dh=gh+r.map(function(x){{return '<a class="rij" href="/'+x.s+'/"><b>'+esc(x.n)+'<small>'+esc(x.c)+' · '+esc(x.g)+'</small></b>'+(x.b?'<span class="badge">BRAND</span>':'<span aria-hidden="true">→</span>')+'</a>'}}).join('');
 if(L)pd(v,(r.length||gh)?'gevonden':'niets');

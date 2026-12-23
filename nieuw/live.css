@@ -4,11 +4,11 @@
 .kr a.kt[href="/lezen/tag/rubriek"]{display:none!important}
 
 /* Rubriekstukken: kop zoals een nieuwsartikel (foto met kop erover, chips, datum). De rubriekopmaak in de tekst blijft. */
-html.mzr:not(.mz-nieuw) body .moza-hero .mzrk-tag{display:inline-block;background:#C9D3FF;color:#111;font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;margin:0 8px 0 0;align-self:center}
-html.mzr:not(.mz-nieuw) body .moza-hero .mzrk-tag.roze{background:#FF7AB6}
+html.mzr:not(.mz-nieuw) body .moza-hero .mzrk-tag{display:inline-block;background:#D9DCF5;color:#1A1E45;font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;margin:0 8px 0 0;align-self:center}
+html.mzr:not(.mz-nieuw) body .moza-hero .mzrk-tag.roze{background:#EE6AA4}
 /* Geen eigen foto: effen donker vlak met de kop */
 html.mzr:not(.mz-nieuw) body .moza-hero.mzrk-vlak img{display:none!important}
-html.mzr:not(.mz-nieuw) body .moza-hero.mzrk-vlak{background:#111;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
+html.mzr:not(.mz-nieuw) body .moza-hero.mzrk-vlak{background:#1A1E45;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
 html.mzr:not(.mz-nieuw) body .moza-hero.mzrk-vlak .moza-hero-t{position:static!important;background:none!important;padding-top:40px!important;padding-bottom:28px!important}
 
 /* Blok "Deze week op MOZA.nu" (weekschema) weg, op alle schermen */
@@ -19,4 +19,4 @@ section.mzv-week{display:none!important}
 html.mz-lw #mzmob ul.mzx-list,html.mz-lw #mzmob .col.r .sec.o5 .tl{visibility:hidden;animation:mzzien 0s 2.5s forwards}
 html.mzr:not(.mz-nieuw) .moza-hero:not([data-mzrk]) img{visibility:hidden;animation:mzzien 0s 2.5s forwards}
 html.mzr:not(.mz-nieuw) body .moza-hero .blog-meta-item--categories,html.mzr:not(.mz-nieuw) body .moza-hero .blog-item-category-wrapper{display:none!important}
-html.mzr:not(.mz-nieuw) body .mzrk-uitleg{border:3px solid #111;border-left:12px solid #C9D3FF;background:#F4F2EC;color:#111;padding:12px 16px;margin:0 0 20px;font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif}html.mzr:not(.mz-nieuw) body .mzrk-uitleg.roze{border-left-color:#FF7AB6}html.mzr:not(.mz-nieuw) body .mzrk-uitleg b{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}html.mzr:not(.mz-nieuw) body .mzrk-uitleg strong{font-weight:800}
+html.mzr:not(.mz-nieuw) body .mzrk-uitleg{border:3px solid #1A1E45;border-left:12px solid #D9DCF5;background:#FBF6EE;color:#1A1E45;padding:12px 16px;margin:0 0 20px;font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif}html.mzr:not(.mz-nieuw) body .mzrk-uitleg.roze{border-left-color:#EE6AA4}html.mzr:not(.mz-nieuw) body .mzrk-uitleg b{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}html.mzr:not(.mz-nieuw) body .mzrk-uitleg strong{font-weight:800}

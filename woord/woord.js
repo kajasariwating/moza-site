@@ -28,17 +28,17 @@ var DAG=['zo','ma','di','wo','do','vr','za'],MND=['jan','feb','mrt','apr','mei',
 function vandaag(){var s;try{s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){s=new Date().toISOString().slice(0,10)}var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
 function kies(t){var d=new Date(t);if(d.getUTCDay()===0)return ZONDAG;var i=0;for(var x=START;x<t;x+=864e5){if(new Date(x).getUTCDay()!==0)i++}return W[i%W.length]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var css='#mzmob .mzx-e.wd{background:#E9F25A;color:#111;padding:22px;gap:10px;display:flex;flex-direction:column;justify-content:flex-start}'+
+var css='#mzmob .mzx-e.wd{background:#FFDD57;color:#1A1E45;padding:22px;gap:10px;display:flex;flex-direction:column;justify-content:flex-start}'+
 '#mzmob .mzx-e.wd .tg{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;position:static}'+
 '#mzmob .mzx-e.wd .wd-r{display:flex;align-items:center;gap:14px}'+
 '#mzmob .mzx-e.wd b.w{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:40px;line-height:1.05;overflow-wrap:anywhere}'+
-'#mzmob .mzx-e.wd .wd-p{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:3px solid #111;background:#FF7AB6;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#111}'+
+'#mzmob .mzx-e.wd .wd-p{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:3px solid #1A1E45;background:#EE6AA4;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#1A1E45}'+
 '#mzmob .mzx-e.wd .wd-p svg{width:20px!important;height:20px!important;min-width:0!important;stroke-width:2.5px!important;display:block!important;position:static!important;margin:0!important}'+
 '#mzmob .mzx-e.wd b.w,#mzmob .mzx-e.wd:hover b.w{text-decoration:none!important;border:0!important}'+
-'#mzmob .mzx-e.wd .wd-p:focus-visible{outline:3px solid #1F3BD1;outline-offset:3px}'+
+'#mzmob .mzx-e.wd .wd-p:focus-visible{outline:3px solid #2A339C;outline-offset:3px}'+
 '#mzmob .mzx-e.wd .wd-p.speelt{background:#fff}'+
-'#mzmob .mzx-e.wd span.x{display:block!important;font-size:16px;line-height:1.45;color:#111}'+
-'#mzmob .mzx-e.wd a.wd-l{color:#111;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-top:auto}'+
+'#mzmob .mzx-e.wd span.x{display:block!important;font-size:16px;line-height:1.45;color:#1A1E45}'+
+'#mzmob .mzx-e.wd a.wd-l{color:#1A1E45;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-top:auto}'+
 '#mzmob .mzx-g:has(> .mzx-e.wd) > .mzx-e.nw{display:none!important}'+
 '@media (max-width:767px){#mzmob .mzx-e.wd{padding:16px}#mzmob .mzx-e.wd b.w{font-size:30px}}';
 function maak(){var t=vandaag(),w=kies(t),d=new Date(t);

@@ -4,32 +4,32 @@
 <style>
 [hidden]{display:none!important}
 :root{
-  --blauw:#1F3BD1;--geel:#E9F25A;--zwart:#111;--roze:#FF7AB6;--rood:#FF4D2E;--creme:#F4F2EC;
-  --bg:#F4F2EC;--vlak:#FFFFFF;--inkt:#111111;--zacht:#55524C;--rand:#111111;--schaduw:#1F3BD1;
-  --leeg:#FFFFFF;--toets:#E4E1D8;--toets-inkt:#111111;
-  --goed:#1F3BD1;--goed-inkt:#FFFFFF;
-  --plek:#E9F25A;--plek-inkt:#111111;
+  --blauw:#2A339C;--geel:#FFDD57;--zwart:#1A1E45;--roze:#EE6AA4;--rood:#FF4D2E;--creme:#FBF6EE;
+  --bg:#FBF6EE;--vlak:#FFFFFF;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:#2A339C;
+  --leeg:#FFFFFF;--toets:#E4E1D8;--toets-inkt:#1A1E45;
+  --goed:#2A339C;--goed-inkt:#FFFFFF;
+  --plek:#FFDD57;--plek-inkt:#1A1E45;
   --mis:#6E6B66;--mis-inkt:#FFFFFF;
-  --sluier:rgba(17,17,17,.55);
+  --sluier:rgba(26,30,69,.55);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121212;--vlak:#1C1C1C;--inkt:#F4F2EC;--zacht:#BDB9B0;--rand:#F4F2EC;--schaduw:#FF7AB6;
-    --leeg:#1C1C1C;--toets:#3A3936;--toets-inkt:#F4F2EC;
+    --bg:#121212;--vlak:#1C1C1C;--inkt:#FBF6EE;--zacht:#BDB9B0;--rand:#FBF6EE;--schaduw:#EE6AA4;
+    --leeg:#1C1C1C;--toets:#3A3936;--toets-inkt:#FBF6EE;
     --goed:#3D58F0;--goed-inkt:#FFFFFF;
-    --plek:#E9F25A;--plek-inkt:#111111;
-    --mis:#4A4844;--mis-inkt:#F4F2EC;
+    --plek:#FFDD57;--plek-inkt:#1A1E45;
+    --mis:#4A4844;--mis-inkt:#FBF6EE;
     --sluier:rgba(0,0,0,.7);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121212;--vlak:#1C1C1C;--inkt:#F4F2EC;--zacht:#BDB9B0;--rand:#F4F2EC;--schaduw:#FF7AB6;
-  --leeg:#1C1C1C;--toets:#3A3936;--toets-inkt:#F4F2EC;
+  --bg:#121212;--vlak:#1C1C1C;--inkt:#FBF6EE;--zacht:#BDB9B0;--rand:#FBF6EE;--schaduw:#EE6AA4;
+  --leeg:#1C1C1C;--toets:#3A3936;--toets-inkt:#FBF6EE;
   --goed:#3D58F0;--goed-inkt:#FFFFFF;
-  --plek:#E9F25A;--plek-inkt:#111111;
-  --mis:#4A4844;--mis-inkt:#F4F2EC;
+  --plek:#FFDD57;--plek-inkt:#1A1E45;
+  --mis:#4A4844;--mis-inkt:#FBF6EE;
   --sluier:rgba(0,0,0,.7);
   color-scheme:dark;
 }
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .modus{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--zacht);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
 .linkknop{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:var(--inkt);text-transform:none;letter-spacing:0;font-size:13px}
 .thema{
-  display:inline-block;background:var(--geel);color:#111;border:2px solid var(--zwart);
+  display:inline-block;background:var(--geel);color:#1A1E45;border:2px solid var(--zwart);
   box-shadow:3px 3px 0 var(--schaduw);padding:6px 12px;font-weight:800;font-size:16px;
 }
 .speelveld{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0 12px}
@@ -177,9 +177,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reset-vraag p{margin:0 0 10px}
 .deelrij{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
 .deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--inkt);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--rand)}
-.deelrij .wa{background:#25D366;color:#111;border-color:#111}
-.deelrij .fb{background:#1877F2;color:#fff;border-color:#111}
-.deelrij .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;border-color:#111}
+.deelrij .wa{background:#25D366;color:#1A1E45;border-color:#1A1E45}
+.deelrij .fb{background:#1877F2;color:#fff;border-color:#1A1E45}
+.deelrij .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;border-color:#1A1E45}
 </style>
 
 <div class="app">
@@ -710,7 +710,7 @@ function mzDeel(doel, t, u, blob){
 function mzKaart(o){
   var W = 1080, Hh = 1350, c = document.createElement("canvas"); c.width = W; c.height = Hh;
   var x = c.getContext("2d");
-  var BL = "#1F3BD1", GE = "#E9F25A", ZW = "#111111", RO = "#FF7AB6", OND = "#F4F2EC";
+  var BL = "#2A339C", GE = "#FFDD57", ZW = "#1A1E45", RO = "#EE6AA4", OND = "#FBF6EE";
   var laad = (document.fonts && document.fonts.load) ? Promise.all([
     document.fonts.load('900 80px "Hanken Grotesk"'), document.fonts.load('800 40px "Hanken Grotesk"'),
     document.fonts.load('400 40px "Hanken Grotesk"'), document.fonts.load('italic 600 80px "Fraunces"')

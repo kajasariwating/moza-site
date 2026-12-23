@@ -16,7 +16,7 @@ function haal(){if(DATA)return Promise.resolve(DATA);
 function stand(p,nu){var i=0;while(i<p.t.length-1&&p.t[i+1]<=nu)i++;var v=p.v[i],w=p.v[Math.min(i+2,p.v.length-1)];return {h:v,op:w>v}}
 function teken(X){var L=X.L,esc=X.esc,dag=dagStr(DAG[X.state.tab]||0),nu=nuWIT();return haal().then(function(D){X.layer.clearLayers();
  D.forEach(function(p){var s=stand(p,nu),vh=p.k.filter(function(e){return e.t>nu})[0];
-  L.circleMarker([p.la,p.lo],{radius:9,color:'#111',weight:2,fillColor:s.op?'#FF7AB6':'#1F3BD1',fillOpacity:.95}).bindPopup('<b>'+esc(p.nm)+'</b><br>Het water '+(s.op?'stijgt':'zakt')+' nu'+(vh?'<br>Volgend '+vh.s+' water: '+uur(vh.t)+' uur WIT':'')).addTo(X.layer)});
+  L.circleMarker([p.la,p.lo],{radius:9,color:'#1A1E45',weight:2,fillColor:s.op?'#EE6AA4':'#2A339C',fillOpacity:.95}).bindPopup('<b>'+esc(p.nm)+'</b><br>Het water '+(s.op?'stijgt':'zakt')+' nu'+(vh?'<br>Volgend '+vh.s+' water: '+uur(vh.t)+' uur WIT':'')).addTo(X.layer)});
  var A=D.filter(function(p){return p.nm==='Ambon'})[0]||D[0],s=stand(A,nu),toek=A.k.filter(function(e){return e.t>nu});
  var hw=toek.filter(function(e){return e.s==='hoog'})[0],lw=toek.filter(function(e){return e.s==='laag'})[0];
  var vd=A.k.filter(function(e){return e.t.slice(0,10)===dag}),hs=vd.filter(function(e){return e.s==='hoog'}).map(function(e){return e.h}),ls=vd.filter(function(e){return e.s==='laag'}).map(function(e){return e.h});
@@ -32,7 +32,7 @@ mzKaart({id:'getij',path:'/kaarten/getij',
  lead:'Twee keer per dag komt het water op en gaat het weer terug. Voor vissers, voor wie gaat varen of zwemmen en voor wie een boot moet halen, is het handig om te weten wanneer. Deze kaart laat zien wanneer het hoog en laag water is bij 14 plaatsen.',
  tabs:[['d0','Vandaag'],['d1','Morgen'],['d2','Overmorgen']],tabLabel:'Kies een dag',
  stats:['Ambon nu','Hoog water Ambon','Laag water Ambon','Verschil Ambon'],
- legend:'<span><i style="background:#FF7AB6"></i>Water stijgt nu (vloed)</span><span><i style="background:#1F3BD1"></i>Water zakt nu (eb)</span><span style="font-size:12px;opacity:.8">▲ hoog water · ▼ laag water</span>',
+ legend:'<span><i style="background:#EE6AA4"></i>Water stijgt nu (vloed)</span><span><i style="background:#2A339C"></i>Water zakt nu (eb)</span><span style="font-size:12px;opacity:.8">▲ hoog water · ▼ laag water</span>',
  sideTitle:'Hoog en laag water',sideNote:'Tijden in Maluku-tijd (WIT), afgerond op een kwartier. Het zijn berekeningen voor de zee vlak bij elke plaats. In een baai of haven kan het tijdstip een kwartier tot een half uur anders zijn.',
  bounds:[[-8.6,125.5],[2.2,134.8]],attr:'Getij: Open-Meteo',refresh:30,
  mapLabel:'Kaart van de Molukken met eb en vloed per plaats',

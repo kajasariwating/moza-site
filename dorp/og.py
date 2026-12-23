@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 HIER = Path(__file__).resolve().parent
 FONTS = HIER / 'static' / 'fonts'
 W, H = 1200, 630
-BLAUW, GEEL, ROZE, ZWART, WIT, GRIJS = '#1F3BD1', '#E9F25A', '#FF7AB6', '#111111', '#FFFFFF', '#8F8F8F'
+BLAUW, GEEL, ROZE, ZWART, WIT, GRIJS = '#2A339C', '#FFDD57', '#EE6AA4', '#1A1E45', '#FFFFFF', '#8F8F8F'
 
 # Eilandnamen per eilandgroep: trefwoord in de kecamatan van de meeste dorpen op dat eiland -> eiland.
 # Geen treffer: het grote eiland van de groep, anders de naam van de groep.

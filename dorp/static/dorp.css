@@ -1,5 +1,5 @@
-:root{--blauw:#1F3BD1;--geel:#E9F25A;--roze:#FF7AB6;--rood:#8EE6C4;--zand:#EDDCB8;--inkt:#111111;--papier:#FFFFFF;--zacht:#F4F2EC;--zee:#DCE3F4;--land:#EFEADF;--rand:#111111;--mut:#4a4a4a}
-html.moza-dark{--inkt:#ECECF1;--papier:#17181D;--zacht:#12151F;--zee:#1b2440;--land:#2a2c33;--rand:#ECECF1;--mut:#b9b9c4}
+:root{--blauw:#2A339C;--geel:#FFDD57;--roze:#EE6AA4;--rood:#8EE6C4;--zand:#EDDCB8;--inkt:#1A1E45;--papier:#FFFFFF;--zacht:#FBF6EE;--zee:#DCE3F4;--land:#EFEADF;--rand:#1A1E45;--mut:#4a4a4a}
+html.moza-dark{--inkt:#ECECF1;--papier:#16183A;--zacht:#121433;--zee:#1b2440;--land:#2a2c33;--rand:#ECECF1;--mut:#b9b9c4}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--zacht);color:var(--inkt);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
@@ -7,7 +7,7 @@ a{color:var(--blauw)}
 html.moza-dark a{color:var(--geel)}
 .w{max-width:680px;margin:0 auto}
 .kop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--papier);border-bottom:2px solid var(--rand)}
-.logo{width:44px;height:44px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;text-decoration:none;letter-spacing:-.02em}
+.logo{width:44px;height:44px;border-radius:50%;background:#1A1E45;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;text-decoration:none;letter-spacing:-.02em}
 html.moza-dark .logo{background:var(--blauw)}
 .knop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--rand);background:var(--papier);color:var(--inkt);text-decoration:none;font-size:15px;font-weight:800}
 .knop svg{flex:none}
@@ -19,7 +19,7 @@ html.moza-dark .logo{background:var(--blauw)}
 h1{margin:0;font-size:44px;line-height:.95;font-weight:900;letter-spacing:-.04em;color:var(--geel);overflow-wrap:anywhere}
 .sub{margin:0;font-size:16px;font-weight:700}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
-.chip{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;color:#111;border:2px solid #111}
+.chip{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;color:#1A1E45;border:2px solid #1A1E45}
 .chip b{font-size:28px;line-height:1;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
 .chip small{font-size:13px;line-height:1.3}
 .samen{margin:6px 0 0;font-size:19px;line-height:1.4}
@@ -28,10 +28,10 @@ h1{margin:0;font-size:44px;line-height:.95;font-weight:900;letter-spacing:-.04em
 .streep{height:6px;display:grid;grid-template-columns:repeat(3,1fr)}.streep span:nth-child(1){background:var(--blauw)}.streep span:nth-child(2){background:var(--geel)}.streep span:nth-child(3){background:var(--roze)}
 main{display:flex;flex-direction:column;gap:36px;padding:24px 16px 40px}
 section{display:flex;flex-direction:column;gap:12px}
-.tag{display:inline-block;padding:2px 6px;color:#111}
+.tag{display:inline-block;padding:2px 6px;color:#1A1E45}
 h2{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
 .blok{padding:16px;background:var(--papier);border:3px solid var(--rand);display:flex;flex-direction:column;gap:12px}
-.blok.warm{background:var(--zand);color:#111}
+.blok.warm{background:var(--zand);color:#1A1E45}
 .blok .groot,.groot{margin:0;font-size:19px;line-height:1.35;font-weight:800}
 .blok p{margin:0;font-size:16px;line-height:1.5}
 .schaduw-rood{box-shadow:6px 6px 0 var(--rood)}
@@ -41,10 +41,10 @@ h2{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02e
 .lijst{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .lijst li{display:flex;gap:12px;padding:12px;background:var(--papier);border:2px solid var(--rand)}
 .lijst li.eerste{box-shadow:4px 4px 0 var(--rood)}
-.nr{flex:0 0 28px;height:28px;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+.nr{flex:0 0 28px;height:28px;border:2px solid #1A1E45;display:flex;align-items:center;justify-content:center;font-weight:900;color:#1A1E45}
 .lijst b{display:block;font-size:17px;line-height:1.3}
 .lijst span.t{font-size:15px;line-height:1.4}
-.let{margin:0;padding:12px;background:var(--zand);color:#111;border:2px solid var(--rand);font-size:15px;line-height:1.45}
+.let{margin:0;padding:12px;background:var(--zand);color:#1A1E45;border:2px solid var(--rand);font-size:15px;line-height:1.45}
 .dagen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;font-weight:800}
 .dagen span{display:flex;flex-direction:column;gap:4px}
 .dagen i{height:28px;display:block}
@@ -55,12 +55,12 @@ h2{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02e
 .drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;line-height:1.35;font-weight:700}
 .drie span{padding:10px 4px;background:var(--zee)}
 .drie span.hoog{background:var(--blauw);color:#fff}
-.drie span.heet{background:var(--rood);color:#111}
+.drie span.heet{background:var(--rood);color:#1A1E45}
 .drie b{font-size:16px;display:block}
 .drie b.g{font-size:20px}
 .c-gezond{background:var(--blauw)}.c-rook{background:var(--roze)}.c-ongezond{background:#FF4D2E}.c-zeerongezond{background:#7a1d0e}.c-leeg{background:transparent;border:1px dashed var(--mut)}
-.staaf{display:flex;align-items:flex-end;gap:2px;height:80px;border-bottom:2px solid #111}
-.staaf i{flex:1;background:#111;display:block}.staaf i.max{background:var(--rood)}
+.staaf{display:flex;align-items:flex-end;gap:2px;height:80px;border-bottom:2px solid #1A1E45}
+.staaf i{flex:1;background:#1A1E45;display:block}.staaf i.max{background:var(--rood)}
 .as{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
 .nieuws{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--papier);border:2px solid var(--rand);box-shadow:4px 4px 0 var(--roze);color:var(--inkt);text-decoration:none}
 .nieuws span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
@@ -70,14 +70,14 @@ h2{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02e
 .verder{display:grid;gap:10px}
 .rij{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px;background:var(--papier);border:2px solid var(--rand);color:var(--inkt);text-decoration:none}
 .rij b{flex:1;font-size:17px}.rij small{display:block;font-weight:400;font-size:14px}
-.badge{padding:4px 8px;background:var(--rood);color:#111;font-size:12px;font-weight:800;letter-spacing:.08em}
-.voet{background:#111;color:#fff;padding:24px 16px 40px;font-size:14px}
+.badge{padding:4px 8px;background:var(--rood);color:#1A1E45;font-size:12px;font-weight:800;letter-spacing:.08em}
+.voet{background:#1A1E45;color:#fff;padding:24px 16px 40px;font-size:14px}
 .voet a{color:var(--geel)}
 .voet .vl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;padding:14px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
 .voet .vl a{color:#fff;font-weight:700;text-decoration:none}
 .voet .vl a:hover{color:var(--geel);text-decoration:underline}
-.zoek{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 14px;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 var(--geel);color:#111}
-.zoek input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;font-weight:700;background:transparent;color:#111}
+.zoek{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 14px;background:#fff;border:3px solid #1A1E45;box-shadow:6px 6px 0 var(--geel);color:#1A1E45}
+.zoek input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;font-weight:700;background:transparent;color:#1A1E45}
 .knoppen{display:flex;flex-wrap:wrap;gap:8px}
 .knoppen a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--rand);background:var(--papier);color:var(--inkt);text-decoration:none;font-size:15px;font-weight:800}
 .kec h3{margin:8px 0 6px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
@@ -87,13 +87,13 @@ h2{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02e
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:700px){h1{font-size:60px}.hero{padding:40px 16px}}
 .merk{display:flex;align-items:stretch;text-decoration:none}
-.merk .kb{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4px 9px 5px;background:var(--geel);border:2px solid #111;box-shadow:3px 3px 0 var(--blauw);font-size:22px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#111}
-.merk .kb i{position:absolute;top:-7px;right:-7px;width:12px;height:12px;border-radius:50%;background:var(--rood);border:2px solid #111}
-.merk .lv{display:inline-flex;align-items:center;margin-left:7px;padding:0 8px;background:#111;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em}
+.merk .kb{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4px 9px 5px;background:var(--geel);border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--blauw);font-size:22px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#1A1E45}
+.merk .kb i{position:absolute;top:-7px;right:-7px;width:12px;height:12px;border-radius:50%;background:var(--rood);border:2px solid #1A1E45}
+.merk .lv{display:inline-flex;align-items:center;margin-left:7px;padding:0 8px;background:#1A1E45;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em}
 .merk .kb small{align-self:stretch;display:flex;justify-content:space-between;font-size:11px;line-height:1;font-weight:900;margin-top:2px}
-html.moza-dark .merk .kb{border-color:#ECECF1}html.moza-dark .merk .lv{background:#ECECF1;color:#111}
+html.moza-dark .merk .kb{border-color:#ECECF1}html.moza-dark .merk .lv{background:#ECECF1;color:#1A1E45}
 .voet .pw{display:flex;align-items:center;gap:10px;font-weight:800}
-.voet .mz{width:40px;height:40px;border-radius:50%;background:#fff;color:#111!important;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;text-decoration:none;letter-spacing:-.02em}
+.voet .mz{width:40px;height:40px;border-radius:50%;background:#fff;color:#1A1E45!important;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;text-decoration:none;letter-spacing:-.02em}
 .zon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zon span{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:8px 12px;border:2px solid rgba(255,255,255,.55);color:#fff}.zon svg{grid-row:span 2;color:var(--geel)}.zon b{font-size:16px;line-height:1.2}.zon small{font-size:13px;opacity:.85}
 .wk{margin:4px 0 0!important;font-size:12px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.week{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}.week li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--mut)}.week .dg{font-weight:800}.week .tp{text-align:right}.week .tp b{font-size:18px}.week .ww{grid-column:1/-1;font-size:14px}
 .kop .rechts{display:flex;align-items:center;gap:8px}
@@ -102,9 +102,9 @@ html.moza-dark .merk .kb{border-color:#ECECF1}html.moza-dark .merk .lv{backgroun
 @media (max-width:420px){.kop .knop .kt{display:none}.kop .knop{width:44px;padding:0;justify-content:center}}
 html.moza-dark .knop{color:var(--inkt)}
 .kruim{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
-.kruim a{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;background:#fff;color:#111;border:2px solid #111;box-shadow:3px 3px 0 var(--geel);font-size:15px;font-weight:800;line-height:1.2;text-decoration:none}
+.kruim a{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;background:#fff;color:#1A1E45;border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--geel);font-size:15px;font-weight:800;line-height:1.2;text-decoration:none}
 .kruim a svg{width:16px;height:16px;flex:none}
-html.moza-dark .kruim a{color:#111}
+html.moza-dark .kruim a{color:#1A1E45}
 .kruim a:hover,.kruim a:focus-visible{background:var(--geel)}
 .kruim a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--geel)}
 .kruim .kr-s{color:#fff;font-weight:800;font-size:18px}
@@ -112,77 +112,77 @@ html.moza-dark .kruim a{color:#111}
 .kruim .kr-mob{display:inline-flex}
 @media (max-width:767px){.kruim .kr-pc{display:none}}
 @media (min-width:768px){.kruim .kr-mob{display:none}}.intro{margin:0;font-size:14px;line-height:1.45;opacity:.9}
-.mozabalk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px;background:#111;color:#fff;font-size:13px;font-weight:800}.mozabalk a{color:#fff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.mozabalk a:hover{text-decoration:underline}.mozabalk nav{display:flex;gap:14px}.mozabalk .terug{color:var(--geel)}
+.mozabalk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px;background:#1A1E45;color:#fff;font-size:13px;font-weight:800}.mozabalk a{color:#fff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.mozabalk a:hover{text-decoration:underline}.mozabalk nav{display:flex;gap:14px}.mozabalk .terug{color:var(--geel)}
 /* ---------- Menubalk onderin, zoals op moza.nu (telefoon en tablet) ---------- */
 #mz-onder{display:none}
 @media (max-width:1024px){
 body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
-#mz-onder{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:3px solid #111;padding:0 0 env(safe-area-inset-bottom,0px)}
+#mz-onder{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:3px solid #1A1E45;padding:0 0 env(safe-area-inset-bottom,0px)}
 }
-#mz-onder a,#mz-onder button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;min-height:56px;color:#111;text-decoration:none;font:800 11px/1.1 "Hanken Grotesk",system-ui,sans-serif;background:none;border:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+#mz-onder a,#mz-onder button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;min-height:56px;color:#1A1E45;text-decoration:none;font:800 11px/1.1 "Hanken Grotesk",system-ui,sans-serif;background:none;border:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
 #mz-onder svg{width:24px;height:24px;flex:none}
-#mz-onder .ag{display:flex;background:#FF7AB6;color:#111;padding:0 6px}
-#mz-onder .dl{display:flex;background:#1F3BD1;color:#fff;padding:0 6px}
-#mz-onder button.deel{color:#1F3BD1;font-weight:900}
+#mz-onder .ag{display:flex;background:#EE6AA4;color:#1A1E45;padding:0 6px}
+#mz-onder .dl{display:flex;background:#2A339C;color:#fff;padding:0 6px}
+#mz-onder button.deel{color:#2A339C;font-weight:900}
 #mz-onder .ld{position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#8EE6C4}
-html.moza-dark #mz-onder{background:#17181D;border-top-color:#ECECF1}
+html.moza-dark #mz-onder{background:#16183A;border-top-color:#ECECF1}
 html.moza-dark #mz-onder a,html.moza-dark #mz-onder button{color:#ECECF1}
-html.moza-dark #mz-onder .ag{background:#E06FA3;color:#111}
+html.moza-dark #mz-onder .ag{background:#E06FA3;color:#1A1E45}
 html.moza-dark #mz-onder button.deel{color:#AEB9F2}
 /* ---------- Vellen: delen en Meer ---------- */
 .vel{display:none;position:fixed;inset:0;z-index:9995;font-family:"Hanken Grotesk",system-ui,sans-serif}
 .vel.on{display:block}
 html.mzk-vel body{overflow:hidden}
-.vel .dk{position:absolute;inset:0;background:rgba(17,17,17,.55)}
-.vel section{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:#fff;color:#111;border-top:3px solid #111;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow-y:auto}
-@media (min-width:600px){.vel section{border:3px solid #111;bottom:auto;top:50%;transform:translateY(-50%);box-shadow:8px 8px 0 #1F3BD1}}
+.vel .dk{position:absolute;inset:0;background:rgba(26,30,69,.55)}
+.vel section{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:#fff;color:#1A1E45;border-top:3px solid #1A1E45;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow-y:auto}
+@media (min-width:600px){.vel section{border:3px solid #1A1E45;bottom:auto;top:50%;transform:translateY(-50%);box-shadow:8px 8px 0 #2A339C}}
 .vel .vkop{display:flex;align-items:center;justify-content:space-between}
 .vel h2{margin:0;font:900 22px/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:inherit}
 .vel .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:inherit;padding:0;cursor:pointer}
 .vel .x svg{width:22px;height:22px}
 .vel .lbl{font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#555}
-.vel .msg{background:#F4F2EC;border:2px solid #111;padding:12px;font:400 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:#111;word-break:break-word}
+.vel .msg{background:#FBF6EE;border:2px solid #1A1E45;padding:12px;font:400 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:#1A1E45;word-break:break-word}
 .vel .msg b{font-weight:900}
-.vel .msg .u{color:#1F3BD1;font-weight:800}
-.vel .wa{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#1F3BD1;color:#fff!important;text-decoration:none;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif}
+.vel .msg .u{color:#2A339C;font-weight:800}
+.vel .wa{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#2A339C;color:#fff!important;text-decoration:none;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif}
 .vel .wa svg{width:22px;height:22px}
 .vel .twee{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vel .fb,.vel .kp{height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #111;background:#fff;color:#111!important;text-decoration:none;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;padding:0}
-.vel .ander{height:44px;border:0;background:none;color:#111;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
-.vel .kab{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#E9F25A;color:#111!important;border:2px solid #111;box-shadow:4px 4px 0 #FF7AB6;text-decoration:none}
+.vel .fb,.vel .kp{height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #1A1E45;background:#fff;color:#1A1E45!important;text-decoration:none;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;padding:0}
+.vel .ander{height:44px;border:0;background:none;color:#1A1E45;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.vel .kab{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#FFDD57;color:#1A1E45!important;border:2px solid #1A1E45;box-shadow:4px 4px 0 #EE6AA4;text-decoration:none}
 .vel .kab>span:last-child{display:flex;flex-direction:column;line-height:1.25;font-size:14px}
 .vel .kab b{font-size:17px;font-weight:900}
-.kb-mini{flex:none;display:flex;flex-direction:column;padding:3px 7px 4px;background:#fff;border:2px solid #111;font-size:15px;line-height:1;font-weight:900;letter-spacing:-.03em;color:#111}
+.kb-mini{flex:none;display:flex;flex-direction:column;padding:3px 7px 4px;background:#fff;border:2px solid #1A1E45;font-size:15px;line-height:1;font-weight:900;letter-spacing:-.03em;color:#1A1E45}
 .kb-mini small{display:flex;justify-content:space-between;margin-top:2px;font-size:7.5px;font-weight:900}
 .vel .mzl{display:flex;flex-direction:column}
-.vel .mzl a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E4E1D8;color:#111;text-decoration:none}
+.vel .mzl a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E4E1D8;color:#1A1E45;text-decoration:none}
 .vel .mzl b{font-size:22px;font-weight:900;letter-spacing:-.02em}
 .vel .mzl span{font-size:14px;font-weight:700;color:#5A5850;text-align:right}
-.vel .don{height:50px;display:flex;align-items:center;justify-content:center;background:#FF7AB6;border:2px solid #111;color:#111!important;text-decoration:none;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif}
-html.moza-dark .vel section{background:#17181D;color:#ECECF1;border-color:#ECECF1}
+.vel .don{height:50px;display:flex;align-items:center;justify-content:center;background:#EE6AA4;border:2px solid #1A1E45;color:#1A1E45!important;text-decoration:none;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif}
+html.moza-dark .vel section{background:#16183A;color:#ECECF1;border-color:#ECECF1}
 html.moza-dark .vel .lbl{color:#B5B5BD}
-html.moza-dark .vel .msg{background:#24262D;border-color:#ECECF1;color:#ECECF1}
+html.moza-dark .vel .msg{background:#23265A;border-color:#ECECF1;color:#ECECF1}
 html.moza-dark .vel .msg .u{color:#AEB9F2}
-html.moza-dark .vel .fb,html.moza-dark .vel .kp{background:#17181D;border-color:#ECECF1;color:#ECECF1!important}
+html.moza-dark .vel .fb,html.moza-dark .vel .kp{background:#16183A;border-color:#ECECF1;color:#ECECF1!important}
 html.moza-dark .vel .ander,html.moza-dark .vel .mzl a{color:#ECECF1}
-html.moza-dark .vel .mzl a{border-bottom-color:#2C2F3A}
+html.moza-dark .vel .mzl a{border-bottom-color:#23265A}
 html.moza-dark .vel .mzl span{color:#B9BCC6}
 /* ---------- Deelblok op de dorpspagina ---------- */
-.deelblok{background:var(--geel);color:#111;border:2px solid #111;box-shadow:5px 5px 0 var(--blauw);padding:18px 16px;margin:28px 0}
-.deelblok h2{margin:0 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em;color:#111}
-.deelblok p{margin:0 0 14px;color:#111}
+.deelblok{background:var(--geel);color:#1A1E45;border:2px solid #1A1E45;box-shadow:5px 5px 0 var(--blauw);padding:18px 16px;margin:28px 0}
+.deelblok h2{margin:0 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em;color:#1A1E45}
+.deelblok p{margin:0 0 14px;color:#1A1E45}
 .deelblok .dknop{display:flex;flex-wrap:wrap;gap:8px}
 .deelblok .wa,.deelblok .nog{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;font:900 16px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.deelblok .wa{flex:1 1 200px;background:#1F3BD1;color:#fff!important;border:2px solid #111}
-.deelblok .nog{flex:1 1 140px;background:#fff;color:#111;border:2px solid #111}
+.deelblok .wa{flex:1 1 200px;background:#2A339C;color:#fff!important;border:2px solid #1A1E45}
+.deelblok .nog{flex:1 1 140px;background:#fff;color:#1A1E45;border:2px solid #1A1E45}
 .deelblok svg{width:20px;height:20px;flex:none}
 html.moza-dark .deelblok{border-color:#ECECF1}
 .knop.deelk{cursor:pointer;font-family:inherit}.knop.deelk svg{width:18px;height:18px}
 /* ---------- Bovenbalk 1-op-1 zoals moza.nu ---------- */
 .mozabalk{display:none}
-.mzkop{display:flex;align-items:center;gap:2px;height:64px;padding:0 12px 0 16px;background:#fff;color:#111;font-family:"Hanken Grotesk",system-ui,sans-serif}
-.mzlogo{flex:none;width:44px;height:44px;border-radius:50%;display:block;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%231F3BD1%22/%3E%3Cpath%20transform%3D%22translate%2813.532%2058.672%29%20scale%280.02488%29%22%20fill%3D%22%23FFFFFF%22%20d%3D%22M59%200V-697H288L448%20-221H420L580%20-697H809V0H652V-513L667%20-510L510%20-63H358L201%20-510L216%20-513V0Z%20M1221.0%2018Q1120.0%2018%201043.0%20-27.8Q966.0%20-73.7%20923.0%20-156.3Q880.0%20-239%20880.0%20-347.9Q880.0%20-458%20923.0%20-540.6Q966.0%20-623.2%201043.0%20-669.1Q1120.0%20-715%201221.0%20-715Q1323.0%20-715%201400.0%20-669.5Q1477.0%20-624%201520.0%20-541.5Q1563.0%20-459.0%201563.0%20-347.9Q1563.0%20-238%201519.5%20-155.5Q1476.0%20-73%201399.0%20-27.5Q1322.0%2018%201221.0%2018ZM1220.6%20-132.0Q1278.0%20-132%201318.9%20-158.6Q1359.8%20-185.2%201382.4%20-233.7Q1405.0%20-282.2%201405.0%20-348Q1405.0%20-414.5%201382.3%20-463.1Q1359.6%20-511.7%201318.6%20-538.3Q1277.5%20-565.0%201220.5%20-565.0Q1165.0%20-565%201123.3%20-538.8Q1081.7%20-512.7%201059.3%20-464.3Q1037.0%20-416%201037.0%20-348.1Q1037.0%20-281%201059.3%20-232.6Q1081.7%20-184.2%201123.3%20-158.1Q1164.9%20-132.0%201220.6%20-132.0Z%20M1600.0%200V-127L1997.0%20-607L2021.0%20-557H1623.0V-697H2156.0V-569L1773.0%20-108L1751.0%20-140H2170.0V0Z%20M2178.0%200%202468.0%20-697H2583.0L2872.0%200H2701.0L2526.0%20-463L2349.0%200ZM2386.0%20-118%202435.0%20-258H2616.0L2667.0%20-118Z%22/%3E%3C/svg%3E") center/100% no-repeat;font-size:0;color:transparent}
-html.moza-dark .mzlogo{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23FF7AB6%22/%3E%3Cpath%20transform%3D%22translate%2813.532%2058.672%29%20scale%280.02488%29%22%20fill%3D%22%23111111%22%20d%3D%22M59%200V-697H288L448%20-221H420L580%20-697H809V0H652V-513L667%20-510L510%20-63H358L201%20-510L216%20-513V0Z%20M1221.0%2018Q1120.0%2018%201043.0%20-27.8Q966.0%20-73.7%20923.0%20-156.3Q880.0%20-239%20880.0%20-347.9Q880.0%20-458%20923.0%20-540.6Q966.0%20-623.2%201043.0%20-669.1Q1120.0%20-715%201221.0%20-715Q1323.0%20-715%201400.0%20-669.5Q1477.0%20-624%201520.0%20-541.5Q1563.0%20-459.0%201563.0%20-347.9Q1563.0%20-238%201519.5%20-155.5Q1476.0%20-73%201399.0%20-27.5Q1322.0%2018%201221.0%2018ZM1220.6%20-132.0Q1278.0%20-132%201318.9%20-158.6Q1359.8%20-185.2%201382.4%20-233.7Q1405.0%20-282.2%201405.0%20-348Q1405.0%20-414.5%201382.3%20-463.1Q1359.6%20-511.7%201318.6%20-538.3Q1277.5%20-565.0%201220.5%20-565.0Q1165.0%20-565%201123.3%20-538.8Q1081.7%20-512.7%201059.3%20-464.3Q1037.0%20-416%201037.0%20-348.1Q1037.0%20-281%201059.3%20-232.6Q1081.7%20-184.2%201123.3%20-158.1Q1164.9%20-132.0%201220.6%20-132.0Z%20M1600.0%200V-127L1997.0%20-607L2021.0%20-557H1623.0V-697H2156.0V-569L1773.0%20-108L1751.0%20-140H2170.0V0Z%20M2178.0%200%202468.0%20-697H2583.0L2872.0%200H2701.0L2526.0%20-463L2349.0%200ZM2386.0%20-118%202435.0%20-258H2616.0L2667.0%20-118Z%22/%3E%3C/svg%3E")}
+.mzkop{display:flex;align-items:center;gap:2px;height:64px;padding:0 12px 0 16px;background:#fff;color:#1A1E45;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.mzlogo{flex:none;width:44px;height:44px;border-radius:50%;display:block;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%232A339C%22/%3E%3Cpath%20transform%3D%22translate%2813.532%2058.672%29%20scale%280.02488%29%22%20fill%3D%22%23FFFFFF%22%20d%3D%22M59%200V-697H288L448%20-221H420L580%20-697H809V0H652V-513L667%20-510L510%20-63H358L201%20-510L216%20-513V0Z%20M1221.0%2018Q1120.0%2018%201043.0%20-27.8Q966.0%20-73.7%20923.0%20-156.3Q880.0%20-239%20880.0%20-347.9Q880.0%20-458%20923.0%20-540.6Q966.0%20-623.2%201043.0%20-669.1Q1120.0%20-715%201221.0%20-715Q1323.0%20-715%201400.0%20-669.5Q1477.0%20-624%201520.0%20-541.5Q1563.0%20-459.0%201563.0%20-347.9Q1563.0%20-238%201519.5%20-155.5Q1476.0%20-73%201399.0%20-27.5Q1322.0%2018%201221.0%2018ZM1220.6%20-132.0Q1278.0%20-132%201318.9%20-158.6Q1359.8%20-185.2%201382.4%20-233.7Q1405.0%20-282.2%201405.0%20-348Q1405.0%20-414.5%201382.3%20-463.1Q1359.6%20-511.7%201318.6%20-538.3Q1277.5%20-565.0%201220.5%20-565.0Q1165.0%20-565%201123.3%20-538.8Q1081.7%20-512.7%201059.3%20-464.3Q1037.0%20-416%201037.0%20-348.1Q1037.0%20-281%201059.3%20-232.6Q1081.7%20-184.2%201123.3%20-158.1Q1164.9%20-132.0%201220.6%20-132.0Z%20M1600.0%200V-127L1997.0%20-607L2021.0%20-557H1623.0V-697H2156.0V-569L1773.0%20-108L1751.0%20-140H2170.0V0Z%20M2178.0%200%202468.0%20-697H2583.0L2872.0%200H2701.0L2526.0%20-463L2349.0%200ZM2386.0%20-118%202435.0%20-258H2616.0L2667.0%20-118Z%22/%3E%3C/svg%3E") center/100% no-repeat;font-size:0;color:transparent}
+html.moza-dark .mzlogo{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23EE6AA4%22/%3E%3Cpath%20transform%3D%22translate%2813.532%2058.672%29%20scale%280.02488%29%22%20fill%3D%22%231A1E45%22%20d%3D%22M59%200V-697H288L448%20-221H420L580%20-697H809V0H652V-513L667%20-510L510%20-63H358L201%20-510L216%20-513V0Z%20M1221.0%2018Q1120.0%2018%201043.0%20-27.8Q966.0%20-73.7%20923.0%20-156.3Q880.0%20-239%20880.0%20-347.9Q880.0%20-458%20923.0%20-540.6Q966.0%20-623.2%201043.0%20-669.1Q1120.0%20-715%201221.0%20-715Q1323.0%20-715%201400.0%20-669.5Q1477.0%20-624%201520.0%20-541.5Q1563.0%20-459.0%201563.0%20-347.9Q1563.0%20-238%201519.5%20-155.5Q1476.0%20-73%201399.0%20-27.5Q1322.0%2018%201221.0%2018ZM1220.6%20-132.0Q1278.0%20-132%201318.9%20-158.6Q1359.8%20-185.2%201382.4%20-233.7Q1405.0%20-282.2%201405.0%20-348Q1405.0%20-414.5%201382.3%20-463.1Q1359.6%20-511.7%201318.6%20-538.3Q1277.5%20-565.0%201220.5%20-565.0Q1165.0%20-565%201123.3%20-538.8Q1081.7%20-512.7%201059.3%20-464.3Q1037.0%20-416%201037.0%20-348.1Q1037.0%20-281%201059.3%20-232.6Q1081.7%20-184.2%201123.3%20-158.1Q1164.9%20-132.0%201220.6%20-132.0Z%20M1600.0%200V-127L1997.0%20-607L2021.0%20-557H1623.0V-697H2156.0V-569L1773.0%20-108L1751.0%20-140H2170.0V0Z%20M2178.0%200%202468.0%20-697H2583.0L2872.0%200H2701.0L2526.0%20-463L2349.0%200ZM2386.0%20-118%202435.0%20-258H2616.0L2667.0%20-118Z%22/%3E%3C/svg%3E")}
 .mznav{display:none}
 .mzik{margin-left:auto;display:flex;align-items:center;gap:2px}
 .mzib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:inherit;padding:0;cursor:pointer}
@@ -190,8 +190,8 @@ html.moza-dark .mzlogo{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3
 .mzib .zon-i{display:none}html.moza-dark .mzib .zon-i{display:block}html.moza-dark .mzib .maan-i{display:none}
 .mztas{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;min-width:56px;padding:0 11px;margin:0 4px;border:2px solid currentColor;border-radius:999px;color:inherit!important;text-decoration:none}
 .mztas svg{width:18px;height:18px}
-.mzdon{flex:none;display:flex;align-items:center;height:44px;padding:0 14px;margin-left:4px;border-radius:999px;background:#1F3BD1;color:#fff!important;font:900 15px/15px "Hanken Grotesk",system-ui,sans-serif;text-decoration:none}
-html.moza-dark .mzkop{background:#17181D;color:#ECECF1}
+.mzdon{flex:none;display:flex;align-items:center;height:44px;padding:0 14px;margin-left:4px;border-radius:999px;background:#2A339C;color:#fff!important;font:900 15px/15px "Hanken Grotesk",system-ui,sans-serif;text-decoration:none}
+html.moza-dark .mzkop{background:#16183A;color:#ECECF1}
 @media (min-width:1025px){
 .mzkop{height:auto;padding:14px 48px;gap:0}
 .mzlogo{width:58px;height:58px;transform:rotate(-11.5deg) scale(1.17);margin-right:32px}
@@ -200,16 +200,16 @@ html.moza-dark .mzkop{background:#17181D;color:#ECECF1}
 .mznav a:hover{text-decoration:underline;text-underline-offset:4px}
 .mzik{display:none}
 .mzdon{height:42px;padding:10px 20px;margin-left:20px;font:700 17px/22px "Hanken Grotesk",system-ui,sans-serif}
-html.moza-dark .mzkop{background:#12151F}
+html.moza-dark .mzkop{background:#121433}
 }
 /* Telefoon en tablet: Kabar-logo linksboven in plaats van het MOZA-logo, zonder tweede kop eronder */
 .mzkb{display:none}
 @media (max-width:1024px){
 .mzlogo{display:none}
 .mzkb{flex:none;display:flex;align-items:center;height:44px;text-decoration:none}
-.mzkb .kb{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:3px 7px 4px;background:var(--geel,#E9F25A);border:2px solid #111;box-shadow:3px 3px 0 var(--blauw,#1F3BD1);font-size:18px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#111}
+.mzkb .kb{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:3px 7px 4px;background:var(--geel,#FFDD57);border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--blauw,#2A339C);font-size:18px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#1A1E45}
 .mzkb .kb small{align-self:stretch;display:flex;justify-content:space-between;font-size:9px;line-height:1;font-weight:900;letter-spacing:0;margin-top:2px}
-.mzkb .kb i{position:absolute;top:-6px;right:-6px;width:10px;height:10px;border-radius:50%;background:var(--rood,#8EE6C4);border:2px solid #111}
+.mzkb .kb i{position:absolute;top:-6px;right:-6px;width:10px;height:10px;border-radius:50%;background:var(--rood,#8EE6C4);border:2px solid #1A1E45}
 html.moza-dark .mzkb .kb{border-color:#ECECF1}
 header.kop{display:none}
 }
@@ -220,12 +220,12 @@ html.mzk-groot .w p,html.mzk-groot .w li{font-size:1.1em}
 @media (max-width:1024px){.mzkop{position:sticky;top:0;z-index:9991}}
 #mzk-meer{position:fixed;left:0;right:0;top:var(--mt,0px);bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:9989;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #mzk-meer[hidden]{display:none}
-html.moza-dark #mzk-meer{background:#17181D}
+html.moza-dark #mzk-meer{background:#16183A}
 html.mzk-menu body{overflow:hidden}
-.mz-mm{display:flex;flex-direction:column;gap:22px;padding:8px 22px 28px;text-align:left;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#111;width:100%;box-sizing:border-box;font-size:17px;line-height:1.5}
+.mz-mm{display:flex;flex-direction:column;gap:22px;padding:8px 22px 28px;text-align:left;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#1A1E45;width:100%;box-sizing:border-box;font-size:17px;line-height:1.5}
 .mz-mm a{text-decoration:none!important;color:inherit}
-.mz-mm .mm-kabar{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:10px 12px;background:#E9F25A;color:#111!important;border:2px solid #111;box-shadow:4px 4px 0 #FF7AB6}
-.mz-mm .mm-kabar .kt{display:flex;flex-direction:column;line-height:1.25;color:#111}
+.mz-mm .mm-kabar{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:10px 12px;background:#FFDD57;color:#1A1E45!important;border:2px solid #1A1E45;box-shadow:4px 4px 0 #EE6AA4}
+.mz-mm .mm-kabar .kt{display:flex;flex-direction:column;line-height:1.25;color:#1A1E45}
 .mz-mm .mm-kabar .kt b{font-size:18px;font-weight:900}
 .mz-mm .mm-kabar .kt span{font-size:14px;font-weight:700}
 .mz-mm .mm-main{display:flex;flex-direction:column}
@@ -233,31 +233,31 @@ html.mzk-menu body{overflow:hidden}
 .mz-mm .mm-main b{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .mz-mm .mm-main span{font-size:14px;color:#5c5a55;text-align:right}
 .mz-mm .mm-l{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5c5a55;margin-bottom:8px}
-.mz-mm a.mm-acct{display:flex;align-items:center;gap:12px;background:#111;color:#E9F25A;padding:14px 16px;border:2px solid #111}
-.mz-mm a.mm-acct svg{width:24px;height:24px;flex-shrink:0;stroke:#E9F25A}
-.mz-mm a.mm-acct b{white-space:nowrap;font-weight:900;font-size:18px;color:#E9F25A}
+.mz-mm a.mm-acct{display:flex;align-items:center;gap:12px;background:#1A1E45;color:#FFDD57;padding:14px 16px;border:2px solid #1A1E45}
+.mz-mm a.mm-acct svg{width:24px;height:24px;flex-shrink:0;stroke:#FFDD57}
+.mz-mm a.mm-acct b{white-space:nowrap;font-weight:900;font-size:18px;color:#FFDD57}
 .mz-mm a.mm-acct span{white-space:nowrap;margin-left:auto;font-weight:700;font-size:13px;color:#fff}
 html.moza-dark .mz-mm a.mm-acct{background:#262934;border-color:#fff}
 .mz-mm .mm-lees{display:flex;align-items:center;gap:12px;width:100%;border:2px solid currentColor;background:transparent;color:inherit;padding:12px 14px;text-align:left;font:inherit;cursor:pointer}
 .mz-mm .mm-lees svg{width:26px;height:26px;flex:0 0 auto}
 .mz-mm .mm-lees b{display:block;font-size:18px;font-weight:800}
 .mz-mm .mm-lees small{display:block;font-size:14px;opacity:.8}
-.mz-mm .mm-don{background:#1F3BD1;color:#fff;padding:18px;display:flex;flex-direction:column;gap:12px}
+.mz-mm .mm-don{background:#2A339C;color:#fff;padding:18px;display:flex;flex-direction:column;gap:12px}
 .mz-mm .mm-don p{margin:0;font-size:16px;line-height:1.45;color:#fff}
-.mz-mm .mm-btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#FF7AB6;color:#111!important;border:2px solid #111;font-size:17px;font-weight:800}
-html.moza-dark .mz-mm .mm-btn{background:#E9F25A;border-color:#E9F25A}
+.mz-mm .mm-btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#EE6AA4;color:#1A1E45!important;border:2px solid #1A1E45;font-size:17px;font-weight:800}
+html.moza-dark .mz-mm .mm-btn{background:#FFDD57;border-color:#FFDD57}
 .mz-mm .mm-over p{margin:0 0 10px;font-size:16px;line-height:1.5}
 .mz-mm .mm-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:15px}
 .mz-mm .mm-links a{text-decoration:underline!important;text-underline-offset:3px}
 .mz-mm .mm-wa{display:flex;align-items:center;gap:12px;border:1px solid #E4E2DD;padding:14px 16px;font-size:16px}
 .mz-mm .mm-wa svg{width:24px;height:24px;flex:0 0 auto}
-.mz-mm .mm-beeld{display:flex;flex-direction:column;gap:4px;border-top:2px solid #111;padding-top:14px}
+.mz-mm .mm-beeld{display:flex;flex-direction:column;gap:4px;border-top:2px solid #1A1E45;padding-top:14px}
 .mz-mm .mm-beeld b{font-size:20px;font-weight:800}
 .mz-mm .mm-beeld span{font-size:14px;color:#5c5a55}
 html.moza-dark .mz-mm{color:#ECECF1}
-html.moza-dark .mz-mm .mm-main a{border-bottom-color:#2e2e36}
+html.moza-dark .mz-mm .mm-main a{border-bottom-color:#23265A}
 html.moza-dark .mz-mm .mm-main span,html.moza-dark .mz-mm .mm-l,html.moza-dark .mz-mm .mm-beeld span{color:#a9a9b3}
-html.moza-dark .mz-mm .mm-wa{border-color:#2e2e36}
+html.moza-dark .mz-mm .mm-wa{border-color:#23265A}
 html.moza-dark .mz-mm .mm-beeld{border-top-color:#ECECF1}
 html.moza-dark .mz-mm a:not(.mm-acct):not(.mm-btn):not(.mm-kabar){color:#ECECF1}
 html.moza-dark .mznav a{color:#ECECF1}
@@ -284,34 +284,34 @@ html.moza-dark .mznav a{color:#ECECF1}
 #mzd *{box-sizing:border-box}
 #mzd a{text-decoration:none}
 /* Bovenbalk */
-#mzd .d1{display:flex;align-items:center;height:84px;padding:0 48px;background:#fff;color:#111}
+#mzd .d1{display:flex;align-items:center;height:84px;padding:0 48px;background:#fff;color:#1A1E45}
 #mzd .dlogo{flex:none;display:flex;align-items:stretch;margin-right:32px;text-decoration:none}
-#mzd .dlogo .kb{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4px 9px 5px;background:var(--geel);border:2px solid #111;box-shadow:3px 3px 0 var(--blauw);font-size:22px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#111}
+#mzd .dlogo .kb{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4px 9px 5px;background:var(--geel);border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--blauw);font-size:22px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#1A1E45}
 #mzd .dlogo .kb small{align-self:stretch;display:flex;justify-content:space-between;font-size:11px;line-height:1;font-weight:900;letter-spacing:0;margin-top:2px}
-#mzd .dlogo .kb i{position:absolute;top:-7px;right:-7px;width:12px;height:12px;border-radius:50%;background:var(--rood);border:2px solid #111}
-#mzd .dlogo .lv{display:inline-flex;align-items:center;margin-left:7px;padding:0 8px;background:#111;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em}
-#mzd .dlh{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #111;border-radius:999px;background:none;color:#111;padding:0;cursor:pointer}
+#mzd .dlogo .kb i{position:absolute;top:-7px;right:-7px;width:12px;height:12px;border-radius:50%;background:var(--rood);border:2px solid #1A1E45}
+#mzd .dlogo .lv{display:inline-flex;align-items:center;margin-left:7px;padding:0 8px;background:#1A1E45;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em}
+#mzd .dlh{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #1A1E45;border-radius:999px;background:none;color:#1A1E45;padding:0;cursor:pointer}
 #mzd .dlh svg{width:21px;height:21px}
-#mzd .dth{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #1F3BD1;border-radius:50%;background:#1F3BD1;color:#fff;padding:0;cursor:pointer}
+#mzd .dth{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #2A339C;border-radius:50%;background:#2A339C;color:#fff;padding:0;cursor:pointer}
 #mzd .dth svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #mzd .dth .i-sun{display:none}
-html.moza-dark #mzd .d1{background:#12151F;color:#ECECF1}
+html.moza-dark #mzd .d1{background:#121433;color:#ECECF1}
 html.moza-dark #mzd .dlh{border-color:#ECECF1;color:#ECECF1}
-html.moza-dark #mzd .dth{background:#E9F25A;border-color:#E9F25A;color:#111}
+html.moza-dark #mzd .dth{background:#FFDD57;border-color:#FFDD57;color:#1A1E45}
 html.moza-dark #mzd .dth .i-moon{display:none}html.moza-dark #mzd .dth .i-sun{display:block}
 /* Rechts: leesbaarheid en nachtmodus */
 #mzd .dr{margin-left:auto;display:flex;align-items:center;gap:12px}
-#mzd .dtg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:100px;height:58px;padding:0 12px;margin-right:4px;background:#fff;color:#111;border:2px solid #111;box-shadow:4px 4px 0 #FF7AB6;font:900 13px/1.1 "Hanken Grotesk",system-ui,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none}
+#mzd .dtg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:100px;height:58px;padding:0 12px;margin-right:4px;background:#fff;color:#1A1E45;border:2px solid #1A1E45;box-shadow:4px 4px 0 #EE6AA4;font:900 13px/1.1 "Hanken Grotesk",system-ui,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none}
 #mzd .dtg svg{width:22px;height:22px;flex:none}
-#mzd .dtg.ander{background:#E9F25A;box-shadow:4px 4px 0 #111}
+#mzd .dtg.ander{background:#FFDD57;box-shadow:4px 4px 0 #1A1E45}
 #mzd .dtg:hover{transform:translate(-1px,-1px)}
-html.moza-dark #mzd .dtg{background:#17181D;color:#ECECF1;border-color:#ECECF1}
-html.moza-dark #mzd .dtg.ander{background:#E9F25A;color:#111;border-color:#111;box-shadow:4px 4px 0 #ECECF1}
+html.moza-dark #mzd .dtg{background:#16183A;color:#ECECF1;border-color:#ECECF1}
+html.moza-dark #mzd .dtg.ander{background:#FFDD57;color:#1A1E45;border-color:#1A1E45;box-shadow:4px 4px 0 #ECECF1}
 /* Tabs van moza.nu op de plek van het hoofdmenu */
 #mzd .tb{display:flex;align-items:stretch;align-self:stretch;gap:22px;font-size:16px;font-weight:700;white-space:nowrap}
 #mzd .tb a{display:flex;align-items:center;color:#5A5850;border-bottom:4px solid transparent;padding-top:4px}
-#mzd .tb a:hover{color:#111}
-#mzd .meer{display:flex;align-items:center;gap:4px;border:0;border-bottom:4px solid transparent;background:none;padding:4px 0 0;margin:0;font:inherit;font-weight:900;font-size:16px;color:#111;cursor:pointer}
+#mzd .tb a:hover{color:#1A1E45}
+#mzd .meer{display:flex;align-items:center;gap:4px;border:0;border-bottom:4px solid transparent;background:none;padding:4px 0 0;margin:0;font:inherit;font-weight:900;font-size:16px;color:#1A1E45;cursor:pointer}
 #mzd .meer svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 #mzd .meer[aria-expanded="true"] svg{transform:rotate(180deg)}
 html.moza-dark #mzd .tb a{color:#B9BCC6}html.moza-dark #mzd .tb a:hover,html.moza-dark #mzd .meer{color:#ECECF1}
@@ -319,10 +319,10 @@ html.moza-dark #mzd .tb a{color:#B9BCC6}html.moza-dark #mzd .tb a:hover,html.moz
 #mzd .dtgs{display:flex;align-items:center;gap:12px;margin-left:32px}
 @media (max-width:1199px){#mzd .dlogo{margin-right:24px}#mzd .dlogo .lv{display:none}#mzd .tb{gap:16px}#mzd .dtgs{margin-left:20px}}
 /* Meer: uitklapmenu zoals op moza.nu */
-#mzd .mp{--ln:#E4E1D8;padding:18px max(24px,calc((100vw - 1120px)/2)) 22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;background:#fff;color:#111;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto}
+#mzd .mp{--ln:#E4E1D8;padding:18px max(24px,calc((100vw - 1120px)/2)) 22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;background:#fff;color:#1A1E45;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto}
 #mzd .mp[hidden]{display:none}
 #mzd .mk{display:flex;flex-direction:column;gap:24px;min-width:0}
-html.moza-dark #mzd .mp{--ln:#2C2F3A;background:#17181D;color:#ECECF1}
+html.moza-dark #mzd .mp{--ln:#23265A;background:#16183A;color:#ECECF1}
 #mzd .ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 0 8px}
 #mzd .ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #mzd .mg h3{margin:0 0 4px;padding:0;font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
@@ -330,7 +330,7 @@ html.moza-dark #mzd .mg h3 a{color:#ECECF1!important}
 #mzd .mg ul{list-style:none;margin:0;padding:0}
 #mzd .mg li{margin:0;padding:0}
 #mzd .mg li a{display:block;padding:3px 0;font-size:15px;line-height:1.3;font-weight:700;color:inherit}
-#mzd .mg li a:hover{color:#1F3BD1}
+#mzd .mg li a:hover{color:#2A339C}
 /* Rond MOZA-logo rechts naast leesbaarheid en nachtmodus: naar moza.nu */
 #mzd .dmoza{flex:none;width:44px;height:44px;margin:0 0 0 2px;transform:none}
 #mzd .dmoza:hover{transform:rotate(-11.5deg)}
@@ -345,12 +345,12 @@ html.moza-dark a.bevkaart{color:#ECECF1}
 /* ---------- In het kort ---------- */
 .overdorp{margin:28px 0}
 .overdorp .tegels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.overdorp .tg{background:#fff;border:2px solid #111;padding:12px}
+.overdorp .tg{background:#fff;border:2px solid #1A1E45;padding:12px}
 .overdorp .tg .label{display:block;margin:0 0 4px}
 .overdorp .tg b{display:block;font-size:22px;font-weight:900;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
 .overdorp .tg small{display:block;font-size:14px;margin-top:2px;color:#444}
 .overdorp .nb{font-size:14px;color:#555}
-html.moza-dark .overdorp .tg{background:#24262D;border-color:#ECECF1}
+html.moza-dark .overdorp .tg{background:#23265A;border-color:#ECECF1}
 html.moza-dark .overdorp .tg small,html.moza-dark .overdorp .nb{color:#B9BCC6}
 @media (min-width:700px){.overdorp .tegels{grid-template-columns:repeat(4,1fr)}}
 /* In het kort: compact, direct onder het bovenstuk */
@@ -372,7 +372,7 @@ html.moza-dark .overdorp .tg small,html.moza-dark .overdorp .nb{color:#B9BCC6}
 .vast h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.01em}
 .vast>p{margin:0 0 10px}
 .vast-uitleg summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center;color:var(--blauw)}
-.moza-dark .vast-uitleg summary{color:#9fb0ff}
+.moza-dark .vast-uitleg summary{color:#D9DCF5}
 .vast-uitleg ol{margin:0 0 12px;padding-left:22px}
 .vast-uitleg li{margin:4px 0}
 .vast-uitleg p{margin:8px 0 4px}
@@ -395,7 +395,7 @@ html.is-ios .vast-and,html.is-ios .vast-pc,html.is-and .vast-ios,html.is-and .va
 .stappen{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;gap:8px}
 @media(min-width:760px){.stappen{grid-template-columns:repeat(3,1fr)}}
 .stappen li{counter-increment:st;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:2px;align-items:center;border:2px solid var(--rand);background:var(--papier);padding:12px 14px}
-.stappen li::before{content:counter(st);grid-row:1;grid-column:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--geel);color:#111;border:2px solid #111;font-weight:900;box-sizing:border-box}
+.stappen li::before{content:counter(st);grid-row:1;grid-column:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--geel);color:#1A1E45;border:2px solid #1A1E45;font-weight:900;box-sizing:border-box}
 .stappen b{grid-row:1;grid-column:2;font-size:17px;font-weight:900;line-height:1.2}
 .stappen span{grid-row:2;grid-column:1 / -1;font-size:15px;line-height:1.45;margin-top:6px}
 .meer-moza>p{margin:0 0 12px}
@@ -412,7 +412,7 @@ html.is-ios .vast-and,html.is-ios .vast-pc,html.is-and .vast-ios,html.is-and .va
 input[type=search]{-webkit-appearance:none;appearance:none}
 input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-results-button,input[type=search]::-webkit-search-results-decoration{-webkit-appearance:none;display:none}
 /* Bewaar dit dorp */
-.pin{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 14px;padding:0 14px;background:#fff;color:#111;border:2px solid #111;box-shadow:3px 3px 0 #111;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.pin{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 14px;padding:0 14px;background:#fff;color:#1A1E45;border:2px solid #1A1E45;box-shadow:3px 3px 0 #1A1E45;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
 .pin .pin-i{font-size:18px;line-height:1}
 .pin[aria-pressed=true]{background:var(--geel)}
 .mijn{margin:24px 0 8px}
@@ -424,26 +424,26 @@ html.moza-dark .mijn .nb{color:#B9BCC6}
 /* lijst met alle dorpen in dezelfde kecamatan */
 .namen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .namen a{display:inline-block;min-height:44px;line-height:40px;padding:0 12px;background:var(--papier);border:2px solid var(--rand);color:var(--inkt);font-weight:800;text-decoration:none}
-.namen a:hover,.namen a:focus-visible{background:var(--geel);color:#111}
+.namen a:hover,.namen a:focus-visible{background:var(--geel);color:#1A1E45}
 /* broodkruimel: huidige pagina en anker per kecamatan */
 .kec{scroll-margin-top:16px}
-.kec:target h3{background:var(--geel);color:#111;display:inline-block;padding:0 6px}
+.kec:target h3{background:var(--geel);color:#1A1E45;display:inline-block;padding:0 6px}
 /* Familienamen uit dit dorp (bron: Wikipedia) */
 .famlijst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.famlijst li{background:#8EE6C4;color:#111;border:2px solid #111;padding:4px 10px;font-weight:800;font-size:15px}
+.famlijst li{background:#8EE6C4;color:#1A1E45;border:2px solid #1A1E45;padding:4px 10px;font-weight:800;font-size:15px}
 .fambron{font-size:14px;color:var(--mut);margin:0;line-height:1.5}
 .fambron a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 html.moza-dark .famlijst li{border-color:#ECECF1}
 /* familienamen in de zoeker en oproepvak (20-12-2026) */
 .zk-l{margin:14px 0 6px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
-.rij.rij-fam{background:#8EE6C4;color:#111}
-.rij.rij-fam small{color:#111}
+.rij.rij-fam{background:#8EE6C4;color:#1A1E45}
+.rij.rij-fam small{color:#1A1E45}
 div.rij.rij-fam{cursor:default}
 .fam-mis,.fam-los{margin:8px 0 0;font-size:15px;font-weight:700}
 .fam-mis a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .fam .fambron{margin:10px 0 0}
 .fam-vak{margin-top:6px}
-html.moza-dark .rij.rij-fam{background:#8EE6C4;color:#111}
+html.moza-dark .rij.rij-fam{background:#8EE6C4;color:#1A1E45}
 /* Ook genoemd bij (een bron): rustiger dan de hoofdlijst */
 .famgen-kop{font-size:18px;margin:18px 0 4px}
 .famgen-uitleg{margin:0 0 8px;font-size:15px}
@@ -455,11 +455,11 @@ html.moza-dark .rij.rij-fam.rij-gen small{color:#ECECF1}
 /* Foto's uit het dorp (beeldbank van moza.nu) */
 .fotogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:640px){.fotogrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.foto{display:block;border:2px solid #111;box-shadow:4px 4px 0 var(--geel);background:#111;aspect-ratio:3/2;overflow:hidden}
+.foto{display:block;border:2px solid #1A1E45;box-shadow:4px 4px 0 var(--geel);background:#1A1E45;aspect-ratio:3/2;overflow:hidden}
 .foto img{display:block;width:100%;height:100%;object-fit:cover}
 .foto:hover,.foto:focus-visible{box-shadow:4px 4px 0 var(--blauw)}
 .foto-meer{margin:4px 0 0;font-weight:800}
-.foto-oproep{margin:0;padding:14px;background:var(--geel);color:#111;border:2px solid #111;box-shadow:4px 4px 0 var(--blauw);font-size:16px;line-height:1.45}
-.foto-oproep a{display:inline-block;margin-top:6px;color:#111;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.foto-oproep{margin:0;padding:14px;background:var(--geel);color:#1A1E45;border:2px solid #1A1E45;box-shadow:4px 4px 0 var(--blauw);font-size:16px;line-height:1.45}
+.foto-oproep a{display:inline-block;margin-top:6px;color:#1A1E45;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 html.moza-dark .foto{border-color:#ECECF1}
-html.moza-dark .foto-oproep,html.moza-dark .foto-oproep a{color:#111}
+html.moza-dark .foto-oproep,html.moza-dark .foto-oproep a{color:#1A1E45}

@@ -17,8 +17,8 @@ GEBIEDEN = {
     'Seram': (129.6, -3.15, 1.7), 'Buru': (126.6, -3.4, 1.3), 'Ambon': (128.2, -3.65, 0.6), 'Ambon-Seram': (128.75, -3.3, 1.35),
     'Halmahera': (128.0, 1.0, 2.6), 'Molukken': (129.5, -4.0, 9.0), 'Zuid-Molukken': (130.3, -5.3, 6.6),
 }
-KLEUR = {0: '#FF4D2E', 1: '#FF7AB6', 2: '#E9F25A'}
-STIJL = {'donker': ('#111111', '#2A2A2E', '#55555C'), 'licht': ('#DCDDE3', '#FFFFFF', '#111111')}
+KLEUR = {0: '#FF4D2E', 1: '#EE6AA4', 2: '#FFDD57'}
+STIJL = {'donker': ('#1A1E45', '#2A2A2E', '#55555C'), 'licht': ('#DCDDE3', '#FFFFFF', '#1A1E45')}
 
 punten, gebied, uit = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
 stijl = sys.argv[4] if len(sys.argv) > 4 else 'donker'
@@ -35,7 +35,7 @@ for c in (2, 1, 0):
     P = [p for p in punten if p[2] == c and x0 <= p[1] <= x1 and y0 <= p[0] <= y1]
     if P:
         ax.scatter([p[1] for p in P], [p[0] for p in P], s=[(90 + 55 * min(p[3], 20) ** 0.9) * min(1, schaal) for p in P],
-                   c=KLEUR[c], edgecolors='#111111', linewidths=1.8, zorder=5 - c)
+                   c=KLEUR[c], edgecolors='#1A1E45', linewidths=1.8, zorder=5 - c)
 ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1 / k); ax.axis('off')
 fig.savefig(uit, facecolor=zee); plt.close(fig)
 print('klaar', uit)

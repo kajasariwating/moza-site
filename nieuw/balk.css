@@ -17,24 +17,24 @@
 
 
   /* Menubalk onderin */
-  html.mz-balk #mz-onder{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:3px solid #111;padding:0 0 env(safe-area-inset-bottom,0px)}
-  html.mz-balk #mz-onder a,html.mz-balk #mz-onder button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;min-height:56px;box-sizing:border-box;color:#111;text-decoration:none!important;font:800 11px/1.1 "Hanken Grotesk",system-ui,sans-serif;background:none;border:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+  html.mz-balk #mz-onder{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:3px solid #1A1E45;padding:0 0 env(safe-area-inset-bottom,0px)}
+  html.mz-balk #mz-onder a,html.mz-balk #mz-onder button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;min-height:56px;box-sizing:border-box;color:#1A1E45;text-decoration:none!important;font:800 11px/1.1 "Hanken Grotesk",system-ui,sans-serif;background:none;border:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
   html.mz-balk #mz-onder svg{width:24px;height:24px;flex:none}
-  html.mz-balk #mz-onder .ag{display:flex;background:#FF7AB6;color:#111;padding:0 6px}
+  html.mz-balk #mz-onder .ag{display:flex;background:#EE6AA4;color:#1A1E45;padding:0 6px}
   html.mz-balk #mz-onder .live{position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#8EE6C4}
-  html.mz-balk #mz-onder [aria-current="page"]{color:#1F3BD1;font-weight:900;box-shadow:inset 0 3px 0 #1F3BD1}
+  html.mz-balk #mz-onder [aria-current="page"]{color:#2A339C;font-weight:900;box-shadow:inset 0 3px 0 #2A339C}
   html.mz-balk body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
 
   /* Cookiemelding en vaste knoppen boven de balk houden */
   html.mz-balk .sqs-cookie-banner-v2,html.mz-balk .gdpr-cookie-banner,html.mz-balk .sqs-cookie-banner{bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
 
   /* Nachtmodus */
-  html.mz-balk.moza-dark #mz-onder{background:#17181D;border-top-color:#ECECF1}
+  html.mz-balk.moza-dark #mz-onder{background:#16183A;border-top-color:#ECECF1}
   html.mz-balk.moza-dark #mz-onder a,html.mz-balk.moza-dark #mz-onder button{color:#ECECF1}
-  html.mz-balk.moza-dark #mz-onder .ag{background:#E06FA3;color:#111}
+  html.mz-balk.moza-dark #mz-onder .ag{background:#E06FA3;color:#1A1E45}
   html.mz-balk.moza-dark #mz-onder [aria-current="page"]{color:#AEB9F2;box-shadow:inset 0 3px 0 #AEB9F2}
   /* Vaste kop: overal gelijk aan de voorpagina (logo, Aa, nachtstand, mandje, Doneer, gele weerregel met zoeken). Verspringt nooit. */
-  html.mz-balk #mz-kop{display:block;position:fixed;top:0;left:0;right:0;z-index:1001;height:109px;background:#fff;color:#111;font-family:"Hanken Grotesk",system-ui,sans-serif;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html.mz-balk #mz-kop{display:block;position:fixed;top:0;left:0;right:0;z-index:1001;height:109px;background:#fff;color:#1A1E45;font-family:"Hanken Grotesk",system-ui,sans-serif;box-sizing:border-box;-webkit-text-size-adjust:100%}
   html.mz-balk #mz-kop *{box-sizing:border-box}
   html.mz-balk #mz-kop .r1{display:flex;align-items:center;gap:2px;height:64px;padding:0 12px 0 16px;margin:0}
   html.mz-balk #mz-kop .logo{display:flex;width:44px;height:44px;flex:none;border-radius:50%;text-decoration:none!important}
@@ -45,16 +45,16 @@
   html.mz-balk #mz-kop .cart{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 11px;margin:0 4px;flex:none;border:2px solid currentColor;border-radius:999px;color:inherit;text-decoration:none!important;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif}
   html.mz-balk #mz-kop .cart svg{width:18px;height:18px}
   html.mz-balk #mz-kop .cart b{font-weight:900}
-  html.mz-balk #mz-kop .don{display:inline-flex;align-items:center;height:44px;padding:0 14px;margin:0 0 0 4px;flex:none;border-radius:999px;background:#1F3BD1;color:#fff!important;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none!important}
-  html.mz-balk #mz-kop .r2{display:flex;align-items:stretch;height:45px;padding:0 0 0 16px;margin:0;background:#E9F25A;color:#111;border-bottom:1px solid #111;box-shadow:inset 0 1px 0 #111}
-  html.mz-balk #mz-kop .wx{flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:300 14px/1.3 "Hanken Grotesk",system-ui,sans-serif;color:#111}
+  html.mz-balk #mz-kop .don{display:inline-flex;align-items:center;height:44px;padding:0 14px;margin:0 0 0 4px;flex:none;border-radius:999px;background:#2A339C;color:#fff!important;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none!important}
+  html.mz-balk #mz-kop .r2{display:flex;align-items:stretch;height:45px;padding:0 0 0 16px;margin:0;background:#FFDD57;color:#1A1E45;border-bottom:1px solid #1A1E45;box-shadow:inset 0 1px 0 #1A1E45}
+  html.mz-balk #mz-kop .wx{flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:300 14px/1.3 "Hanken Grotesk",system-ui,sans-serif;color:#1A1E45}
   html.mz-balk #mz-kop .wx .wxc{display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap}
   html.mz-balk #mz-kop .wx .wxf{display:none!important}
   html.mz-balk #mz-kop .wx b{font-weight:800}
   html.mz-balk #mz-kop .wx svg{width:16px;height:16px;flex:none}
-  html.mz-balk #mz-kop .zk{display:inline-flex;align-items:center;justify-content:center;width:44px;flex:none;padding:0;margin:0;border:0;border-left:1px solid #111;background:none;color:#111;cursor:pointer}
+  html.mz-balk #mz-kop .zk{display:inline-flex;align-items:center;justify-content:center;width:44px;flex:none;padding:0;margin:0;border:0;border-left:1px solid #1A1E45;background:none;color:#1A1E45;cursor:pointer}
   html.mz-balk #mz-kop .zk svg{width:22px;height:22px}
-  html.mz-balk.moza-dark #mz-kop{background:#17181D;color:#ECECF1}
+  html.mz-balk.moza-dark #mz-kop{background:#16183A;color:#ECECF1}
   /* De oude koppen blijven op hun plek staan, maar onzichtbaar en niet aanklikbaar (het menu van Meer blijft wel zichtbaar) */
   html.mz-balk.mzk-vast body #mzmob header.hd>*{visibility:hidden!important;pointer-events:none!important}
   html.mz-balk.mzk-vast body #header .header-announcement-bar-wrapper,
@@ -62,31 +62,31 @@
   html.mz-balk.mzk-vast body #header .header-announcement-bar-wrapper{height:64px!important;min-height:64px!important;max-height:64px!important;overflow:hidden!important}
   html.mz-balk.mzk-vast body #header .moza-toko{height:45px!important;min-height:45px!important;max-height:45px!important;overflow:hidden!important}
   /* Deel-knop op artikelen en het deelvenster */
-  html.mz-balk #mz-onder .dl{display:flex;background:#1F3BD1;color:#fff;padding:0 6px}
-  html.mz-balk #mz-onder button.deel{color:#1F3BD1;font-weight:900}
+  html.mz-balk #mz-onder .dl{display:flex;background:#2A339C;color:#fff;padding:0 6px}
+  html.mz-balk #mz-onder button.deel{color:#2A339C;font-weight:900}
   html.mz-balk.moza-dark #mz-onder button.deel{color:#AEB9F2}
   html.mz-balk #mz-deel{display:none;position:fixed;inset:0;z-index:9995;font-family:"Hanken Grotesk",system-ui,sans-serif}
   html.mz-balk #mz-deel.on{display:block}
-  html.mz-balk #mz-deel .dk{position:absolute;inset:0;background:rgba(17,17,17,.55)}
-  html.mz-balk #mz-deel section{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-top:3px solid #111;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-sizing:border-box;max-height:90vh;overflow-y:auto}
+  html.mz-balk #mz-deel .dk{position:absolute;inset:0;background:rgba(26,30,69,.55)}
+  html.mz-balk #mz-deel section{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#1A1E45;border-top:3px solid #1A1E45;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-sizing:border-box;max-height:90vh;overflow-y:auto}
   html.mz-balk #mz-deel .kop{display:flex;align-items:center;justify-content:space-between}
   html.mz-balk #mz-deel h2{margin:0;font:900 22px/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:inherit}
   html.mz-balk #mz-deel .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:inherit;padding:0;cursor:pointer}
   html.mz-balk #mz-deel .x svg{width:22px;height:22px}
   html.mz-balk #mz-deel .lbl{font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#555}
-  html.mz-balk #mz-deel .msg{background:#F4F2EC;border:2px solid #111;padding:12px;font:400 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:#111;word-break:break-word}
+  html.mz-balk #mz-deel .msg{background:#FBF6EE;border:2px solid #1A1E45;padding:12px;font:400 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:#1A1E45;word-break:break-word}
   html.mz-balk #mz-deel .msg b{font-weight:900}
-  html.mz-balk #mz-deel .msg .u{color:#1F3BD1;font-weight:800}
-  html.mz-balk #mz-deel .wa{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#1F3BD1;color:#fff!important;text-decoration:none!important;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif}
+  html.mz-balk #mz-deel .msg .u{color:#2A339C;font-weight:800}
+  html.mz-balk #mz-deel .wa{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#2A339C;color:#fff!important;text-decoration:none!important;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif}
   html.mz-balk #mz-deel .wa svg{width:22px;height:22px}
   html.mz-balk #mz-deel .twee{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  html.mz-balk #mz-deel .fb,html.mz-balk #mz-deel .kp{height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #111;background:#fff;color:#111!important;text-decoration:none!important;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif;box-sizing:border-box;cursor:pointer;padding:0}
-  html.mz-balk #mz-deel .ander{height:44px;border:0;background:none;color:#111;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
-  html.mz-balk.moza-dark #mz-deel section{background:#17181D;color:#ECECF1;border-top-color:#ECECF1}
+  html.mz-balk #mz-deel .fb,html.mz-balk #mz-deel .kp{height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #1A1E45;background:#fff;color:#1A1E45!important;text-decoration:none!important;font:900 15px/1 "Hanken Grotesk",system-ui,sans-serif;box-sizing:border-box;cursor:pointer;padding:0}
+  html.mz-balk #mz-deel .ander{height:44px;border:0;background:none;color:#1A1E45;font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+  html.mz-balk.moza-dark #mz-deel section{background:#16183A;color:#ECECF1;border-top-color:#ECECF1}
   html.mz-balk.moza-dark #mz-deel .lbl{color:#B5B5BD}
-  html.mz-balk.moza-dark #mz-deel .msg{background:#24262D;border-color:#ECECF1;color:#ECECF1}
+  html.mz-balk.moza-dark #mz-deel .msg{background:#23265A;border-color:#ECECF1;color:#ECECF1}
   html.mz-balk.moza-dark #mz-deel .msg .u{color:#AEB9F2}
-  html.mz-balk.moza-dark #mz-deel .fb,html.mz-balk.moza-dark #mz-deel .kp{background:#17181D;border-color:#ECECF1;color:#ECECF1!important}
+  html.mz-balk.moza-dark #mz-deel .fb,html.mz-balk.moza-dark #mz-deel .kp{background:#16183A;border-color:#ECECF1;color:#ECECF1!important}
   html.mz-balk.moza-dark #mz-deel .ander{color:#ECECF1}
   html.mz-deel-open body{overflow:hidden}
 }
@@ -94,31 +94,31 @@
 /* Kennisbank zoeken: venster vanuit de balk en veld onder het artikel */
 html.mz-balk #mz-kbz{display:none;position:fixed;inset:0;z-index:9995;font-family:"Hanken Grotesk",system-ui,sans-serif}
 html.mz-balk #mz-kbz.on{display:block}
-html.mz-balk #mz-kbz .dk{position:absolute;inset:0;background:rgba(17,17,17,.55)}
-html.mz-balk #mz-kbz section{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-top:3px solid #111;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+html.mz-balk #mz-kbz .dk{position:absolute;inset:0;background:rgba(26,30,69,.55)}
+html.mz-balk #mz-kbz section{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#1A1E45;border-top:3px solid #1A1E45;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
 html.mz-balk #mz-kbz .kop{display:flex;align-items:center;justify-content:space-between}
 html.mz-balk #mz-kbz h2{margin:0;font:900 22px/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:inherit}
 html.mz-balk #mz-kbz .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:inherit;padding:0;cursor:pointer}
 html.mz-balk #mz-kbz .x svg{width:22px;height:22px}
 html.mz-balk #mz-kbz .kbz-alles{font:800 15px/1.3 "Hanken Grotesk",system-ui,sans-serif;color:inherit!important;text-decoration:underline!important;padding:6px 0}
-html.mz-balk.moza-dark #mz-kbz section{background:#17181D;color:#ECECF1;border-top-color:#ECECF1}
+html.mz-balk.moza-dark #mz-kbz section{background:#16183A;color:#ECECF1;border-top-color:#ECECF1}
 .kbz-f{margin:0}
-.kbz-l{display:block;font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1F3BD1;margin:0 0 8px}
+.kbz-l{display:block;font:800 11px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2A339C;margin:0 0 8px}
 .kbz-r{display:flex;gap:0}
-.kbz-r input{flex:1 1 auto;min-width:0;height:50px;box-sizing:border-box;border:2px solid #111;border-right:0;border-radius:0;padding:0 14px;font:500 17px/1 "Hanken Grotesk",system-ui,sans-serif;background:#fff;color:#111;-webkit-appearance:none;appearance:none;margin:0}
-.kbz-r button{flex:none;height:50px;border:2px solid #111;border-radius:0;background:#111;color:#E9F25A;font:900 16px/1 "Hanken Grotesk",system-ui,sans-serif;padding:0 16px;cursor:pointer;margin:0}
-.kbz-r input:focus-visible,.kbz-r button:focus-visible{outline:3px solid #FF7AB6;outline-offset:2px}
-.mz-kbzoek{margin:2.2em 0 1.6em;padding:18px;background:#F4F2EC;border:2px solid #111;box-shadow:6px 6px 0 #E9F25A}
-.mz-kbzoek .kbz-k{display:block;font:900 20px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:#111;margin:0 0 10px}
-html.moza-dark .mz-kbzoek{background:#24262D;border-color:#ECECF1;box-shadow:6px 6px 0 #5C5F2A}
+.kbz-r input{flex:1 1 auto;min-width:0;height:50px;box-sizing:border-box;border:2px solid #1A1E45;border-right:0;border-radius:0;padding:0 14px;font:500 17px/1 "Hanken Grotesk",system-ui,sans-serif;background:#fff;color:#1A1E45;-webkit-appearance:none;appearance:none;margin:0}
+.kbz-r button{flex:none;height:50px;border:2px solid #1A1E45;border-radius:0;background:#1A1E45;color:#FFDD57;font:900 16px/1 "Hanken Grotesk",system-ui,sans-serif;padding:0 16px;cursor:pointer;margin:0}
+.kbz-r input:focus-visible,.kbz-r button:focus-visible{outline:3px solid #EE6AA4;outline-offset:2px}
+.mz-kbzoek{margin:2.2em 0 1.6em;padding:18px;background:#FBF6EE;border:2px solid #1A1E45;box-shadow:6px 6px 0 #FFDD57}
+.mz-kbzoek .kbz-k{display:block;font:900 20px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:#1A1E45;margin:0 0 10px}
+html.moza-dark .mz-kbzoek{background:#23265A;border-color:#ECECF1;box-shadow:6px 6px 0 #5C5F2A}
 html.moza-dark .mz-kbzoek .kbz-k{color:#ECECF1}
 html.moza-dark .kbz-l{color:#AEB9F2}
-html.moza-dark .kbz-r input{background:#17181D;color:#ECECF1;border-color:#ECECF1}
-html.moza-dark .kbz-r button{border-color:#ECECF1;background:#E9F25A;color:#111}
+html.moza-dark .kbz-r input{background:#16183A;color:#ECECF1;border-color:#ECECF1}
+html.moza-dark .kbz-r button{border-color:#ECECF1;background:#FFDD57;color:#1A1E45}
 
 .mz-kbzoek .kbz-knop{display:flex;width:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-.mz-kbzoek .kbz-in{flex:1 1 auto;min-width:0;height:50px;display:flex;align-items:center;box-sizing:border-box;border:2px solid #111;border-right:0;padding:0 14px;font:500 17px/1 "Hanken Grotesk",system-ui,sans-serif;background:#fff;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mz-kbzoek .kbz-go{flex:none;height:50px;display:flex;align-items:center;box-sizing:border-box;border:2px solid #111;background:#111;color:#E9F25A;font:900 16px/1 "Hanken Grotesk",system-ui,sans-serif;padding:0 16px}
-.mz-kbzoek .kbz-knop:focus-visible{outline:3px solid #FF7AB6;outline-offset:2px}
-html.moza-dark .mz-kbzoek .kbz-in{background:#17181D;color:#9A9BA3;border-color:#ECECF1}
-html.moza-dark .mz-kbzoek .kbz-go{border-color:#ECECF1;background:#E9F25A;color:#111}
+.mz-kbzoek .kbz-in{flex:1 1 auto;min-width:0;height:50px;display:flex;align-items:center;box-sizing:border-box;border:2px solid #1A1E45;border-right:0;padding:0 14px;font:500 17px/1 "Hanken Grotesk",system-ui,sans-serif;background:#fff;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-kbzoek .kbz-go{flex:none;height:50px;display:flex;align-items:center;box-sizing:border-box;border:2px solid #1A1E45;background:#1A1E45;color:#FFDD57;font:900 16px/1 "Hanken Grotesk",system-ui,sans-serif;padding:0 16px}
+.mz-kbzoek .kbz-knop:focus-visible{outline:3px solid #EE6AA4;outline-offset:2px}
+html.moza-dark .mz-kbzoek .kbz-in{background:#16183A;color:#9A9BA3;border-color:#ECECF1}
+html.moza-dark .mz-kbzoek .kbz-go{border-color:#ECECF1;background:#FFDD57;color:#1A1E45}

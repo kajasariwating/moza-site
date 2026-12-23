@@ -5,22 +5,22 @@
 <style>
 /* Layout: één kolom op telefoon; op breed scherm raster links, omschrijvingen rechts. MOZA-kaders: zwarte rand, geen ronding, harde schaduw. */
 :root{
-  --blauw:#1F3BD1; --geel:#E9F25A; --roze:#FF7AB6; --rood:#FF4D2E;
-  --bg:#F4F2EC; --vlak:#FFFFFF; --ink:#111111; --zacht:#5B5A55;
-  --rand:#111111; --cel:#FFFFFF; --woord:#F6F8C8; --actief:#E9F25A;
-  --vraag:#1F3BD1; --vraag-ink:#FFFFFF; --leeg:#E9E6DC; --hint:#1F3BD1; --fout:#FF4D2E;
-  --schaduw:#1F3BD1;
+  --blauw:#2A339C; --geel:#FFDD57; --roze:#EE6AA4; --rood:#FF4D2E;
+  --bg:#FBF6EE; --vlak:#FFFFFF; --ink:#1A1E45; --zacht:#5B5A55;
+  --rand:#1A1E45; --cel:#FFFFFF; --woord:#F6F8C8; --actief:#FFDD57;
+  --vraag:#2A339C; --vraag-ink:#FFFFFF; --leeg:#E9E6DC; --hint:#2A339C; --fout:#FF4D2E;
+  --schaduw:#2A339C;
   --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-accent:"Fraunces",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121212; --vlak:#1C1C1C; --ink:#F4F2EC; --zacht:#B4B2AA; --rand:#F4F2EC;
+  --bg:#121212; --vlak:#1C1C1C; --ink:#FBF6EE; --zacht:#B4B2AA; --rand:#FBF6EE;
   --cel:#1E1E1E; --woord:#3A3C18; --actief:#8E9420; --vraag:#2B48E8; --vraag-ink:#FFFFFF;
-  --leeg:#2A2A2A; --hint:#8FA2FF; --schaduw:#FF7AB6; color-scheme:dark}}
+  --leeg:#2A2A2A; --hint:#8FA2FF; --schaduw:#EE6AA4; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#121212; --vlak:#1C1C1C; --ink:#F4F2EC; --zacht:#B4B2AA; --rand:#F4F2EC;
+  --bg:#121212; --vlak:#1C1C1C; --ink:#FBF6EE; --zacht:#B4B2AA; --rand:#FBF6EE;
   --cel:#1E1E1E; --woord:#3A3C18; --actief:#8E9420; --vraag:#2B48E8; --vraag-ink:#FFFFFF;
-  --leeg:#2A2A2A; --hint:#8FA2FF; --schaduw:#FF7AB6; color-scheme:dark}
+  --leeg:#2A2A2A; --hint:#8FA2FF; --schaduw:#EE6AA4; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
@@ -33,13 +33,13 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .logo em{font-family:var(--f-accent);font-style:italic;font-weight:600;color:var(--blauw);letter-spacing:0}
 :root[data-theme="dark"] .logo em{color:var(--roze)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo em{color:var(--roze)}}
-.reeks{font-weight:800;font-size:14px;border:2px solid var(--rand);background:var(--geel);color:#111;padding:6px 10px;box-shadow:3px 3px 0 var(--schaduw)}
+.reeks{font-weight:800;font-size:14px;border:2px solid var(--rand);background:var(--geel);color:#1A1E45;padding:6px 10px;box-shadow:3px 3px 0 var(--schaduw)}
 .intro{max-width:60ch;color:var(--zacht);margin:0 0 24px}
 .kader{border:3px solid var(--rand);background:var(--vlak);box-shadow:6px 6px 0 var(--schaduw)}
 .knop{border:2px solid var(--rand);background:var(--vlak);font-weight:800;padding:10px 14px;box-shadow:3px 3px 0 var(--rand);transition:transform .08s,box-shadow .08s}
 .knop:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--rand)}
 .knop.blauw{background:var(--blauw);color:#fff}
-.knop.geel{background:var(--geel);color:#111}
+.knop.geel{background:var(--geel);color:#1A1E45}
 /* Overzicht */
 .niveaus{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:36px}
 .niveau{padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -59,7 +59,7 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .nummers{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .nr{border:2px solid var(--rand);background:var(--vlak);padding:8px 4px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;position:relative}
 .nr small{display:block;font-weight:400;font-size:11px;color:var(--zacht)}
-.nr.klaar{background:var(--geel);color:#111}
+.nr.klaar{background:var(--geel);color:#1A1E45}
 .nr.klaar small{color:#333}
 .nr.vandaag{box-shadow:3px 3px 0 var(--roze)}
 .nr.bezig small{color:var(--blauw)}
@@ -86,7 +86,7 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .cel.l.mol::after{content:"";position:absolute;top:3px;right:3px;width:max(5px,calc(var(--c)*.12));height:max(5px,calc(var(--c)*.12));background:var(--roze);border-radius:50%}
 .cel.v{background:var(--vraag);color:var(--vraag-ink);flex-direction:column;align-items:stretch;justify-content:stretch;font-weight:800;text-transform:none;cursor:pointer}
 .cel.leeg{background:var(--leeg);background-image:repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--roze) 35%,transparent) 5px 7px)}
-.cel.hoek{background:#111;color:var(--geel);outline:1px solid var(--rand);font-weight:900;font-size:calc(var(--c)*.22);letter-spacing:.02em}
+.cel.hoek{background:#1A1E45;color:var(--geel);outline:1px solid var(--rand);font-weight:900;font-size:calc(var(--c)*.22);letter-spacing:.02em}
 .vr{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:1px 2px;font-size:clamp(7px,calc(var(--c)*.135),12px);line-height:1.1;position:relative;overflow:hidden;hyphens:auto;word-break:break-word}
 .vr+.vr{border-top:1px solid color-mix(in srgb,#fff 45%,transparent)}
 .vr.on{background:color-mix(in srgb,var(--geel) 30%,transparent)}
@@ -104,7 +104,7 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .toets{display:none;flex-direction:column;gap:6px;margin-top:4px}
 .toets div{display:flex;gap:4px;justify-content:center}
 .toets button{flex:1;max-width:44px;height:46px;border:2px solid var(--rand);background:var(--vlak);font-weight:800;font-size:17px;padding:0;box-shadow:2px 2px 0 var(--rand)}
-.toets button.wis{max-width:72px;flex:1.6;background:var(--geel);color:#111}
+.toets button.wis{max-width:72px;flex:1.6;background:var(--geel);color:#1A1E45}
 .toets button:active{transform:translate(2px,2px);box-shadow:none}
 @media (pointer:coarse),(max-width:700px){.toets{display:flex}}
 .lijsten{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -118,13 +118,13 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 @media (max-width:860px){.lijst ol{max-height:none}}
 .melding{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:10px 16px;border:2px solid var(--rand);z-index:20;max-width:calc(100% - 32px);text-align:center}
 /* Klaar */
-.klaarscherm{position:fixed;inset:0;background:color-mix(in srgb,#111 55%,transparent);display:flex;align-items:center;justify-content:center;z-index:30;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.klaarscherm{position:fixed;inset:0;background:color-mix(in srgb,#1A1E45 55%,transparent);display:flex;align-items:center;justify-content:center;z-index:30;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .klaarkaart{max-width:440px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
 .klaarkaart h2{font-size:30px;font-weight:900;line-height:1.1}
 .klaarkaart h2 em{font-family:var(--f-accent);font-weight:600;color:var(--blauw)}
 .grote-tijd{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
 .grote-tijd small{display:block;font-size:14px;font-weight:400;color:var(--zacht);margin-top:4px}
-.molbox{border:2px solid var(--rand);background:var(--geel);color:#111;padding:12px 14px}
+.molbox{border:2px solid var(--rand);background:var(--geel);color:#1A1E45;padding:12px 14px}
 .molbox b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
 .molbox .w{font-family:var(--f-accent);font-style:italic;font-weight:600;font-size:24px}
 .molbox p{margin:4px 0 0}
@@ -143,11 +143,11 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .cel.l.goed{color:var(--blauw)}
 :root[data-theme="dark"] .cel.l.vast,:root[data-theme="dark"] .cel.l.goed,:root[data-theme="dark"] .lijst li .opl{color:#8FA2FF}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cel.l.vast,:root:not([data-theme="light"]) .cel.l.goed,:root:not([data-theme="light"]) .lijst li .opl{color:#8FA2FF}}
-.weetje{border:2px solid var(--rand);background:var(--geel);color:#111;padding:10px 14px;font-size:15px}
+.weetje{border:2px solid var(--rand);background:var(--geel);color:#1A1E45;padding:10px 14px;font-size:15px}
 .weetje b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .weetje .weg{display:none}
 html.mz-app .weetje{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:6;box-shadow:4px 4px 0 var(--rand);padding:10px 40px 10px 12px;font-size:14px;line-height:1.4;animation:wIn .2s ease-out;cursor:pointer}
-html.mz-app .weetje .weg{display:block;position:absolute;top:6px;right:6px;width:28px;height:28px;border:2px solid #111;background:#fff;color:#111;font-size:14px;font-weight:900;padding:0;line-height:1}
+html.mz-app .weetje .weg{display:block;position:absolute;top:6px;right:6px;width:28px;height:28px;border:2px solid #1A1E45;background:#fff;color:#1A1E45;font-size:14px;font-weight:900;padding:0;line-height:1}
 @keyframes wIn{from{transform:translateY(8px);opacity:0}}
 @media (prefers-reduced-motion:reduce){html.mz-app .weetje{animation:none}}
 .lijst li .uit{display:block;font-size:13px;color:var(--zacht);margin-top:2px}
@@ -165,9 +165,9 @@ html.mz-app .weetje .weg{display:block;position:absolute;top:6px;right:6px;width
 .thema .meta b{color:var(--ink)}
 .deelrij{display:flex;gap:8px;flex-wrap:wrap}
 .deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--rand)}
-.deelrij .wa{background:#25D366;color:#111;border-color:#111}
-.deelrij .fb{background:#1877F2;color:#fff;border-color:#111}
-.deelrij .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;border-color:#111}
+.deelrij .wa{background:#25D366;color:#1A1E45;border-color:#1A1E45}
+.deelrij .fb{background:#1877F2;color:#fff;border-color:#1A1E45}
+.deelrij .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;border-color:#1A1E45}
 </style>
 <div class="wrap" id="app"></div>
 <div class="melding" id="melding" hidden></div>
@@ -431,7 +431,7 @@ function mzDeel(doel, t, u, blob){
 function mzKaart(o){
   var W = 1080, Hh = 1350, c = document.createElement("canvas"); c.width = W; c.height = Hh;
   var x = c.getContext("2d");
-  var BL = "#1F3BD1", GE = "#E9F25A", ZW = "#111111", RO = "#FF7AB6", OND = "#F4F2EC";
+  var BL = "#2A339C", GE = "#FFDD57", ZW = "#1A1E45", RO = "#EE6AA4", OND = "#FBF6EE";
   var laad = (document.fonts && document.fonts.load) ? Promise.all([
     document.fonts.load('900 80px "Hanken Grotesk"'), document.fonts.load('800 40px "Hanken Grotesk"'),
     document.fonts.load('400 40px "Hanken Grotesk"'), document.fonts.load('italic 600 80px "Fraunces"')

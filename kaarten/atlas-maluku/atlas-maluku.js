@@ -32,15 +32,15 @@
   var DETAIL_ZOOM = 8.5;
   var PROV = {'81':'Maluku','82':'Maluku Utara'};
   var CSS = [
-  '#mzn{--blauw:#1F3BD1;--geel:#E9F25A;--roze:#FF7AB6;--rood:#FF4D2E;--ink:#111;',
-  '--bg:#F4F2EC;--fg:#111;--muted:#55534C;--panel:#fff;--line:#111;--shadow:#1F3BD1;',
-  '--sea:#1F3BD1;--sea-grid:rgba(255,255,255,.16);--ctx:#7F8EE8;--ctx-ink:rgba(255,255,255,.8);',
-  '--g-ambon:#E9F25A;--g-lease:#FF7AB6;--g-seram:#F4F2EC;--g-banda:#FF4D2E;--g-buru:#EDDCB8;--g-zuidoost:#FFB547;--g-zuidwest:#B9A8FF;--g-noord:#8FE3B0;--edge:#111;--label-bg:#fff;--label-fg:#111;--mlab-fg:#111;--mlab-halo:#fff;--hl:#111;',
+  '#mzn{--blauw:#2A339C;--geel:#FFDD57;--roze:#EE6AA4;--rood:#FF4D2E;--ink:#1A1E45;',
+  '--bg:#FBF6EE;--fg:#1A1E45;--muted:#55534C;--panel:#fff;--line:#1A1E45;--shadow:#2A339C;',
+  '--sea:#2A339C;--sea-grid:rgba(255,255,255,.16);--ctx:#7F8EE8;--ctx-ink:rgba(255,255,255,.8);',
+  '--g-ambon:#FFDD57;--g-lease:#EE6AA4;--g-seram:#FBF6EE;--g-banda:#FF4D2E;--g-buru:#EDDCB8;--g-zuidoost:#FFB547;--g-zuidwest:#B9A8FF;--g-noord:#8FE3B0;--edge:#1A1E45;--label-bg:#fff;--label-fg:#1A1E45;--mlab-fg:#1A1E45;--mlab-halo:#fff;--hl:#1A1E45;',
   '--f:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--fa:"Fraunces",Georgia,serif;',
   'position:relative;width:100%;height:min(84vh,820px);min-height:560px;margin:0 0 32px;font-family:var(--f);color:var(--fg);font-size:15px;line-height:1.45;border:3px solid var(--line);box-sizing:border-box}',
-  'html.moza-dark #mzn,html[data-mzdark] #mzn{--bg:#0E0E10;--fg:#F4F2EC;--muted:#B7B4AA;--panel:#17171B;--line:#F4F2EC;--shadow:#1F3BD1;',
-  '--sea:#0A1240;--sea-grid:rgba(255,255,255,.08);--ctx:#26317A;--ctx-ink:rgba(244,242,236,.6);',
-  '--g-ambon:#CBD446;--g-lease:#DE639B;--g-seram:#D8D4C8;--g-banda:#E0472A;--g-buru:#C9B994;--g-zuidoost:#D9963A;--g-zuidwest:#9585DB;--g-noord:#6CC08D;--edge:#0A0A0A;--label-bg:#17171B;--label-fg:#F4F2EC;--mlab-fg:#111;--mlab-halo:#ECE9DF;--hl:#E9F25A}',
+  'html.moza-dark #mzn,html[data-mzdark] #mzn{--bg:#0E0E10;--fg:#FBF6EE;--muted:#B7B4AA;--panel:#17171B;--line:#FBF6EE;--shadow:#2A339C;',
+  '--sea:#0A1240;--sea-grid:rgba(255,255,255,.08);--ctx:#26317A;--ctx-ink:rgba(251,246,238,.6);',
+  '--g-ambon:#CBD446;--g-lease:#DE639B;--g-seram:#D8D4C8;--g-banda:#E0472A;--g-buru:#C9B994;--g-zuidoost:#D9963A;--g-zuidwest:#9585DB;--g-noord:#6CC08D;--edge:#0A0A0A;--label-bg:#17171B;--label-fg:#FBF6EE;--mlab-fg:#1A1E45;--mlab-halo:#ECE9DF;--hl:#FFDD57}',
   '#mzn *{box-sizing:border-box}',
   '#mzn .mzn-map{position:absolute;inset:0;background:var(--sea)}',
   '#mzn .leaflet-container{font-family:var(--f);background:var(--sea)}',
@@ -61,7 +61,7 @@
   '#mzn .mzn-res li{margin:0;padding:0}#mzn .mzn-res li:before{display:none}',
   '#mzn .mzn-res button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:8px 12px;border:0;border-top:1px solid rgba(127,127,127,.3);background:none;color:var(--fg);font:600 14px var(--f);cursor:pointer;border-radius:0}',
   '#mzn .mzn-res li:first-child button{border-top:0}',
-  '#mzn .mzn-res button:hover,#mzn .mzn-res button:focus-visible{background:var(--geel);color:#111;outline:none}',
+  '#mzn .mzn-res button:hover,#mzn .mzn-res button:focus-visible{background:var(--geel);color:#1A1E45;outline:none}',
   '#mzn .mzn-res small{font-weight:400;opacity:.7}',
   '#mzn .mzn-jump{display:flex;flex-wrap:wrap;gap:6px}',
   '#mzn .mzn-jump button{font:800 12px var(--f);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border:2px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;border-radius:0}',
@@ -70,7 +70,7 @@
   '#mzn .mzn-groups{display:grid;gap:4px}',
   '#mzn .mzn-grp{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;width:100%;padding:6px 8px;border:2px solid transparent;background:none;color:var(--fg);font:600 14px var(--f);text-align:left;cursor:pointer;border-radius:0}',
   '#mzn .mzn-grp:hover,#mzn .mzn-grp:focus-visible{border-color:var(--line);outline:none}',
-  '#mzn .mzn-grp .sw{width:22px;height:16px;border:2px solid #111}',
+  '#mzn .mzn-grp .sw{width:22px;height:16px;border:2px solid #1A1E45}',
   '#mzn .mzn-grp small{font-weight:400;color:var(--muted);display:block;font-size:12px}',
   '#mzn .mzn-grp .n{font-weight:800;font-variant-numeric:tabular-nums}',
   '#mzn .mzn-grp[aria-pressed="false"]{opacity:.38}#mzn .mzn-grp[aria-pressed="false"] .sw{background:transparent!important}',
@@ -81,47 +81,47 @@
   '#mzn .mzn-card .nm{font-size:26px;font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:2px 0 10px}',
   '#mzn .mzn-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px}',
   '#mzn .mzn-card dt{color:var(--muted);margin:0}#mzn .mzn-card dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;min-width:0}',
-  '#mzn .mzn-card .warn{margin:10px 0 0;font-size:12.5px;padding:8px 10px;background:var(--geel);color:#111;border:2px solid #111}',
+  '#mzn .mzn-card .warn{margin:10px 0 0;font-size:12.5px;padding:8px 10px;background:var(--geel);color:#1A1E45;border:2px solid #1A1E45}',
   '#mzn .mzn-card .x{float:right;border:2px solid var(--line);background:none;color:var(--fg);font:800 12px var(--f);padding:3px 8px;cursor:pointer;border-radius:0}',
-  '#mzn .mzn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:2px solid #111;color:#111}',
+  '#mzn .mzn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:2px solid #1A1E45;color:#1A1E45}',
   '#mzn .mzn-why{border-top:2px solid var(--line);padding-top:14px;font-size:13.5px}',
   '#mzn .mzn-why p{margin:0 0 8px}',
   '#mzn .mzn-why a{color:var(--fg);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;font-weight:700}',
   '#mzn .mzn-why .mzn-more{margin:0;color:var(--muted)}',
   '#mzn .pk{position:relative}',
   '#mzn .pk svg{position:absolute;left:-7px;top:-8px;display:block;overflow:visible}',
-  'html body #mzn .pk path{fill:#111!important;stroke:#fff!important;stroke-width:1.5}',
-  'html body #mzn .pk.v path{fill:#FF4D2E!important;stroke:#111!important}',
+  'html body #mzn .pk path{fill:#1A1E45!important;stroke:#fff!important;stroke-width:1.5}',
+  'html body #mzn .pk.v path{fill:#FF4D2E!important;stroke:#1A1E45!important}',
   '#mzn .pk .pl{position:absolute;left:9px;top:-9px;white-space:nowrap;font:italic 600 13px/1 var(--fa);color:var(--label-fg);background:var(--label-bg);padding:2px 5px 3px;border:1.5px dashed var(--edge);pointer-events:none}',
   '#mzn .pk .pl b{font:800 11px/1 var(--f);font-style:normal;margin-left:2px;font-variant-numeric:tabular-nums}',
   '#mzn .pk.nolb .pl{display:none}',
   '#mzn .mzn-chk{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;margin-top:2px}',
-  '#mzn .mzn-chk input{width:18px;height:18px;accent-color:#111;margin:0}',
+  '#mzn .mzn-chk input{width:18px;height:18px;accent-color:#1A1E45;margin:0}',
   '#mzn .mzn-foot{font-size:11.5px;color:var(--muted);border-top:2px solid var(--line);padding:10px 18px 12px}#mzn .mzn-foot a{color:inherit}',
-  '#mzn .mzn-ro{position:absolute;z-index:1000;left:398px;bottom:16px;background:var(--panel);color:var(--fg);border:2px solid var(--line);box-shadow:4px 4px 0 #111;padding:6px 10px;font:600 12px var(--f);font-variant-numeric:tabular-nums;pointer-events:none;max-width:50%}',
+  '#mzn .mzn-ro{position:absolute;z-index:1000;left:398px;bottom:16px;background:var(--panel);color:var(--fg);border:2px solid var(--line);box-shadow:4px 4px 0 #1A1E45;padding:6px 10px;font:600 12px var(--f);font-variant-numeric:tabular-nums;pointer-events:none;max-width:50%}',
   '#mzn .mzn-cmp{position:absolute;z-index:999;right:16px;top:16px;width:46px;height:58px;pointer-events:none}',
   '#mzn .leaflet-top.leaflet-right{top:82px}',
-  '#mzn .leaflet-control-zoom{border:2px solid #111!important;border-radius:0!important;box-shadow:4px 4px 0 #111!important}',
-  '#mzn .leaflet-control-zoom a{border-radius:0!important;color:#111!important;background:#fff!important;font-weight:900;text-decoration:none}',
+  '#mzn .leaflet-control-zoom{border:2px solid #1A1E45!important;border-radius:0!important;box-shadow:4px 4px 0 #1A1E45!important}',
+  '#mzn .leaflet-control-zoom a{border-radius:0!important;color:#1A1E45!important;background:#fff!important;font-weight:900;text-decoration:none}',
   '#mzn .leaflet-control-zoom a:hover{background:var(--geel)!important}',
-  '#mzn .leaflet-control-scale-line{border:2px solid #111!important;border-top:0!important;background:#fff!important;color:#111!important;font:700 11px var(--f)!important}',
+  '#mzn .leaflet-control-scale-line{border:2px solid #1A1E45!important;border-top:0!important;background:#fff!important;color:#1A1E45!important;font:700 11px var(--f)!important}',
   '#mzn .leaflet-control-attribution{display:none}',
   '#mzn .vm{position:relative}',
-  '#mzn .vm .dot{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;background:#111;border:1.5px solid #fff;border-radius:50%}',
+  '#mzn .vm .dot{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;background:#1A1E45;border:1.5px solid #fff;border-radius:50%}',
   '#mzn .vm.kel .dot{border-radius:0}',
   '#mzn .vm .lb{position:absolute;left:6px;top:-7px;white-space:nowrap;font:800 12px/14px var(--f);color:var(--mlab-fg);display:none;pointer-events:none;text-shadow:0 0 2px var(--mlab-halo),0 0 2px var(--mlab-halo),0 0 3px var(--mlab-halo),0 0 3px var(--mlab-halo),0 0 4px var(--mlab-halo),1px 1px 0 var(--mlab-halo),-1px -1px 0 var(--mlab-halo),1px -1px 0 var(--mlab-halo),-1px 1px 0 var(--mlab-halo)}',
   '#mzn .vm.l .lb{left:auto;right:6px}',
   '#mzn .vm.t .lb{left:0;top:-20px;transform:translateX(-50%)}',
   '#mzn .vm.b .lb{left:0;top:6px;transform:translateX(-50%)}',
   '#mzn .vm.show .lb{display:block}',
-  '#mzn .vm.sel .lb{display:block;background:var(--geel);color:#111;border:2px solid #111;font-size:13px;line-height:1;padding:3px 6px;box-shadow:3px 3px 0 #111;text-shadow:none}',
+  '#mzn .vm.sel .lb{display:block;background:var(--geel);color:#1A1E45;border:2px solid #1A1E45;font-size:13px;line-height:1;padding:3px 6px;box-shadow:3px 3px 0 #1A1E45;text-shadow:none}',
   '#mzn .vm.sel.r .lb,#mzn .vm.sel:not(.l):not(.t):not(.b) .lb{top:-11px}',
   '#mzn .vm.sel.t .lb{top:-28px}',
   '#mzn .vm.sel .dot{width:11px;height:11px;left:-5.5px;top:-5.5px;background:var(--rood)}',
   '#mzn .ctxl{font:italic 600 14px var(--fa);color:var(--ctx-ink);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%)}',
   '#mzn .stadlb{position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-150%);font:900 14px/1 var(--f);color:var(--mlab-fg);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;text-shadow:0 0 2px var(--mlab-halo),0 0 3px var(--mlab-halo),0 0 4px var(--mlab-halo),1px 1px 0 var(--mlab-halo),-1px -1px 0 var(--mlab-halo),1px -1px 0 var(--mlab-halo),-1px 1px 0 var(--mlab-halo)}',
   '#mzn .seal{font:italic 600 15px var(--fa);color:rgba(255,255,255,.55);white-space:nowrap;pointer-events:none;letter-spacing:.18em;transform:translate(-50%,-50%)}',
-  '#mzn .mzn-busy{position:absolute;z-index:1000;left:50%;top:16px;transform:translateX(-50%);background:#111;color:#E9F25A;font:800 12px var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:2px solid #E9F25A;pointer-events:none}',
+  '#mzn .mzn-busy{position:absolute;z-index:1000;left:50%;top:16px;transform:translateX(-50%);background:#1A1E45;color:#FFDD57;font:800 12px var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:2px solid #FFDD57;pointer-events:none}',
   '#mzn .mzn-busy[hidden]{display:none}',
   '#mzn .mzn-res .k{display:block;font-size:11.5px;font-weight:400;opacity:.7}',
   '#mzn .mzn-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 14px var(--f);color:#fff;letter-spacing:.08em;text-transform:uppercase}',
@@ -135,7 +135,7 @@
   var HTML = ''+
   '<div class="mzn-map" role="application" aria-label="Atlas Maluku: kaart van alle dorpen van de Molukken"><div class="mzn-load">Kaart laden…</div></div>'+
   '<div class="mzn-busy" hidden>Grenzen laden…</div>'+
-  '<svg class="mzn-cmp" viewBox="0 0 46 58" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="55" fill="#fff" stroke="#111" stroke-width="3"/><text x="23" y="17" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="900" font-size="13" fill="#111">N</text><path d="M23 22 L31 48 L23 42 L15 48 Z" fill="#111"/><path d="M23 22 L23 42 L15 48 Z" fill="#E9F25A" stroke="#111" stroke-width="1.5"/></svg>'+
+  '<svg class="mzn-cmp" viewBox="0 0 46 58" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="55" fill="#fff" stroke="#1A1E45" stroke-width="3"/><text x="23" y="17" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="900" font-size="13" fill="#1A1E45">N</text><path d="M23 22 L31 48 L23 42 L15 48 Z" fill="#1A1E45"/><path d="M23 22 L23 42 L15 48 Z" fill="#FFDD57" stroke="#1A1E45" stroke-width="1.5"/></svg>'+
   '<aside class="mzn-panel" aria-label="Kaartinformatie"><div class="mzn-scroll">'+
    '<div class="mzn-head"><div class="mzn-eb">MOZA · Kaart</div><h2 class="mzn-h">Atlas <em>Maluku</em></h2>'+
    '<p class="mzn-lead">Alle dorpen van de Molukken, van Morotai tot Wetar en van Sula tot Aru. Elk vlak is een dorp of een stadswijk, met de echte grenzen.</p></div>'+
@@ -146,19 +146,19 @@
    '<div class="mzn-leg">'+
     '<section><h3 class="mzn-t">Eilandgroep</h3><div class="mzn-groups"></div><p class="mzn-hint">Klik op een groep om die aan of uit te zetten.</p></section>'+
     '<section><h3 class="mzn-t">Soort gebied</h3><div class="mzn-keys">'+
-     '<div class="mzn-key"><svg width="30" height="20"><rect x="1" y="1" width="28" height="18" fill="#E9F25A" stroke="#111" stroke-width="2"/><circle cx="15" cy="10" r="3.5" fill="#111" stroke="#fff" stroke-width="1.5"/></svg><span><b>Dorp</b>: officieel een desa, met een eigen dorpsbestuur</span></div>'+
-     '<div class="mzn-key"><svg width="30" height="20"><defs><pattern id="mzn-lgh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E9F25A"/><rect width="2.4" height="6" fill="#111" fill-opacity=".55"/></pattern></defs><rect x="1" y="1" width="28" height="18" fill="url(#mzn-lgh)" stroke="#111" stroke-width="2"/><rect x="11.5" y="6.5" width="7" height="7" fill="#111" stroke="#fff" stroke-width="1.5"/></svg><span><b>Kelurahan</b>: wijk met een lurah (ambtenaar) als hoofd, vooral in de stad</span></div>'+
+     '<div class="mzn-key"><svg width="30" height="20"><rect x="1" y="1" width="28" height="18" fill="#FFDD57" stroke="#1A1E45" stroke-width="2"/><circle cx="15" cy="10" r="3.5" fill="#1A1E45" stroke="#fff" stroke-width="1.5"/></svg><span><b>Dorp</b>: officieel een desa, met een eigen dorpsbestuur</span></div>'+
+     '<div class="mzn-key"><svg width="30" height="20"><defs><pattern id="mzn-lgh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFDD57"/><rect width="2.4" height="6" fill="#1A1E45" fill-opacity=".55"/></pattern></defs><rect x="1" y="1" width="28" height="18" fill="url(#mzn-lgh)" stroke="#1A1E45" stroke-width="2"/><rect x="11.5" y="6.5" width="7" height="7" fill="#1A1E45" stroke="#fff" stroke-width="1.5"/></svg><span><b>Kelurahan</b>: wijk met een lurah (ambtenaar) als hoofd, vooral in de stad</span></div>'+
     '</div></section>'+
     '<section><h3 class="mzn-t">Bergen</h3><div class="mzn-keys">'+
-     '<div class="mzn-key"><svg width="30" height="20"><path d="M15 3 L24 17 H6 Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg><span>Bergtop met hoogte in meters</span></div>'+
-     '<div class="mzn-key"><svg width="30" height="20"><path d="M15 3 L24 17 H6 Z" fill="#FF4D2E" stroke="#111" stroke-width="1.5"/></svg><span>Vulkaan met hoogte in meters</span></div>'+
+     '<div class="mzn-key"><svg width="30" height="20"><path d="M15 3 L24 17 H6 Z" fill="#1A1E45" stroke="#fff" stroke-width="1.5"/></svg><span>Bergtop met hoogte in meters</span></div>'+
+     '<div class="mzn-key"><svg width="30" height="20"><path d="M15 3 L24 17 H6 Z" fill="#FF4D2E" stroke="#1A1E45" stroke-width="1.5"/></svg><span>Vulkaan met hoogte in meters</span></div>'+
      '<label class="mzn-chk"><input type="checkbox" id="mzn-bergen" checked> Toon bergen</label>'+
     '</div><p class="mzn-hint">Uitgezoomd zie je alleen de hoogste toppen. Hoogtes uit OpenStreetMap, alleen toppen waarvan de hoogte bekend is.</p></section>'+
     '<section><h3 class="mzn-t">Lijnen en vlakken</h3><div class="mzn-keys">'+
      '<div class="mzn-key"><svg width="30" height="20"><line x1="1" y1="10" x2="29" y2="10" stroke="currentColor" stroke-width="3.5"/></svg><span>Kust</span></div>'+
      '<div class="mzn-key"><svg width="30" height="20"><line x1="1" y1="10" x2="29" y2="10" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/></svg><span>Grens kecamatan (district)</span></div>'+
      '<div class="mzn-key"><svg width="30" height="20"><line x1="1" y1="10" x2="29" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity=".55"/></svg><span>Grens dorp of wijk</span></div>'+
-     '<div class="mzn-key"><svg width="30" height="20"><rect x="1" y="1" width="28" height="18" fill="#1F3BD1"/><line x1="1" y1="10" x2="29" y2="10" stroke="#fff" stroke-opacity=".4"/><line x1="15" y1="1" x2="15" y2="19" stroke="#fff" stroke-opacity=".4"/></svg><span>Zee, met lijnen per graad (ingezoomd per ¼ graad)</span></div>'+
+     '<div class="mzn-key"><svg width="30" height="20"><rect x="1" y="1" width="28" height="18" fill="#2A339C"/><line x1="1" y1="10" x2="29" y2="10" stroke="#fff" stroke-opacity=".4"/><line x1="15" y1="1" x2="15" y2="19" stroke="#fff" stroke-opacity=".4"/></svg><span>Zee, met lijnen per graad (ingezoomd per ¼ graad)</span></div>'+
     '</div><p class="mzn-hint">Ver uitgezoomd zie je alleen de eilanden. Zoom in om de grenzen van elk dorp te zien.</p></section>'+
    '</div>'+
    '<section class="mzn-why"><h3 class="mzn-t">Waarom dorp en niet negeri?</h3>'+
@@ -255,7 +255,7 @@
       var ns='http://www.w3.org/2000/svg',defs=document.createElementNS(ns,'defs');defs.id='mzn-defs';
       G.forEach(function(g){var p=document.createElementNS(ns,'pattern');
         p.setAttribute('id','mzn-h-'+g);p.setAttribute('width','7');p.setAttribute('height','7');p.setAttribute('patternUnits','userSpaceOnUse');p.setAttribute('patternTransform','rotate(45)');
-        p.innerHTML='<rect width="7" height="7" class="mzn-hb-'+g+'"/><rect width="2.6" height="7" fill="#111" fill-opacity=".45"/>';defs.appendChild(p)});
+        p.innerHTML='<rect width="7" height="7" class="mzn-hb-'+g+'"/><rect width="2.6" height="7" fill="#1A1E45" fill-opacity=".45"/>';defs.appendChild(p)});
       svg.insertBefore(defs,svg.firstChild);paintDefs()}
     function paintDefs(){G.forEach(function(g){[].forEach.call(root.querySelectorAll('.mzn-hb-'+g),function(r){var c=css('--g-'+g);r.setAttribute('fill',c);r.style.setProperty('fill',c,'important')})})}
     ensureDefs();
@@ -396,7 +396,7 @@
         '<dt>Code</dt><dd>'+f.k+'</dd></dl>'+
         (f.nog?'<p class="warn">De brondata heeft voor dit dorp geen grens. De stip geeft de ligging bij benadering.</p>':'')+
         (f.kb==='81.01'&&f.la<-5?'<p class="warn">Let op: de brondata zet dit gebied ver ten zuiden van Seram. Mogelijk klopt de ligging niet.</p>':'')+
-        (window.MZN_SLUG&&window.MZN_SLUG[f.k]?'<a href="/'+window.MZN_SLUG[f.k]+'/" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;padding:0 14px;background:#111;color:#fff;text-decoration:none;font-weight:900;font-size:16px;border:2px solid #111;box-shadow:4px 4px 0 #FF4D2E">Wat speelt er nu in '+esc(f.n)+'? &rarr;</a>':'');
+        (window.MZN_SLUG&&window.MZN_SLUG[f.k]?'<a href="/'+window.MZN_SLUG[f.k]+'/" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;padding:0 14px;background:#1A1E45;color:#fff;text-decoration:none;font-weight:900;font-size:16px;border:2px solid #1A1E45;box-shadow:4px 4px 0 #FF4D2E">Wat speelt er nu in '+esc(f.n)+'? &rarr;</a>':'');
       card.hidden=false;card.querySelector('.x').onclick=clearSel;readout(f);
       if(fly){
         loadKab(f.kb).then(function(){

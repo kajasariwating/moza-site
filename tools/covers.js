@@ -15,22 +15,22 @@
 
   /* ---------- paneel ---------- */
   var css=document.createElement('style');
-  css.textContent='#mzc{position:fixed;top:12px;right:12px;bottom:12px;width:380px;z-index:2147483000;background:#F4F2EC;color:#111;border:3px solid #111;box-shadow:8px 8px 0 #1F3BD1;font:14px/1.4 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column}'+
-    '#mzc header{background:#111;color:#E9F25A;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}'+
-    '#mzc header b{font-size:16px;font-weight:900}#mzc header button{background:#E9F25A;border:2px solid #E9F25A;font-weight:900;cursor:pointer;padding:2px 8px}'+
-    '#mzc .mzc-uitleg{padding:10px 14px;border-bottom:2px solid #111;font-size:13px}'+
-    '#mzc .mzc-zoek{margin:10px 14px;padding:8px;border:2px solid #111;font:inherit}'+
+  css.textContent='#mzc{position:fixed;top:12px;right:12px;bottom:12px;width:380px;z-index:2147483000;background:#FBF6EE;color:#1A1E45;border:3px solid #1A1E45;box-shadow:8px 8px 0 #2A339C;font:14px/1.4 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column}'+
+    '#mzc header{background:#1A1E45;color:#FFDD57;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}'+
+    '#mzc header b{font-size:16px;font-weight:900}#mzc header button{background:#FFDD57;border:2px solid #FFDD57;font-weight:900;cursor:pointer;padding:2px 8px}'+
+    '#mzc .mzc-uitleg{padding:10px 14px;border-bottom:2px solid #1A1E45;font-size:13px}'+
+    '#mzc .mzc-zoek{margin:10px 14px;padding:8px;border:2px solid #1A1E45;font:inherit}'+
     '#mzc .mzc-lijst{overflow:auto;flex:1;padding:0 14px 14px}'+
-    '#mzc .mzc-boek{display:grid;grid-template-columns:48px 1fr;gap:10px;border:2px solid #111;background:#fff;padding:8px;margin-top:10px}'+
-    '#mzc .mzc-boek img{width:48px;height:72px;object-fit:cover;border:1px solid #111;background:#ddd}'+
+    '#mzc .mzc-boek{display:grid;grid-template-columns:48px 1fr;gap:10px;border:2px solid #1A1E45;background:#fff;padding:8px;margin-top:10px}'+
+    '#mzc .mzc-boek img{width:48px;height:72px;object-fit:cover;border:1px solid #1A1E45;background:#ddd}'+
     '#mzc .mzc-t{font-weight:900;line-height:1.2}#mzc .mzc-isbn{font-size:12px;cursor:pointer;text-decoration:underline dotted}'+
-    '#mzc .mzc-drop{grid-column:1/-1;border:2px dashed #111;padding:10px;text-align:center;font-weight:800;font-size:13px}'+
-    '#mzc .mzc-drop.over{background:#E9F25A}#mzc .mzc-boek.bezig .mzc-drop{background:#1F3BD1;color:#fff;border-style:solid}'+
-    '#mzc .mzc-boek.klaar{box-shadow:4px 4px 0 #1F3BD1}#mzc .mzc-boek.klaar .mzc-drop{background:#111;color:#E9F25A;border-style:solid}'+
-    '#mzc .mzc-boek.fout .mzc-drop{background:#FF4D2E;color:#111;border-style:solid}'+
-    '#mzc .mzc-kies{grid-column:1/-1;display:block;text-align:center;font-weight:900;font-size:13px;padding:8px;background:#1F3BD1;color:#fff;cursor:pointer;border:2px solid #111}'+
-    '#mzc .mzc-kies:hover{background:#111;color:#E9F25A}'+
-    '#mzc .mzc-status{padding:8px 14px;border-top:2px solid #111;font-size:12px;min-height:18px}';
+    '#mzc .mzc-drop{grid-column:1/-1;border:2px dashed #1A1E45;padding:10px;text-align:center;font-weight:800;font-size:13px}'+
+    '#mzc .mzc-drop.over{background:#FFDD57}#mzc .mzc-boek.bezig .mzc-drop{background:#2A339C;color:#fff;border-style:solid}'+
+    '#mzc .mzc-boek.klaar{box-shadow:4px 4px 0 #2A339C}#mzc .mzc-boek.klaar .mzc-drop{background:#1A1E45;color:#FFDD57;border-style:solid}'+
+    '#mzc .mzc-boek.fout .mzc-drop{background:#FF4D2E;color:#1A1E45;border-style:solid}'+
+    '#mzc .mzc-kies{grid-column:1/-1;display:block;text-align:center;font-weight:900;font-size:13px;padding:8px;background:#2A339C;color:#fff;cursor:pointer;border:2px solid #1A1E45}'+
+    '#mzc .mzc-kies:hover{background:#1A1E45;color:#FFDD57}'+
+    '#mzc .mzc-status{padding:8px 14px;border-top:2px solid #1A1E45;font-size:12px;min-height:18px}';
   document.head.appendChild(css);
   var p=document.createElement('div'); p.id='mzc';
   p.innerHTML='<header><b>MOZA covers</b><span><button data-a="min" title="Kleiner">–</button> <button data-a="sluit" title="Sluiten">×</button></span></header>'+

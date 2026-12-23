@@ -10,16 +10,16 @@
   var BASE = SRC.replace(/[^\/]*$/, '');
 
   var TG={midden:'Ambon, Lease en Seram',seramlaut:'Oost-Seram en Banda',buru:'Buru en Sula',zuidwest:'Zuidwest-Molukken',kei:'Kei en Tanimbar',aru:'Aru',halmahera:'Zuid-Halmahera',papoea:'Papoea-talen',maleis:'Maleis'};
-  var TCOL={midden:'#E9F25A',seramlaut:'#FFB547',buru:'#EDDCB8',zuidwest:'#B9A8FF',kei:'#8FE3B0',aru:'#FF7AB6',halmahera:'#5ED3E0',papoea:'#111111',maleis:'#1F3BD1'};
+  var TCOL={midden:'#FFDD57',seramlaut:'#FFB547',buru:'#EDDCB8',zuidwest:'#B9A8FF',kei:'#8FE3B0',aru:'#EE6AA4',halmahera:'#5ED3E0',papoea:'#1A1E45',maleis:'#2A339C'};
   var TST=[['Veilig','Kinderen leren de taal nog thuis.'],['Kwetsbaar','Minder kinderen spreken de taal.'],['Bedreigd','Kinderen leren de taal niet meer als moedertaal.'],['Ernstig bedreigd','Vooral ouderen spreken de taal nog.'],['Verdwenen','Niemand spreekt de taal nog als moedertaal.']];
   var TFR=[1,.75,.5,.25,0];
   var START=[[-8.3,124.3],[2.7,135.2]];
 
   var CSS=[
-  '#mzt{--geel:#E9F25A;--bg:#F4F2EC;--fg:#111;--muted:#55534C;--panel:#fff;--line:#111;--shadow:#1F3BD1;--sea:#1F3BD1;--sea-grid:rgba(255,255,255,.16);--land:#F4F2EC;--edge:#111;--lab:#111;--halo:#fff;',
+  '#mzt{--geel:#FFDD57;--bg:#FBF6EE;--fg:#1A1E45;--muted:#55534C;--panel:#fff;--line:#1A1E45;--shadow:#2A339C;--sea:#2A339C;--sea-grid:rgba(255,255,255,.16);--land:#FBF6EE;--edge:#1A1E45;--lab:#1A1E45;--halo:#fff;',
   '--f:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--fa:"Fraunces",Georgia,serif;',
   'position:relative;width:100%;height:min(86vh,860px);min-height:600px;margin:0 0 32px;font-family:var(--f);color:var(--fg);font-size:15px;line-height:1.45;border:3px solid var(--line);box-sizing:border-box}',
-  'html.moza-dark #mzt,html[data-mzdark] #mzt{--bg:#0E0E10;--fg:#F4F2EC;--muted:#B7B4AA;--panel:#17171B;--line:#F4F2EC;--sea:#0A1240;--sea-grid:rgba(255,255,255,.08);--land:#D9D5C9;--edge:#0A0A0A;--lab:#111;--halo:#ECE9DF}',
+  'html.moza-dark #mzt,html[data-mzdark] #mzt{--bg:#0E0E10;--fg:#FBF6EE;--muted:#B7B4AA;--panel:#17171B;--line:#FBF6EE;--sea:#0A1240;--sea-grid:rgba(255,255,255,.08);--land:#D9D5C9;--edge:#0A0A0A;--lab:#1A1E45;--halo:#ECE9DF}',
   '#mzt *{box-sizing:border-box}',
   '#mzt .mzt-map{position:absolute;inset:0;background:var(--sea)}',
   '#mzt .leaflet-container{font-family:var(--f);background:var(--sea)}',
@@ -40,7 +40,7 @@
   '#mzt .mzt-res[hidden]{display:none}#mzt .mzt-res li{margin:0;padding:0}#mzt .mzt-res li:before{display:none}',
   '#mzt .mzt-res button{display:block;width:100%;text-align:left;padding:8px 12px;border:0;border-top:1px solid rgba(127,127,127,.3);background:none;color:var(--fg);font:600 14px var(--f);cursor:pointer;border-radius:0}',
   '#mzt .mzt-res li:first-child button{border-top:0}',
-  '#mzt .mzt-res button:hover,#mzt .mzt-res button:focus-visible{background:var(--geel);color:#111;outline:none}',
+  '#mzt .mzt-res button:hover,#mzt .mzt-res button:focus-visible{background:var(--geel);color:#1A1E45;outline:none}',
   '#mzt .mzt-res .k{display:block;font-size:11.5px;font-weight:400;opacity:.75}',
   '#mzt .mzt-card{border:2px solid var(--line);padding:12px 14px;background:var(--bg)}#mzt .mzt-card[hidden]{display:none}',
   '#mzt .mzt-card .nm{font-size:28px;font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:6px 0 10px}',
@@ -48,12 +48,12 @@
   '#mzt .mzt-card dt{color:var(--muted);margin:0}#mzt .mzt-card dd{margin:0;font-weight:600;min-width:0}',
   '#mzt .mzt-card .x{float:right;border:2px solid var(--line);background:none;color:var(--fg);font:800 12px var(--f);padding:3px 8px;cursor:pointer;border-radius:0}',
   '#mzt .mzt-card .warn{margin:0;font-size:13px}',
-  '#mzt .mzt-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:2px solid #111}',
+  '#mzt .mzt-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:2px solid #1A1E45}',
   '#mzt .mzt-st{display:flex;gap:10px;align-items:center;font-size:14.5px;margin:0 0 10px}',
   '#mzt .tp{line-height:0;display:inline-block}',
   '#mzt .mzt-rels{display:flex;flex-wrap:wrap;gap:4px}',
   '#mzt .mzt-rels button{font:700 12.5px var(--f);padding:2px 7px;border:2px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;border-radius:0}',
-  '#mzt .mzt-rels button:hover,#mzt .mzt-rels button:focus-visible{background:var(--geel);color:#111;border-color:#111;outline:none}',
+  '#mzt .mzt-rels button:hover,#mzt .mzt-rels button:focus-visible{background:var(--geel);color:#1A1E45;border-color:#1A1E45;outline:none}',
   '#mzt .mzt-trow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}',
   '#mzt .mzt-tstat{display:grid;gap:6px}',
   '#mzt .mzt-groups{display:grid;gap:3px}',
@@ -67,26 +67,26 @@
   '#mzt .mzt-uitleg ul{margin:0;padding:0 0 0 18px;display:grid;gap:8px}#mzt .mzt-uitleg li{margin:0}',
   '#mzt .mzt-uitleg a{color:var(--fg);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}',
   '#mzt .mzt-foot{font-size:11.5px;color:var(--muted);border-top:2px solid var(--line);padding:10px 18px 12px}#mzt .mzt-foot a{color:inherit}',
-  '#mzt .mzt-ro{position:absolute;z-index:1000;left:398px;bottom:16px;background:var(--panel);color:var(--fg);border:2px solid var(--line);box-shadow:4px 4px 0 #111;padding:6px 10px;font:600 12px var(--f);font-variant-numeric:tabular-nums;pointer-events:none;max-width:50%}',
+  '#mzt .mzt-ro{position:absolute;z-index:1000;left:398px;bottom:16px;background:var(--panel);color:var(--fg);border:2px solid var(--line);box-shadow:4px 4px 0 #1A1E45;padding:6px 10px;font:600 12px var(--f);font-variant-numeric:tabular-nums;pointer-events:none;max-width:50%}',
   '#mzt .mzt-cmp{position:absolute;z-index:999;right:16px;top:16px;width:46px;height:58px;pointer-events:none}',
   '#mzt .leaflet-top.leaflet-right{top:82px}',
-  '#mzt .leaflet-control-zoom{border:2px solid #111!important;border-radius:0!important;box-shadow:4px 4px 0 #111!important}',
-  '#mzt .leaflet-control-zoom a{border-radius:0!important;color:#111!important;background:#fff!important;font-weight:900;text-decoration:none}',
+  '#mzt .leaflet-control-zoom{border:2px solid #1A1E45!important;border-radius:0!important;box-shadow:4px 4px 0 #1A1E45!important}',
+  '#mzt .leaflet-control-zoom a{border-radius:0!important;color:#1A1E45!important;background:#fff!important;font-weight:900;text-decoration:none}',
   '#mzt .leaflet-control-zoom a:hover{background:var(--geel)!important}',
-  '#mzt .leaflet-control-scale-line{border:2px solid #111!important;border-top:0!important;background:#fff!important;color:#111!important;font:700 11px var(--f)!important}',
+  '#mzt .leaflet-control-scale-line{border:2px solid #1A1E45!important;border-top:0!important;background:#fff!important;color:#1A1E45!important;font:700 11px var(--f)!important}',
   '#mzt .leaflet-control-attribution{display:none}',
   '#mzt .seal{font:italic 600 15px var(--fa);color:rgba(255,255,255,.55);white-space:nowrap;pointer-events:none;letter-spacing:.18em;transform:translate(-50%,-50%)}',
   '#mzt .tm{position:relative}',
   '#mzt.mzt-klein .tm .tp{transform:scale(.62)}#mzt.mzt-klein .tm.sel .tp,#mzt.mzt-klein .tm.rel .tp{transform:none}',
   '#mzt .tm .tp{position:absolute;left:-9px;top:-9px;display:block;cursor:pointer}',
-  '#mzt .tm.sel .tp{left:-12px;top:-12px;padding:3px;border:3px solid #111;border-radius:50%;background:#fff}',
+  '#mzt .tm.sel .tp{left:-12px;top:-12px;padding:3px;border:3px solid #1A1E45;border-radius:50%;background:#fff}',
   '#mzt .tm .tl{position:absolute;left:10px;top:-7px;white-space:nowrap;font:800 12px/14px var(--f);color:var(--lab);display:none;pointer-events:none;text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 3px var(--halo),0 0 4px var(--halo),1px 1px 0 var(--halo),-1px -1px 0 var(--halo),1px -1px 0 var(--halo),-1px 1px 0 var(--halo)}',
   '#mzt .tm.show .tl{display:block}',
   '#mzt .tm.l .tl{left:auto;right:10px}',
   '#mzt .tm.t .tl{left:0;top:-24px;transform:translateX(-50%)}',
   '#mzt .tm.b .tl{left:0;top:10px;transform:translateX(-50%)}',
-  '#mzt .tm.rel .tl{background:#fff;color:#111;border:2px solid #111;padding:1px 5px;text-shadow:none;top:-9px}',
-  '#mzt .tm.sel .tl{background:#E9F25A;color:#111;border:2px solid #111;padding:3px 6px;line-height:1;font-size:13px;box-shadow:3px 3px 0 #111;text-shadow:none;top:-11px}',
+  '#mzt .tm.rel .tl{background:#fff;color:#1A1E45;border:2px solid #1A1E45;padding:1px 5px;text-shadow:none;top:-9px}',
+  '#mzt .tm.sel .tl{background:#FFDD57;color:#1A1E45;border:2px solid #1A1E45;padding:3px 6px;line-height:1;font-size:13px;box-shadow:3px 3px 0 #1A1E45;text-shadow:none;top:-11px}',
   '#mzt .tm.sel.l .tl{right:14px}#mzt .tm.sel.t .tl{top:-34px}',
   '#mzt .mzt-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 14px var(--f);color:#fff;letter-spacing:.08em;text-transform:uppercase}',
   '@media (max-width:760px){#mzt{height:auto;min-height:0;display:flex;flex-direction:column;border-left:0;border-right:0}',
@@ -94,12 +94,12 @@
   '#mzt .mzt-panel{position:relative;top:auto;left:auto;bottom:auto;width:auto;border:0;box-shadow:none}',
   '#mzt .mzt-scroll{overflow:visible;padding:18px 16px 16px}#mzt .mzt-foot{padding:10px 16px 14px}',
   '#mzt .mzt-ro{display:none}#mzt .mzt-cmp{top:12px;right:12px;width:38px;height:48px}#mzt .leaflet-top.leaflet-right{top:64px}#mzt h2.mzt-h{font-size:28px}}',
-  '#mzt .mzt-2v{position:absolute;left:50%;top:50%;z-index:1001;transform:translate(-50%,-50%);max-width:calc(100% - 48px);padding:10px 14px;background:#111;color:#E9F25A;border:3px solid #111;box-shadow:4px 4px 0 #FF7AB6;font:800 15px/1.3 var(--f);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}',
+  '#mzt .mzt-2v{position:absolute;left:50%;top:50%;z-index:1001;transform:translate(-50%,-50%);max-width:calc(100% - 48px);padding:10px 14px;background:#1A1E45;color:#FFDD57;border:3px solid #1A1E45;box-shadow:4px 4px 0 #EE6AA4;font:800 15px/1.3 var(--f);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}',
   '#mzt .mzt-2v.on{opacity:1}',
   '#mzt .mzt-gnote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0;padding:10px 12px;border:2px solid var(--line);background:var(--card,transparent);font-size:14px;font-weight:600}',
   '#mzt .mzt-gnote[hidden]{display:none}',
   '#mzt .mzt-gnote button{min-height:40px;padding:0 12px;border:2px solid var(--line);background:none;color:var(--fg);font:800 14px var(--f);cursor:pointer;border-radius:0}',
-  '#mzt .mzt-gnote .mzt-naar{background:#E9F25A;color:#111;border-color:#111}',
+  '#mzt .mzt-gnote .mzt-naar{background:#FFDD57;color:#1A1E45;border-color:#1A1E45}',
   '#mzt .mzkt-fs.leaflet-control{position:relative;bottom:auto;right:auto;margin:0 12px 10px 0}',
   '#mzm .mapw #mzt{margin:0;border:0}#mzm .mapw #moza-kaart{display:block}',
   '@media (prefers-reduced-motion:reduce){#mzt *{transition:none!important;animation:none!important}}'
@@ -107,7 +107,7 @@
 
   var HTML=''+
   '<div class="mzt-map" role="application" aria-label="Kaart van de talen van de Molukken"><div class="mzt-load">Kaart laden…</div></div>'+
-  '<svg class="mzt-cmp" viewBox="0 0 46 58" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="55" fill="#fff" stroke="#111" stroke-width="3"/><text x="23" y="17" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="900" font-size="13" fill="#111">N</text><path d="M23 22 L31 48 L23 42 L15 48 Z" fill="#111"/><path d="M23 22 L23 42 L15 48 Z" fill="#E9F25A" stroke="#111" stroke-width="1.5"/></svg>'+
+  '<svg class="mzt-cmp" viewBox="0 0 46 58" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="55" fill="#fff" stroke="#1A1E45" stroke-width="3"/><text x="23" y="17" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="900" font-size="13" fill="#1A1E45">N</text><path d="M23 22 L31 48 L23 42 L15 48 Z" fill="#1A1E45"/><path d="M23 22 L23 42 L15 48 Z" fill="#FFDD57" stroke="#1A1E45" stroke-width="1.5"/></svg>'+
   '<aside class="mzt-panel" aria-label="Kaartinformatie"><div class="mzt-scroll">'+
    '<div class="mzt-stats"><div><b data-t="tot">–</b><span>talen</span></div><div><b data-t="gevaar">–</b><span>in gevaar</span></div><div><b data-t="weg">–</b><span>verdwenen</span></div></div>'+
    '<div><label class="mzt-lbl" for="mzt-q">Zoek een taal of dialect</label><input id="mzt-q" class="mzt-q" type="search" autocomplete="off" placeholder="Bijv. Haruku, Tobelo, Kei"><ul class="mzt-res" hidden></ul></div>'+
@@ -131,7 +131,7 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function dec(str,f){var a=[],i=0,lat=0,lng=0;while(i<str.length){var b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);lat+=(r&1)?~(r>>1):(r>>1);s=0;r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);lng+=(r&1)?~(r>>1):(r>>1);a.push([lat/f,lng/f])}return a}
   function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
-  function pie(g,s,r){var c=TCOL[g],f=TFR[s],d=r*2+4,o=r+2,st='stroke:#111;stroke-width:1.6;fill:none',out='<svg width="'+d+'" height="'+d+'" viewBox="0 0 '+d+' '+d+'" aria-hidden="true">';
+  function pie(g,s,r){var c=TCOL[g],f=TFR[s],d=r*2+4,o=r+2,st='stroke:#1A1E45;stroke-width:1.6;fill:none',out='<svg width="'+d+'" height="'+d+'" viewBox="0 0 '+d+' '+d+'" aria-hidden="true">';
     if(g==='maleis'){var w=r*1.8,x0=o-w/2,h=w*f;out+='<rect x="'+x0+'" y="'+x0+'" width="'+w+'" height="'+w+'" style="fill:#fff"/>';
       if(f>0)out+='<rect x="'+x0+'" y="'+(x0+w-h)+'" width="'+w+'" height="'+h+'" style="fill:'+c+'"/>';
       return out+'<rect x="'+x0+'" y="'+x0+'" width="'+w+'" height="'+w+'" style="'+st+'"/></svg>'}
@@ -270,7 +270,7 @@
       var rels=t.rel.map(function(id){return byId[id]}).filter(Boolean);
       rels.forEach(function(r){L.polyline([[t.la,t.lo],[r.la,r.lo]],{interactive:false,color:css('--edge'),weight:2.5,dashArray:'6 5',opacity:1}).addTo(relLayer)});
       card.innerHTML='<button class="x" type="button">Sluit</button>'+
-        '<span class="mzt-tag" style="background:'+TCOL[t.g]+';color:'+(t.g==='papoea'||t.g==='maleis'?'#fff':'#111')+'">'+TG[t.g]+'</span>'+
+        '<span class="mzt-tag" style="background:'+TCOL[t.g]+';color:'+(t.g==='papoea'||t.g==='maleis'?'#fff':'#1A1E45')+'">'+TG[t.g]+'</span>'+
         '<div class="nm">'+esc(t.n)+'</div>'+
         '<div class="mzt-st"><span class="tp">'+pie(t.g,t.s,11)+'</span><span><b>'+TST[t.s][0]+'.</b> '+TST[t.s][1]+'</span></div>'+
         '<dl><dt>Familie</dt><dd>'+esc(t.fam)+'</dd>'+
