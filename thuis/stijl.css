@@ -14,7 +14,7 @@ html.moza-dark #mzth{--bg:#16183A;--fg:#FBF6EE;--k:#23265A;--l:#E6E4F2;--s:#CFCF
 #mzth .lab{display:inline-block;font-size:11px;line-height:1.3;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:2px solid #111;background:#E9F25A;color:#111;white-space:nowrap}
 #mzth .ge{background:#E9F25A;color:#111}#mzth .ro{background:#FF7AB6;color:#111}#mzth .mi{background:#8EE6C4;color:#111}#mzth .lb{background:#B9C3F5;color:#111}#mzth .wi{background:#fff;color:#111}#mzth .bl{background:#1F3BD1;color:#fff}#mzth .zw{background:#111;color:#fff}
 #mzth .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:2px solid #111;font-weight:900;font-size:16px;white-space:nowrap}
-#mzth .btn:hover{background:#111;color:#fff}#mzth .btn.zw:hover{background:#fff;color:#111}
+#mzth .btn:hover{background:#111;color:#fff}#mzth .btn.zw:hover,#mzth .geef .btn:hover{background:#fff;color:#111}
 #mzth .lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 #mzth .krt{display:block;border:2px solid var(--l);background:var(--k)}
 #mzth .kop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
