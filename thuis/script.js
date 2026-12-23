@@ -49,8 +49,13 @@ function leef(){
   if(b){var a=b.__a||(b.__a=new Audio(b.getAttribute('data-wd')));a.onended=function(){b.classList.remove('speelt')};a.currentTime=0;b.classList.add('speelt');var p=a.play();if(p&&p.catch)p.catch(function(){b.classList.remove('speelt')});return}
   var k=e.target.closest('a');if(k){var s=k.closest('[data-b]');ev('Nieuwe voorpagina klik',{blok:s?s.getAttribute('data-b'):'?',naar:(k.getAttribute('href')||'').slice(0,100)})}
  });
- /* animatie stil buiten beeld */
- var n=T.querySelector('.nt');if(n&&'IntersectionObserver' in window)new IntersectionObserver(function(es){T.classList.toggle('uit',!es[0].isIntersecting)}).observe(n);
+ /* dorpen wisselen: elke wissel wordt helemaal afgemaakt. Pauze alleen buiten beeld, bij een muis erop of als iemand beweging uit heeft staan. */
+ (function(){var n=T.querySelector('.nt');if(!n)return;var N=n.querySelectorAll('.dr>span'),S=n.querySelectorAll('.dp'),i=0,zie=true,muis=false;
+  if(N.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){zie=es[es.length-1].isIntersecting}).observe(n);
+  n.addEventListener('pointerenter',function(e){muis=e.pointerType==='mouse'});n.addEventListener('pointerleave',function(){muis=false});
+  setInterval(function(){if(!zie||muis||d.hidden)return;var o=i;i=(i+1)%N.length;
+   [].forEach.call(N,function(x,k){x.classList.toggle('aan',k===i);x.classList.toggle('weg',k===o)});[].forEach.call(S,function(x,k){x.classList.toggle('aan',k===i)})},2600)})();
  /* nieuwer nieuws dan bij het bouwen: na het laden rustig bijwerken */
  function vers(){if(navigator.connection&&navigator.connection.saveData)return;
   fetch('/lezen?format=json&vers=1').then(function(r){return r.json()}).then(function(j){
