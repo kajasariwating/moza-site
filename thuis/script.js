@@ -37,7 +37,7 @@ function boven(){var n=0,oud=0,gelijk=0;function meet(){
   var h=parseFloat(H.style.getPropertyValue('--moza-hb'))||0,top=T.getBoundingClientRect().top+window.pageYOffset;
   if(h>=150&&window.pageYOffset<5){var p=Math.max(0,Math.round(h-top));if(p!==oud){oud=p;T.style.paddingTop=p+'px';gelijk=0}else if(++gelijk>=3&&KL&&window.mzKlaar){window.mzKlaar();gelijk=-1e6}}
   if(++n<200)setTimeout(meet,n<120?40:500)}
- T.style.paddingTop='86px';meet();window.addEventListener('resize',function(){n=150;meet()})}
+ T.style.paddingTop=window.innerWidth<980?'191px':'127px';meet();window.addEventListener('resize',function(){n=150;meet()})}
 function tijd(){var e=T.querySelector('[data-tijd]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(x){}}
 function ev(n,p){try{if(window.plausible)window.plausible(n,{props:p})}catch(e){}}
 function leef(){
