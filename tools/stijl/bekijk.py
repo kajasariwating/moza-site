@@ -29,6 +29,7 @@ def pagina(u):
         time.sleep(25)
     return '<h1>429, probeer later</h1>'
 pagina(url)
+k = root / 'stijl-klaar/correcties.css'; CORR = k.read_text() if k.exists() else ''
 from playwright.sync_api import sync_playwright
 S = slot('chrome', 2)
 with sync_playwright() as p:
@@ -41,7 +42,7 @@ with sync_playwright() as p:
         if m and (root / m[1]).is_file(): return x.fulfill(path=str(root / m[1]), headers={'access-control-allow-origin': '*', 'content-type': {'js': 'application/javascript', 'css': 'text/css', 'json': 'application/json', 'svg': 'image/svg+xml'}.get(m[1].rsplit('.', 1)[-1], 'application/octet-stream')})
         if re.match(r'https://www\.moza\.nu/', u):
             h = pagina(u.split('#')[0]); js = 'format=json' in u or h[:1] in '{['
-            return x.fulfill(body=h if js else omzetten.tekst(h), content_type='application/json' if js else 'text/html; charset=utf-8')
+            return x.fulfill(body=h if js else omzetten.tekst(h).replace('</body>', '<style id="mz-correcties">' + CORR + '</style></body>', 1), content_type='application/json' if js else 'text/html; charset=utf-8')
         if q.resource_type == 'stylesheet' and 'fonts' not in u:
             t = x.fetch(); return x.fulfill(response=t, body=omzetten.tekst(t.text()))
         x.continue_()
