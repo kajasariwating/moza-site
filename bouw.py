@@ -138,7 +138,7 @@ try{(function(){var B=(cs.src||'').replace(/header\\.js(\\?.*)?$/,'');if(!B)retu
 """
 
 blijft = []
-LIVE_SHA = 'fe26dc2b2dbc581f6e1bcfb684156376612971e3'  # commit met nieuw/balk.js en nieuw/live.js
+LIVE_SHA = 'a193d079caf84107f541dba4751eb24e309ffc5b'  # commit met nieuw/balk.js en nieuw/live.js
 LIVE_CSS = pathlib.Path('nieuw/balk.css').read_text() + '\n' + pathlib.Path('nieuw/live.css').read_text() + '''
 @keyframes mzzien{to{visibility:visible}}
 /* voorpagina: de kale Squarespace-pagina niet eerst tonen (de echte voorpagina wordt met script opgebouwd) */
