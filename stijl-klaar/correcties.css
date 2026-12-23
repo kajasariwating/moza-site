@@ -1,0 +1,53 @@
+/* Aanvullingen op leesbaarheid voor paginacode die niet in de repo staat. Hoort als laatste in de header-injectie.
+   Per regel staat erbij uit welke pagina de fout komt. "html body" ervoor: paginacode komt later en moet verliezen. */
+
+/* overal: link "Doorgaan naar inhoud" (zichtbaar met Tab), donkere tekst op zwart */
+html body #header a.header-skip-link,html body #siteWrapper #header a.header-skip-link{color:#fff!important}
+
+/* /evenementen: wit op mint bij "t/m" en "Nu te zien" */
+html body #mzag .ev.today .dt,html body #mzag .ev.today .dt *,html body #mzag .ev .cat[style*="--rd"]{color:#1A1E45!important}
+
+/* rood als sieraad (schaduw achter de titel) wordt roze */
+html body #mzc{--r:#EE6AA4}        /* /contact */
+html body #mz-pg{--orange:#EE6AA4} /* /over-moza, /team, /verantwoording */
+html body #mzev{--rd:#EE6AA4}      /* /evenementen, los evenement */
+html body #mzoh{--rd:#EE6AA4}      /* /oral-history-scholenproject */
+html body #mzmal{--rd:#EE6AA4}     /* /nieuws/maluku */
+html body #mzt-v{--r:#EE6AA4}      /* /lezen, tagpagina's */
+html body #moza-lz,html body #moza-gl,html body #moza-kb,html body #moza-bp,html body #moza-pd{--echo2:#EE6AA4} /* /lezen, /begrippen, /weten, /boekenplank, /podium */
+html body #mz-werk{--red:#EE6AA4}  /* /vacatures */
+html body #mz-sb{--o:#EE6AA4}      /* /spreekbeurt, focusrand */
+/* /tip-de-redactie, /store, /beeldbank: rode schaduw achter de titel en bij hover */
+html body #mzt h1,html body #tk .tk-hero h1,html body #bb .bb-hero h1{text-shadow:5px 5px 0 #EE6AA4,10px 10px 0 #EE6AA4}
+@media (max-width:640px){html body #mzt h1,html body #tk .tk-hero h1,html body #bb .bb-hero h1{text-shadow:3px 3px 0 #EE6AA4,6px 6px 0 #EE6AA4!important}}
+html body #mzt .way:hover{box-shadow:8px 8px 0 #EE6AA4}
+html body .mzk-main .mzt-tier .star{background:#EE6AA4;color:#1A1E45}
+
+/* /nieuws/maluku: wit op roze bij het label "nieuw" */
+html body #mzmal .meta i.new{color:#1A1E45}
+
+/* /podium: grote cijfers van de stappen zouden roze op wit zijn */
+html body #moza-pd .pd-step span{color:#2A339C}
+html.moza-dark body #moza-pd .pd-step span{color:#F9C6DC}
+
+/* /podium: gele titel op mint was onleesbaar; de kop wordt blauw, net als op de andere pagina's */
+html body #moza-pd .pd-hero{background:#2A339C}
+html body #moza-pd .pd-hero *{color:#fff!important}
+html body #moza-pd .pd-hero .pd-echo{color:#FFDD57!important;text-shadow:6px 6px 0 #EE6AA4,12px 12px 0 #1A1E45}
+html body #moza-pd .pd-hero a{background:#FFDD57;color:#1A1E45!important}
+html body #moza-pd .pd-hero a:hover{background:#fff;color:#1A1E45!important}
+
+/* /podium, nachtstand: lijnen en knop vielen weg tegen de achtergrond */
+html.moza-dark body #moza-pd :is(.pd-step,.pd-card){border-color:#8F95C9}
+html.moza-dark body #moza-pd a.pd-btn{background:#FFDD57;color:#1A1E45!important}
+
+/* /spreekbeurt: pijltjes blauw op donker */
+html.moza-dark body #mz-sb .links a:after{color:#F9C6DC}
+html.moza-dark body #mz-sb .ouders .links a:after{color:#2A339C}
+
+/* /contact, nachtstand: pijltjes en randen in het blok "Volg MOZA" vielen weg */
+html.moza-dark body #mzc .soc{--bg:#F1F1EC;background:#23265A!important;color:#F1F1EC}
+
+/* /kaarten/luchtkwaliteit en /kaarten/rampen: oranje leek te veel op het nieuwe geel */
+.leaflet-container path[fill="#FFC94D" i]{fill:#F28C28}
+html body i[style*="#FFC94D" i]{background:#F28C28!important}
