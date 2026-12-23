@@ -19,6 +19,12 @@ html,body{width:600px;background:var(--pg,#fff);font-family:H,sans-serif;color:#
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+// Tekst op een licht vlak (geel, roze, mint) is donker, op blauw en donker is hij wit. Alleen #rrggbb.
+const licht = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return false;
+  const [r, g, b] = [0, 2, 4].map(i => { const v = parseInt(m[1].substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return .2126 * r + .7152 * g + .0722 * b > .2; };
+const op = c => licht(c) ? '#1A1E45' : '#fff';
+
 const T = {
   stand: d => `<style>
   #c{padding:12px 26px 26px 18px}
@@ -34,7 +40,7 @@ const T = {
   .o b{display:block;font-weight:800;font-size:11.5px}.o strong{display:block;font-weight:900;font-size:19px;margin:7px 0 6px}.o span{font-weight:800;font-size:10.5px}
   .f{font-family:F;font-style:italic;font-weight:600;font-size:13px;margin-top:16px}</style>
   <div class="k"><div class="lab">WE ZOEKEN</div><div class="top"><div class="n">100</div><div><b>donateurs</b><span>die de website in de lucht houden</span></div></div>
-  <p>${esc(d.text)}</p><div class="bar"><i style="width:45%;background:#2A339C"></i><i style="width:45%;background:#EE6AA4"></i><i style="width:10%;background:#FF4D2E"></i></div>
+  <p>${esc(d.text)}</p><div class="bar"><i style="width:45%;background:#2A339C"></i><i style="width:45%;background:#EE6AA4"></i><i style="width:10%;background:#FFDD57"></i></div>
   <div class="lab">ZO KUN JE HELPEN</div><div class="g"><div class="o" style="background:#FFDD57"><b>Word vriend</b><strong>€ 20</strong><span>per jaar</span></div><div class="o" style="background:#EE6AA4"><b>Geef een klein bedrag</b><strong>€ 3 · 5 · 10</strong><span>eenmalig</span></div><div class="o"><b>Liever direct?</b><strong>bunq.me</strong><span>of overmaken</span></div></div>
   <div class="f">Je betaalt één keer. Er wordt niets automatisch afgeschreven.</div></div>`,
 
@@ -43,7 +49,7 @@ const T = {
   .k{border:2px solid #1A1E45;background:#fff}
   .im{height:250px;background:url(${IMG(d.img)}) ${d.pos||'center'}/cover;position:relative;border-bottom:2px solid #1A1E45}
   .lv{position:absolute;left:16px;top:16px;background:#fff;border:2px solid #1A1E45;font-weight:800;font-size:12px;padding:6px 10px 5px;display:flex;align-items:center;gap:7px}
-  .lv i{width:9px;height:9px;border-radius:50%;background:#FF4D2E;display:block}
+  .lv i{width:9px;height:9px;border-radius:50%;background:#8EE6C4;box-shadow:0 0 0 1.5px #1A1E45;display:block}
   .st{position:absolute;right:20px;top:22px;width:92px;height:92px;border-radius:50%;background:#FFDD57;border:2.5px solid #1A1E45;transform:rotate(-10deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:15px;line-height:1.05}
   .tt{position:absolute;left:18px;bottom:14px;right:18px;color:#fff;font-weight:900;font-size:34px;line-height:1.02;letter-spacing:-.8px;text-shadow:3px 3px 0 #1A1E45}
   .tt em{font-family:F;font-style:italic;font-weight:600;color:#FFDD57}
@@ -86,7 +92,7 @@ const T = {
   h2 em{font-family:F;font-style:italic;font-weight:600;color:#2A339C}
   p{color:#555;font-size:12px;line-height:1.6;margin-top:8px}
   .l{font-weight:800;font-size:11.5px;margin-top:auto;padding-top:10px}
-  .cr{color:#999;font-size:9.5px;margin-top:6px}</style>
+  .cr{color:#5A5D78;font-size:9.5px;margin-top:6px}</style>
   <div class="k"><div class="im">${d.tag?`<span>${esc(d.tag)}</span>`:''}</div><div class="t"><div class="lab">${esc(d.label)}</div><h2>${d.title}</h2><p>${esc(d.sub)}</p>${d.credit?`<div class="cr">${esc(d.credit)}</div>`:''}<div class="l">Lees verder →</div></div></div>`,
 
   social: d => `<style>
@@ -99,12 +105,13 @@ const T = {
   h2{position:absolute;left:18px;right:${d.hr||18}px;bottom:${d.hb||18}px;color:#fff;font-weight:900;font-size:${d.fs||40}px;line-height:1;letter-spacing:-1.2px;text-shadow:4px 4px 0 #1A1E45}
   h2 em{font-family:F;font-style:italic;font-weight:600;color:#FFDD57;letter-spacing:-.5px}
   .big{position:absolute;left:18px;top:62px;color:#FFDD57;font-weight:900;font-size:104px;line-height:1;letter-spacing:-4px;text-shadow:5px 5px 0 #1A1E45}
+  ${!d.img&&!d.hole&&!d.fade&&licht(d.bg)?'h2{color:#1A1E45;text-shadow:3px 3px 0 #fff}h2 em{color:#2A339C}.big{color:#1A1E45;text-shadow:4px 4px 0 #fff}.ph .cr{color:#1A1E45;text-shadow:none}':''}
   .cv{position:absolute;left:0;right:0;top:${d.cvt||60}px;display:flex;justify-content:center;gap:22px}
   .cv img{height:${d.cvh||150}px;border:3px solid #1A1E45}
   .cr{position:absolute;right:10px;bottom:6px;font-size:9px;font-weight:700;color:#fff;text-shadow:1px 1px 0 #1A1E45}
   .b{padding:15px 16px 15px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
   .s{font-size:13px;line-height:1.55;color:#333;font-weight:500}
-  .l{flex:none;font-weight:800;font-size:12px;background:${d.btn||'#FFDD57'};border:2.5px solid #1A1E45;padding:8px 11px;white-space:nowrap}</style>
+  .l{flex:none;font-weight:800;font-size:12px;background:${d.btn||'#FFDD57'};color:${op(d.btn||'#FFDD57')};border:2.5px solid #1A1E45;padding:8px 11px;white-space:nowrap}</style>
   <div class="k"><div class="ph">${d.fade?`<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(42,51,156,.96) 0%,rgba(42,51,156,.75) 30%,rgba(42,51,156,0) 68%)"></div>`:''}${d.big?`<div class="big">${d.big}</div>`:''}${d.covers?`<div class="cv">${d.covers.map((c,i)=>`<img src="${IMG(c)}" style="box-shadow:6px 6px 0 ${['#EE6AA4','#2A339C','#FFDD57'][i]}">`).join('')}</div>`:''}
   <span class="lab ll">${esc(d.l1)}</span><span class="lab lr">${esc(d.l2)}</span>${d.sticker?`<div class="st">${d.sticker}</div>`:''}
   <h2>${d.title}</h2>${d.credit?`<div class="cr">${esc(d.credit)}</div>`:''}</div>
@@ -130,7 +137,7 @@ const T = {
 
   row: d => {
     const lab = d.box
-      ? `<span class="box" style="background:${d.box}">${d.label.split('|').map(esc).join('<br>')}</span>`
+      ? `<span class="box" style="background:${d.box};color:${op(d.box)}">${d.label.split('|').map(esc).join('<br>')}</span>`
       : `<span class="txt">${esc(d.label)}</span>`;
     return `<style>
   #c{display:flex;padding:${d.box ? '23' : '25'}px 28px 22px;border-bottom:3px solid #e8e8e8;min-height:${d.min || 0}px}
@@ -139,8 +146,8 @@ const T = {
   .box{display:inline-block;border:2.5px solid #1A1E45;font-weight:800;font-size:9px;letter-spacing:1.5px;line-height:1.45;padding:5px 8px 4px}
   .m{flex:1}
   h2{font-weight:500;font-size:18px;line-height:1.5;color:#1A1E45;max-width:320px}
-  .s{color:#777;font-weight:600;font-size:11px;margin-top:8px}
-  .c{color:#888;font-weight:400;font-size:10.5px;margin-top:5px}</style>
+  .s{color:#5A5D78;font-weight:600;font-size:11px;margin-top:8px}
+  .c{color:#5A5D78;font-weight:400;font-size:10.5px;margin-top:5px}</style>
   <div class="l">${lab}</div><div class="m"><h2>${esc(d.title)}</h2>${d.sub ? `<div class="s">${esc(d.sub)}</div>` : ''}${d.credit ? `<div class="c">${esc(d.credit)}</div>` : ''}</div>`;
   },
 
@@ -158,7 +165,7 @@ const T = {
   .b{padding:15px 14px 14px}
   .cat{color:#2A339C;font-weight:800;font-size:9.5px;letter-spacing:1.9px}
   h2{font-weight:700;font-size:15px;margin-top:8px}
-  .w{color:#777;font-size:11px;margin-top:10px}</style>
+  .w{color:#5A5D78;font-size:11px;margin-top:10px}</style>
   <div class="k"><div class="t"><b>${d.day}</b><span>${esc(d.mon)} · ${esc(d.wd)}</span></div>
   <div class="b"><div class="cat">${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="w">${esc(d.where)}</div></div></div>`,
 
@@ -184,7 +191,9 @@ const T = {
   <div class="b"><h2>${esc(d.title)}</h2>${d.text ? `<p>${esc(d.text)}</p>` : ''}<div class="l">${esc(d.link)} →</div></div></div>`,
 };
 
-const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+// Oude kleuren in een (gekopieerde) job worden hier vanzelf de nieuwe, zodat een nieuwe editie altijd in het palet van december 2026 uitkomt.
+const NIEUW = {'1F3BD1':'2A339C','E9F25A':'FFDD57','FF7AB6':'EE6AA4','F4F2EC':'FBF6EE','FF4D2E':'EE6AA4','C9D3FF':'D9DCF5','111111':'1A1E45','111':'1A1E45'};
+const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8').replace(/#([0-9a-f]{6}|111)(?![0-9a-f])/gi, (m, h) => NIEUW[h.toUpperCase()] ? '#' + NIEUW[h.toUpperCase()] : m));
 const outDir = process.argv[3];
 const RECTS={};
 (async () => {
