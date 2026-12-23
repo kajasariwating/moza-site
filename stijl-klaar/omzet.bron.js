@@ -19,7 +19,7 @@ function zet(s){
   .replace(RG,function(m,v,a,x,b,y,c){var n=R[a+','+b+','+c];return n?v+n[0]+x+n[1]+y+n[2]:m})}
 /* In regels voor de nachtstand wordt blauwe tekst lichtroze. */
 function css(t){
- t=t.replace(DK,function(m){return m.replace(DT,'$1$2#F9C6DC')});
+ t=t.replace(DK,function(m){return m.replace(DT,'$1$2#F9C6DC').replace(/#(?:1a1a1a|1e1e1e|222222|222|2a2a2a|3b3226)(?![0-9a-f])/gi,'#23265A')});
  return zet(t)}
 /* Zet een ander script steeds de oude kleur terug, dan stoppen we na 8 keer in 2 seconden: zo ontstaat nooit een lus. */
 var T=new WeakMap;

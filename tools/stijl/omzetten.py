@@ -8,8 +8,9 @@ RG = [(r'(?<![\d.])31(\s*,\s*)59\1209(?![\d.])', r'42\g<1>51\g<1>156'), (r'(?<![
       (r'(?<![\d.])255(\s*,\s*)122\g<1>182(?![\d.])', r'238\g<1>106\g<1>164'), (r'(?<![\d.])244(\s*,\s*)242\g<1>236(?![\d.])', r'251\g<1>246\g<1>238'), (r'(?<![\d.])17(\s*,\s*)17\g<1>17(?![\d.])', r'26\g<1>30\g<1>69')]
 RG = [(re.compile(a.replace(r'\g<1>', r'(?:\s*,\s*)').replace(r'\1209', r'(?:\s*,\s*)209')), b) for a, b in RG]
 DT = re.compile(r'(^|[^-\w])(color\s*:\s*)#(1F3BD1|6F86FF|AEBBFF|93A4FF|9DB0FF|8FA0FF)(?![0-9a-f])', re.I)
+DG = re.compile(r'#(?:1a1a1a|1e1e1e|222222|222|2a2a2a|3b3226)(?![0-9a-f])', re.I)
 def zet(s, dk=False):
-    if dk: s = DT.sub(r'\1\2#F9C6DC', s)
+    if dk: s = DG.sub('#23265A', DT.sub(r'\1\2#F9C6DC', s))
     s = HX.sub(lambda m: m[1] + LI[m[2].upper()] if m[2].upper() in LI else m[0], s)
     for a, b in RG: s = a.sub(b, s)
     return s
