@@ -12,12 +12,20 @@ var T=null,KL=true; /* KL: was wachten op de omgezette kleuren, nu niet meer nod
 function zet(){
  if(T)return true;var pg=d.getElementById('page');if(!pg)return false;
  T=d.createElement('div');T.id='mzth';T.innerHTML=D.html;pg.insertBefore(T,pg.firstChild);boven();leef();return true}
-/* De kop van de site staat vast bovenin en wordt met script opgebouwd. Ruimte houden tot de onderkant van de kop, en de pagina tonen zodra die staat. */
-function boven(){var n=0,oud=0,gelijk=0;function meet(){
-  var h=parseFloat(H.style.getPropertyValue('--moza-hb'))||0,top=T.getBoundingClientRect().top+window.pageYOffset;
-  if(h>=150&&window.pageYOffset<5){var p=Math.max(0,Math.round(h-top));if(p!==oud){oud=p;T.style.paddingTop=p+'px';gelijk=0}else if(++gelijk>=3&&KL&&window.mzKlaar){window.mzKlaar();gelijk=-1e6}}
-  if(++n<200)setTimeout(meet,n<120?40:500)}
- T.style.paddingTop=window.innerWidth<980?'191px':'127px';meet();window.addEventListener('resize',function(){n=150;meet()})}
+/* De kop van de site staat vast bovenin en wordt met script opgebouwd. Daar wachten we niet meer op: de pagina is meteen te zien, met de goede ruimte erboven, en de kop komt erbij zodra hij klaar is. */
+function boven(){var K='mzthp',b=window.innerWidth,oud=0,gelijk=0,n=0,kop=false,on=null;
+ try{var o=JSON.parse(localStorage.getItem(K));if(o&&Math.abs(o[0]-b)<40)on=o[1]}catch(x){}
+ oud=on||(b<980?192:208);T.style.paddingTop=oud+'px';
+ function toon(){if(kop)return;kop=true;H.classList.remove('mzth-kop')}
+ H.classList.add('mzth-kop');setTimeout(toon,3000);if(window.mzKlaar)window.mzKlaar();
+ function meet(){if(window.pageYOffset>4){toon();return}
+  var h=parseFloat(H.style.getPropertyValue('--moza-hb'))||0;if(h<150)return;
+  var p=Math.max(0,Math.round(h-T.getBoundingClientRect().top-window.pageYOffset));
+  /* zolang de kop nog groeit niet meebewegen, anders verspringt de pagina */
+  if(p===gelijk){if(p!==oud&&(kop||p>=oud||n>14)){oud=p;T.style.paddingTop=p+'px'}if(p===oud){toon();try{localStorage.setItem(K,JSON.stringify([window.innerWidth,p]))}catch(x){}}}
+  gelijk=p}
+ (function tik(){meet();if(++n<30)setTimeout(tik,n<20?120:500)})();
+ window.addEventListener('resize',function(){setTimeout(meet,60);setTimeout(meet,250)});}
 function tijd(){var e=T.querySelector('[data-tijd]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(x){}}
 function ev(n,p){try{if(window.plausible)window.plausible(n,{props:p})}catch(e){}}
 function leef(){
@@ -38,7 +46,7 @@ function leef(){
   if(N.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){zie=es[es.length-1].isIntersecting}).observe(n);
   n.addEventListener('pointerenter',function(e){muis=e.pointerType==='mouse'});n.addEventListener('pointerleave',function(){muis=false});
-  setInterval(function(){if(!zie||muis||d.hidden)return;var o=i;i=(i+1)%N.length;
+  setInterval(function(){if(!zie||muis||d.hidden||H.classList.contains('mz-still'))return;var o=i;i=(i+1)%N.length;
    [].forEach.call(N,function(x,k){x.classList.toggle('aan',k===i);x.classList.toggle('weg',k===o)});[].forEach.call(S,function(x,k){x.classList.toggle('aan',k===i)})},2600)})();
  /* nieuwer nieuws dan bij het bouwen: na het laden rustig bijwerken */
  function vers(){if(navigator.connection&&navigator.connection.saveData)return;

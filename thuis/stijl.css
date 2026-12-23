@@ -156,3 +156,5 @@ html:root:root.mzth body .moza-toko{background-color:#E9F25A!important}html:root
 
 /* ruimere woordafstand van de leesstand geldt voor artikelen, niet voor deze koppen en lijstjes */
 #mzth *{word-spacing:normal!important}
+/* kop onzichtbaar tot hij helemaal is opgebouwd (thuis/script.js) */
+html #header,html #mz-kop{transition:opacity .15s}html.mzth-kop #header,html.mzth-kop #mz-kop{opacity:0!important}

@@ -2171,7 +2171,7 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
 (function(){
   var KEY='mzLees',S={size:0,rustig:false,links:false,still:false,slow:false};
   try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)for(var k in S)if(k in o)S[k]=o[k];}catch(e){}
-  var root=document.documentElement;
+  var root=document.documentElement;if(/^\/kaarten\/./.test(location.pathname))root.classList.add('mz-kleurnodig');
   function classes(){root.classList.toggle('mz-rustig',!!S.rustig);root.classList.toggle('mz-links',!!S.links);root.classList.toggle('mz-still',!!S.still);root.classList.toggle('mz-big',S.size>0);}
   classes();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -2182,10 +2182,14 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
   function textEls(scope){var out=[];var all=(scope||document.getElementById('page')||document.body).querySelectorAll('p,li,a,span,b,strong,em,i,small,h1,h2,h3,h4,h5,h6,figcaption,blockquote,td,th,dd,dt,label,button,div');
     for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('#header,.mz-lp,.mz-mega,.mz-search,[class*="hero"],.wm-blog-banner,.blog-item-top-wrapper,.moza-credit'))continue;var c=e.childNodes,has=false;for(var j=0;j<c.length;j++){if(c[j].nodeType===3&&c[j].textContent.trim().length>1){has=true;break;}}if(has)out.push(e);}return out;}
   function minSize(){if(!document.getElementById('moza-home'))return;var sc=[document.getElementById('moza-home')].concat([].slice.call(document.querySelectorAll('.mz-v2-don')));sc.forEach(function(s){if(!s)return;textEls(s).forEach(function(e){if(e.dataset.mzmin)return;var fs=parseFloat(getComputedStyle(e).fontSize);if(fs&&fs<14){e.dataset.mzmin=1;e.style.setProperty('font-size','14px','important');}});});}
-  function applySize(scope){var f=F[S.size]||1;textEls(scope).forEach(function(e){
-      if(f===1){if(e.dataset.mzfs){e.style.removeProperty('line-height');if(e.dataset.mzmin)e.style.setProperty('font-size','14px','important');else e.style.removeProperty('font-size');delete e.dataset.mzfs;delete e.dataset.mzlh;}return;}
-      if(!e.dataset.mzfs){var cs=getComputedStyle(e);var b=parseFloat(cs.fontSize);if(!b)return;e.dataset.mzfs=b;var lh=parseFloat(cs.lineHeight);e.dataset.mzlh=(lh&&/px$/.test(cs.lineHeight))?(lh/b).toFixed(3):'';}
-      var base=parseFloat(e.dataset.mzfs);var ff=base>=30?1+(f-1)*.35:f;e.style.setProperty('font-size',(base*ff).toFixed(1)+'px','important');if(e.dataset.mzlh)e.style.setProperty('line-height',e.dataset.mzlh,'important');});}
+  function applySize(scope){var f=F[S.size]||1,els=textEls(scope);
+    if(f===1){els.forEach(function(e){if(e.dataset.mzfs){e.style.removeProperty('line-height');if(e.dataset.mzmin)e.style.setProperty('font-size','14px','important');else e.style.removeProperty('font-size');delete e.dataset.mzfs;delete e.dataset.mzlh;}});return;}
+    /* Eerst alles meten en dan pas vergroten. Anders erft een link of begrip de al vergrote letter van zijn alinea en groeit hij dubbel. */
+    var nw=els.filter(function(e){return !e.dataset.mzfs;}),vast=[];
+    if(nw.length){[].forEach.call(document.querySelectorAll('[data-mzfs]'),function(e){vast.push(e);if(e.dataset.mzmin)e.style.setProperty('font-size','14px','important');else e.style.removeProperty('font-size');e.style.removeProperty('line-height');});
+      nw.map(function(e){var cs=getComputedStyle(e);return [e,parseFloat(cs.fontSize),cs.lineHeight];}).forEach(function(q){if(!q[1])return;q[0].dataset.mzfs=q[1];var lh=parseFloat(q[2]);q[0].dataset.mzlh=(lh&&/px$/.test(q[2]))?(lh/q[1]).toFixed(3):'';vast.push(q[0]);});}
+    else vast=els;
+    vast.forEach(function(e){var base=parseFloat(e.dataset.mzfs);if(!base)return;var ff=base>=30?1+(f-1)*.35:f;e.style.setProperty('font-size',(base*ff).toFixed(1)+'px','important');if(e.dataset.mzlh)e.style.setProperty('line-height',e.dataset.mzlh,'important');});}
   var mo,moT;function watch(){if(mo||!window.MutationObserver)return;var p=document.getElementById('page');if(!p)return;mo=new MutationObserver(function(){clearTimeout(moT);moT=setTimeout(function(){minSize();if(S.size>0)applySize();home();},350);});mo.observe(p,{childList:true,subtree:true});}
   /* ---- homepage: verborgen hoofdtitel en leestijd ---- */
   var rtTxt='',rtBusy=0;
@@ -2221,7 +2225,7 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
       '<div><span class="lp-l">Tekstgrootte</span><div class="lp-seg" role="group" aria-label="Tekstgrootte"><button type="button" aria-label="Normale tekst">A</button><button type="button" aria-label="Grotere tekst">A+</button><button type="button" aria-label="Grootste tekst">A++</button></div></div>'+
       '<div><button type="button" class="lp-tg" data-k="rustig"><span><b>Rustig lezen</b><small>Meer ruimte tussen regels en woorden. Fijn bij dyslexie.</small></span><i class="lp-sw" aria-hidden="true"></i></button>'+
       '<button type="button" class="lp-tg" data-k="links"><span><b>Links onderstrepen</b><small>Zo zie je links niet alleen aan de kleur.</small></span><i class="lp-sw" aria-hidden="true"></i></button>'+
-      '<button type="button" class="lp-tg" data-k="still"><span><b>Minder beweging</b><small>Zet animaties en overgangen uit.</small></span><i class="lp-sw" aria-hidden="true"></i></button></div>'+
+      '<button type="button" class="lp-tg" data-k="still"><span><b>Sobere weergave</b><small>Geen kleuren, animaties en overgangen.</small></span><i class="lp-sw" aria-hidden="true"></i></button></div>'+
       (synth?'<div><span class="lp-l">Voorlezen</span><div class="lp-read"><button type="button" class="lp-play"></button><button type="button" class="lp-rate" aria-label="Rustig voorleestempo">Rustig tempo</button></div><p class="lp-what">De stem van je eigen apparaat leest de tekst voor.</p></div>':'')+
       '<button type="button" class="lp-reset">Alles terugzetten</button>';
     document.body.appendChild(panel);
@@ -3952,7 +3956,7 @@ function hash(el){if(location.hash==='#mzf-nb'){setTimeout(function(){var t=el.q
 function inEditor(){try{return window.top!==window.self&&/^\/config/.test(window.top.location.pathname)}catch(e){return false}}
 function build(){
  if(inEditor())return true;
- var home=location.pathname==='/'||location.pathname==='';
+ var home=(location.pathname==='/'||location.pathname==='')&&!document.documentElement.classList.contains('mzth'); /* de nieuwe voorpagina (mzth) krijgt de gewone footer */
  if(home){var hfs=document.getElementById('footer-sections');if(hfs)[].forEach.call(hfs.children,function(c){c.style.display='none'});var ft=document.querySelector('#mzmob footer.ft');if(!ft)return false;if(ft.getAttribute('data-mzf'))return true;ft.setAttribute('data-mzf','1');ft.classList.add('mzf');ft.innerHTML=html(false);hash(ft);return true}
  if(document.querySelector('footer.mzf'))return true;
  var fs=document.getElementById('footer-sections');if(!fs)return false;
@@ -5653,6 +5657,10 @@ html body #moza-kaart svg .reg,html body #moza-kaart svg .mk-m text{fill:#1A1E45
 html.moza-dark body #moza-kaart .mk-tab[aria-pressed="true"]{border-color:#8F95C9!important}
 html body svg.mzk{padding:0!important;max-width:none!important}
 html.moza-dark.mzf body,html.moza-dark.mzf #page,html.moza-dark.mzf .page-section .section-background,html.moza-dark.mzf .page-section,html.moza-dark.mzf .page-section .content-wrapper,html.moza-dark.mzf .page-section .fluid-engine{background:#16183A!important}
+</style>
+<style id="mz-sober-css">/* Leeshulp, sobere weergave: geen kleur, schaduw en beweging. Op de kaarten blijft kleur staan, want die heeft daar een betekenis (zie mz-kleurnodig in mz-lees-js). */
+html.mz-still:not(.mz-kleurnodig){filter:grayscale(1)}
+html.mz-still body *:not(.mz-lp),html.mz-still body *::before,html.mz-still body *::after{box-shadow:none!important}
 </style>
 <style id="mz-kaart-vol">html body #mzm .main:has(>.mapw:only-child){grid-template-columns:minmax(0,1fr)!important}html body #mzm .main>.mapw:only-child{border-right:0!important}</style>
 <script id="mz-beeld2027-js">

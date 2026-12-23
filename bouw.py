@@ -142,7 +142,7 @@ LIVE_SHA = 'a193d079caf84107f541dba4751eb24e309ffc5b'  # commit met nieuw/balk.j
 LIVE_CSS = pathlib.Path('nieuw/balk.css').read_text() + '\n' + pathlib.Path('nieuw/live.css').read_text() + '''
 @keyframes mzzien{to{visibility:visible}}
 /* voorpagina: de kale Squarespace-pagina niet eerst tonen (de echte voorpagina wordt met script opgebouwd) */
-html.mz-home body #page,html.mz-home body #footer-sections{visibility:hidden;animation:mzzien 0s 3s forwards}
+html.mz-home:not(.mzth) body #page,html.mz-home:not(.mzth) body #footer-sections{visibility:hidden;animation:mzzien 0s 3s forwards}
 /* testversie: wachten tot de nieuwe opmaak er is */
 html.mz-laden body{visibility:hidden}
 '''
