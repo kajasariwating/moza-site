@@ -10,3 +10,6 @@ De testpagina in Squarespace is verborgen (niet gelinkt, noindex). In de header-
 Het script doet alleen iets op de paden in `PADEN` (thuis.js in sjabloon.js). De echte voorpagina verandert dus niet.
 
 Lokaal: `python3 thuis/bouw.py --uit _site` en daarna `python3 thuis/test.py`.
+
+## Kleurproef
+De testpagina gebruikt het palet "Sticker met geel" (`PALET` in bouw.py). `script.js` kleurt kop, menu en footer van de site alleen op deze pagina mee om. Kiest MOZA het palet voor de hele site, zet het dan in de bron en in Ontwerp → Aangepaste CSS (daar staan ook .moza-toko en .moza-theme) en haal het omkleuren uit `script.js`.

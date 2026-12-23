@@ -1,6 +1,6 @@
 html.mzth #page>:not(#mzth),html.mzth #page .page-section{display:none!important}
-#mzth{--bg:#F4F2EC;--fg:#111;--k:#fff;--l:#111;--s:#4a4a4a;--b:#1F3BD1;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--fg);font-size:16px;line-height:1.45;background:var(--bg);text-align:left}
-html.moza-dark #mzth{--bg:#14151A;--fg:#F4F2EC;--k:#1D1F26;--l:#ECECF1;--s:#C9CAD2;--b:#8FA0FF}
+#mzth{--bg:#F4F2EC;--fg:#111;--k:#fff;--l:#111;--s:#4B4E70;--b:#1F3BD1;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--fg);font-size:16px;line-height:1.45;background:var(--bg);text-align:left}
+html.moza-dark #mzth{--bg:#16183A;--fg:#FBF6EE;--k:#23265A;--l:#E6E4F2;--s:#CFCFE6;--b:#F9C6DC}
 #mzth *{box-sizing:border-box}
 #mzth h1,#mzth h2,#mzth h3,#mzth p,#mzth ul,#mzth ol,#mzth li{margin:0;padding:0;font-family:inherit;color:inherit;letter-spacing:normal;text-transform:none}
 #mzth ul,#mzth ol{list-style:none}
@@ -12,7 +12,7 @@ html.moza-dark #mzth{--bg:#14151A;--fg:#F4F2EC;--k:#1D1F26;--l:#ECECF1;--s:#C9CA
 #mzth :focus-visible{outline:3px solid #FF7AB6;outline-offset:3px}
 #mzth .st{color:var(--s);font-size:14px;line-height:1.4;font-weight:400}
 #mzth .lab{display:inline-block;font-size:11px;line-height:1.3;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:2px solid #111;background:#E9F25A;color:#111;white-space:nowrap}
-#mzth .ge{background:#E9F25A;color:#111}#mzth .ro{background:#FF7AB6;color:#111}#mzth .mi{background:#8EE6C4;color:#111}#mzth .wi{background:#fff;color:#111}#mzth .bl{background:#1F3BD1;color:#fff}#mzth .zw{background:#111;color:#fff}
+#mzth .ge{background:#E9F25A;color:#111}#mzth .ro{background:#FF7AB6;color:#111}#mzth .mi{background:#8EE6C4;color:#111}#mzth .lb{background:#B9C3F5;color:#111}#mzth .wi{background:#fff;color:#111}#mzth .bl{background:#1F3BD1;color:#fff}#mzth .zw{background:#111;color:#fff}
 #mzth .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:2px solid #111;font-weight:900;font-size:16px;white-space:nowrap}
 #mzth .btn:hover{background:#111;color:#fff}#mzth .btn.zw:hover{background:#fff;color:#111}
 #mzth .lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
@@ -37,7 +37,7 @@ html.moza-dark #mzth{--bg:#14151A;--fg:#F4F2EC;--k:#1D1F26;--l:#ECECF1;--s:#C9CA
 #mzth .zes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #mzth .ing{border:2px solid #111;background:#fff;color:#111;padding:12px;min-height:136px;display:flex;flex-direction:column;gap:5px;box-shadow:4px 4px 0 #111}
 #mzth .ing svg{width:40px;height:40px;flex:none;stroke:#111;stroke-width:2.5;stroke-linejoin:round}
-#mzth .ing .st{color:#4a4a4a}#mzth .ing:hover{background:#E9F25A}
+#mzth .ing .st{color:#4B4E70}#mzth .ing:hover{background:#E9F25A}
 #mzth .veel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;font-weight:800}
 #mzth .veel span{width:100%}
 #mzth .veel a{min-height:44px;display:inline-flex;align-items:center;border:2px solid #111;background:#E9F25A;color:#111;padding:0 11px;font-size:15px}
@@ -69,7 +69,7 @@ html.moza-dark #mzth{--bg:#14151A;--fg:#F4F2EC;--k:#1D1F26;--l:#ECECF1;--s:#C9CA
 #mzth .per a{background:#E9F25A;color:#111;padding:10px 10px 12px;min-height:76px;font-size:13px;line-height:1.25}
 #mzth .per a:hover{background:#fff}#mzth .per b{display:block;font-weight:900;font-size:19px;letter-spacing:-.02em}
 #mzth .reis{display:grid;grid-template-columns:minmax(0,1fr);border:3px solid var(--l);box-shadow:6px 6px 0 #1F3BD1}
-#mzth .rl{background:#8EE6C4;color:#111;padding:18px 16px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:17px}
+#mzth .rl{background:#F9C6DC;color:#111;padding:18px 16px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:17px}
 #mzth em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600}
 #mzth .rr{background:var(--k);border-top:3px solid var(--l)}#mzth .rr li+li{border-top:1px solid var(--l)}
 #mzth .rr a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 16px}
@@ -79,13 +79,20 @@ html.moza-dark #mzth{--bg:#14151A;--fg:#F4F2EC;--k:#1D1F26;--l:#ECECF1;--s:#C9CA
 #mzth .arch,#mzth .steun,#mzth .blijf{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #mzth .nb{padding:16px 16px 6px}#mzth .nb h3{font-size:20px;font-weight:900;border-bottom:4px solid var(--b);padding-bottom:10px}
 #mzth .rij li+li{border-top:1px solid var(--l)}
-#mzth .nb a{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:13px 0}#mzth .nb .st{line-height:1.6}
-#mzth .foto{display:grid;grid-template-columns:140px 1fr}#mzth .foto .im{display:block;min-height:150px;position:relative;overflow:hidden;border-right:2px solid var(--l)}
-#mzth .foto .im img{position:absolute;inset:0}
-#mzth .foto .tx{padding:12px 14px 14px}#mzth .foto b{display:block;margin-top:8px;line-height:1.3}
-#mzth .leeg{border:3px dashed var(--b);padding:20px 16px;display:flex;flex-direction:column;gap:10px;background:var(--k)}
-#mzth .leeg em{font-size:30px;line-height:1.1;color:var(--b);display:block}
-#mzth .voeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#mzth .voeg .btn{padding:0 6px;font-size:15px}
+#mzth .nb li a{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:13px 0}#mzth .nb .st{line-height:1.6}
+#mzth .koers{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-left:8px solid #FF7AB6;padding:2px 0 0 14px;font-size:17px}#mzth .koers b{font-weight:900}
+#mzth #archief{scroll-margin-top:240px}
+#mzth .rijf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#mzth .fr{display:flex;flex-direction:column;border:2px solid var(--l);background:var(--k)}
+#mzth .fr .im{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--l)}#mzth .fr .im img{position:absolute;inset:0}
+#mzth .fr .tx{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 10px}#mzth .fr .tx b{line-height:1.25}
+#mzth .leegf{border:3px dashed var(--b)}#mzth .leegf .im{border-bottom:3px dashed var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px;color:var(--b)}
+#mzth .leegf em{font-size:20px;line-height:1.1}#mzth .leegf i{font-style:normal;font-weight:900;font-size:30px;line-height:1}
+#mzth .leegf:hover{background:#E9F25A;color:#111}#mzth .leegf:hover .im,#mzth .leegf:hover .st{color:#111}
+#mzth .mee{border:3px solid var(--l);background:var(--k);box-shadow:6px 6px 0 #1F3BD1;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;font-size:17px}#mzth .mee h3{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.12}
+#mzth .nust{border-top:2px solid var(--l);padding-top:12px;font-size:16px}#mzth .nust .lab{margin-right:4px}
+#mzth .voeg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#mzth .voeg .btn{justify-content:space-between}
+#mzth .tel2{border-top:1px solid var(--l);padding:12px 0 10px;font-size:15px}#mzth .tel2 a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 #mzth .zk{border-bottom:4px solid var(--b);padding-bottom:8px;margin-bottom:0}#mzth .zij h2{font-size:24px}
 #mzth .gel li{border-bottom:1px solid var(--l)}#mzth .gel li:nth-child(n+4){display:none}
 #mzth .gel a{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:11px 0;min-height:60px}
@@ -111,7 +118,7 @@ html.moza-dark #mzth{--bg:#14151A;--fg:#F4F2EC;--k:#1D1F26;--l:#ECECF1;--s:#C9CA
 #mzth .bk .im{display:block;aspect-ratio:3/4;border:2px solid #111;background:#fff;overflow:hidden}#mzth .bk .im img{object-fit:contain}
 #mzth .bk b{display:block;font-size:15px;line-height:1.25;margin-top:8px}#mzth .bk span{font-size:15px}
 #mzth .geef{padding:24px 18px;box-shadow:6px 6px 0 #FF7AB6;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:17px}#mzth .geef h2{color:#E9F25A}#mzth .geef .btn{margin-top:auto}
-html.moza-dark #mzth .geef,html.moza-dark #mzth .tip{border:2px solid #ECECF1}
+html.moza-dark #mzth .hf.to{background:#23265A;color:#FBF6EE}html.moza-dark #mzth .to .jr{color:#E9F25A}html.moza-dark #mzth .wd{background:var(--k);color:var(--fg)}html.moza-dark #mzth .geef,html.moza-dark #mzth .tip{border:2px solid var(--l)}
 #mzth .blk{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:2px 12px;align-items:center}
 #mzth .blk h3{font-size:18px}#mzth .blk p{font-size:15px;line-height:1.35;grid-column:1}#mzth .blk .btn{grid-column:2;grid-row:1/3;padding:0 6px;font-size:15px}
 #mzth .pc{display:none}
@@ -129,10 +136,12 @@ html.moza-dark #mzth .geef,html.moza-dark #mzth .tip{border:2px solid #ECECF1}
 #mzth .dz{align-self:flex-start;width:360px;margin-top:4px}#mzth .dr{height:84px}#mzth .dr>span,#mzth .dk{padding:0 18px}#mzth .dr b{font-size:32px}#mzth .dr small{font-size:16px}#mzth .dk{font-size:17px;min-height:50px}
 #mzth .per{grid-template-columns:repeat(6,minmax(0,1fr))}
 #mzth .reis{grid-template-columns:1fr 1.15fr}#mzth .rl{padding:32px;gap:16px;justify-content:center}#mzth .rl h2{font-size:42px}#mzth .rr{border-top:0;border-left:3px solid var(--l)}#mzth .rr a{min-height:78px;padding:12px 22px}#mzth .rr b{font-size:19px}
-#mzth .arch{grid-template-columns:1.15fr .85fr .95fr;gap:24px}#mzth .foto{display:flex;flex-direction:column}#mzth .foto .im{flex:1;min-height:230px;border-right:0;border-bottom:2px solid var(--l)}#mzth .voeg{grid-template-columns:1fr}#mzth .voeg .btn{justify-content:flex-start;padding:0 16px}
+#mzth .koers{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;font-size:20px}#mzth .koers a{white-space:nowrap}#mzth .rijf{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}#mzth .leegf em{font-size:27px}#mzth .arch{grid-template-columns:1.35fr 1fr;gap:28px}#mzth .mee{padding:26px 28px 28px}#mzth .mee h3{font-size:30px}#mzth .voeg{grid-template-columns:repeat(3,auto);justify-content:start}#mzth #archief{scroll-margin-top:260px}
 #mzth .gel li:nth-child(n+4){display:list-item}#mzth .tip{display:block;padding:20px;margin-top:34px;box-shadow:6px 6px 0 #FF7AB6}#mzth .tip h2{color:#E9F25A}#mzth .tip p{margin:8px 0 14px}
 #mzth .dag{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#mzth .wd{grid-column:auto}#mzth .dg{padding:20px}#mzth .dg h3{font-size:24px}
 #mzth .huis{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}#mzth .steun{grid-template-columns:1.6fr 1fr;gap:28px}#mzth .bk{gap:20px}
 #mzth .blijf{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#mzth .blk{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:18px}#mzth .blk .btn{margin-top:auto}
 }
-@media(max-width:374px){#mzth .jr{font-size:32px}#mzth .dk{font-size:13px}#mzth .hi>.btn{font-size:13px;padding:0 6px}#mzth .foto{grid-template-columns:110px 1fr}}
+@media(max-width:374px){#mzth .jr{font-size:32px}#mzth .dk{font-size:13px}#mzth .hi>.btn{font-size:13px;padding:0 6px}}
+/* omlijsting: deze kleuren staan in de Aangepaste CSS van Squarespace (alleen testpagina) */
+html:root:root.mzth body .moza-toko{background-color:#E9F25A!important}html:root:root.mzth body .moza-theme{background-color:#1F3BD1!important;border-color:#1F3BD1!important}html:root:root.mzth.moza-dark body .moza-theme{background-color:#E9F25A!important;border-color:#E9F25A!important}html:root:root.mzth body .moza-inst{box-shadow:inset 0 -3px 0 #E9F25A!important}html:root:root.mzth body .mm-don{background-color:#1F3BD1!important}
