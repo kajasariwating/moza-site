@@ -7,6 +7,9 @@ function lab(it){var t=it.querySelector('legend .title, label.title, legend, .ti
 function sep(list,k,t,o){if(list.querySelector('.'+k))return;var s=document.createElement('div');s.className='mzu-sep '+k;s.textContent=t;s.style.order=o;list.appendChild(s)}
 function tidy(form){var list=form.querySelector('.field-list');if(!list)return;
  [].forEach.call(list.children,function(it){if(!it.classList.contains('form-item'))return;var l=lab(it);for(var i=0;i<ORDER.length;i++)if(ORDER[i][0].test(l)){it.style.order=ORDER[i][1];break}});
+ /* telefoon opent meteen de fotobibliotheek */
+ var fi=list.querySelector('input[type=file]');if(fi&&fi.accept!=='image/*')fi.accept='image/*';
+ [].forEach.call(list.querySelectorAll('.file-upload span'),function(x){if(x.textContent==='Voeg een bestand toe')x.textContent='Kies uit je foto’s'});
  sep(list,'mzs-j','Over jou',7);sep(list,'mzs-r','Afspraken over je foto',11);
  /* alle afspraken aanvinken voor je kunt versturen */
  if(!form.__af){form.__af=1;form.addEventListener('click',function(e){var b=e.target.closest('button[type=submit],.form-submit-button');if(!b)return;
@@ -17,7 +20,7 @@ function build(){var form=document.querySelector('#page form'),blk=form&&form.cl
  if(!blk||!host)return false;if(document.getElementById('mzu'))return true;
  var w=document.createElement('div');w.id='mzu';
  w.innerHTML='<header class="hero"><div class="in"><span class="lbl">Voor de beeldbank van MOZA.nu</span><h1>Jouw foto, bewaard voor later</h1><p>Was je erbij en heb je er een foto van? Stuur hem in voor de beeldbank. Zo kan iedereen zien hoe Molukkers nu leven. Nu en later.</p></div></header>'+
- '<div class="body"><div class="in"><div class="card"><h2>Stuur je foto in</h2><p class="intro">Het kan gewoon vanaf je telefoon. Kies je foto, vertel er iets over en klaar. Maximaal vijf foto’s per keer.</p><div class="slot"></div></div>'+
+ '<div class="body"><div class="in"><div class="card"><h2>Stuur je foto in</h2><p class="intro">Kies je foto, vertel er iets over en klaar. Heb je er meer dan vijf? Vul het formulier dan nog een keer in.</p><div class="slot"></div></div>'+
  '<aside class="side"><h2>Wat gebeurt er met je foto?</h2><ul class="steps">'+
  '<li><span class="n">1</span><span><b>De redactie bekijkt hem</b><span>Past hij bij de beeldbank? En weten we wat, waar en wanneer het was? Anders vragen we het je.</span></span></li>'+
  '<li><span class="n">2</span><span><b>Hij komt in de beeldbank</b><span>Met jouw naam erbij. Iedereen kan hem daar bekijken.</span></span></li>'+
