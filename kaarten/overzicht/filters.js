@@ -11,7 +11,7 @@
   var TH=[
     {id:'natuur',n:'Natuur',c:'#FFDD57'},
     {id:'weer',n:'Weer en zee',c:'#2A339C'},
-    {id:'aarde',n:'Aardbevingen en vulkanen',kort:'Beven en vulkanen',c:'#FF4D2E'},
+    {id:'aarde',n:'Aardbevingen en vulkanen',kort:'Beven en vulkanen',c:'#B9C3F5'},
     {id:'geschiedenis',n:'Geschiedenis',c:'#EDDCB8'},
     {id:'mensen',n:'Mensen en reizen',c:'#EE6AA4'}
   ];
@@ -24,6 +24,7 @@
   '#mzk .k-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}',
   '#mzk .k-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:800 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;border-radius:0;white-space:nowrap;-webkit-tap-highlight-color:transparent}',
   '#mzk .k-chip i{width:12px;height:12px;flex:none;border:2px solid #1A1E45;display:inline-block}',
+  'html.moza-dark #mzk .k-chip:not([aria-pressed="true"]) i{border-color:#ECECF1}',
   '#mzk .k-chip small{font-size:12px;font-weight:700;opacity:.65;font-variant-numeric:tabular-nums}',
   '#mzk .k-chip:hover{box-shadow:3px 3px 0 #EE6AA4}',
   '#mzk .k-chip[aria-pressed="true"]{background:#1A1E45;color:#FFDD57;border-color:#1A1E45;box-shadow:3px 3px 0 #EE6AA4}',
@@ -35,7 +36,7 @@
   '#mzk .k-seg .k-chip{border:0;min-width:72px;justify-content:center}',
   '#mzk .k-seg .k-chip+.k-chip{border-left:2px solid var(--line)}',
   '#mzk .k-seg .k-chip[aria-pressed="true"]{box-shadow:none}',
-  '#mzk .k-seg .k-lv{width:9px;height:9px;border:0;border-radius:50%;background:#FF4D2E}',
+  '#mzk .k-seg .k-lv{width:11px;height:11px;border:1.5px solid #1A1E45;box-sizing:border-box;border-radius:50%;background:#8EE6C4}',
   '#mzk .k-none{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:22px;border:3px dashed var(--line);font-size:17px;font-weight:700}',
   '#mzk .k-none[hidden],#mzk .k-card[hidden]{display:none!important}',
   '#mzk .k-reset{min-height:44px;padding:0 16px;border:3px solid #1A1E45;background:#1A1E45;color:#fff;font:800 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;border-radius:0}',
