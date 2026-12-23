@@ -513,7 +513,7 @@ def kaart_svg(d, geo, buren, kust, brandpunten, wrichting):
         stukken.append(f'<path d="{land}" fill="var(--land)" fill-rule="evenodd"/>')
     if buurlijn:
         stukken.append(f'<path d="{buurlijn}" fill="none" stroke="var(--mut)" stroke-width="1" stroke-opacity=".6"/>')
-    stukken.append(f'<path d="{eigen}" fill="#2A339C" fill-opacity=".16" stroke="#2A339C" stroke-width="3" fill-rule="evenodd"/>')
+    stukken.append(f'<path d="{eigen}" fill="var(--lijn)" fill-opacity=".16" stroke="var(--lijn)" stroke-width="3" fill-rule="evenodd"/>')
     x0, y0 = (0 - minx) * s, (maxy - 0) * s
     stukken.append(f'<rect x="{x0 - 6:.1f}" y="{y0 - 6:.1f}" width="12" height="12" fill="#1A1E45" stroke="#fff" stroke-width="1.5"/>')
     stukken.append(f'<text x="{x0 + 10:.1f}" y="{y0 + 4:.1f}" font-size="12" font-weight="800" fill="var(--inkt)" paint-order="stroke" stroke="var(--land)" stroke-width="3">{e(d["naam"])}</text>')
@@ -526,7 +526,7 @@ def kaart_svg(d, geo, buren, kust, brandpunten, wrichting):
     if wrichting is not None:
         naar = (wrichting + 180) % 360
         stukken.append(f'<g transform="translate({W - 30} {H - 34})"><circle r="20" fill="var(--papier)" stroke="var(--rand)" stroke-width="2"/>'
-                       f'<g transform="rotate({naar:.0f})"><path d="M0 12V-11M-6 -4L0 -11L6 -4" fill="none" stroke="#2A339C" stroke-width="3"/></g></g>'
+                       f'<g transform="rotate({naar:.0f})"><path d="M0 12V-11M-6 -4L0 -11L6 -4" fill="none" stroke="var(--lijn)" stroke-width="3"/></g></g>'
                        f'<text x="{W - 30}" y="{H - 4}" font-size="11" font-weight="800" text-anchor="middle" fill="var(--inkt)">Wind</text>')
     stukken.append('</svg>')
     return ''.join(stukken)
@@ -681,7 +681,7 @@ def mozakop_desktop():
               f'<a class="mzlogo dmoza" href="{_mz("/")}" aria-label="MOZA, naar de voorpagina van moza.nu" title="Naar moza.nu">MOZA</a>'
               '</span>')
     def groep(naam, pad, kl, bg, ico, items):
-        donker = bg in ('#FFDD57', '#EDDCB8')
+        donker = bg not in ('#2A339C', '#1A1E45')
         lijst = ''.join(f'<li><a href="{_mz(u)}">{n}</a></li>' for n, u in items)
         return (f'<div class="mg"><span class="ico" style="background:{bg};color:{"#1A1E45" if donker else "#fff"}">{_sv(ico)}</span>'
                 f'<h3><a href="{_mz(pad)}" style="color:{kl}">{naam}</a></h3><ul>{lijst}</ul></div>')
