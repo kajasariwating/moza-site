@@ -678,7 +678,7 @@ function fix(){var c=document.querySelector('.blog-item-content');if(!c)return;
 var n=0;function loop(){try{fix()}catch(e){}if(++n<60)setTimeout(loop,n<30?300:1000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loop);else loop()})();
 </script>
-<style id="mz-save-css">#mzs{--bg:#fff;--fg:#1A1E45;--mute:#555;--line:#1A1E45;--card:#fff;--acc:#2A339C}html.moza-dark #mzs,html[data-mzdark] #mzs{--bg:#1A1E45;--fg:#fff;--mute:#bbb;--line:#fff;--card:#1a1a1a;--acc:#FFDD57}</style>
+<style id="mz-save-css">#mzs{--bg:#fff;--fg:#1A1E45;--mute:#555;--line:#1A1E45;--card:#fff;--acc:#2A339C}html.moza-dark #mzs,html[data-mzdark] #mzs{--bg:#1A1E45;--fg:#fff;--mute:#bbb;--line:#fff;--card:#23265A;--acc:#FFDD57}</style>
 <script id="mz-save">
 (function(){var KEY='mz-saved',n=0;
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){return []}}
@@ -803,7 +803,7 @@ ld(JSON.parse(JSON.stringify(o)),'mz-ld-product');
 }
 })();
 </script>
-<style id="mz-ksteun-css">#mz-ksteun{--kb:#EDDCB8;--ki:#1A1E45;--kl:#1A1E45;--ks:#2A339C;--km:#3d3b37}html.moza-dark #mz-ksteun{--kb:#1b1f2c;--ki:#F1F1EC;--kl:#F1F1EC;--ks:#EE6AA4;--km:#C9CBD3}
+<style id="mz-ksteun-css">#mz-ksteun{--kb:#EDDCB8;--ki:#1A1E45;--kl:#1A1E45;--ks:#2A339C;--km:#3d3b37}html.moza-dark #mz-ksteun{--kb:#23265A;--ki:#F1F1EC;--kl:#F1F1EC;--ks:#EE6AA4;--km:#C9CBD3}
 #mzk #mz-ksteun{max-width:1240px!important}
 #mzk #mz-ksteun .ksb{align-items:center}
 </style>
@@ -849,7 +849,7 @@ window.mzVerwacht=function(tags){
 <!-- MOZA organisaties: zoekmodule op /organisaties en intro op /organisatie-aanmelden. Data staat in ORGS hieronder (één regel per organisatie). -->
 <style id="mzorg-css">
 #siteWrapper:has(> #mzorg) > #page{display:none!important}
-#mzorg{--bl:#2A339C;--ye:#FFDD57;--pk:#EE6AA4;--rd:#8EE6C4;--ink:#1A1E45;--bg:#fff;--mu:#4a4a4a;--ln:#1A1E45;--card:#fff;font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);margin-top:72px;overflow-x:clip}
+#mzorg{--bl:#2A339C;--ye:#FFDD57;--pk:#EE6AA4;--rd:#B9C3F5;--ink:#1A1E45;--bg:#fff;--mu:#4a4a4a;--ln:#1A1E45;--card:#fff;font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);margin-top:72px;overflow-x:clip}
 html.moza-dark #mzorg{--bg:#121433;--ink:#F1F1EC;--mu:#C9CBD3;--ln:#F1F1EC;--bl:#5A63C9;--card:#16183A}
 #mzorg *{box-sizing:border-box}#mzorg a{color:inherit}
 #mzorg .in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -935,7 +935,7 @@ html.moza-dark #mzoa{--fg:#ECECF1;--bg:#121433;--soft:#16183A;--mute:#C9CBD3;--l
 #mzoa .wa p{margin:0!important;font-size:15px!important;line-height:1.5!important;color:var(--fg)!important}
 #mzoa .wa a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:#1A1E45;color:#fff!important;font-weight:900;font-size:16px;padding:12px 18px;text-decoration:none!important}
 #mzoa .wa a:hover{background:var(--b)}
-html.moza-dark #mzoa .wa a{background:var(--y);color:#1A1E45!important}
+html.moza-dark #mzoa .wa a{background:var(--y)!important;color:#1A1E45!important}
 #mzoa .wa small{font-size:13px;color:var(--mute)}
 #mzoa .note{font-size:13px;line-height:1.5;color:var(--mute);margin:0}
 /* het Squarespace-formulier in MOZA-stijl */
@@ -1016,7 +1016,7 @@ html.moza-dark .mzorg-cta a{background:#FFDD57;color:#1A1E45!important}
 html.moza-dark #mzorg .mzsel-b{background:#23265A;color:#ECECF1;border-color:#ECECF1}
 html.moza-dark #mzorg .mzsel-b.on,html.moza-dark #mzorg .mzsel-b[aria-expanded="true"]{background:#FFDD57;color:#1A1E45}
 html.moza-dark #mzorg .mzsel-p{background:#23265A;color:#ECECF1;border-color:#ECECF1}
-html.moza-dark #mzorg .mzsel-p li:hover,html.moza-dark #mzorg .mzsel-p li:focus{background:#2A2D38}
+html.moza-dark #mzorg .mzsel-p li:hover,html.moza-dark #mzorg .mzsel-p li:focus{background:#16183A}
 @media (max-width:560px){#mzorg .mzsel{display:block;width:100%;min-width:0}#mzorg .mzsel-p{width:100%;max-width:none}}
 
 #mzorg .mzsel-p{min-width:max(100%,320px)!important;width:max-content}
@@ -1929,6 +1929,7 @@ html.moza-dark .mzc-boek .go{background:#FBF6EE;color:#1A1E45!important}
 .mzc-uit .w{display:block;font-size:15px;line-height:1.45;margin-top:6px;color:#1A1E45!important}
 .mzc-uit .go{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;margin-top:12px;background:#2A339C;color:#fff!important;border:2px solid #1A1E45;font-weight:900;font-size:15px}
 a.mzc-uit:hover .go{background:#1A1E45}
+html.moza-dark a.mzc-uit:hover .go{background:#FFDD57;color:#1A1E45!important}
 html.moza-dark .sqs-html-content a.mzc-uit,html.moza-dark a.mzc-uit{background:#1A1E45;border-color:#FBF6EE}
 html.moza-dark .mzc-uit .t,html.moza-dark .mzc-uit .w{color:#FBF6EE!important}
 html.moza-dark .mzc-uit .im{border-color:#FBF6EE}
@@ -2109,10 +2110,10 @@ html:root.moza-dark body a.mz-dorp{border-bottom-color:#8EE6C4!important}html:ro
 .mz-dk .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
 .mz-dk .c{border:1px solid rgba(255,255,255,.22);padding:8px 10px}
 .mz-dk .c b{display:block;font-size:20px;font-weight:900;line-height:1.1}.mz-dk .c small{display:block;font-size:12px;opacity:.75;line-height:1.35}
-.mz-dk .bz{display:block;background:#1C1D22;border-left:4px solid #8EE6C4;padding:8px 10px;font-size:13px;line-height:1.4;margin:0 0 10px;color:#fff!important;text-decoration:none!important}
+.mz-dk .bz{display:block;background:#23265A;border-left:4px solid #8EE6C4;padding:8px 10px;font-size:13px;line-height:1.4;margin:0 0 10px;color:#fff!important;text-decoration:none!important}
 .mz-dk .bz b{display:block;font-size:11px;letter-spacing:.08em;color:#FF7A5C;margin-bottom:2px}
 .mz-dk .bz.beving{border-left-color:#EE6AA4}.mz-dk .bz.beving b{color:#EE6AA4}
-.mz-dk .bz.weer{border-left-color:#7FA2FF}.mz-dk .bz.weer b{color:#9DB7FF}
+.mz-dk .bz.weer{border-left-color:#B9C3F5}.mz-dk .bz.weer b{color:#B9C3F5}
 .mz-dk .bz.nieuws{border-left-color:#FFDD57}.mz-dk .bz.nieuws b{color:#FFDD57}
 .mz-dk a.go{display:flex!important;justify-content:space-between;align-items:center;gap:10px;background:#8EE6C4!important;color:#1A1E45!important;font-weight:800;padding:10px 12px!important;text-decoration:none!important;font-size:15px;margin:0!important;border:0!important}
 .mz-dk a.go:hover{background:#FFDD57!important}
@@ -2224,13 +2225,13 @@ html body .moza-book::before{width:1em;height:.85em;-webkit-mask:url("data:image
 .mz-swp .mz-swi .ic.b{background:#2A339C;color:#fff;font:italic 600 11px/16px 'Fraunces',serif;text-align:center;vertical-align:3px}
 .mz-swp .mz-swi .ic.o{background:#EE6AA4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='3.6' r='2.2' fill='%231A1E45'/%3E%3Ccircle cx='3.3' cy='5.6' r='1.7' fill='%231A1E45'/%3E%3Ccircle cx='12.7' cy='5.6' r='1.7' fill='%231A1E45'/%3E%3Cpath d='M4.3 14.5c0-3.2 1.6-5.4 3.7-5.4s3.7 2.2 3.7 5.4z' fill='%231A1E45'/%3E%3Cpath d='M0 13.6c0-2.4 1.3-4.1 3.3-4.1 1 0 1.6.3 2.1.8-.8 1-1.3 2.2-1.4 3.3zM16 13.6c0-2.4-1.3-4.1-3.3-4.1-1 0-1.6.3-2.1.8.8 1 1.3 2.2 1.4 3.3z' fill='%231A1E45'/%3E%3C/svg%3E") center/12px 12px no-repeat}
 .mz-swp .mz-swi .ic.j{background:#FFDD57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='3.5' width='11' height='10' fill='none' stroke='%231A1E45' stroke-width='1.6'/%3E%3Cpath d='M2.5 6.6h11M5.5 2v3M10.5 2v3' stroke='%231A1E45' stroke-width='1.6'/%3E%3C/svg%3E") center/11px 11px no-repeat}
-.mz-swp .mz-swi .ic.k{background:#FF7A5C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%231A1E45' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat}
+.mz-swp .mz-swi .ic.k{background:#B9C3F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%231A1E45' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat}
 .mz-swp .mz-swi .ic.d{background:#8EE6C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.8 1.2 7.6h2v6.6h3.6V10h2.4v4.2h3.6V7.6h2z' fill='%231A1E45'/%3E%3C/svg%3E") center/11px 11px no-repeat}
 .mz-swp .mz-swi .bki{display:inline-block;width:1em;height:.85em;margin-right:.25em;vertical-align:-.05em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E") center/contain no-repeat}
 .mz-swp .mz-swi strong{display:block;font-weight:900}
 .mz-swp .kort .mz-swi-k a{color:#1A1E45!important;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .mz-swp .mz-swi-dots{white-space:nowrap}
-.mz-swp .mz-swi-dots i.k{background:#FF7A5C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%231A1E45' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px 10px no-repeat}
+.mz-swp .mz-swi-dots i.k{background:#B9C3F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%231A1E45' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px 10px no-repeat}
 .mz-swp .mz-swi-dots i.o{background:#EE6AA4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='3.6' r='2.2' fill='%231A1E45'/%3E%3Ccircle cx='3.3' cy='5.6' r='1.7' fill='%231A1E45'/%3E%3Ccircle cx='12.7' cy='5.6' r='1.7' fill='%231A1E45'/%3E%3Cpath d='M4.3 14.5c0-3.2 1.6-5.4 3.7-5.4s3.7 2.2 3.7 5.4z' fill='%231A1E45'/%3E%3Cpath d='M0 13.6c0-2.4 1.3-4.1 3.3-4.1 1 0 1.6.3 2.1.8-.8 1-1.3 2.2-1.4 3.3zM16 13.6c0-2.4-1.3-4.1-3.3-4.1-1 0-1.6.3-2.1.8.8 1 1.3 2.2 1.4 3.3z' fill='%231A1E45'/%3E%3C/svg%3E") center/10px 10px no-repeat}
 .mz-swp .mz-swi-dots i.j{background:#FFDD57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='3.5' width='11' height='10' fill='none' stroke='%231A1E45' stroke-width='1.6'/%3E%3Cpath d='M2.5 6.6h11M5.5 2v3M10.5 2v3' stroke='%231A1E45' stroke-width='1.6'/%3E%3C/svg%3E") center/9px 9px no-repeat}
 .mz-swp .mz-swi-dots i.d{background:#8EE6C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.8 1.2 7.6h2v6.6h3.6V10h2.4v4.2h3.6V7.6h2z' fill='%231A1E45'/%3E%3C/svg%3E") center/9px 9px no-repeat}
@@ -2262,9 +2263,9 @@ var n=0;(function w(){if(!zet()&&++n<40)setTimeout(w,150);})();
 </script>
 
 <style id="mz-boek-ic-css">
-/* Boek-icoon: rond, net als begrip, organisatie, jaartal en dorp (rood = Toko Buku) */
+/* Boek-icoon: rond, net als begrip, organisatie, jaartal en dorp (lichtblauw = Toko Buku) */
 html:root body a.moza-book::before{display:none!important;content:none!important}
-html:root body a.moza-book::after{content:"";display:inline-block;width:16px;height:16px;margin-left:3px;border-radius:50%;vertical-align:-2px;background:#FF7A5C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%231A1E45' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat!important}
+html:root body a.moza-book::after{content:"";display:inline-block;width:16px;height:16px;margin-left:3px;border-radius:50%;vertical-align:-2px;background:#B9C3F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.4C6.6 3.4 4.5 3 2.3 3.2v8.9c2.2-.2 4.3.2 5.7 1.2 1.4-1 3.5-1.4 5.7-1.2V3.2C11.5 3 9.4 3.4 8 4.4zM8 4.4v8.9' fill='none' stroke='%231A1E45' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat!important}
 </style>
 
 <style id="mz-hreis-css">
@@ -2290,7 +2291,7 @@ html:root body a.moza-book::after{content:"";display:inline-block;width:16px;hei
 html body .mzx-reis{display:none!important}
 .mzx-rail{display:block;box-sizing:border-box;cursor:pointer;position:fixed;z-index:5;width:260px;left:calc((100vw - 1280px)/2 - 290px);top:calc(var(--moza-hh,200px) + 28px);background:#FFDD57;padding:28px 24px;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#1A1E45}
 .mzx-rail .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.mzx-rail .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#8EE6C4}
+.mzx-rail .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#EE6AA4}
 .mzx-rail h2{font-size:24px!important;font-weight:900!important;line-height:1.15!important;margin:12px 0 10px!important;color:#1A1E45!important}
 .mzx-rail p{font-size:15px!important;line-height:1.5!important;margin:0 0 14px!important;color:#1A1E45!important}
 .mzx-rail ol{list-style:none;margin:0 0 18px!important;padding:0!important;border-top:1.5px solid rgba(26,30,69,.25)}
@@ -2445,6 +2446,7 @@ html.moza-dark .mz-mega .kn-it i{border-color:#FBF6EE}
 .mz-mega .kn-head .mg-kt{margin-bottom:6px}
 :is(.mz-mega,.ow-sheet) .kn-go{flex:none;display:inline-block;padding:9px 14px;background:#2A339C;color:#fff!important;border:2px solid #1A1E45;box-shadow:3px 3px 0 #1A1E45;font-weight:800;font-size:14px;text-decoration:none!important;white-space:nowrap}
 :is(.mz-mega,.ow-sheet) .kn-go:hover{background:#1A1E45}
+html.moza-dark :is(.mz-mega,.ow-sheet) .kn-go:hover{background:#FFDD57;color:#1A1E45!important}
 .mz-mega .kn-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .mz-mega .kn-cols.kn-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .mz-mega .kn-col .mg-l{display:block;margin:0 0 8px}
@@ -2533,7 +2535,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
   ];
   /* Producten die geen boek zijn, nooit tonen als boek */
   var NB=/vriend van moza|lidmaatschap|abonnement|print|prent|poster|ansicht|kaartenset|doneer|donatie|cadeaubon|tas\b|shirt|mok\b|sticker/i;
-  var KC=['#8EE6C4','#FFDD57','#2A339C','#EE6AA4','#FBF6EE'];
+  var KC=['#B9C3F5','#FFDD57','#2A339C','#EE6AA4','#FBF6EE'];
   /* Vaste kleur per onderwerp: een onderwerp met eigen kleur (c) schuift de kleuren van de rest niet op */
   function kc(t){return t.c||KC[TH.filter(function(x){return !x.c;}).indexOf(t)%KC.length];}
   /* ---------- data, één keer per dag ---------- */
@@ -2809,8 +2811,8 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
 html.mzs-on .search-result.zp-top .sqs-search-page-item{box-shadow:6px 6px 0 #FFDD57}
 html.mzs-on .zp-badge{display:inline-block;margin:0 8px 0 0;padding:3px 8px;background:#1A1E45;color:#FFDD57;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 html.mzs-on .search-result.zp-noimg .sqs-main-image-container{display:none!important}
-.zp-ow{margin:0 0 28px;padding:22px 24px;background:#fff;color:#1A1E45;box-shadow:inset 0 0 0 2px #1A1E45,6px 6px 0 #8EE6C4;font-family:"Hanken Grotesk",system-ui,sans-serif}
-html.moza-dark .zp-ow{background:#1b1d22;color:#FBF6EE;box-shadow:inset 0 0 0 2px #FBF6EE,6px 6px 0 #8EE6C4}
+.zp-ow{margin:0 0 28px;padding:22px 24px;background:#fff;color:#1A1E45;box-shadow:inset 0 0 0 2px #1A1E45,6px 6px 0 #EE6AA4;font-family:"Hanken Grotesk",system-ui,sans-serif}
+html.moza-dark .zp-ow{background:#23265A;color:#FBF6EE;box-shadow:inset 0 0 0 2px #FBF6EE,6px 6px 0 #EE6AA4}
 .zp-ow-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 16px}
 .zp-ow-h small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .zp-ow-h b{font-size:22px;font-weight:900;letter-spacing:-.02em}
@@ -3207,3 +3209,14 @@ html.mz-hn-steun .mz-nbcta,html.mz-hn-nb .mzda,html.mz-hn-am .mz-nbcta,html.mz-h
 })();
 </script>
 <!-- /mz-hierna -->
+<style id="mz-stijl-donker-css">/* Nieuwe stijl (23-12-2026). "Zo werkt MOZA.nu": door de doorzichtige laag slaat het donker-script (data-dkfix) deze kaarten over, zodat het geel bij hover zichtbaar blijft */
+#mzf-wijs a.mzw{background-image:linear-gradient(transparent,transparent)!important}
+html.moza-dark #mz-agtop a.at-all{color:#F9C6DC}
+/* Podium-label in artikelen: donker op roze, en in donker een blauw vlak in plaats van zwart */
+html:root:root:root body .blog-item-content a.mzpod-tag{color:#1A1E45!important}
+html:root:root.moza-dark body .blog-item-content .mzpod{background:#23265A!important}
+/* Reacties in donker: blauw vlak in plaats van zwart */
+html:root.moza-dark #comments{--mzr-bg:#23265A;--mzr-soft:#16183A}
+/* Koopknoppen in donker: rand, zodat ze niet wegvallen tegen de achtergrond */
+html.moza-dark .product-detail .sqs-add-to-cart-button,html.moza-dark .moza-sticky :is(button,a){box-shadow:inset 0 0 0 2px #8F95C9!important}
+</style>
