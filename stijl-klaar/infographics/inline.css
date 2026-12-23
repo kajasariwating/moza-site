@@ -1,0 +1,85 @@
+/* Kaartjes en grafieken die als SVG of HTML in de artikelen staan, nieuwe stijl 2027.
+   Hoort in bron/header.html (header.css). Alles begint met "html body", zodat het wint van de opmaak in het artikel zelf.
+   Rood blijft alleen waar het iets betekent: Banda 1621, de acties van 1975, branden, en de soorten plekken op Ambon. */
+
+/* Licht: rand om de zeenamen in de kleur van de ondergrond, oud lichtblauw en oud geel weg */
+html body :is(#mz-cijfers,#mz-wijk,#mz-ligging,#mz-banda,#mz-lease,#mz-acties,#mz-schepen,#mz-ambon,#mz-zorg) svg text.zee{stroke:#FBF6EE!important}
+html:not(.moza-dark) body #mz-wijk .mw.a0 .dt,html:not(.moza-dark) body #mz-wijk .lgd span:first-of-type .lg{fill:#8F95C9}
+html:not(.moza-dark) body #mz-wijk .chips button.a0:not(.on) i{background:#8F95C9}
+html:not(.moza-dark) body :is(#mz-lease,#mz-ambon,#mz-zorg) [data-isl].on{fill:#FFDD57!important}
+html body #mz-schepen .bar i{background:#FFDD57}
+html body #mz-schepen .alt{border-left-color:#FFDD57}
+
+/* Rood als sieraad wordt roze, met donkere tekst erop */
+html body #mz-cijfers{--mz-o:#EE6AA4}
+html body #mz-cijfers .gm.top circle,html body #mz-schepen .kA,html body #mz-ligging .gel{fill:#EE6AA4}
+html body #mz-ligging .nl{fill:#EE6AA4;stroke:#EE6AA4}
+html body #mz-ligging .gel{stroke:#EE6AA4}
+html:not(.moza-dark) body #mz-ligging svg text.nlt{fill:#B0306A!important}
+html body #mz-schepen .tag.kA{background:#EE6AA4;color:#1A1E45;-webkit-text-fill-color:#1A1E45}
+html body #mz-wijk .mw.on .dt,html body #mz-wijk .mw:focus-visible .dt,html body :is(#mz-lease,#mz-zorg) .mk.on .pt,html body :is(#mz-lease,#mz-zorg) .mk:focus-visible .pt{fill:#EE6AA4}
+html body #mz-wijk .chips button.on{background:#EE6AA4;color:#1A1E45;-webkit-text-fill-color:#1A1E45}
+html body #mz-wijk .chips button.on i{background:#1A1E45}
+html body #mz-zorg details[open],html body #mz-lease details[open]{border-color:#EE6AA4}
+html body #mz-zorg details[open] summary i,html body #mz-lease details[open] summary i{background:#EE6AA4}
+html body #mz-banda svg .nr circle{fill:#C4321A}
+
+/* Kaart van de monumenten: bronregel iets donkerder */
+html body .mzmk .bron{fill:#575A78;color:#575A78}
+
+/* Donker: land lichter dan de ondergrond, stippen lichtblauw in plaats van donkerblauw */
+html.moza-dark body :is(#mz-cijfers,#mz-wijk,#mz-ligging,#mz-banda,#mz-lease,#mz-acties,#mz-schepen,#mz-ambon,#mz-zorg) :is(.ld,.pv,.isl){fill:#434A8C!important;stroke:#23265A!important}
+html.moza-dark body :is(#mz-cijfers,#mz-wijk,#mz-ligging,#mz-banda,#mz-lease,#mz-acties,#mz-schepen,#mz-ambon,#mz-zorg) svg text{stroke:#23265A!important}
+html.moza-dark body :is(#mz-cijfers,#mz-wijk,#mz-ligging,#mz-banda,#mz-lease,#mz-acties,#mz-schepen,#mz-ambon,#mz-zorg) svg text:is(.sm,.zee){fill:#D9DCF5!important;-webkit-text-fill-color:#D9DCF5!important}
+html.moza-dark body #mz-banda svg .nr text{stroke:none!important}
+html.moza-dark body #mz-cijfers .gm:not(.top) circle,html.moza-dark body #mz-banda .gm:not(.bd) circle,html.moza-dark body #mz-schepen .kR,html.moza-dark body #mz-lease .mk:not(.on):not(.me) .pt,html.moza-dark body #mz-zorg .mk:not(.on):not(.me) .pt{fill:#B9C3F5}
+html.moza-dark body #mz-acties svg circle.pt[style*="2A339C" i],html.moza-dark body #mz-acties svg circle.pt[style*="42, 51, 156"],html.moza-dark body #mz-acties svg circle.pt[fill="#2A339C" i]{fill:#B9C3F5!important}
+html.moza-dark body #mz-acties li i[style*="2A339C" i],html.moza-dark body #mz-acties li i[style*="42, 51, 156"]{background:#B9C3F5!important}
+html.moza-dark body #mz-ligging .ml{fill:#B9C3F5;stroke:#B9C3F5}
+html.moza-dark body #mz-ligging :is(.eq,.sep){stroke:#8F95C9}
+html.moza-dark body #mz-ligging .sb{stroke:#ECECF1}
+html.moza-dark body #mz-ligging svg text:is(.hl,.nlt){fill:#F9C6DC!important;-webkit-text-fill-color:#F9C6DC!important}
+html.moza-dark body #mz-wijk .mw:not(.on) .dt,html.moza-dark body #mz-wijk .lgd .lg{fill:#B9C3F5}
+html.moza-dark body #mz-wijk .mw.a0:not(.on) .dt,html.moza-dark body #mz-wijk .lgd span:first-of-type .lg{fill:#8F95C9}
+html.moza-dark body #mz-wijk .chips button:not(.on) i{background:#B9C3F5}
+html.moza-dark body #mz-wijk .chips button.a0:not(.on) i{background:#8F95C9}
+html.moza-dark body :is(#mz-lease,#mz-ambon,#mz-zorg) [data-isl].on{fill:#6F77BE!important}
+html.moza-dark body #mz-zorg details:not([open]) summary i,html.moza-dark body #mz-lease details:not([open]) summary i{background:#B9C3F5}
+html.moza-dark body :is(#mz-lease,#mz-ambon,#mz-zorg) .bd a{color:#F9C6DC!important;-webkit-text-fill-color:#F9C6DC!important}
+
+/* Donker: staven, cijfers en links in Molukkers in cijfers */
+html.moza-dark body #mz-cijfers{--mz-bg:#16183A;--mz-card:#23265A;--mz-line:#434A8C;--mz-land:#434A8C;--mz-water:#16183A;--mz-mute:#B9BCD8;--mz-b:#B9C3F5}
+html.moza-dark body #mz-cijfers .mz-seg.s0{color:#1A1E45;-webkit-text-fill-color:#1A1E45}
+html.moza-dark body #mz-cijfers .mz-kpi{background:#2A339C}
+html.moza-dark body #mz-cijfers :is(.mz-kick,a:not(.mz-nav a)){color:#F9C6DC;-webkit-text-fill-color:#F9C6DC}
+
+/* Donker: scheepskaartjes. De tekst in de balk is donker, dus de balk zelf moet licht zijn */
+html.moza-dark body #mz-schepen .bar{background:#8F95C9}
+html.moza-dark body #mz-schepen .tag.kR{background:#B9C3F5;color:#1A1E45;-webkit-text-fill-color:#1A1E45}
+html.moza-dark body #mz-schepen .kd.on .pt{stroke:#fff}
+
+/* Witte tekst op oranjerood of roze was te licht */
+/* s3 is de vierde kleur in Aantal Molukse grootouders en mag dus niet gelijk zijn aan het roze van s1 */
+html body #mz-cijfers .s3{background:#8F95C9}
+html.moza-dark body #mz-cijfers .s3{background:#FBF6EE}
+html body #mz-cijfers .mz-seg.s3{color:#1A1E45;-webkit-text-fill-color:#1A1E45}
+html body #mz-banda li>i{background:#C4321A}
+/* Legenda bij Waar liggen de Molukken: vakjes gelijk aan de kaart */
+html body #mz-ligging .key[style*="FF4D2E" i],html body #mz-ligging .key[style*="255, 77, 46"]{background:#EE6AA4!important}
+html.moza-dark body #mz-ligging .key[style*="2A339C" i],html.moza-dark body #mz-ligging .key[style*="42, 51, 156"]{background:#B9C3F5!important}
+/* Donker: vlakken grijs wordt blauw, boeklink leesbaar */
+html.moza-dark body #mz-schepen .sc,html.moza-dark body :is(#mz-lease,#mz-ambon,#mz-zorg) details,html.moza-dark body :is(#mz-schepen,#mz-wijk,#mz-zorg) input,html.moza-dark body #mz-wijk .chips button:not(.on){background:#30366F}
+html.moza-dark body #mz-acties a{color:#F9C6DC!important;-webkit-text-fill-color:#F9C6DC!important}
+
+/* Fout die nu ook al live staat: de staven in Molukkers in cijfers heten .mz-bar, net als de vaste balk "Volgend verhaal".
+   Daardoor zweefden ze onder in beeld en waren de grafieken leeg. */
+html body #mz-cijfers .mz-bar{position:static!important;inset:auto!important;display:block!important;height:18px!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important;border:0!important;box-shadow:none!important;transform:none!important;opacity:1!important;visibility:visible!important;animation:none!important;transition:none!important;z-index:auto!important}
+
+/* Kaart bij Rook van bosbranden */
+html body #moza-kaart .mk-chip:not(.none):not(.air):not(.zoom){background:#C4321A}
+html.moza-dark body #moza-kaart .mk-lbl{color:#F9C6DC!important;-webkit-text-fill-color:#F9C6DC!important}
+html.moza-dark body #moza-kaart :is(.mk-legend,.mk-legend span,.mk-foot){color:#D9DCF5!important;-webkit-text-fill-color:#D9DCF5!important}
+html.moza-dark body #moza-kaart .mk-panel :is(h4,p){color:#1A1E45!important;-webkit-text-fill-color:#1A1E45!important}
+/* De witte rand om de plaatsnamen werkte niet, waardoor donkere letters op blauw stonden */
+html body #moza-kaart svg .reg,html body #moza-kaart svg .mk-m text{fill:#1A1E45!important;-webkit-text-fill-color:#1A1E45!important;stroke:#fff!important;stroke-width:5px!important;paint-order:stroke!important;stroke-linejoin:round!important}
+html.moza-dark body #moza-kaart .mk-tab[aria-pressed="true"]{border-color:#8F95C9!important}
