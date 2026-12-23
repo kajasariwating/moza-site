@@ -145,3 +145,11 @@ html:root:root.mzth body .moza-toko{background-color:#E9F25A!important}html:root
 
 /* brede schermen: het reisblok staat links in de rand, dan niet ook nog in de pagina */
 @media(min-width:1860px){html.mzth .mzx-rail{z-index:20!important}#mzth [data-b=reizen]{display:none!important}}
+
+/* donateursblok met een echte reportage */
+#mzth .geef .gf{position:relative;display:block;align-self:stretch;margin:-24px -18px 6px;overflow:hidden}
+#mzth .geef .gf img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .35s}
+#mzth .geef .gf:hover img{transform:scale(1.03)}
+#mzth .geef .gf span{position:absolute;left:0;bottom:0;background:#fff;color:#111;font-size:14px;font-weight:800;padding:6px 10px}
+#mzth .geef mark{background:#E9F25A;color:#111;font-weight:900;padding:0 5px}
+#mzth .geef .gk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:auto}
