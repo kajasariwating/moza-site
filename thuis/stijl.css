@@ -142,3 +142,6 @@ html.moza-dark #mzth .hf.to{background:#23265A;color:#FBF6EE}html.moza-dark #mzt
 @media(max-width:374px){#mzth .jr{font-size:32px}#mzth .dk{font-size:13px}#mzth .hi>.btn{font-size:13px;padding:0 6px}}
 /* omlijsting: deze kleuren staan in de Aangepaste CSS van Squarespace (alleen testpagina) */
 html:root:root.mzth body .moza-toko{background-color:#E9F25A!important}html:root:root.mzth body .moza-theme{background-color:#1F3BD1!important;border-color:#1F3BD1!important}html:root:root.mzth.moza-dark body .moza-theme{background-color:#E9F25A!important;border-color:#E9F25A!important}html:root:root.mzth body .moza-inst{box-shadow:inset 0 -3px 0 #E9F25A!important}html:root:root.mzth body .mm-don{background-color:#1F3BD1!important}
+
+/* brede schermen: het reisblok staat links in de rand, dan niet ook nog in de pagina */
+@media(min-width:1860px){html.mzth .mzx-rail{z-index:20!important}#mzth [data-b=reizen]{display:none!important}}

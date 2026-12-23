@@ -41,6 +41,10 @@ function boven(){var n=0,oud=0,gelijk=0;function meet(){
 function tijd(){var e=T.querySelector('[data-tijd]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(x){}}
 function ev(n,p){try{if(window.plausible)window.plausible(n,{props:p})}catch(e){}}
 function leef(){
+ /* reisblok links op brede schermen: zelfde blok als op de huidige voorpagina, bouw.py haalt het uit bron/footer.html */
+ (function(){try{__REIS__}catch(x){}})();
+ /* zolang dit de testpagina is: ook de nieuwe beeldbank laten zien */
+ if(P!=='/')[].forEach.call(T.querySelectorAll('a[href="/beeldbank"]'),function(a){a.href='/beeldbank?nieuw'});
  tijd();setInterval(tijd,20000);
  /* de site kleurt in nachtstand zelf witte vlakken om (data-dkfix); dit blok heeft eigen nachtkleuren */
  new MutationObserver(function(ms){ms.forEach(function(m){var x=m.target;if(!x.hasAttribute('data-dkfix'))return;['background-color','color','border-top-color','border-color','stroke','fill'].forEach(function(q){x.style.removeProperty(q)});x.removeAttribute('data-dkfix')})}).observe(T,{attributes:true,subtree:true,attributeFilter:['data-dkfix']});

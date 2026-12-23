@@ -202,7 +202,10 @@ def bouw():
     o.append('<section class="vak lui" data-b="volgen" aria-labelledby="th-bl"><h2 id="th-bl" style="margin-bottom:14px">Blijf op de hoogte</h2><div class="blijf"><div class="krt blk"><h3>Nieuwsbrief</h3><p>Elke donderdag het belangrijkste over Molukkers in je mailbox.</p><a class="btn bl" href="/lezen#mzf-nb">Schrijf je in →</a></div><div class="krt blk"><h3>WhatsApp-kanaal</h3><p>Het laatste Molukse nieuws op je telefoon.</p><a class="btn ge" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg MOZA →</a></div><div class="krt blk"><h3>Mijn MOZA</h3><p>Bewaar verhalen en lees ze later terug.</p><a class="btn wi" href="/mijn-moza">Log in →</a></div></div></section></div>')
     css = re.sub(r'\s*\n\s*', '', kleur((HIER / 'stijl.css').read_text()))
     data = {'css': css, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
-    return (HIER / 'script.js').read_text().replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('\u2028', '').replace('\u2029', ''))
+    foot = (HIER.parent / 'bron' / 'footer.html').read_text()
+    reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)
+    reis = "var U='?utm_source=moza&utm_medium=homepage&utm_campaign=reisblok';" + reis[0] + "var fo=d.querySelector('footer,#footer-sections');if(fo&&window.IntersectionObserver)new IntersectionObserver(function(es){rl.style.visibility=es[es.length-1].isIntersecting?'hidden':''}).observe(fo)" if reis else ''
+    return (HIER / 'script.js').read_text().replace('__REIS__', reis).replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('\u2028', '').replace('\u2029', ''))
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--uit', default='_site'); a.add_argument('--cache', default='dorp/.cache'); a = a.parse_args()
