@@ -1,0 +1,106 @@
+<style id="mzu-css">
+html.mzu-on #page section.page-section{display:none!important}
+#mzu{--b:#2A339C;--y:#FFDD57;--p:#EE6AA4;--fg:#1A1E45;--bg:#fff;--soft:#FBF6EE;--mute:#4a4a4a;--line:#1A1E45;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--fg);background:var(--bg);overflow-x:clip}
+html.moza-dark #mzu{--fg:#ECECF1;--bg:#16183A;--soft:#23265A;--mute:#C9CBD3;--line:#ECECF1}
+#mzu *{box-sizing:border-box}
+#mzu .in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+#mzu .hero{background:var(--b);color:#fff}
+#mzu .hero .in{padding-top:56px;padding-bottom:52px;display:flex;flex-direction:column;gap:14px}
+#mzu .lbl{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#mzu h1{margin:0!important;font-family:inherit!important;font-size:clamp(40px,7vw,76px)!important;line-height:.95!important;font-weight:900!important;letter-spacing:-.04em!important;color:var(--y)!important;text-wrap:balance}
+#mzu .serif{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(22px,3vw,30px);color:var(--p)}
+#mzu .hero p{margin:0!important;max-width:640px;font-size:18px!important;line-height:1.55!important;color:#fff!important}
+#mzu .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#mzu .chips span{background:#fff;color:#1A1E45;font-size:14px;font-weight:800;padding:6px 12px}
+#mzu .body .in{padding-top:48px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+#mzu .card{background:#fff;color:#1A1E45;border:3px solid #1A1E45;box-shadow:10px 10px 0 var(--y);padding:28px;min-width:0}
+#mzu .card h2,#mzu .side h2{margin:0 0 6px!important;font-family:inherit!important;font-size:26px!important;font-weight:900!important;letter-spacing:-.02em!important;line-height:1.15!important}
+#mzu .card h2{color:#1A1E45!important}
+#mzu .card .intro{margin:0 0 18px!important;font-size:15px!important;line-height:1.5!important;color:#4a4a4a!important}
+#mzu .side{display:flex;flex-direction:column;gap:22px;min-width:0}
+#mzu .side h2{color:var(--fg)!important}
+#mzu .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+#mzu .steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:0}
+#mzu .steps li::before{display:none}
+#mzu .steps .n{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--fg);color:var(--bg);font-weight:900}
+#mzu .steps b{display:block;font-size:16px;font-weight:900;margin-bottom:2px}
+#mzu .steps span span{font-size:15px;line-height:1.5;color:var(--mute)}
+#mzu .wa{display:flex;flex-direction:column;gap:10px;background:var(--soft);border:3px solid var(--line);padding:20px}
+#mzu .wa p{margin:0!important;font-size:15px!important;line-height:1.5!important;color:var(--fg)!important}
+#mzu .wa a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:#1A1E45;color:#fff!important;font-weight:900;font-size:16px;padding:12px 18px;text-decoration:none!important}
+#mzu .wa a:hover{background:var(--b)}
+html.moza-dark #mzu .wa a{background:var(--y);color:#1A1E45!important}
+#mzu .wa small{font-size:13px;color:var(--mute)}
+#mzu .note{font-size:13px;line-height:1.5;color:var(--mute);margin:0}
+/* het Squarespace-formulier in MOZA-stijl */
+#mzu .slot .sqs-block{padding:0!important}
+#mzu form *{font-family:'Hanken Grotesk',system-ui,sans-serif!important;border-radius:0!important}
+#mzu form .field-list{display:flex!important;flex-direction:column;gap:22px}
+#mzu form .form-item{margin:0!important;color:#1A1E45!important}
+#mzu form .title,#mzu form legend .title,#mzu form label.title{font-size:16px!important;font-weight:800!important;color:#1A1E45!important;margin-bottom:6px!important}
+#mzu form .description{font-size:14px!important;color:#4a4a4a!important;font-weight:400!important}
+#mzu form .description.required{font-size:12px!important;font-weight:700!important;color:#4a4a4a!important;margin-left:6px}
+#mzu form .caption-text{font-size:13px!important;color:#4a4a4a!important}
+#mzu form input[type=text],#mzu form input[type=email],#mzu form input[type=date],#mzu form input[type=tel],#mzu form input:not([type]),#mzu form textarea,#mzu form select{background:#fff!important;color:#1A1E45!important;border:2px solid #1A1E45!important;border-radius:0!important;padding:13px 14px!important;font-size:17px!important;min-height:50px;box-shadow:none!important;width:100%}
+#mzu form textarea{min-height:130px}
+#mzu form .form-button-wrapper{margin-top:28px!important}
+#mzu form input:focus,#mzu form textarea:focus,#mzu form select:focus{outline:3px solid var(--b)!important;outline-offset:1px}
+#mzu form .form-input-effects{display:none!important}
+#mzu form .radio .option,#mzu form .checkbox .option{margin:0!important}
+#mzu form .radio fieldset,#mzu form fieldset.radio{display:flex;flex-wrap:wrap;gap:8px}
+#mzu form fieldset.radio legend{width:100%}
+#mzu form fieldset.radio .option label{display:inline-flex!important;align-items:center;gap:8px;border:2px solid #1A1E45;padding:10px 14px;min-height:46px;cursor:pointer;font-weight:800;background:#fff}
+#mzu form fieldset.radio .option label:has(input:checked){background:#1A1E45;color:var(--y)}
+#mzu form fieldset.radio .radio-label{font-size:16px!important}
+#mzu form input[type=radio],#mzu form input[type=checkbox]{accent-color:#2A339C}
+#mzu form .radio-mark,#mzu form .radio-outline{border-radius:50%!important}
+#mzu form .checkbox .option label{font-size:15px!important;font-weight:700}
+#mzu form .file-upload{border:2px dashed #1A1E45!important;background:#FBF6EE!important;padding:16px!important}
+#mzu form .file-upload button,#mzu form .file-upload [role=button]{background:#fff!important;color:#1A1E45!important;border:2px solid #1A1E45!important;font-weight:900!important}
+#mzu form .form-item.mzu-hide{display:none!important}
+#mzu form .mzu-sep{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4a4a4a;border-top:3px solid #1A1E45;padding-top:16px;margin-top:4px}
+#mzu form button.form-submit-button,#mzu form button[type=submit]{background:#1A1E45!important;color:#fff!important;border:0!important;font-weight:900!important;font-size:17px!important;min-height:54px;padding:14px 24px!important;letter-spacing:0!important;text-transform:none!important;box-shadow:6px 6px 0 var(--p)}
+#mzu form button.form-submit-button:hover{background:#2A339C!important}
+#mzu .form-submission-text,#mzu .form-submission-html{font-size:18px!important;line-height:1.55!important;color:#1A1E45!important;background:var(--y);padding:20px;border:3px solid #1A1E45}
+@media (max-width:900px){#mzu .body .in{grid-template-columns:minmax(0,1fr);gap:32px}#mzu .card{padding:20px;box-shadow:6px 6px 0 var(--y)}}
+#mzu .hero .in{padding-top:36px;padding-bottom:34px}#mzu h1{font-size:clamp(36px,6vw,64px)!important;line-height:1!important}
+#mzu .na{border-left:6px solid #EE6AA4;padding:2px 0 2px 14px;font-size:15px;line-height:1.5;margin:0;color:var(--fg)}
+#mzu form .file-upload{padding:22px 16px!important;text-align:center}#mzu form .file-upload button,#mzu form .file-upload [role=button]{min-height:52px;background:#2A339C!important;color:#fff!important;font-size:17px!important}
+#mzu form .checkbox .option{padding:12px 0!important;border-top:1px solid #1A1E45}#mzu form .checkbox .option label{font-weight:400!important;font-size:16px!important;line-height:1.45!important}
+#mzu .mzf-fout{background:#1A1E45;color:#fff;padding:12px 14px;font-weight:800;font-size:16px;margin:0}
+#mzu .reeks{background:#F9C6DC;color:#1A1E45;border:3px solid #1A1E45;padding:18px}#mzu .reeks h2{color:#1A1E45!important;font-size:20px!important}#mzu .reeks p{margin:0!important;color:#1A1E45!important;font-size:15px!important;line-height:1.5!important}
+</style>
+<script id="mzfi-js">(function(){
+/* Foto insturen voor de beeldbank (testversie, 23-12-2026). Vormgeving om het Squarespace-formulier heen. */
+if(!/^\/foto-insturen\/?$/.test(location.pathname)||/squarespace\.com$/.test(location.hostname))return;
+var H=document.documentElement;H.classList.add('mzu-on');
+var ORDER=[[/kies je foto/i,1],[/wat zie je/i,2],[/waar is/i,3],[/wanneer/i,4],[/waarom/i,5],[/reeks/i,6],[/je naam/i,8],[/e-mail/i,9],[/telefoon/i,10],[/toestemming/i,12]];
+function lab(it){var t=it.querySelector('legend .title, label.title, legend, .title');return t?t.textContent:''}
+function sep(list,k,t,o){if(list.querySelector('.'+k))return;var s=document.createElement('div');s.className='mzu-sep '+k;s.textContent=t;s.style.order=o;list.appendChild(s)}
+function tidy(form){var list=form.querySelector('.field-list');if(!list)return;
+ [].forEach.call(list.children,function(it){if(!it.classList.contains('form-item'))return;var l=lab(it);for(var i=0;i<ORDER.length;i++)if(ORDER[i][0].test(l)){it.style.order=ORDER[i][1];break}});
+ sep(list,'mzs-j','Over jou',7);sep(list,'mzs-r','Afspraken over je foto',11);
+ /* alle afspraken aanvinken voor je kunt versturen */
+ if(!form.__af){form.__af=1;form.addEventListener('click',function(e){var b=e.target.closest('button[type=submit],.form-submit-button');if(!b)return;
+  var v=[].filter.call(form.querySelectorAll('.form-item'),function(it){return /toestemming/i.test(lab(it))})[0];if(!v)return;
+  var c=v.querySelectorAll('input[type=checkbox]'),mis=[].some.call(c,function(x){return !x.checked}),f=form.querySelector('.mzf-fout');
+  if(mis){e.preventDefault();e.stopImmediatePropagation();if(!f){f=document.createElement('p');f.className='mzf-fout';f.setAttribute('role','alert');f.textContent='Vink alle afspraken aan. Dan mogen we je foto bewaren en laten zien.';v.appendChild(f)}v.scrollIntoView({behavior:'smooth',block:'center'})}else if(f)f.remove()},true)}}
+function build(){var form=document.querySelector('#page form'),blk=form&&form.closest('.sqs-block'),host=document.querySelector('#page #sections')||document.querySelector('#page');
+ if(!blk||!host)return false;if(document.getElementById('mzu'))return true;
+ var w=document.createElement('div');w.id='mzu';
+ w.innerHTML='<header class="hero"><div class="in"><span class="lbl">Voor de beeldbank van MOZA.nu</span><h1>Jouw foto, bewaard voor later</h1><p>Was je erbij en heb je er een foto van? Stuur hem in voor de beeldbank. Zo kan iedereen zien hoe Molukkers nu leven. Nu en later.</p></div></header>'+
+ '<div class="body"><div class="in"><div class="card"><h2>Stuur je foto in</h2><p class="intro">Het kan gewoon vanaf je telefoon. Kies je foto, vertel er iets over en klaar. Maximaal vijf foto’s per keer.</p><div class="slot"></div></div>'+
+ '<aside class="side"><h2>Wat gebeurt er met je foto?</h2><ul class="steps">'+
+ '<li><span class="n">1</span><span><b>De redactie bekijkt hem</b><span>Past hij bij de beeldbank? En weten we wat, waar en wanneer het was? Anders vragen we het je.</span></span></li>'+
+ '<li><span class="n">2</span><span><b>Hij komt in de beeldbank</b><span>Met jouw naam erbij. Iedereen kan hem daar bekijken.</span></span></li>'+
+ '<li><span class="n">3</span><span><b>We gebruiken hem bij artikelen</b><span>Ook dan staat jouw naam als fotograaf bij de foto.</span></span></li></ul>'+
+ '<p class="na">Jij blijft de maker en houdt je rechten. We verkopen je foto niet zonder afspraak met jou. Wil je hem later toch weg hebben? Mail naar info@moza.nu.</p>'+
+ '<div class="reeks"><h2>Heb je een hele reeks?</h2><p>Fotografeer je vaker of heb je een serie? Dan kan er ook een licentie op in de beeldbank. Kies in het formulier voor een reeks. We nemen contact met je op en maken samen een afspraak over de prijs.</p></div>'+
+ '<p class="note">Je gegevens gebruiken we alleen voor je inzending. Lees de <a href="/privacyverklaring" style="color:inherit;text-decoration:underline">privacyverklaring</a>.</p></aside></div></div>';
+ host.parentNode.insertBefore(w,host.nextSibling);w.querySelector('.slot').appendChild(blk);tidy(form);
+ new MutationObserver(function(){var f=blk.querySelector('form');if(f)tidy(f)}).observe(blk,{childList:true,subtree:true});
+ function pad(){var hd=document.querySelector('#header');if(!hd)return;var hb=hd.getBoundingClientRect().bottom,cur=parseFloat(w.style.marginTop)||0,wt=w.getBoundingClientRect().top-cur,need=window.scrollY<5?Math.max(0,Math.ceil(hb-wt)):cur;w.style.marginTop=need?need+'px':''}
+ pad();setTimeout(pad,300);setTimeout(pad,1200);window.addEventListener('resize',pad);return true}
+var t=0;(function go(){if(build()||++t>60)return;setTimeout(go,200)})();
+})();
+</script>
