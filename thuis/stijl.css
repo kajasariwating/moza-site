@@ -115,7 +115,7 @@ html.moza-dark #mzth{--bg:#16183A;--fg:#FBF6EE;--k:#23265A;--l:#E6E4F2;--s:#CFCF
 #mzth .huis b{display:block;font-weight:900;font-size:17px;line-height:1.2}#mzth .huis .st{display:block;margin-top:4px}
 #mzth .toko{border:3px solid #111;padding:20px 16px;box-shadow:6px 6px 0 #1F3BD1}
 #mzth .bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#mzth .bk .im{display:block;aspect-ratio:3/4;border:2px solid #111;background:#fff;overflow:hidden}#mzth .bk .im img{object-fit:contain}
+#mzth .bk .im{display:block;aspect-ratio:5/7;border:2px solid #111;background:#fff;overflow:hidden}#mzth .bk .im img{object-fit:cover;transform:scale(1.03)}
 #mzth .bk b{display:block;font-size:15px;line-height:1.25;margin-top:8px}#mzth .bk span{font-size:15px}
 #mzth .geef{padding:24px 18px;box-shadow:6px 6px 0 #FF7AB6;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:17px}#mzth .geef h2{color:#E9F25A}#mzth .geef .btn{margin-top:auto}
 html.moza-dark #mzth .hf.to{background:#23265A;color:#FBF6EE}html.moza-dark #mzth .to .jr{color:#E9F25A}html.moza-dark #mzth .wd{background:var(--k);color:var(--fg)}html.moza-dark #mzth .geef,html.moza-dark #mzth .tip{border:2px solid var(--l)}
