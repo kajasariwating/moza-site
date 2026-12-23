@@ -2172,7 +2172,7 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
   var KEY='mzLees',S={size:0,rustig:false,links:false,still:false,slow:false};
   try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)for(var k in S)if(k in o)S[k]=o[k];}catch(e){}
   var root=document.documentElement;if(/^\/kaarten\/./.test(location.pathname))root.classList.add('mz-kleurnodig');
-  function classes(){root.classList.toggle('mz-rustig',!!S.rustig);root.classList.toggle('mz-links',!!S.links);root.classList.toggle('mz-still',!!S.still);root.classList.toggle('mz-big',S.size>0);}
+  function classes(){root.classList.toggle('mz-rustig',!!S.rustig);root.classList.toggle('mz-links',!!S.links);root.classList.toggle('mz-still',!!S.still);if(window.mzSober)window.mzSober(S.still);root.classList.toggle('mz-big',S.size>0);}
   classes();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
   var AA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M15 19l3.5-9 3.5 9M16 16.5h5"/></svg>';
@@ -2225,7 +2225,7 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
       '<div><span class="lp-l">Tekstgrootte</span><div class="lp-seg" role="group" aria-label="Tekstgrootte"><button type="button" aria-label="Normale tekst">A</button><button type="button" aria-label="Grotere tekst">A+</button><button type="button" aria-label="Grootste tekst">A++</button></div></div>'+
       '<div><button type="button" class="lp-tg" data-k="rustig"><span><b>Rustig lezen</b><small>Meer ruimte tussen regels en woorden. Fijn bij dyslexie.</small></span><i class="lp-sw" aria-hidden="true"></i></button>'+
       '<button type="button" class="lp-tg" data-k="links"><span><b>Links onderstrepen</b><small>Zo zie je links niet alleen aan de kleur.</small></span><i class="lp-sw" aria-hidden="true"></i></button>'+
-      '<button type="button" class="lp-tg" data-k="still"><span><b>Sobere weergave</b><small>Geen kleuren, animaties en overgangen.</small></span><i class="lp-sw" aria-hidden="true"></i></button></div>'+
+      '<button type="button" class="lp-tg" data-k="still"><span><b>Sobere weergave</b><small>Alleen blauw en wit. Geen animaties en overgangen.</small></span><i class="lp-sw" aria-hidden="true"></i></button></div>'+
       (synth?'<div><span class="lp-l">Voorlezen</span><div class="lp-read"><button type="button" class="lp-play"></button><button type="button" class="lp-rate" aria-label="Rustig voorleestempo">Rustig tempo</button></div><p class="lp-what">De stem van je eigen apparaat leest de tekst voor.</p></div>':'')+
       '<button type="button" class="lp-reset">Alles terugzetten</button>';
     document.body.appendChild(panel);
@@ -5658,10 +5658,44 @@ html.moza-dark body #moza-kaart .mk-tab[aria-pressed="true"]{border-color:#8F95C
 html body svg.mzk{padding:0!important;max-width:none!important}
 html.moza-dark.mzf body,html.moza-dark.mzf #page,html.moza-dark.mzf .page-section .section-background,html.moza-dark.mzf .page-section,html.moza-dark.mzf .page-section .content-wrapper,html.moza-dark.mzf .page-section .fluid-engine{background:#16183A!important}
 </style>
-<style id="mz-sober-css">/* Leeshulp, sobere weergave: geen kleur, schaduw en beweging. Op de kaarten blijft kleur staan, want die heeft daar een betekenis (zie mz-kleurnodig in mz-lees-js). */
-html.mz-still:not(.mz-kleurnodig){filter:grayscale(1)}
-html.mz-still body *:not(.mz-lp),html.mz-still body *::before,html.mz-still body *::after{box-shadow:none!important}
+<style id="mz-sober-css">/* Leeshulp, sobere weergave: alleen blauw en wit, geen schaduw en beweging. Het omkleuren doet mz-sober-js. */
+html.mz-still body *,html.mz-still body *::before,html.mz-still body *::after{box-shadow:none!important}
 </style>
+<script id="mz-sober-js">
+/* Sobere weergave: rekent de accentkleuren in alle eigen opmaak om. Geel en zand worden wit, roze en mint lichtblauw, donkere vlakken het gewone blauw. Foto's en infographics blijven zoals ze zijn. Op /kaarten/... doet dit niets: daar heeft kleur een betekenis. */
+(function(){
+var d=document,H=d.documentElement,W='255, 255, 255',T='217, 220, 245',B='42, 51, 156',aan=false,terug=[],gehad=new WeakSet,mo=null;
+var N={'255,221,87':'g','251,246,238':'w','238,106,164':'t','249,198,220':'t','142,230,196':'t','237,221,184':'t','237,220,184':'t','230,207,156':'t','59,50,38':'d'},X={FFDD57:'g',FBF6EE:'w',EE6AA4:'t',F9C6DC:'t','8EE6C4':'t',EDDDB8:'t',EDDCB8:'t',E6CF9C:'t','3B3226':'d'};
+var ACT=/aria-(pressed|current|selected|expanded)|\.(on|aan|act|active|is-active)(?![\w-])|:hover/;
+/* alleen de gekleurde schaduw gaat weg, een rand die met een schaduw is gemaakt blijft */
+var AC=/255, ?221, ?87|238, ?106, ?164|142, ?230, ?196|#(?:FFDD57|EE6AA4|8EE6C4)/i;
+function om(t,sel){
+ var g=ACT.test(sel||'')?T:W,k=function(x){return x==='g'?g:x==='w'?W:x==='d'?'35, 38, 90':T};
+ t=t.replace(/%23(?:EE6AA4|FFDD57|8EE6C4)/gi,'%23D9DCF5').replace(/((?:text|box)-shadow\s*:)([^;!]*)/gi,function(m,p,v){if(!AC.test(v))return m;var L=v.split(/,(?![^(]*\))/).filter(function(x){return !AC.test(x)});return p+(L.length?L.join(','):' none ')});
+ t=t.replace(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/g,function(m,a,b,c){var x=N[a+','+b+','+c];return x?m.slice(0,m.indexOf('(')+1)+k(x):m})
+  .replace(/#(FFDD57|FBF6EE|EE6AA4|F9C6DC|8EE6C4|EDDDB8|EDDCB8|E6CF9C|3B3226)(?![0-9a-f])/gi,function(m,h){return 'rgb('+k(X[h.toUpperCase()])+')'});
+ if(!/moza-dark/.test(sel||''))t=t.replace(/(background(?:-color)?\s*:\s*)(?:#1A1E45|rgb\(26, ?30, ?69\))/gi,'$1rgb('+B+')');
+ return t}
+function regels(L,ouder){for(var i=0;i<L.length;i++){var r=L[i],sel=(r.selectorText||'')+' '+ouder;
+ if(r.style&&r.style.cssText){var o=r.style.cssText,n=om(o,sel);if(n!==o){terug.push([r.style,o]);r.style.cssText=n}}
+ if(r.cssRules&&r.cssRules.length)regels(r.cssRules,sel)}}
+/* een bestand van een ander adres is niet te bewerken: daar zetten we een omgerekende kopie achter */
+function vol(t){return t.replace(/([^{}]*)\{([^{}]*)\}/g,function(m,s,b){return s+'{'+om(b,s)+'}'})}
+function blad(s){if(!s||gehad.has(s))return;var e=s.ownerNode;if(e&&e.hasAttribute&&e.hasAttribute('data-mzsober'))return;
+ var L=null;try{L=s.cssRules}catch(x){}
+ if(L){gehad.add(s);regels(L,'');return}
+ if(e&&/moza-site@/.test(e.href||'')){gehad.add(s);fetch(e.href).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(!aan)return;var n=d.createElement('style');n.setAttribute('data-mzsober','');n.setAttribute('data-kleur-vast','');n.textContent=vol(t);e.parentNode.insertBefore(n,e.nextSibling)}).catch(function(){gehad.delete(s)})}}
+function elt(e){['style','fill','stroke'].forEach(function(a){var v=e.getAttribute(a);if(!v)return;var n=om(v,'');if(n!==v){terug.push([e,v,a]);e.setAttribute(a,n)}})}
+function alles(){if(!aan)return;[].forEach.call(d.styleSheets,blad);[].forEach.call(d.querySelectorAll('[style],[fill],[stroke]'),elt)}
+var q=0;function straks(){if(q)return;q=requestAnimationFrame(function(){q=0;alles()})}
+function zet(v){v=!!v&&!H.classList.contains('mz-kleurnodig');if(v===aan)return;aan=v;
+ if(v){alles();mo=new MutationObserver(straks);mo.observe(H,{childList:true,subtree:true,attributes:true,attributeFilter:['style','fill','stroke']});return}
+ mo.disconnect();terug.reverse().forEach(function(x){try{if(x[2])x[0].setAttribute(x[2],x[1]);else x[0].cssText=x[1]}catch(e){}});terug=[];gehad=new WeakSet;
+ [].forEach.call(d.querySelectorAll('style[data-mzsober]'),function(e){e.remove()})}
+window.mzSober=zet;zet(H.classList.contains('mz-still'));
+window.addEventListener('load',function(){straks();setTimeout(straks,1500)});
+})();
+</script>
 <style id="mz-kaart-vol">html body #mzm .main:has(>.mapw:only-child){grid-template-columns:minmax(0,1fr)!important}html body #mzm .main>.mapw:only-child{border-right:0!important}</style>
 <script id="mz-beeld2027-js">
 /* Oude infographics en kennisbankcovers wisselen voor de versie in de nieuwe stijl (beeld/2027). Het oude beeld blijft in Squarespace staan. */
