@@ -30,6 +30,11 @@ function build(){var form=document.querySelector('#page form'),blk=form&&form.cl
  '<p class="note">Je gegevens gebruiken we alleen voor je inzending. Lees de <a href="/privacyverklaring" style="color:inherit;text-decoration:underline">privacyverklaring</a>.</p></aside></div></div>';
  host.parentNode.insertBefore(w,host.nextSibling);w.querySelector('.slot').appendChild(blk);tidy(form);
  new MutationObserver(function(){var f=blk.querySelector('form');if(f)tidy(f)}).observe(blk,{childList:true,subtree:true});
+ function klaar(){var t=blk.querySelector('.form-submission-text'),sl=w.querySelector('.slot');if(!t||sl.classList.contains('klaar'))return;sl.classList.add('klaar');
+  w.querySelector('.card h2').textContent='Je foto is verstuurd';var i=w.querySelector('.card .intro');if(i)i.remove();
+  var v=document.createElement('div');v.className='verder';v.innerHTML='<a href="/foto-insturen">Stuur nog een foto in</a><a href="/beeldbank">Bekijk de beeldbank</a>';sl.appendChild(v);
+  setTimeout(function(){var hd=document.querySelector('#header'),y=w.querySelector('.card').getBoundingClientRect().top+window.scrollY-(hd?Math.min(120,hd.getBoundingClientRect().bottom):0)-20;window.scrollTo(0,Math.max(0,y))},80)}
+ new MutationObserver(klaar).observe(blk,{childList:true,subtree:true});
  function pad(){var hd=document.querySelector('#header');if(!hd)return;var hb=hd.getBoundingClientRect().bottom,cur=parseFloat(w.style.marginTop)||0,wt=w.getBoundingClientRect().top-cur,need=window.scrollY<5?Math.max(0,Math.ceil(hb-wt)):cur;w.style.marginTop=need?need+'px':''}
  pad();setTimeout(pad,300);setTimeout(pad,1200);window.addEventListener('resize',pad);return true}
 var t=0;(function go(){if(build()||++t>60)return;setTimeout(go,200)})();

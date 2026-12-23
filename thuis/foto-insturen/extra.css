@@ -8,3 +8,11 @@ html.mzu-on #page{min-height:0!important}
 html.moza-dark #mzu .card,html.moza-dark #mzu form .file-upload,html.moza-dark #mzu form fieldset.radio .option label,html.moza-dark #mzu form .checkbox .option,html.moza-dark #mzu form .mzu-sep{border-color:#8F95C9!important}
 html.moza-dark #mzu form input[type=checkbox],html.moza-dark #mzu form .radio-mark{border-color:#ECECF1!important}
 html.moza-dark #mzu form button[type=submit]{background:#FFDD57!important;color:#1A1E45!important}
+/* na het versturen: geen lege ruimte, wel een vervolg */
+#mzu .slot.klaar,#mzu .slot.klaar *{min-height:0!important}#mzu .slot.klaar .sqs-block,#mzu .slot.klaar .sqs-block *{height:auto!important}
+#mzu .slot.klaar .form-wrapper>:not(:has(.form-submission-text)):not(.form-submission-text){display:none!important}
+#mzu .form-submission-text p{margin:0!important}
+#mzu .verder{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#mzu .verder a{display:inline-flex;align-items:center;min-height:50px;padding:12px 18px;font-weight:900;font-size:16px;text-decoration:none!important;background:#1A1E45;color:#fff!important}
+#mzu .verder a+a{background:#fff;color:#1A1E45!important;box-shadow:inset 0 0 0 2px #1A1E45}
+@media (max-width:1024px){.grecaptcha-badge{bottom:84px!important}}
