@@ -2780,7 +2780,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     if(document.querySelector('.zv-m'))return true;
     /* Voorpagina (telefoon): eigen opbouw #mzmob met afstandhouder .mzx-hsp. Andere pagina's: vaste kop #mz-kop. */
     var mob=document.getElementById('mzmob'),kop=document.getElementById('mz-kop');
-    if(!mob&&/^\/?$/.test(location.pathname)&&cm<32)return false; /* voorpagina: wacht op de eigen opbouw #mzmob */
+    if(!mob&&/^\/?$/.test(location.pathname)&&cm<32&&!document.documentElement.classList.contains('mzth'))return false; /* voorpagina: wacht op de eigen opbouw #mzmob */
     /* Wacht op de vaste kop: komt hij te laat, dan belandde het veld eerder onzichtbaar achter de kop */
     var at=mob?mob.querySelector('.mzx-hsp'):(kop?kop.querySelector('.r2'):(cm>=32?document.getElementById('header'):null));if(!at)return false;
     var b=document.createElement('button');b.type='button';b.className='zv-m';b.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');

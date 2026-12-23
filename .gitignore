@@ -3,3 +3,4 @@ dorp/gegevens/bos-test.json
 _site/
 __pycache__/
 tools/node_modules/
+tools/node_modules
