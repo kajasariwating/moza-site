@@ -153,3 +153,6 @@ html:root:root.mzth body .moza-toko{background-color:#E9F25A!important}html:root
 #mzth .geef .gf span{position:absolute;left:0;bottom:0;background:#fff;color:#111;font-size:14px;font-weight:800;padding:6px 10px}
 #mzth .geef mark{background:#E9F25A;color:#111;font-weight:900;padding:0 5px}
 #mzth .geef .gk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:auto}
+
+/* ruimere woordafstand van de leesstand geldt voor artikelen, niet voor deze koppen en lijstjes */
+#mzth *{word-spacing:normal!important}
