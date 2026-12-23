@@ -27,7 +27,7 @@
     '#mzc .mzc-drop{grid-column:1/-1;border:2px dashed #1A1E45;padding:10px;text-align:center;font-weight:800;font-size:13px}'+
     '#mzc .mzc-drop.over{background:#FFDD57}#mzc .mzc-boek.bezig .mzc-drop{background:#2A339C;color:#fff;border-style:solid}'+
     '#mzc .mzc-boek.klaar{box-shadow:4px 4px 0 #2A339C}#mzc .mzc-boek.klaar .mzc-drop{background:#1A1E45;color:#FFDD57;border-style:solid}'+
-    '#mzc .mzc-boek.fout .mzc-drop{background:#FF4D2E;color:#1A1E45;border-style:solid}'+
+    '#mzc .mzc-boek.fout .mzc-drop{background:#C8281A;color:#fff;border-style:solid}'+
     '#mzc .mzc-kies{grid-column:1/-1;display:block;text-align:center;font-weight:900;font-size:13px;padding:8px;background:#2A339C;color:#fff;cursor:pointer;border:2px solid #1A1E45}'+
     '#mzc .mzc-kies:hover{background:#1A1E45;color:#FFDD57}'+
     '#mzc .mzc-status{padding:8px 14px;border-top:2px solid #1A1E45;font-size:12px;min-height:18px}';

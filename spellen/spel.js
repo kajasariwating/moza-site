@@ -63,7 +63,7 @@
   };
   var APP_KADER =
     '.mzsp-app{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#FBF6EE;color:#1A1E45}' +
-    'html.moza-dark .mzsp-app{background:#121212;color:#FBF6EE}' +
+    'html.moza-dark .mzsp-app{background:#16183A;color:#FBF6EE}' +
     '.mzsp-app .bar{display:flex;align-items:center;gap:10px;padding:calc(4px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px));border-bottom:3px solid currentColor;font-family:"Hanken Grotesk",system-ui,sans-serif}' +
     '.mzsp-app .bar b{flex:1;font-weight:900;font-size:18px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.mzsp-app .bar span{font-weight:900;font-size:12px;letter-spacing:.1em;background:#1A1E45;color:#FFDD57;padding:4px 8px}' +
@@ -73,7 +73,7 @@
     '.mzsp-start{border:3px solid currentColor;padding:20px;display:flex;flex-direction:column;gap:12px;font-family:"Hanken Grotesk",system-ui,sans-serif}' +
     '.mzsp-start p{margin:0;font-size:16px}' +
     '.mzsp-start button{font:inherit;font-weight:900;font-size:18px;padding:14px 18px;background:#2A339C;color:#fff;border:3px solid #1A1E45;box-shadow:4px 4px 0 #1A1E45;cursor:pointer}' +
-    'html.moza-dark .mzsp-start button{border-color:#FBF6EE;box-shadow:4px 4px 0 #EE6AA4}';
+    'html.moza-dark .mzsp-start button{border-color:#8F95C9;box-shadow:4px 4px 0 #EE6AA4}';
   /* Delen vanuit de pagina zelf: hier werken het deelmenu en de app-links het best. */
   window.mzDeel = function(doel, t, u, blob){
     var mobiel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -303,10 +303,10 @@
     '.mzsp-held .feit li{margin:0!important;padding:0!important}.mzsp-held .feit li::before{content:"";display:inline-block;width:8px;height:8px;background:#EE6AA4;margin-right:7px;vertical-align:1px}' +
     '.mzsp-held.breed{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.mzsp-held.breed .beeld{order:2;border-bottom:0;border-left:3px solid #1A1E45}.mzsp-held.breed .tekst{padding:28px 30px;justify-content:center}.mzsp-held.breed .mzsp-speel{width:auto;align-self:flex-start}.mzsp-held.breed .beeld.b-foto{aspect-ratio:auto;min-height:300px}' +
     '@media (min-width:1100px){.mzsp-held.breed .tg-p{grid-template-columns:repeat(6,40px);grid-auto-rows:40px;gap:5px}.mzsp-held.breed .tg-p i{font-size:22px}.mzsp-held.breed .tg-w{grid-template-columns:repeat(4,56px);grid-auto-rows:56px;gap:8px}.mzsp-held.breed .tg-w i{font-size:28px}}' +
-    'html.moza-dark .mzsp-held{background:#1b1b1b;color:#FBF6EE;border-color:#FBF6EE;box-shadow:8px 8px 0 #EE6AA4}' +
+    'html.moza-dark .mzsp-held{background:#23265A;color:#FBF6EE;border-color:#8F95C9;box-shadow:8px 8px 0 #EE6AA4}' +
     'html.moza-dark .mzsp-held h1{color:#FBF6EE!important}html.moza-dark .mzsp-held h1 em{color:#F9C6DC}' +
-    'html.moza-dark .mzsp-held .belofte{color:#CFCDC5!important}html.moza-dark .mzsp-held .feit{color:#B4B2AA}' +
-    'html.moza-dark .mzsp-held .beeld{border-color:#FBF6EE}html.moza-dark .mzsp-held .lbl b{background:#FBF6EE;color:#1A1E45}' +
+    'html.moza-dark .mzsp-held .belofte{color:#D9DCF5!important}html.moza-dark .mzsp-held .feit{color:#B9C3F5}' +
+    'html.moza-dark .mzsp-held .beeld{border-color:#8F95C9}html.moza-dark .mzsp-held .lbl b{background:#FBF6EE;color:#1A1E45}' +
     '@supports (font-size:1cqi){.mzsp-held h1{font-size:clamp(26px,8.5cqi,56px)!important}.mzsp-held.breed h1{font-size:clamp(28px,5.5cqi,56px)!important}}';
   var OV_CSS =
     '.mzsp-ov{max-width:1100px;margin:40px auto 64px;padding:0 max(16px,env(safe-area-inset-left,0px));font-family:"Hanken Grotesk",system-ui,sans-serif;color:#1A1E45}' +
@@ -325,10 +325,10 @@
     '.mzsp-ov p{margin:0;font-size:16px;line-height:1.5}' +
     '.mzsp-ov .knop{align-self:flex-start;margin-top:auto;background:#FFDD57;color:#1A1E45;border:2px solid #1A1E45;box-shadow:3px 3px 0 #1A1E45;font-weight:800;padding:10px 16px}' +
     '.mzsp-ov .klein{font-size:14px;color:#5B5A55;margin-top:24px}' +
-    'html.moza-dark .mzsp-ov{color:#FBF6EE}html.moza-dark .mzsp-ov .intro,html.moza-dark .mzsp-ov .klein{color:#B4B2AA}' +
-    'html.moza-dark .mzsp-ov h1 em{color:#EE6AA4}' +
-    'html.moza-dark .mzsp-ov a.kaart{background:#1C1C1C;color:#FBF6EE;border-color:#FBF6EE;box-shadow:8px 8px 0 #EE6AA4}' +
-    'html.moza-dark .mzsp-ov a.kaart:hover{box-shadow:10px 10px 0 #EE6AA4}html.moza-dark .mzsp-ov .beeld{border-color:#FBF6EE}' +
+    'html.moza-dark .mzsp-ov{color:#FBF6EE}html.moza-dark .mzsp-ov .intro,html.moza-dark .mzsp-ov .klein{color:#B9C3F5}' +
+    'html.moza-dark .mzsp-ov h1 em{color:#F9C6DC}' +
+    'html.moza-dark .mzsp-ov a.kaart{background:#23265A;color:#FBF6EE;border-color:#8F95C9;box-shadow:8px 8px 0 #EE6AA4}' +
+    'html.moza-dark .mzsp-ov a.kaart:hover{box-shadow:10px 10px 0 #EE6AA4}html.moza-dark .mzsp-ov .beeld{border-color:#8F95C9}' +
     '@media (prefers-reduced-motion:reduce){.mzsp-ov a.kaart{transition:none}}';
 
   /* Raad het dorp: foto van vandaag (zelfde rekenwijze als het spel: nieuwe foto om 06:00). */

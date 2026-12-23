@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Hanken+Grotesk:wght@400;800;900&display=swap">
 <style>
 [hidden]{display:none!important}
-:root{--blauw:#2A339C;--geel:#FFDD57;--roze:#EE6AA4;--mint:#8EE6C4;--bg:#FBF6EE;--vlak:#fff;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:#2A339C;--sluier:rgba(26,30,69,.55);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--vlak:#1C1C1C;--inkt:#FBF6EE;--zacht:#BDB9B0;--rand:#FBF6EE;--schaduw:#EE6AA4;--sluier:rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#121212;--vlak:#1C1C1C;--inkt:#FBF6EE;--zacht:#BDB9B0;--rand:#FBF6EE;--schaduw:#EE6AA4;--sluier:rgba(0,0,0,.7);color-scheme:dark}
+:root{--blauw:#2A339C;--geel:#FFDD57;--roze:#EE6AA4;--mint:#8EE6C4;--bg:#FBF6EE;--vlak:#fff;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:#2A339C;--meld:#2A339C;--staaf:#55524C;--sluier:rgba(26,30,69,.55);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;--blauw:#5A63C9;--meld:#F9C6DC;--staaf:#4A4844;--sluier:rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;--blauw:#5A63C9;--meld:#F9C6DC;--staaf:#4A4844;--sluier:rgba(0,0,0,.7);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;border-radius:0;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--inkt);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
@@ -23,8 +23,8 @@ a{color:inherit}
 .titel{margin:0;font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1}
 .titel em,.accent{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}
 .titel em{color:var(--blauw)}
-:root[data-theme=dark] .titel em{color:var(--geel)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .titel em{color:var(--geel)}}
+:root[data-theme=dark] .titel em{color:#F9C6DC}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .titel em{color:#F9C6DC}}
 .kopknoppen{display:flex;gap:8px}
 .ikoon{width:44px;height:44px;display:grid;place-items:center;background:var(--vlak);border:2px solid var(--rand);box-shadow:3px 3px 0 var(--schaduw);font-weight:900;font-size:20px;padding:0}
 .ikoon:active,.knop:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--schaduw)}
@@ -72,7 +72,7 @@ a{color:inherit}
   .poging.mid{background:var(--geel);color:#1A1E45}
   .poging.dicht{background:var(--mint);color:#1A1E45}
   .poging.goed{background:var(--blauw);color:#fff}
-  .poging.ver small,.poging.mid small,.poging.dicht small{color:#333}.poging.goed small{color:#dfe4ff}
+  .poging.ver small,.poging.mid small,.poging.dicht small,.poging.ver .nr,.poging.mid .nr,.poging.dicht .nr{color:#1A1E45}.poging.goed small,.poging.goed .nr{color:#fff}
   .hint{border:2px solid var(--rand);background:var(--vlak);padding:12px 14px;margin:0 0 12px;font-size:16px}
   .hint b{font-weight:900}
   </style>
@@ -84,6 +84,7 @@ a{color:inherit}
   .zoek label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
   .rij{display:flex;gap:8px}
   .rij input{flex:1;height:52px;font-size:17px;padding:0 14px;border:3px solid var(--rand);background:var(--vlak);outline:none}
+  .rij input::placeholder{color:var(--zacht);opacity:1}
   .rij input:focus{box-shadow:4px 4px 0 var(--schaduw)}
   .knop{height:52px;padding:0 18px;border:3px solid var(--rand);background:var(--vlak);font-weight:900;box-shadow:4px 4px 0 var(--schaduw)}
   .knop.hoofd{background:var(--blauw);color:#fff;border-color:var(--rand)}
@@ -93,7 +94,7 @@ a{color:inherit}
   .lijst li b{font-weight:900}
   .lijst li small{font-size:13px;color:var(--zacht)}
   .lijst li[aria-selected=true]{background:var(--geel);color:#1A1E45}.lijst li[aria-selected=true] small{color:#333}
-  .fout{color:var(--roze);font-weight:800;font-size:14px;margin:6px 0 0;min-height:20px}
+  .fout{color:var(--meld);font-weight:800;font-size:14px;margin:6px 0 0;min-height:20px}
   </style>
   <form class="zoek" id="zoek" autocomplete="off">
     <label for="invoer">Jouw gok</label>
@@ -120,14 +121,14 @@ a{color:inherit}
 .klein{font-size:13px;color:var(--zacht)}
 .knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .knoppen .knop{flex:1 1 160px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
-.knoppen a.knop.hoofd{color:#fff}
+.knoppen .knop.hoofd{color:#fff}
 .uitslag{display:flex;gap:8px;margin:10px 0}.blok{width:40px;height:40px;border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--schaduw);display:grid;place-items:center}.blok.ver{background:var(--roze)}.blok.mid{background:var(--geel)}.blok.dicht{background:var(--mint)}.blok.goed{background:var(--blauw);color:#fff}.blok svg{width:26px;height:26px;fill:currentColor}
 .eindfoto{border:2px solid var(--rand);margin:10px 0;display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:8px 0 14px}
 .stats b{display:block;font-size:30px;font-weight:900;line-height:1.1}
 .stats span{font-size:12px;color:var(--zacht)}
 .balk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;margin:5px 0;font-size:14px}
-.balk i{display:block;height:26px;background:var(--zacht);color:#fff;font-style:normal;font-weight:800;text-align:right;padding:2px 8px;min-width:28px}
+.balk i{display:block;height:26px;background:var(--staaf);color:#fff;font-style:normal;font-weight:800;text-align:right;padding:2px 8px;min-width:28px}
 .balk i.nu{background:var(--blauw)}
 .aftel{font-weight:800}
 .tabs{display:flex;gap:0;margin:0 0 10px;border:2px solid var(--rand)}
@@ -157,7 +158,7 @@ a{color:inherit}
 .knop.groen{background:#25D366;color:#1A1E45}.knoppen a.knop.hoofd.groen{color:#1A1E45}
 .winnaar{border:2px solid var(--rand);background:var(--roze);color:#1A1E45;padding:8px 10px;margin:0 0 10px;font-weight:800}
 .rang .tijd{font-size:13px;color:var(--zacht);margin-left:4px}.rang li.ik .tijd{color:#333}
-.gekopieerd{font-weight:800;color:var(--blauw);min-height:22px;margin:8px 0 0}
+.gekopieerd{font-weight:800;color:var(--meld);min-height:22px;margin:8px 0 0}
 </style>
 <div class="sluier" id="vensterUitleg" hidden>
   <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="uTitel">

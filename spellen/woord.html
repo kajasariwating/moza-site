@@ -4,33 +4,33 @@
 <style>
 [hidden]{display:none!important}
 :root{
-  --blauw:#2A339C;--geel:#FFDD57;--zwart:#1A1E45;--roze:#EE6AA4;--rood:#FF4D2E;--creme:#FBF6EE;
+  --blauw:#2A339C;--geel:#FFDD57;--zwart:#1A1E45;--roze:#EE6AA4;--creme:#FBF6EE;
   --bg:#FBF6EE;--vlak:#FFFFFF;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:#2A339C;
   --leeg:#FFFFFF;--toets:#E4E1D8;--toets-inkt:#1A1E45;
   --goed:#2A339C;--goed-inkt:#FFFFFF;
   --plek:#FFDD57;--plek-inkt:#1A1E45;
   --mis:#6E6B66;--mis-inkt:#FFFFFF;
-  --sluier:rgba(26,30,69,.55);
+  --sluier:rgba(26,30,69,.55);--accent:#2A339C;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121212;--vlak:#1C1C1C;--inkt:#FBF6EE;--zacht:#BDB9B0;--rand:#FBF6EE;--schaduw:#EE6AA4;
-    --leeg:#1C1C1C;--toets:#3A3936;--toets-inkt:#FBF6EE;
-    --goed:#3D58F0;--goed-inkt:#FFFFFF;
+    --bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;
+    --leeg:#23265A;--toets:#23265A;--toets-inkt:#FBF6EE;
+    --goed:#5A63C9;--goed-inkt:#FFFFFF;
     --plek:#FFDD57;--plek-inkt:#1A1E45;
     --mis:#4A4844;--mis-inkt:#FBF6EE;
-    --sluier:rgba(0,0,0,.7);
+    --sluier:rgba(0,0,0,.7);--accent:#F9C6DC;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121212;--vlak:#1C1C1C;--inkt:#FBF6EE;--zacht:#BDB9B0;--rand:#FBF6EE;--schaduw:#EE6AA4;
-  --leeg:#1C1C1C;--toets:#3A3936;--toets-inkt:#FBF6EE;
-  --goed:#3D58F0;--goed-inkt:#FFFFFF;
+  --bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;
+  --leeg:#23265A;--toets:#23265A;--toets-inkt:#FBF6EE;
+  --goed:#5A63C9;--goed-inkt:#FFFFFF;
   --plek:#FFDD57;--plek-inkt:#1A1E45;
   --mis:#4A4844;--mis-inkt:#FBF6EE;
-  --sluier:rgba(0,0,0,.7);
+  --sluier:rgba(0,0,0,.7);--accent:#F9C6DC;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box;border-radius:0}
@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .titel{margin:0;font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1}
 .titel em,.accent{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}
-.titel em{color:var(--goed)}
+.titel em{color:var(--accent)}
 .kopknoppen{display:flex;gap:8px}
 .ikoon{
   width:40px;height:40px;display:grid;place-items:center;
@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toets svg{width:22px;height:22px;fill:currentColor}
 .melding{
   position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:50;
-  background:var(--zwart);color:#fff;border:2px solid var(--zwart);box-shadow:3px 3px 0 var(--roze);
+  background:var(--zwart);color:#fff;border:2px solid var(--rand);box-shadow:3px 3px 0 var(--roze);
   padding:10px 16px;font-weight:800;font-size:15px;max-width:calc(100vw - 32px);text-align:center;
   pointer-events:none;
 }
@@ -151,7 +151,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   display:block;width:100%;padding:13px 14px;font-weight:900;font-size:16px;text-align:center;
   background:var(--vlak);color:var(--inkt);border:2px solid var(--rand);box-shadow:3px 3px 0 var(--schaduw);
 }
-.knop.hoofd{background:var(--blauw);color:#fff;border-color:var(--zwart)}
+.knop.hoofd{background:var(--goed);color:#fff;border-color:var(--rand)}
 .knop:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--schaduw)}
 .deelbak{margin-top:12px}
 .deelbak textarea{width:100%;min-height:150px;font:15px/1.3 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--inkt);border:2px solid var(--rand);padding:8px;resize:vertical}
@@ -178,8 +178,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .deelrij{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
 .deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--inkt);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--rand)}
 .deelrij .wa{background:#25D366;color:#1A1E45;border-color:#1A1E45}
-.deelrij .fb{background:#1877F2;color:#fff;border-color:#1A1E45}
-.deelrij .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;border-color:#1A1E45}
+.deelrij .fb{background:#166FE5;color:#fff;border-color:#1A1E45}
+.deelrij .ig{background:linear-gradient(45deg,#D62976,#962FBF);color:#fff;border-color:#1A1E45}
 </style>
 
 <div class="app">
