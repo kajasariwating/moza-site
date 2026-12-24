@@ -26,6 +26,21 @@ const licht = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return
 const op = c => licht(c) ? '#1A1E45' : '#fff';
 
 const T = {
+  stats: d => `<style>
+  #c{padding:12px 18px 14px}
+  .k{border:2.5px solid #1A1E45;background:#2A339C;box-shadow:8px 8px 0 #FFDD57;margin-right:8px;color:#fff;padding:20px 20px 20px}
+  .lab{display:inline-block;background:#fff;color:#1A1E45;border:2.5px solid #1A1E45;font-weight:800;font-size:12px;padding:5px 9px 4px}
+  h2{font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.9px;margin-top:16px}
+  h2 em{font-family:F;font-style:italic;font-weight:600;color:#FFDD57}
+  p{font-size:13.5px;line-height:1.55;margin-top:10px;color:#E6E7F2;max-width:500px}
+  .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .g div{background:#1A1E45;border:2px solid #fff;padding:9px 9px 9px}
+  .g small{display:block;font-weight:800;font-size:8.5px;letter-spacing:1.3px;color:#B9C3F5}
+  .g b{display:block;font-weight:900;font-size:21px;color:#FFDD57;margin-top:4px;line-height:1.05}
+  .btn{display:inline-block;margin-top:18px;background:#FFDD57;color:#1A1E45;border:2.5px solid #1A1E45;font-weight:800;font-size:12.5px;padding:9px 12px}</style>
+  <div class="k"><span class="lab">${esc(d.label)}</span><h2>${d.title}</h2><p>${esc(d.text)}</p>
+  <div class="g">${d.stats.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div><span class="btn">${esc(d.link)} →</span></div>`,
+
   dorp: d => `<style>
   #c{padding:12px 18px 14px}
   .k{border:2.5px solid #1A1E45;background:#fff;box-shadow:8px 8px 0 #8EE6C4;margin-right:8px}

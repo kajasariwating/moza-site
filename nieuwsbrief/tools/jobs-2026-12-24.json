@@ -199,23 +199,30 @@
 "text": "MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. Sinds november kun je Vriend van MOZA.nu worden. Er zijn er al meer dan 25. Dank je wel! We zoeken minimaal 100 donateurs die ons willen steunen. Maak MOZA.nu mogelijk en doneer."
 },
 {
-"t": "social",
+"t": "stats",
 "f": "m3",
-"img": "../2026-12-24/bron/overtochten.jpg",
-"pos": "left top",
-"h": 330,
-"l1": "Kaarten over vroeger",
-"l2": "1951",
-"sticker": "12<br>schepen",
-"sts": 20,
-"sty": 64,
+"label": "Kaarten over vroeger · 1951",
 "title": "Met welk schip kwam <em>opa</em>?",
-"fs": 36,
-"hr": 130,
-"hb": 18,
-"sub": "Twaalf schepen brachten in 1951 Molukse KNIL-militairen en hun gezinnen naar Rotterdam en Amsterdam. Zoek het schip van je familie op de kaart.",
-"link": "Bekijk de kaart",
-"fade": 1
+"text": "Twaalf schepen brachten in 1951 Molukse KNIL-militairen en hun gezinnen van Java naar Rotterdam en Amsterdam. Zoek het schip van je familie op de kaart.",
+"stats": [
+[
+"REIZEN",
+"12"
+],
+[
+"AAN BOORD",
+"± 12.500"
+],
+[
+"EERSTE AANKOMST",
+"21 maart"
+],
+[
+"REISDUUR",
+"22 tot 37 dagen"
+]
+],
+"link": "Bekijk de kaart"
 },
 {
 "t": "social",
