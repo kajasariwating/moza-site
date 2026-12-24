@@ -162,9 +162,10 @@ html:has(.sluier:not([hidden])){overflow:hidden}
 .gekopieerd{font-weight:800;color:var(--meld);min-height:22px;margin:8px 0 0}
 /* Breed scherm: foto links, spelen rechts, uitslag in twee kolommen */
 @media (min-width:900px){
-  .app{max-width:1480px;padding-left:24px;padding-right:24px;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px);justify-content:center;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:32px}
+  .app{max-width:1900px;padding-left:24px;padding-right:24px;padding-top:16px;display:grid;grid-template-columns:minmax(0,calc((100dvh - 100px)*var(--ar,1.5))) clamp(340px,32vw,460px);justify-content:center;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:32px}
   .kop{grid-column:2;grid-row:1;border-bottom:0;padding:0 0 8px}
-  .foto{grid-column:1;grid-row:1/7;align-self:start;justify-self:end;width:min(100%,calc((100dvh - 100px)*1.5))}
+  .foto{grid-column:1;grid-row:1/7;align-self:start;width:100%;aspect-ratio:var(--ar,1.5)}
+  .eindfoto{aspect-ratio:auto;width:auto;max-width:100%;max-height:min(60dvh,520px)}
   .info{grid-column:2;grid-row:2;align-items:flex-start;text-align:left;padding:0 0 12px}
   .modus{justify-content:flex-start}
   .vraag{font-size:26px}
@@ -313,7 +314,7 @@ html:has(.sluier:not([hidden])){overflow:hidden}
     $("invoer").disabled = $("knopGok").disabled = S.klaar;
     $("invoer").placeholder = S.klaar ? "Morgen weer een nieuw dorp" : "Typ een dorp, bijv. Haria";
   }
-  function fotoUrl(r){ return r.img ? r.img + "?format=1000w" : BRON + r.f; }
+  function fotoUrl(r){ return r.img ? r.img + (window.innerWidth >= 900 ? "?format=1500w" : "?format=1000w") : BRON + r.f; }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
   /* zoeken */
@@ -391,7 +392,7 @@ html:has(.sluier:not([hidden])){overflow:hidden}
     $("eTitel").textContent = S.gewonnen ? (S.gokken.length === 1 ? "In één keer goed!" : "Goed geraden!") : "Helaas";
     $("eTekst").textContent = (S.gewonnen ? "Het was inderdaad " : "Het dorp was ") + doel[0] + ", " + eilandZin(doel[3]) + (norm(doel[2]) === norm(doel[3]) ? "" : " (" + doel[2] + ")") + ".";
     $("eBlokjes").innerHTML = S.gokken.map(function(g){ return g === r.s ? '<span class="blok goed">' + VINK + '</span>' : '<span class="blok ' + klasse(km(bySlug(g), doel)) + '"></span>'; }).join("");
-    $("eFoto").src = $("foto").src || fotoUrl(r); $("eFoto").alt = r.t;
+    $("eFoto").onerror = function(){ this.onerror = null; this.src = BRON + r.f; }; $("eFoto").src = $("foto").src || fotoUrl(r); $("eFoto").alt = r.t;
     $("eBron").textContent = r.t + ".";
     $("eDorp").textContent = "Bekijk " + doel[0] + " op Kabar Maluku Live";
     $("eDorp").href = "https://live.moza.nu/" + doel[1] + "/?utm_source=moza&utm_medium=spel&utm_campaign=raad-het-dorp";
@@ -514,7 +515,7 @@ html:has(.sluier:not([hidden])){overflow:hidden}
     else if (S.klaar) setTimeout(einde, 300);
   }
 
-  $("foto").addEventListener("load", function(){ this.hidden = false; $("laad").hidden = true; if (S && !S.klaar && !S.start){ S.start = Date.now(); bewaar(); } });
+  $("foto").addEventListener("load", function(){ if (this.naturalHeight) document.documentElement.style.setProperty("--ar", (this.naturalWidth / this.naturalHeight).toFixed(4)); this.hidden = false; $("laad").hidden = true; if (S && !S.klaar && !S.start){ S.start = Date.now(); bewaar(); } });
   $("foto").addEventListener("error", function(){ var r = this.dataset.reserve; if (r && this.getAttribute("src") !== r){ this.src = r; } else $("laad").textContent = "De foto kon niet laden. Probeer het later opnieuw."; });
   $("invoer").addEventListener("input", function(){ $("fout").textContent = ""; toonLijst(); });
   $("invoer").addEventListener("keydown", function(e){
