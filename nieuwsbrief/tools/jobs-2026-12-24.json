@@ -281,5 +281,32 @@
 "label": "OPROEP",
 "title": "Onderzoek: hoe werkt de geschiedenis van je ouders en grootouders door?",
 "sub": "Een online vragenlijst van ongeveer 30 minuten."
+},
+{
+"t": "archief",
+"f": "fa",
+"label": "LEVEND ARCHIEF",
+"title": "Wat nu gebeurt, is later onze <em>geschiedenis</em>",
+"jaar": "2026",
+"fotos": [
+[
+"../2026-12-24/bron/a1.jpg",
+"Rook boven Ambon",
+"2026"
+],
+[
+"../2026-12-24/bron/a2.jpg",
+"Dans op het Tahuri Festival",
+"2023"
+],
+[
+"../2026-12-24/bron/a3.jpg",
+"Opening van Tanda Mata",
+"2025"
+]
+],
+"text": "<strong>Wat niemand vastlegt, is later weg.</strong> Wij zijn er niet altijd bij. Jij wel: bij een kumpulan, een concert of een feest in de wijk. In de beeldbank kan iedereen jouw foto zien, met jouw naam erbij. Het hoeft geen perfecte foto te zijn. Vraag wel even of de mensen op de foto het goed vinden.",
+"bk": "<b>Boi Akih Entangled &amp; Voices of the Moluccas</b> in het BIMHUIS, 29 december. Ben je erbij? Leg het vast.",
+"link": "Stuur een foto voor de beeldbank"
 }
 ]

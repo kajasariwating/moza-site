@@ -26,6 +26,30 @@ const licht = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return
 const op = c => licht(c) ? '#1A1E45' : '#fff';
 
 const T = {
+  archief: d => `<style>
+  #c{padding:12px 18px 14px}
+  .k{border:2.5px solid #1A1E45;background:#2A339C;box-shadow:8px 8px 0 #EE6AA4;margin-right:8px;padding:18px 18px 20px;color:#fff}
+  .lab{display:inline-block;background:#FFDD57;color:#1A1E45;border:2.5px solid #1A1E45;font-weight:800;font-size:10px;letter-spacing:1.6px;padding:5px 9px 4px}
+  h2{color:#fff;font-weight:900;font-size:28px;line-height:1.08;letter-spacing:-.7px;margin-top:12px}
+  h2 em{font-family:F;font-style:italic;font-weight:600;color:#FFDD57}
+  .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .f{border:2px solid #fff;background:#1A1E45;display:flex;flex-direction:column}
+  .f .im{height:86px;background-size:cover;background-position:center}
+  .f .t{padding:6px 7px 6px;font-weight:800;font-size:10.5px;line-height:1.25;display:flex;justify-content:space-between;gap:4px;flex:1}
+  .f .t span{font-weight:400;opacity:.85}
+  .f.leeg{border:2px dashed #EE6AA4;background:transparent}
+  .f.leeg .im{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:F;font-style:italic;font-weight:600;color:#F9C6DC;font-size:14px;line-height:1.1;text-align:center;padding:0 6px}
+  .f.leeg .im b{font-family:H;font-style:normal;font-size:22px;color:#fff;margin-top:2px}
+  .f.leeg .t{border-top:2px dashed #EE6AA4}
+  p{font-size:13px;line-height:1.55;margin-top:14px}
+  p strong{font-weight:800}
+  .bk{border-top:2px solid rgba(255,255,255,.6);margin-top:14px;padding-top:12px;font-size:12.5px;line-height:1.5}
+  .bk i{font-style:normal;display:inline-block;background:#EE6AA4;color:#1A1E45;border:1.5px solid #1A1E45;font-weight:800;font-size:9.5px;letter-spacing:1.4px;padding:3px 6px 2px;margin-right:6px}
+  .btn{display:inline-block;margin-top:16px;background:#FFDD57;color:#1A1E45;border:2.5px solid #1A1E45;font-weight:800;font-size:12.5px;padding:9px 12px}</style>
+  <div class="k"><span class="lab">${esc(d.label)}</span><h2>${d.title}</h2>
+  <div class="g">${d.fotos.map(f=>`<div class="f"><div class="im" style="background-image:url(${IMG(f[0])})"></div><div class="t">${esc(f[1])}<span>${esc(f[2])}</span></div></div>`).join('')}<div class="f leeg"><div class="im">Deze plek is nog leeg<b>+</b></div><div class="t">Jouw foto<span>${esc(d.jaar)}</span></div></div></div>
+  <p>${d.text}</p>${d.bk?`<div class="bk"><i>BINNENKORT</i>${d.bk}</div>`:''}<span class="btn">${esc(d.link)} →</span></div>`,
+
   chips: d => `<style>
   #c{padding:12px 18px 14px}
   .k{border:2.5px solid #1A1E45;background:#2A339C;box-shadow:8px 8px 0 #FFDD57;margin-right:8px;padding:20px 20px 20px}
