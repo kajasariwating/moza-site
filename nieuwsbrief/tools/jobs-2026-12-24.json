@@ -196,5 +196,64 @@
 "t": "stand",
 "f": "stand",
 "text": "MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. Sinds november kun je Vriend van MOZA.nu worden. Er zijn er al meer dan 25. Dank je wel! We zoeken minimaal 100 donateurs die ons willen steunen. Maak MOZA.nu mogelijk en doneer."
+},
+{
+"t": "social",
+"f": "m3",
+"img": "../2026-12-24/bron/overtochten.jpg",
+"pos": "left top",
+"h": 330,
+"l1": "Kaarten over vroeger",
+"l2": "1951",
+"sticker": "12<br>schepen",
+"sts": 20,
+"sty": 64,
+"title": "Met welk schip kwam <em>opa</em>?",
+"fs": 36,
+"hr": 130,
+"hb": 18,
+"sub": "Twaalf schepen brachten in 1951 Molukse KNIL-militairen en hun gezinnen naar Rotterdam en Amsterdam. Zoek het schip van je familie op de kaart.",
+"link": "Bekijk de kaart",
+"fade": 1
+},
+{
+"t": "chips",
+"f": "m4",
+"label": "Kabar Maluku Live",
+"title": "Feest in <em>Rutong</em> en Welora",
+"text": "Op 28 december is Cuci Negeri in Rutong. Op 29 december is het kunst- en cultuurfeest Dalul Lawl Welor in Welora. Wat speelt er verder in jouw dorp? Brand, weer, zee en bevingen zie je voor elk dorp op Kabar Maluku Live, elk uur bijgewerkt.",
+"chips": [
+[
+"Rutong",
+"Ambon",
+1
+],
+[
+"Welora",
+"Dawelor",
+1
+],
+[
+"Tamilouw",
+"Seram",
+0
+],
+[
+"Ohoiwait",
+"Kei Besar",
+0
+],
+[
+"Aboru",
+"Haruku",
+0
+],
+[
+"Lonthoir",
+"Banda",
+0
+]
+],
+"link": "Zoek jouw dorp"
 }
 ]

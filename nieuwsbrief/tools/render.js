@@ -26,6 +26,23 @@ const licht = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return
 const op = c => licht(c) ? '#1A1E45' : '#fff';
 
 const T = {
+  chips: d => `<style>
+  #c{padding:12px 18px 14px}
+  .k{border:2.5px solid #1A1E45;background:#2A339C;box-shadow:8px 8px 0 #FFDD57;margin-right:8px;padding:20px 20px 20px}
+  .lab{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2.5px solid #1A1E45;font-weight:800;font-size:12px;padding:5px 9px 4px;color:#1A1E45}
+  .lab i{width:9px;height:9px;border-radius:50%;background:#8EE6C4;box-shadow:0 0 0 1.5px #1A1E45;display:block}
+  h2{color:#FFDD57;font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-.8px;margin-top:14px}
+  h2 em{font-family:F;font-style:italic;font-weight:600;color:#fff}
+  p{color:#fff;font-size:13.5px;line-height:1.55;margin-top:10px;max-width:500px}
+  .g{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .c{background:#fff;border:2px solid #1A1E45;box-shadow:3px 3px 0 #1A1E45;padding:7px 10px 6px;color:#1A1E45}
+  .c b{display:block;font-weight:800;font-size:13px}.c span{display:block;font-size:10.5px;color:#5A5D78;margin-top:1px}
+  .c.hl{background:#8EE6C4}
+  .btn{display:inline-block;margin-top:18px;background:#FFDD57;border:2.5px solid #1A1E45;font-weight:800;font-size:12.5px;padding:9px 12px;color:#1A1E45}</style>
+  <div class="k"><span class="lab"><i></i>${esc(d.label)}</span><h2>${d.title}</h2><p>${esc(d.text)}</p>
+  <div class="g">${d.chips.map(c=>`<div class="c${c[2]?' hl':''}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div>
+  <span class="btn">${esc(d.link)} →</span></div>`,
+
   stand: d => `<style>
   #c{padding:12px 26px 26px 18px}
   .k{border:2.5px solid #1A1E45;background:#fff;box-shadow:9px 9px 0 #2A339C;padding:24px 24px 22px}
