@@ -15,7 +15,8 @@ html body #mzoh{--rd:#EE6AA4}      /* /oral-history-scholenproject */
 html body #mzmal{--rd:#EE6AA4}     /* /nieuws/maluku */
 html body #mzt-v{--r:#EE6AA4}      /* /lezen, tagpagina's */
 html body #moza-lz,html body #moza-gl,html body #moza-kb,html body #moza-bp,html body #moza-pd{--echo2:#EE6AA4} /* /lezen, /begrippen, /weten, /boekenplank, /podium */
-html body #mz-werk{--red:#EE6AA4}  /* /vacatures */
+html body #mz-werk{--blue:#2A339C;--yellow:#FFDD57;--pink:#EE6AA4;--red:#EE6AA4;--bg:#FBF6EE;--fg:#1A1E45;--line:#1A1E45;--on-yellow:#1A1E45}  /* /vacatures: nieuwe kleuren (24-12-2026) */
+html body #mz-werk [style*="#111"],html body #mz-werk .eyebrow{border-color:#1A1E45}
 html body #mz-sb{--o:#EE6AA4}      /* /spreekbeurt, focusrand */
 /* /tip-de-redactie, /store, /beeldbank: rode schaduw achter de titel en bij hover */
 html body #mzt h1,html body #tk .tk-hero h1,html body #bb .bb-hero h1{text-shadow:5px 5px 0 #EE6AA4,10px 10px 0 #EE6AA4}
