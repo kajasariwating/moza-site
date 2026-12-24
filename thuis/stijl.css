@@ -158,3 +158,5 @@ html:root:root.mzth body .moza-toko{background-color:#E9F25A!important}html:root
 #mzth *{word-spacing:normal!important}
 /* kop onzichtbaar tot hij helemaal is opgebouwd (thuis/script.js) */
 html #header,html #mz-kop{transition:opacity .15s}html.mzth-kop #header,html.mzth-kop #mz-kop{opacity:0!important}
+/* lopende tekst: Squarespace zet alinea's anders op dun en regelhoogte 1,2 */
+#mzth p:where(:not(.jr,.lt,.lk,.veel)){line-height:1.5;font-weight:400}
