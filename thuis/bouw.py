@@ -86,17 +86,19 @@ def aantal_fotos():
     if c.parent.exists(): c.write_text(json.dumps({'t': NU.timestamp(), 'n': n}))
     return n
 
-FOTOS = [  # met de hand gekozen: recente momenten. Elke dag uit elke rij een andere.
+SQ = 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/'
+FOTOS = [  # met de hand gekozen: recente momenten. Nooit van eigen projecten van MOZA (Tahuri Festival, Tanda Mata, MENA en zo). Elke dag uit elke rij een andere.
  [('Kora-kora-race op Banda', '2026', '/beeldbank/p/de-kora-kora-raja-met-een-drakenkop-als-voorsteven-en-fort-belgica-op-de-achterg', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860125796-PAR1OGK7K0QQN3CED169/_JLS9815.jpg'),
   ('Jonge Molukkers op Ambon', '2026', '/beeldbank/p/een-kring-van-roze-stoelen-onder-een-enorme-waringin-met-hangende-luchtwortels-e', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860147450-Y4FX07KH09NMM1V4G4BK/WhatsApp%2BImage%2B2026-11-09%2Bat%2B19.09.03.jpeg'),
   ('Rook boven Ambon', '2026', '/beeldbank/p/verkeer-op-de-brug-de-heuvels-verdwijnen-in-de-rook', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860176975-WH4DAG5WPGE1R6BRL956/foto2-brug-vrachtwagen.jpg'),
   ('Na het noodweer op Ambon', '2025', '/beeldbank/p/noodweer-en-modderstromen-op-ambon-2025-14', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860226252-L0R62CF05VLWZIMRQMGE/_MG_0755.jpg')],
- [('Dans op het Tahuri Festival', '2023', '/beeldbank/p/tahuri-festival-tiel-2023-48', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797865821191-Q7UM6SQI55U6B8SOGK83/IMGL3254.jpg'),
-  ('Totaal Moluks in Den Haag', '2024', '/beeldbank/p/lancering-van-totaal-moluks-den-haag-2024-92', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797864276322-27GQZQEY2JXHTNO3FWFJ/_JLS8054.jpg'),
-  ('Tifa op het Tahuri Festival', '2023', '/beeldbank/p/tahuri-festival-tiel-2023-23', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797865465852-TEK3GQ6KLCR79DURD9MI/IMGL3197.jpg')],
- [('Opening van Tanda Mata', '2025', '/beeldbank/p/opening-van-tanda-mata-tiel-2025-6', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860246274-0PZ2BVYSM9TTA4ERXGV9/DSCF1403.JPG'),
-  ('LIMO-dag in Huizen', '2026', '/beeldbank/p/eerste-limo-informatiedag-huizen-2023-32', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860161612-WV5BI42V7V1L2DXXE7FH/limo-22.jpg'),
-  ('Lloydkade in Rotterdam', '2025', '/beeldbank/p/molukkers-op-de-lloydkade-2025', 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/1797860297251-HWH6UJI8WEV00V32TWEC/DJI_20250321153432_0215_D.JPG')]]
+ [('Totobuang in Latuhalat', '2024', '/beeldbank/p/man-speelt-totobuang-latuhalat-2024', SQ + '1797860321342-GQ4TLRXOXHDQXHIKG999/totobuang.jpg'),
+  ('Totaal Moluks in Den Haag', '2024', '/beeldbank/p/lancering-van-totaal-moluks-den-haag-2024-92', SQ + '1797864276322-27GQZQEY2JXHTNO3FWFJ/_JLS8054.jpg'),
+  ('Straatkunst op Ambon', '2023', '/beeldbank/p/straatkunst-in-kota-ambon-2023-22', SQ + '1797868916859-R27QH5RQI2YRSKWIAZEL/IMG_20230502_154353.jpg')],
+ [('Molukse wandelaars in Nijmegen', '2024', '/beeldbank/p/molukse-wandelaars-bij-de-vierdaagse-nijmegen-2024-102', SQ + '1797862118070-YX1AG2QXTWQVU3P9YU40/PC003440-104.jpg'),
+  ('Eerbetoon in Breda', '2024', '/beeldbank/p/eerbetoon-aan-de-eerste-generatie-molukkers-breda-2024-121', SQ + '1797860693256-KXIWFYDMPFUSU49J8NU2/Manoah%2BSalampessy_RapportageGrafrechtenKNILBreda_14sep24-121.jpg'),
+  ('Lloydkade in Rotterdam', '2025', '/beeldbank/p/molukkers-op-de-lloydkade-2025', SQ + '1797860297251-HWH6UJI8WEV00V32TWEC/DJI_20250321153432_0215_D.JPG'),
+  ('LIMO-dag in Huizen', '2023', '/beeldbank/p/eerste-limo-informatiedag-huizen-2023-32', SQ + '1797860161612-WV5BI42V7V1L2DXXE7FH/limo-22.jpg')]]
 def fotos(): return [g[NU.toordinal() % len(g)] for g in FOTOS]
 
 # "Toen": elke dag een ander moment uit de tijdlijn, op een andere plek. id, breedte, lengte, zin in gewone taal komt uit de tijdlijn zelf.
@@ -129,7 +131,6 @@ ING = [('https://live.moza.nu/', 'Mijn familie en dorp', 'Zoek een dorp, eiland 
 PER = [('1512', 'Koloniale tijd'), ('1942', 'Oorlog en dekolonisatie'), ('1951', 'Aankomst en eerste jaren'), ('1970', 'De jaren zeventig'), ('1980', 'Werk en herinnering'), ('2010', 'Overleg en excuses')]
 KB = '/kennisbank/'
 # Foto in het steunblok: reportages van onze eigen mensen op Ambon, geen gastredacteuren. Elke dag een andere.
-SQ = 'https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/'
 REPORTAGES = [('/lezen/jazirah-2026-ambon-in-eigen-woorden', SQ + '1794603025921-CU1UIOQ37CO41ARUGK7R/jazirah-2026-pesta-puisi-ambon.jpg', 'Publiek zit in de schemer onder de bomen bij een open poëzieavond op Ambon', 'Reportage van Elnino Fofid op Ambon'),
  ('/lezen/de-weg-omhoog', SQ + '1685373715321-Y5807G3FJ5RJOWWDPKB2/IMG_20230501_172604.jpg', 'Muurschildering langs een weg op Ambon met twee mannen die hun handen vouwen', 'Fotoreportage van Ian Irman op Ambon')]
 def reportage():
