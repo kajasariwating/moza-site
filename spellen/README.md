@@ -15,7 +15,7 @@ Twee spellen voor moza.nu, elk als los HTML-bestand:
 <script src="https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@COMMIT/spellen/spel.js"></script>
 ```
 
-Het spel draait in een iframe (de opmaak van site en spel raken elkaar niet). `spel.js` laat de iframe meegroeien, volgt de nachtmodus (`html.moza-dark`), houdt vensters in beeld en geeft toetsaanslagen door.
+Het spel opent op elk scherm schermvullend (telefoon en desktop), in een iframe zodat de opmaak van site en spel elkaar niet raken. `spel.js` volgt de nachtmodus (`html.moza-dark`). Escape of het kruisje sluit het spel.
 
 ## Een wijziging live zetten
 1. Pas `woord.html` of `puzzel.html` aan, commit en push.

@@ -316,7 +316,7 @@ function teken(){
     const a=document.querySelector('.lijst [data-slot="'+s.idx+'"]'); if(a&&window.matchMedia('(min-width:861px)').matches) a.scrollIntoView({block:'nearest'});
   }
 }
-/* In de app (telefoon): raster zo groot als past tussen omschrijving en toetsenbord */
+/* In de app: raster zo groot als past tussen omschrijving en toetsenbord (of de onderrand, op desktop) */
 function pasRaster(){
   if(!document.documentElement.classList.contains('mz-app')||!P) return;
   const q=x=>document.querySelector(x), el=q('#raster'), kaart=q('.puzzelkaart'), houder=q('.raster-houder');
@@ -329,7 +329,7 @@ function pasRaster(){
   zet();
   /* Bijstellen op wat er echt overblijft tussen knoppen en toetsenbord */
   for(let i=0;i<3;i++){
-    const g=q('.gereedschap').getBoundingClientRect().bottom, t=q('.toets').getBoundingClientRect().top;
+    const g=q('.gereedschap').getBoundingClientRect().bottom, tk=q('.toets'), t=tk&&tk.offsetHeight?tk.getBoundingClientRect().top:innerHeight-20;
     const over=t-g-6; if(Math.abs(over)<3) break;
     rasterH=Math.max(120,el.getBoundingClientRect().height+over); zet();
   }

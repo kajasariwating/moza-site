@@ -3,21 +3,12 @@
      <div class="mz-spel" data-spel="woord"></div>
      <script src="https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@COMMIT/spellen/spel.js"></script>
    data-spel is de naam van het bestand in spellen/ zonder .html (woord, puzzel, dorp).
-   Het spel draait in een iframe, zodat de opmaak van de site en het spel elkaar niet raken.
-   Dit script zorgt dat de iframe meegroeit, nachtmodus volgt, vensters in beeld komen
-   en het toetsenbord werkt zonder eerst in het spel te klikken. */
+   Het spel opent op elk scherm schermvullend, als een app: zo is er maar een plek om te scrollen.
+   Het draait in een iframe, zodat de opmaak van de site en het spel elkaar niet raken. */
 (function(){
   var cs = document.currentScript;
   var BASE = (cs && cs.src) ? cs.src.replace(/spel\.js(\?.*)?$/, '') : 'https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@main/spellen/';
   var H = document.documentElement;
-
-  var SHIM_CSS =
-    'html,body{overflow:hidden!important;height:auto!important}' +
-    'body{position:relative!important;min-height:0!important}' +
-    '.sluier,.klaarscherm{position:absolute!important;top:var(--mz-vt,0px)!important;height:var(--mz-vh,100vh)!important;bottom:auto!important;left:0!important;right:0!important}' +
-    '.melding{position:absolute!important;top:calc(var(--mz-vt,0px) + 72px)!important;bottom:auto!important}' +
-    '.app{min-height:0!important}' +
-    '.raster{--tile:min(58px, calc((100vw - 32px - (var(--cols) - 1) * var(--gap)) / var(--cols)), calc((var(--mz-ph,800px) - 330px) / 6))!important}';
 
   /* Titel en intro staan al in het bericht zelf: in het spel verbergen. */
   var DUBBEL = {
@@ -33,14 +24,15 @@
     if (!naam) return;
     el.innerHTML = '<p style="font-family:inherit;opacity:.7;padding:24px 0">Spel laden…</p>';
     fetch(BASE + naam + '.html').then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function(html){ bouw(el, html, naam); })
+      .then(function(html){ launcher(el, html, naam); })
       .catch(function(){ el.innerHTML = '<p style="padding:24px 0">Het spel kon niet laden. Probeer het later nog eens.</p>'; });
   }
 
-  /* ---------- Telefoon: spel opent schermvullend, als een app ---------- */
+  /* ---------- Spel opent schermvullend, als een app (telefoon en desktop) ---------- */
   var NAMEN = {woord:'Raad het woord', puzzel:'Kruiswoordpuzzel', dorp:'Raad het dorp'};
   var APP_CSS = {
     puzzel:
+      '@media (max-width:760px){' +
       'html.mz-app .wrap{padding-block:8px 8px!important}' +
       'html.mz-app .spelkop{margin-bottom:6px!important;gap:8px!important}' +
       'html.mz-app .spelkop .knop{padding:6px 10px!important}' +
@@ -55,11 +47,13 @@
       'html.mz-app .toets{display:flex!important;margin-top:auto!important;position:sticky;bottom:0;z-index:4;background:var(--bg);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}' +
       'html.mz-app .wrap{padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}' +
       'html.mz-app .toets{gap:6px!important}html.mz-app .toets div{gap:4px!important}' +
-      'html.mz-app .toets button{height:54px!important;max-width:none!important;font-size:20px!important}html.mz-app .toets button.wis{max-width:none!important;font-size:15px!important}',
+      'html.mz-app .toets button{height:54px!important;max-width:none!important;font-size:20px!important}html.mz-app .toets button.wis{max-width:none!important;font-size:15px!important}}' +
+      '@media (min-width:861px){html.mz-app .wrap{padding-block:12px 16px!important}html.mz-app .speelveld{grid-template-columns:minmax(0,max(360px,min(640px,calc(100dvh - 210px)))) minmax(0,1fr)!important}}',
     woord:
-      'html.mz-app .toetsenbord{gap:7px!important}html.mz-app .toetsrij{gap:4px!important}' +
+      '@media (max-width:760px){html.mz-app .toetsenbord{gap:7px!important}html.mz-app .toetsrij{gap:4px!important}' +
       'html.mz-app .toets{max-width:none!important;height:clamp(50px,7.5dvh,60px)!important;font-size:19px!important}' +
-      'html.mz-app .toets.breed{max-width:none!important;font-size:13px!important}'
+      'html.mz-app .toets.breed{max-width:none!important;font-size:13px!important}}' +
+      '@media (min-width:761px){html.mz-app .raster{--tile:min(72px,calc((100dvh - 385px) / 6))!important}}'
   };
   var APP_KADER =
     '.mzsp-app{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#FBF6EE;color:#1A1E45}' +
@@ -92,8 +86,6 @@
     try { navigator.clipboard.writeText(tekst); return 'gekopieerd'; } catch(e){ return false; }
   };
 
-  function isTelefoon(){ return window.matchMedia('(max-width: 760px)').matches; }
-
   function launcher(el, html, naam){
     if (!document.getElementById('mzsp-app-css')){ var st = document.createElement('style'); st.id = 'mzsp-app-css'; st.textContent = APP_KADER; document.head.appendChild(st); }
     var held = el.closest && el.closest('.mzsp-held');
@@ -113,10 +105,11 @@
       '<style>[hidden]{display:none!important}' + (DUBBEL[naam] || '') + (APP_CSS[naam] || '') + '</style><script>window.MZ_BASE=' + JSON.stringify(BASE) + '<\/script></head><body>' + html + '</body></html>';
     ov.appendChild(f); document.body.appendChild(ov);
     H.classList.add('mzsp-open');
-    var dicht = false;
+    var dicht = false, terugNaar = document.activeElement;
     function sluit(viaTerug){
       if (dicht) return; dicht = true;
       ov.remove(); H.classList.remove('mzsp-open');
+      try { if (terugNaar) terugNaar.focus(); } catch(e){}
       window.removeEventListener('popstate', terug);
       if (!viaTerug && history.state && history.state.mzspApp) history.back();
     }
@@ -129,60 +122,11 @@
       function thema(){ r.setAttribute('data-theme', H.classList.contains('moza-dark') ? 'dark' : 'light'); }
       thema();
       try { f.contentWindow.focus(); } catch(e){}
-    });
-  }
-
-  function bouw(el, html, naam){
-    if (isTelefoon()) return launcher(el, html, naam);
-    var f = document.createElement('iframe');
-    f.title = 'MOZA spel';
-    f.setAttribute('scrolling', 'no');
-    f.setAttribute('allow', 'web-share; clipboard-write');
-    f.style.cssText = 'display:block;width:100%;border:0;height:700px;overflow:hidden;background:transparent';
-    f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<style>[hidden]{display:none!important}' + SHIM_CSS + (DUBBEL[naam] || '') + '</style><script>window.MZ_BASE=' + JSON.stringify(BASE) + '<\/script></head><body>' + html + '</body></html>';
-    el.innerHTML = '';
-    el.appendChild(f);
-
-    f.addEventListener('load', function(){
-      var w = f.contentWindow, d = f.contentDocument;
-      if (!d) return;
-      var r = d.documentElement;
-
-      function thema(){ r.setAttribute('data-theme', H.classList.contains('moza-dark') ? 'dark' : 'light'); }
-      thema();
-      try { new MutationObserver(thema).observe(H, {attributes:true, attributeFilter:['class']}); } catch(e){}
-
-      function hoogte(){
-        var h = Math.ceil(d.body.getBoundingClientRect().height);
-        if (Math.abs(h - f.offsetHeight) > 2) f.style.height = h + 'px';
-      }
-      function zicht(){
-        var b = f.getBoundingClientRect(), vh = window.innerHeight;
-        var top = Math.max(0, -b.top), zichtbaar = Math.max(200, Math.min(vh, b.bottom) - Math.max(0, b.top));
-        r.style.setProperty('--mz-vt', top + 'px');
-        r.style.setProperty('--mz-vh', zichtbaar + 'px');
-        r.style.setProperty('--mz-ph', vh + 'px');
-      }
-      try { new ResizeObserver(function(){ hoogte(); zicht(); }).observe(d.body); } catch(e){ setInterval(hoogte, 500); }
-      window.addEventListener('scroll', zicht, {passive:true});
-      window.addEventListener('resize', function(){ hoogte(); zicht(); });
-      hoogte(); zicht();
-
-      /* Het spel springt naar boven bij een nieuw scherm: laat dan de pagina naar het spel scrollen. */
-      w.scrollTo = function(){ var b = f.getBoundingClientRect(); if (b.top < 0) f.scrollIntoView({block:'start'}); };
-
-      /* Toetsen die op de pagina vallen doorgeven aan het spel, behalve als iemand in een veld typt. */
-      document.addEventListener('keydown', function(e){
-        var t = e.target, tag = (t && t.tagName) || '';
-        if (/INPUT|TEXTAREA|SELECT/.test(tag) || (t && t.isContentEditable)) return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        var b = f.getBoundingClientRect();
-        if (b.bottom < 0 || b.top > window.innerHeight) return;
-        var ev = new w.KeyboardEvent('keydown', {key:e.key, code:e.code, shiftKey:e.shiftKey, bubbles:true, cancelable:true});
-        d.dispatchEvent(ev);
-        if (ev.defaultPrevented) e.preventDefault();
-      });
+      /* Escape sluit eerst een venster in het spel, daarna pas het spel zelf. */
+      d.addEventListener('keydown', function(e){
+        if (e.key !== 'Escape' || /INPUT|TEXTAREA/.test(e.target.tagName || '') || d.querySelector('.sluier:not([hidden]),.klaarscherm')) return;
+        sluit(false);
+      }, true);
     });
   }
 
@@ -259,8 +203,7 @@
     plek.insertBefore(held, plek.firstChild);
     if (spel === 'dorp') zetDorpFoto(held.querySelector('.beeld'));
     var maat = function(){ held.classList.toggle('breed', held.offsetWidth >= 640); }; maat(); window.addEventListener('resize', maat);
-    if (isTelefoon()) { div.style.cssText = ''; held.querySelector('.plek').appendChild(div); }
-    else { held.querySelector('.plek').innerHTML = '<a class="mzsp-speel" href="#mzsp-spel">' + (info.knop || 'Speel') + ' <span aria-hidden="true">\u2193</span></a>'; div.id = 'mzsp-spel'; held.parentNode.insertBefore(div, held.nextSibling); }
+    div.style.cssText = ''; held.querySelector('.plek').appendChild(div);
   }
 
   /* Overzicht op /spellen: vervangt de standaard bloglijst door kaarten met cover. */

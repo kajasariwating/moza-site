@@ -113,14 +113,15 @@ a{color:inherit}
 </div>
 
 <style>
-.sluier{position:fixed;inset:0;background:var(--sluier);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
-.paneel{position:relative;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border:3px solid var(--rand);box-shadow:8px 8px 0 var(--schaduw);padding:22px 20px 20px}
+.sluier{position:fixed;inset:0;background:var(--sluier);display:grid;place-items:center;padding:16px;z-index:20;overflow:hidden}
+html:has(.sluier:not([hidden])){overflow:hidden}
+.paneel{position:relative;overscroll-behavior:contain;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border:3px solid var(--rand);box-shadow:8px 8px 0 var(--schaduw);padding:22px 20px 20px}
 .paneel h2{margin:0 40px 12px 0;font-weight:900;font-size:28px;line-height:1.05}
 .paneel ul{padding-left:20px;margin:0 0 12px}.paneel li{margin:6px 0}
-.sluit{position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid var(--rand);background:var(--vlak);font-size:24px;font-weight:900;line-height:1}
+.sluit{position:sticky;float:right;top:0;z-index:2;margin:-10px -8px 0 8px;width:44px;height:44px;border:2px solid var(--rand);background:var(--vlak);font-size:24px;font-weight:900;line-height:1}
 .klein{font-size:13px;color:var(--zacht)}
 .knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.knoppen .knop{flex:1 1 160px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
+.knoppen .knop{flex:1 1 160px;height:auto;min-height:52px;padding:6px 14px;line-height:1.2;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
 .knoppen .knop.hoofd{color:#fff}
 .uitslag{display:flex;gap:8px;margin:10px 0}.blok{width:40px;height:40px;border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--schaduw);display:grid;place-items:center}.blok.ver{background:var(--roze)}.blok.mid{background:var(--geel)}.blok.dicht{background:var(--mint)}.blok.goed{background:var(--blauw);color:#fff}.blok svg{width:26px;height:26px;fill:currentColor}
 .eindfoto{border:2px solid var(--rand);margin:10px 0;display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -159,6 +160,23 @@ a{color:inherit}
 .winnaar{border:2px solid var(--rand);background:var(--roze);color:#1A1E45;padding:8px 10px;margin:0 0 10px;font-weight:800}
 .rang .tijd{font-size:13px;color:var(--zacht);margin-left:4px}.rang li.ik .tijd{color:#333}
 .gekopieerd{font-weight:800;color:var(--meld);min-height:22px;margin:8px 0 0}
+/* Breed scherm: foto links, spelen rechts, uitslag in twee kolommen */
+@media (min-width:900px){
+  .app{max-width:1480px;padding-left:24px;padding-right:24px;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px);justify-content:center;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:32px}
+  .kop{grid-column:2;grid-row:1;border-bottom:0;padding:0 0 8px}
+  .foto{grid-column:1;grid-row:1/7;align-self:start;justify-self:end;width:min(100%,calc((100dvh - 100px)*1.5))}
+  .info{grid-column:2;grid-row:2;align-items:flex-start;text-align:left;padding:0 0 12px}
+  .modus{justify-content:flex-start}
+  .vraag{font-size:26px}
+  .zoek{grid-column:2;grid-row:3;margin-bottom:4px}
+  .hint{grid-column:2;grid-row:4}
+  .pogingen{grid-column:2;grid-row:5;margin:4px 0 12px}
+  .voet{grid-column:1/-1;grid-row:7;margin:20px 0 0}
+  .paneel.breed h2{margin-bottom:22px}
+  .paneel.breed{width:min(980px,100%);padding:26px 28px}
+  .paneel.breed .kolommen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+  .paneel.breed .kolommen>div>:first-child{margin-top:0}
+}
 </style>
 <div class="sluier" id="vensterUitleg" hidden>
   <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="uTitel">
@@ -204,9 +222,10 @@ a{color:inherit}
 </div>
 
 <div class="sluier" id="vensterEinde" hidden>
-  <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="eTitel">
+  <div class="paneel breed" role="dialog" aria-modal="true" aria-labelledby="eTitel">
     <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
     <h2 id="eTitel">Goed geraden!</h2>
+    <div class="kolommen"><div>
     <p id="eTekst"></p>
     <div class="uitslag" id="eBlokjes" aria-hidden="true"></div>
     <p class="goedtel" id="eTel" hidden></p>
@@ -220,6 +239,7 @@ a{color:inherit}
     </div>
     <p class="gekopieerd" id="gekopieerd" aria-live="polite"></p>
     <figure class="kaartje" style="margin:0"><svg id="eKaart" role="img" aria-label="Kaart met je gokken en het goede dorp"></svg><figcaption class="klein" id="eKaartTekst"></figcaption></figure>
+    </div><div>
     <img class="eindfoto" id="eFoto" alt="">
     <p class="klein" id="eBron"></p>
     <div class="dorpinfo" id="eInfo"></div>
@@ -228,6 +248,7 @@ a{color:inherit}
       <a class="knop" id="eBeeld" href="https://www.moza.nu/beeldbank">Foto in de beeldbank</a>
     </div>
     <div class="knoppen"><button class="knop" type="button" id="knopRang2">Bekijk de ranglijst</button></div>
+    </div></div>
     <div class="oproep"><h3>Herken jij een plek uit jouw dorp?</h3><p>Stuur je foto's in voor de <a href="https://www.moza.nu/beeldbank">beeldbank van MOZA.nu</a>. Zo komt jouw dorp misschien ook in het spel. Je naam staat er altijd bij.</p><a class="knop hoofd" href="https://www.moza.nu/uploaden?utm_source=moza&amp;utm_medium=spel&amp;utm_campaign=raad-het-dorp">Foto's insturen voor de beeldbank</a></div>
     <p id="eMorgen">Over <span class="aftel" id="aftel">--</span> staat er een nieuw dorp klaar.</p>
   </div>
