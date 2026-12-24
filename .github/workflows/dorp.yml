@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dorp/**', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', '.github/workflows/dorp.yml']
+    paths: ['dorp/**', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', '.github/workflows/dorp.yml']
 
 permissions:
   contents: read
@@ -41,6 +41,13 @@ jobs:
         run: python3 thuis/bouw.py --uit _site || echo "thuis overgeslagen"
       - name: Nieuwe beeldbank (testversie) meenemen
         run: python3 thuis/beeldbank/bouw.py --uit _site || echo "beeldbank overgeslagen"
+      - name: Reservekopie van de sitecode (als jsdelivr even niet werkt)
+        run: |
+          mkdir -p _site/reserve
+          cp -r dist _site/reserve/dist
+          cp -r nieuw _site/reserve/nieuw
+          mkdir -p _site/reserve/stijl-klaar && cp stijl-klaar/*.css _site/reserve/stijl-klaar/
+          mkdir -p _site/reserve/spellen && cp -r spellen/. _site/reserve/spellen/
       - name: Gegevens bewaren
         if: always()
         uses: actions/cache/save@v4
