@@ -52,3 +52,8 @@ html.moza-dark body #mzc .soc{--bg:#F1F1EC;background:#23265A!important;color:#F
 /* /kaarten/luchtkwaliteit en /kaarten/rampen: oranje leek te veel op het nieuwe geel */
 .leaflet-container path[fill="#FFC94D" i]{fill:#F28C28}
 html body i[style*="#FFC94D" i]{background:#F28C28!important}
+
+/* overal: de oude Squarespace-footer (o.a. "tweewekelijkse nieuwsbrief") nooit tonen, ook niet als de sitecode niet laadt.
+   De nieuwe footer (footer.mzf) staat in #footer-sections maar is geen <section>; het nieuwsbriefformulier wordt er eerst in verplaatst.
+   Niet voor ingelogde beheerders (data-authenticated-account), zodat de footer in Squarespace te bewerken blijft. (24-12-2026) */
+html:not([data-authenticated-account]) body #footer-sections > section{display:none!important}

@@ -20,8 +20,9 @@ try{(function(){var B='https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@__SH
  H.classList.add('mz-balk');
  if(P==='/'){H.classList.add('mz-home');if(!/[?&]nieuw=1/.test(location.search)&&localStorage.getItem('mzNieuw')!=='1')H.classList.add('mz-lw')}
  var st=d.createElement('style');st.id='mz-live-css';st.textContent=__CSS__;d.head.appendChild(st);
- var j=d.createElement('script');j.src=B+'balk.js';j.async=true;d.head.appendChild(j);
- var j2=d.createElement('script');j2.src=B+'live.js';j2.async=true;d.head.appendChild(j2);})()}catch(e){}
+ /* reserve: faalt jsdelivr, dan dezelfde bestanden van live.moza.nu/reserve/nieuw/ */
+ var laadN=function(n){var j=d.createElement('script');j.src=B+n;j.async=true;j.onerror=function(){var r=d.createElement('script');r.src='https://live.moza.nu/reserve/nieuw/'+n;r.async=true;d.head.appendChild(r)};d.head.appendChild(j)};
+ laadN('balk.js');laadN('live.js');})()}catch(e){}
 try{var q=location.search,ls=window.localStorage;
  if(/[?&]nieuw=1(&|$)/.test(q))ls.setItem('mzNieuw','1');
  if(/[?&]nieuw=0(&|$)/.test(q))ls.removeItem('mzNieuw');
@@ -134,7 +135,7 @@ def bundels_maken(html):
 # dan zet header.js hem goed. Bijwerken van de pin: zet header.css en header.js samen op de nieuwe commit.
 CSS_WACHT = """
 try{(function(){var B=(cs.src||'').replace(/header\\.js(\\?.*)?$/,'');if(!B)return;var u=B+'header.css',l=document.querySelector('link[href*="/dist/header.css"]');
- if(!l){l=document.createElement('link');l.rel='stylesheet';l.href=u;p.insertBefore(l,cs)}else if(l.href!==u){l.href=u}})()}catch(e){}
+ if(!l){l=document.createElement('link');l.rel='stylesheet';l.href=u;p.insertBefore(l,cs)}else if(l.href!==u&&!/live\.moza\.nu\/reserve\//.test(l.href)){l.href=u}})()}catch(e){}
 """
 
 blijft = []
