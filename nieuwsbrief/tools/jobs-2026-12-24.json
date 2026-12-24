@@ -1,0 +1,195 @@
+[
+{
+"t": "head",
+"f": "head",
+"date": "24 december 2026"
+},
+{
+"t": "social",
+"f": "s0",
+"img": "../2026-12-24/bron/kitlv.jpg",
+"pos": "center 35%",
+"h": 300,
+"l1": "Nieuws",
+"l2": "Erkenning",
+"sticker": "Vanaf<br>2027",
+"sts": 19,
+"sty": 60,
+"title": "Na de excuses: dit zijn de <em>volgende stappen</em>",
+"fs": 34,
+"hr": 130,
+"credit": "Beeld: archieffoto",
+"sub": "Het KITLV begint in januari met een onderzoeksagenda. In 2027 komen de gesprekken met de Molukse gemeenschappen.",
+"link": "Lees het artikel"
+},
+{
+"t": "row",
+"f": "r0",
+"label": "NIEUWS",
+"title": "Kabinet zet volgende stap na excuses: KITLV begint aan onderzoeksagenda",
+"sub": "De nationale agenda begint op zijn vroegst in 2028."
+},
+{
+"t": "row",
+"f": "rw",
+"label": "DIT|WEEKEND",
+"box": "#FF7AB6",
+"title": "Kewang in Amsterdam, foto's uit Schattenberg en de Molukse toko in Venlo",
+"sub": "Vier exposities om te zien tussen Kerst en oud en nieuw."
+},
+{
+"t": "social",
+"f": "s1",
+"img": "../2026-12-24/bron/dorp.jpg",
+"pos": "center 55%",
+"h": 300,
+"l1": "Nieuw",
+"l2": "Spel",
+"sticker": "Elke<br>dag<br>nieuw",
+"sts": 18,
+"sty": 60,
+"title": "Raad het <em>dorp</em>",
+"fs": 40,
+"hr": 130,
+"sub": "Elke ochtend een foto uit een dorp op de Molukken. Raad in drie pogingen welk dorp het is en daag je familie uit.",
+"link": "Speel mee"
+},
+{
+"t": "row",
+"f": "rd",
+"label": "NIEUW|SPEL",
+"box": "#8EE6C4",
+"title": "Nieuw op MOZA.nu: Raad het dorp",
+"sub": "Elke ochtend om 06:00 een nieuwe foto."
+},
+{
+"t": "kb",
+"f": "t10",
+"bg": "#E9F25A",
+"dot": "rgba(0,0,0,.16)",
+"label": "TOP 10 · KENNISBANK",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h16v11H9l-5 4z'/><path d='M8 9h8M8 12h5'/></svg>",
+"title": "Van pela tot de Kota Inten: tien vragen om met de feestdagen aan tafel te stellen",
+"text": "De tien meest gelezen vragen uit de kennisbank. Met bij elke vraag iets om aan je familie te vragen.",
+"link": "Bekijk de top 10"
+},
+{
+"t": "row",
+"f": "rt",
+"label": "TOP 10|KENNISBANK",
+"box": "#E9F25A",
+"title": "Van pela tot de Kota Inten: tien kennisbankvragen voor aan tafel",
+"sub": "Van Molukkers of Indo's tot Mena Muria."
+},
+{
+"t": "social",
+"f": "s2",
+"img": "../2026-12-24/bron/leeswijzer.jpg",
+"pos": "center 20%",
+"h": 300,
+"l1": "Kerstvakantie",
+"l2": "Leeswijzer",
+"title": "",
+"sub": "Over thuis voelen, over vaders en zonen en over de Molukkers in Drenthe. Drie persoonlijke boeken uit de Toko Buku.",
+"link": "Lees de Leeswijzer"
+},
+{
+"t": "row",
+"f": "r2",
+"label": "LEESWIJZER",
+"title": "Vrij tussen Kerst en oud en nieuw? Drie persoonlijke Molukse boeken om te lezen",
+"sub": "De weg terug, Adzalku en Menyala."
+},
+{
+"t": "pop",
+"f": "p1",
+"n": 1,
+"title": "Kabinet zet volgende stap na excuses: KITLV begint aan onderzoeksagenda"
+},
+{
+"t": "pop",
+"f": "p2",
+"n": 2,
+"title": "Wat is het verschil tussen Molukkers en Indo's?"
+},
+{
+"t": "pop",
+"f": "p3",
+"n": 3,
+"title": "Nog een cadeau voor onder de kerstboom? Drie Molukse boeken"
+},
+{
+"t": "ev",
+"f": "e1",
+"day": "29",
+"mon": "DEC",
+"wd": "DINSDAG",
+"cat": "MUZIEK",
+"title": "Boi Akih Entangled & Voices of the Moluccas",
+"where": "20:30 · BIMHUIS, Amsterdam"
+},
+{
+"t": "ev",
+"f": "e2",
+"day": "31",
+"mon": "DEC",
+"wd": "DONDERDAG",
+"cat": "EXPOSITIE",
+"title": "Laatste dag: Claim Your Space, Kewang",
+"where": "Stadsarchief Amsterdam"
+},
+{
+"t": "ev",
+"f": "e3",
+"day": "2",
+"mon": "JAN",
+"wd": "ZATERDAG",
+"cat": "EXPOSITIE",
+"title": "Laatste dag: Maria Austria was hier",
+"where": "Kamp Westerbork, Hooghalen"
+},
+{
+"t": "kb",
+"f": "kn1",
+"bg": "#E9F25A",
+"dot": "rgba(0,0,0,.16)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Welke Molukse koekjes en zoetigheden zijn er?",
+"text": "Kuping gajah in de stopfles, kue lapis en spekkoek uit de toko: wat er op Molukse feesten staat en wat echt uit de Molukken komt.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn2",
+"bg": "#FF7AB6",
+"dot": "rgba(0,0,0,.16)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Wat betekent Nona Manis?",
+"text": "Nona manis betekent mooi of lief meisje. Daarom zit het in veel liedjes, zoals Waarom huil je toch, Nona Manis.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn3",
+"bg": "#1F3BD1",
+"dot": "rgba(255,255,255,.22)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Wat moet je weten over de Banda-eilanden?",
+"text": "Kleine vulkanische eilanden in de Bandazee, ooit de enige plek met nootmuskaat. Over de eilanden, de geschiedenis en nu.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn4",
+"bg": "#8EE6C4",
+"dot": "rgba(0,0,0,.16)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Wat is Moluks immaterieel erfgoed?",
+"text": "Wat een gemeenschap zelf waardevol vindt en doorgeeft: van papeda en de Molukse wijkcultuur tot totobuang en menare.",
+"link": "Lees het artikel"
+}
+]
