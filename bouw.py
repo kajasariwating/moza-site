@@ -97,7 +97,7 @@ BUNDELS = [
     {'naam': 'peilingen', 'ids': ['mz-pls'], 'test': "P==='/peilingen'", 'klasse': 'mzpl'},
     {'naam': 'bedankt', 'ids': ['mz-bedankt'], 'test': "P==='/bedankt-voor-je-donatie'", 'klasse': 'mzd'},
     {'naam': 'advertorial', 'ids': ['mz-adv-js'], 'test': "P==='/advertorial'", 'klasse': 'mz-adv-pre', 'kort': 1},
-    {'naam': 'stap', 'ids': ['mz-stap-js'], 'test': "P==='/lezen/kabinet-erkenningstraject-molukkers-kitlv'"},
+    {'naam': 'stap', 'ids': ['mz-stap-js'], 'test': "P==='/peiling-erkenning'"},
     {'naam': 'mega', 'ids': ['mz-mega-js'], 'test': "!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)"},
 ]
 
