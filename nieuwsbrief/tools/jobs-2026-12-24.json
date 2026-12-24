@@ -218,46 +218,6 @@
 "fade": 1
 },
 {
-"t": "chips",
-"f": "m4",
-"label": "Kabar Maluku Live",
-"title": "Feest in <em>Rutong</em> en Welora",
-"text": "Op 28 december is Cuci Negeri in Rutong. Op 29 december is het kunst- en cultuurfeest Dalul Lawl Welor in Welora. Wat speelt er verder in jouw dorp? Brand, weer, zee en bevingen zie je voor elk dorp op Kabar Maluku Live, elk uur bijgewerkt.",
-"chips": [
-[
-"Rutong",
-"Ambon",
-1
-],
-[
-"Welora",
-"Dawelor",
-1
-],
-[
-"Tamilouw",
-"Seram",
-0
-],
-[
-"Ohoiwait",
-"Kei Besar",
-0
-],
-[
-"Aboru",
-"Haruku",
-0
-],
-[
-"Lonthoir",
-"Banda",
-0
-]
-],
-"link": "Zoek jouw dorp"
-},
-{
 "t": "social",
 "f": "s4",
 "img": "../2026-12-24/bron/ou.jpg",
@@ -308,5 +268,81 @@
 "text": "<strong>Wat niemand vastlegt, is later weg.</strong> Wij zijn er niet altijd bij. Jij wel: bij een kumpulan, een concert of een feest in de wijk. In de beeldbank kan iedereen jouw foto zien, met jouw naam erbij. Het hoeft geen perfecte foto te zijn. Vraag wel even of de mensen op de foto het goed vinden.",
 "bk": "<b>Boi Akih Entangled &amp; Voices of the Moluccas</b> in het BIMHUIS, 29 december. Ben je erbij? Leg het vast.",
 "link": "Stuur een foto voor de beeldbank"
+},
+{
+"t": "dorp",
+"f": "m4",
+"img": "../2026-12-24/bron/rutong.jpg",
+"pos": "center 40%",
+"l1": "Dorp uitgelicht",
+"l2": "Kabar Maluku Live",
+"sub": "Leitimur Selatan, Ambon",
+"naam": "Rutong",
+"credit": "Beeld: Kaja Sariwating",
+"stats": [
+[
+"MENSEN",
+"827",
+"BPS, 2025"
+],
+[
+"LIGGING",
+"Aan de kust",
+"17 meter hoog"
+],
+[
+"VLIEGVELD",
+"38 km",
+"Pattimura, Ambon"
+]
+],
+"fam": [
+"Lessy",
+"Makatita",
+"Maspaitella",
+"Talahatu",
+"Talapary"
+],
+"ev": "<b>28 december:</b> Cuci Negeri, een adat-traditie in Negeri Rutong.",
+"voet": "Staat jouw familienaam er niet bij? Laat het ons weten.",
+"link": "Bekijk Rutong"
+},
+{
+"t": "toen",
+"f": "m5",
+"l1": "TOEN",
+"l2": "VANDAAG 80 JAAR GELEDEN",
+"jaar": "1946",
+"datum": "24 december 1946",
+"titel": "De deelstaat Oost-Indonesië",
+"tekst": "Op de conferentie van Denpasar wordt de deelstaat Oost-Indonesië opgericht. De Zuid-Molukken horen erbij. Het plan is dat Indonesië een federatie van deelstaten wordt. In 1950 wordt Indonesië toch één eenheidsstaat. Dat helpt om 25 april 1950 te begrijpen.",
+"link": "Lees over 1946",
+"act": "1942",
+"per": [
+[
+"1512",
+"Koloniale tijd"
+],
+[
+"1942",
+"Oorlog en dekolonisatie"
+],
+[
+"1951",
+"Aankomst en eerste jaren"
+],
+[
+"1970",
+"De jaren zeventig"
+],
+[
+"1980",
+"Werk en herinnering"
+],
+[
+"2010",
+"Overleg en excuses"
+]
+]
 }
 ]

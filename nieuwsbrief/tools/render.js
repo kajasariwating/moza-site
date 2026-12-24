@@ -26,6 +26,55 @@ const licht = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return
 const op = c => licht(c) ? '#1A1E45' : '#fff';
 
 const T = {
+  dorp: d => `<style>
+  #c{padding:12px 18px 14px}
+  .k{border:2.5px solid #1A1E45;background:#fff;box-shadow:8px 8px 0 #8EE6C4;margin-right:8px}
+  .ph{height:250px;background:url(${IMG(d.img)}) ${d.pos||'center'}/cover;position:relative;border-bottom:2.5px solid #1A1E45}
+  .lab{position:absolute;top:14px;background:#fff;border:2.5px solid #1A1E45;font-weight:800;font-size:12px;padding:5px 9px 4px;display:flex;align-items:center;gap:7px;color:#1A1E45}
+  .lab i{width:9px;height:9px;border-radius:50%;background:#8EE6C4;box-shadow:0 0 0 1.5px #1A1E45;display:block}
+  .ll{left:14px}.lr{right:14px}
+  h2{position:absolute;left:18px;bottom:12px;color:#fff;font-weight:900;font-size:52px;letter-spacing:-1.5px;line-height:1;text-shadow:4px 4px 0 #1A1E45}
+  h2 span{display:block;font-family:F;font-style:italic;font-weight:600;font-size:20px;color:#FFDD57;letter-spacing:0;margin-bottom:4px;text-shadow:2px 2px 0 #1A1E45}
+  .cr{position:absolute;right:10px;bottom:6px;font-size:9px;font-weight:700;color:#fff;text-shadow:1px 1px 0 #1A1E45}
+  .b{padding:16px 18px 18px;color:#1A1E45}
+  .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .st div{border:2px solid #1A1E45;padding:7px 9px 7px;background:#FBF6EE}
+  .st small{display:block;font-weight:800;font-size:9px;letter-spacing:1.4px;color:#2A339C}
+  .st b{display:block;font-weight:900;font-size:17px;margin-top:3px}
+  .st span{display:block;font-size:10px;color:#5A5D78;margin-top:1px}
+  .fl{font-weight:800;font-size:9.5px;letter-spacing:1.5px;color:#2A339C;margin-top:14px}
+  .fm{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .fm span{background:#8EE6C4;border:2px solid #1A1E45;font-weight:800;font-size:12.5px;padding:4px 8px 3px}
+  .ev{margin-top:14px;font-size:13px;line-height:1.5;border-left:4px solid #EE6AA4;padding-left:10px}
+  .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px}
+  .ft p{font-size:11.5px;color:#5A5D78;line-height:1.45}
+  .btn{flex:none;background:#FFDD57;border:2.5px solid #1A1E45;font-weight:800;font-size:12px;padding:8px 11px;white-space:nowrap}</style>
+  <div class="k"><div class="ph"><span class="lab ll"><i></i>${esc(d.l1)}</span><span class="lab lr">${esc(d.l2)}</span><h2><span>${esc(d.sub)}</span>${esc(d.naam)}</h2>${d.credit?`<div class="cr">${esc(d.credit)}</div>`:''}</div>
+  <div class="b"><div class="st">${d.stats.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('')}</div>
+  <div class="fl">FAMILIENAMEN UIT ${esc(d.naam.toUpperCase())}</div><div class="fm">${d.fam.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+  <div class="ev">${d.ev}</div>
+  <div class="ft"><p>${esc(d.voet)}</p><span class="btn">${esc(d.link)} →</span></div></div></div>`,
+
+  toen: d => `<style>
+  #c{padding:12px 18px 14px}
+  .k{border:2.5px solid #1A1E45;background:#1A1E45;box-shadow:8px 8px 0 #EE6AA4;margin-right:8px;color:#fff}
+  .in{padding:20px 20px 18px}
+  .lab{display:inline-block;background:#EE6AA4;color:#1A1E45;border:2.5px solid #fff;font-weight:800;font-size:10px;letter-spacing:1.6px;padding:5px 9px 4px}
+  .lr{float:right;background:#fff}
+  .jr{color:#FFDD57;font-weight:900;font-size:76px;letter-spacing:-3px;line-height:1;margin-top:14px}
+  .dt{font-family:F;font-style:italic;font-weight:600;color:#F9C6DC;font-size:17px;margin-top:4px}
+  h2{font-weight:900;font-size:24px;line-height:1.15;margin-top:12px}
+  p{font-size:13px;line-height:1.6;margin-top:8px;color:#E6E7F2}
+  .btn{display:inline-block;margin-top:14px;background:#EE6AA4;color:#1A1E45;border:2.5px solid #fff;font-weight:800;font-size:12.5px;padding:9px 12px}
+  .per{display:grid;grid-template-columns:repeat(6,1fr);border-top:2.5px solid #1A1E45}
+  .per div{background:#FFDD57;color:#1A1E45;padding:8px 7px 8px;border-right:2px solid #1A1E45}
+  .per div:last-child{border-right:0}
+  .per div.a{background:#fff;box-shadow:inset 0 -5px 0 #EE6AA4}
+  .per b{display:block;font-weight:900;font-size:14px}.per span{display:block;font-size:9px;line-height:1.25;margin-top:2px}</style>
+  <div class="k"><div class="in"><span class="lab">${esc(d.l1)}</span><span class="lab lr">${esc(d.l2)}</span>
+  <div class="jr">${esc(d.jaar)}</div><div class="dt">${esc(d.datum)}</div><h2>${esc(d.titel)}</h2><p>${esc(d.tekst)}</p><span class="btn">${esc(d.link)} →</span></div>
+  <div class="per">${d.per.map(x=>`<div class="${x[0]==d.act?'a':''}"><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>`,
+
   archief: d => `<style>
   #c{padding:12px 18px 14px}
   .k{border:2.5px solid #1A1E45;background:#2A339C;box-shadow:8px 8px 0 #EE6AA4;margin-right:8px;padding:18px 18px 20px;color:#fff}
