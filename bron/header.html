@@ -2413,7 +2413,7 @@ html.moza-dark body .mz-vv .vv-list .vv-lab{color:#FFDD57!important;-webkit-text
     else{sec.className='mz-next';sec.innerHTML='<div class="nx-h"><h2 id="mz-next-h">Lees verder</h2><span>Meer over dit onderwerp</span></div><div class="nx-grid">'+three.map(card).join('')+'</div>'+
       (kb?'<a class="nx-kb" href="'+esc(kb.u)+'" data-nx="eind-'+(kb.kind==='kennisbank'?'kennisbank':'lezen')+'"><span><span class="nx-lab">'+(kb.kind==='kennisbank'?'Uit de Kennisbank':'Uit Lezen')+'</span><b>'+esc(kb.t)+'</b></span><i aria-hidden="true">→</i></a>':'');body.appendChild(sec);}
     var midEl=null;
-    if(HERE==='lezen'){var pTxt=document.title+' '+[].map.call(document.querySelectorAll('a[href*="tag="],a[href*="category="]'),function(a){return a.textContent}).join(' ');midEl=(window.MZPOLL&&MZPOLL.panelCard&&MZPOLL.panelCard(pTxt))||kbCard(kbMid,kbN);}
+    if(HERE==='lezen'){var pTxt=document.title+' '+[].map.call(document.querySelectorAll('a[href*="tag="],a[href*="category="]'),function(a){return a.textContent}).join(' ');midEl=(!document.querySelector('.mzpk')&&window.MZPOLL&&MZPOLL.panelCard&&MZPOLL.panelCard(pTxt))||kbCard(kbMid,kbN);}
     else if(midItem){midEl=document.createElement('a');midEl.className='mz-mid';midEl.href=midItem.u;midEl.setAttribute('data-nx','midden');
       midEl.innerHTML=(midItem.kind==='kennisbank'?'':'<span class="nx-img" style="background-image:url(\''+esc(img(midItem.img,'300w'))+'\')"></span>')+'<span><span class="nx-chip">Lees ook</span><b>'+esc(midItem.t)+'</b></span>';}
     if(midEl){
@@ -3796,7 +3796,7 @@ function txt(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
 function verplicht(it){return /\(vereist\)|\(required\)/i.test(txt(it.querySelector("legend,label,.title")))}
 function heeft(it){if(it.querySelector("input[type=radio]:checked,input[type=checkbox]:checked"))return true;var t=it.querySelector("input[type=text],input[type=email],textarea");return !!(t&&t.value.trim())}
 function isMail(it){return !!it.querySelector("input[type=email]")||it.classList.contains("email")}
-function init(){var b=document.querySelector(".sqs-block-form");var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
+function init(){var b=[].filter.call(document.querySelectorAll(".sqs-block-form"),function(x){return x.querySelector("form .form-item")})[0];var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
  if(!items.length){if(tries++<80)setTimeout(init,150);return}
  if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");b.id="mz-doe-mee";if(location.hash==="#mz-doe-mee"||PANEL||/[?&]v1=/.test(location.search))setTimeout(function(){b.scrollIntoView({block:"start"})},300);
  var knop=f.querySelector(".form-button-wrapper");
@@ -4693,7 +4693,7 @@ var n=0;(function go(){var h=document.querySelector('.blog-item-content .sqs-htm
  if(kb){var mp=document.querySelector('.mkb-poll a[href]'),mu=mp?mp.getAttribute('href').replace(/\/+$/,''):'',mo=P.filter(function(p){return p.u===mu})[0];if(mo&&open().indexOf(mo)<0)document.documentElement.classList.add('mzpc-kbx');
   if(window.matchMedia&&matchMedia('(min-width:980px)').matches&&mp&&!document.documentElement.classList.contains('mzpc-kbx'))return}
  var tags=[].map.call(document.querySelectorAll('a[href*="tag="],a[href*="/tag/"],a[href*="category="]'),function(a){return a.textContent}).join(' ');
- var p=pick(document.title+' '+tags+' '+h.textContent.slice(0,1500));if(!p)return;if(p.panel&&art){var rest=open().filter(function(x){return !x.panel&&!clicked(x)});if(!rest.length)return;p=rest[0]}
+ var p=pick(document.title+' '+tags+' '+h.textContent.slice(0,1500));if(!p)return;if(p.panel&&art&&document.querySelector('.mzpk')){var rest=open().filter(function(x){return !x.panel&&!clicked(x)});if(!rest.length)return;p=rest[0]}
  var ps=[].filter.call(h.children,function(c){return c.tagName==='P'&&!c.classList.contains('moza-dup')&&c.textContent.trim().length>40&&c.getClientRects().length});if(ps.length<2)return;
  var at=ps[Math.min(2,ps.length-1)];at.parentNode.insertBefore(card(p,art?'artikel':'kennis'),at.nextSibling);if(kb)document.documentElement.classList.add('mzpc-kb')})();
 })();
