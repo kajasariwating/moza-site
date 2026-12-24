@@ -3796,9 +3796,9 @@ function txt(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
 function verplicht(it){return /\(vereist\)|\(required\)/i.test(txt(it.querySelector("legend,label,.title")))}
 function heeft(it){if(it.querySelector("input[type=radio]:checked,input[type=checkbox]:checked"))return true;var t=it.querySelector("input[type=text],input[type=email],textarea");return !!(t&&t.value.trim())}
 function isMail(it){return !!it.querySelector("input[type=email]")||it.classList.contains("email")}
-function init(){var b=[].filter.call(document.querySelectorAll(".sqs-block-form"),function(x){return x.querySelector("form .form-item")})[0];var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
+function mzHdr(){var m=0;[].forEach.call(document.querySelectorAll("header,#header,[class*=header],[class*=balk],[id^=mz],[class*=mz-nav],nav"),function(e){var cs=getComputedStyle(e);if(cs.position!=="fixed"&&cs.position!=="sticky")return;var r=e.getBoundingClientRect();if(r.top<=8&&r.height<500&&r.width>200&&r.bottom>m)m=r.bottom});return m}function mzNaar(el,smooth){var y=el.getBoundingClientRect().top+window.pageYOffset-mzHdr()-16;window.scrollTo({top:Math.max(0,y),behavior:smooth?"smooth":"auto"})}function init(){var b=[].filter.call(document.querySelectorAll(".sqs-block-form"),function(x){return x.querySelector("form .form-item")})[0];var f=b&&b.querySelector("form");var items=f?[].slice.call(f.querySelectorAll(".form-item")):[];
  if(!items.length){if(tries++<80)setTimeout(init,150);return}
- if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");b.id="mz-doe-mee";if(location.hash==="#mz-doe-mee"||PANEL||/[?&]v1=/.test(location.search))setTimeout(function(){b.scrollIntoView({block:"start"})},300);
+ if(b.dataset.mzstap)return;b.dataset.mzstap="1";b.classList.add("mzstap");b.id="mz-doe-mee";if(location.hash==="#mz-doe-mee"||PANEL||/[?&]v1=/.test(location.search))setTimeout(function(){mzNaar(b)},300);setTimeout(function(){mzNaar(b)},1200);
  var knop=f.querySelector(".form-button-wrapper");
  /* stappen: e-mail en toestemming vormen samen een stap */
  var mi=items.findIndex(isMail),mailStap=null,vragen=[];
@@ -3823,7 +3823,7 @@ function init(){var b=[].filter.call(document.querySelectorAll(".sqs-block-form"
   i=k;var last=k===stappen.length-1;n.textContent="Vraag "+(k+1)+" van "+stappen.length;bar.style.width=Math.round((k+1)/stappen.length*100)+"%";
   terug.hidden=k===0;verder.hidden=last;if(knop)knop.classList.toggle("mzstap-uit",!last);
   var radio=stappen[k][0].querySelector("input[type=radio]");tip.hidden=last||!radio;tip.textContent="Kies een antwoord: de volgende vraag komt vanzelf.";check();
-  if(dir){var r=b.getBoundingClientRect();if(r.top<90||r.top>window.innerHeight*.6)window.scrollBy({top:r.top-110,behavior:"smooth"})}}
+  if(dir){var r=b.getBoundingClientRect(),h=mzHdr();if(r.top<h+10||r.top>window.innerHeight*.6)mzNaar(b,1)}}
  function check(){var goed=ok(i);verder.disabled=!goed;if(knop){var bt=knop.querySelector("button,input[type=submit]");if(bt)bt.disabled=!stappen.every(function(s,k){return ok(k)})}}
  terug.onclick=function(){if(i>0)zet(i-1,-1)};
  verder.onclick=function(){check();if(!verder.disabled&&i<stappen.length-1)zet(i+1,1)};
