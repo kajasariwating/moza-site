@@ -230,7 +230,6 @@ a{color:inherit}
     <div class="knoppen"><button class="knop" type="button" id="knopRang2">Bekijk de ranglijst</button></div>
     <div class="oproep"><h3>Herken jij een plek uit jouw dorp?</h3><p>Stuur je foto's in voor de <a href="https://www.moza.nu/beeldbank">beeldbank van MOZA.nu</a>. Zo komt jouw dorp misschien ook in het spel. Je naam staat er altijd bij.</p><a class="knop hoofd" href="https://www.moza.nu/uploaden?utm_source=moza&amp;utm_medium=spel&amp;utm_campaign=raad-het-dorp">Foto's insturen voor de beeldbank</a></div>
     <p id="eMorgen">Over <span class="aftel" id="aftel">--</span> staat er een nieuw dorp klaar.</p>
-    <p><button class="linkknop" type="button" id="knopOefen">Oefen met een andere foto</button></p>
   </div>
 </div>
 
@@ -556,7 +555,7 @@ a{color:inherit}
     try { navigator.clipboard.writeText(t).then(function(){ $("gekopieerd").textContent = "Gekopieerd. Plak het in je familie-app."; }, function(){ $("gekopieerd").textContent = t; }); }
     catch (e){ $("gekopieerd").textContent = t; }
   });
-  $("knopOefen").addEventListener("click", function(){
+  if ($("knopOefen")) $("knopOefen").addEventListener("click", function(){
     verberg($("vensterEinde")); OEFEN = true;
     var volgende = (S.ronde + 1) % RONDES.length; S = nieuweStaat(S.dag, volgende); teken(); $("invoer").focus();
   });
