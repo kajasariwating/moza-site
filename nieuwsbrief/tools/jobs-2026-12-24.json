@@ -33,7 +33,7 @@
 "t": "row",
 "f": "rw",
 "label": "DIT|WEEKEND",
-"box": "#FF7AB6",
+"box": "#EE6AA4",
 "title": "Kewang in Amsterdam, foto's uit Schattenberg en de Molukse toko in Venlo",
 "sub": "Vier exposities om te zien tussen Kerst en oud en nieuw."
 },
@@ -65,10 +65,10 @@
 {
 "t": "kb",
 "f": "t10",
-"bg": "#E9F25A",
+"bg": "#FFDD57",
 "dot": "rgba(0,0,0,.16)",
 "label": "TOP 10 · KENNISBANK",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h16v11H9l-5 4z'/><path d='M8 9h8M8 12h5'/></svg>",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h16v11H9l-5 4z'/><path d='M8 9h8M8 12h5'/></svg>",
 "title": "Van pela tot de Kota Inten: tien vragen om met de feestdagen aan tafel te stellen",
 "text": "De tien meest gelezen vragen uit de kennisbank. Met bij elke vraag iets om aan je familie te vragen.",
 "link": "Bekijk de top 10"
@@ -77,7 +77,7 @@
 "t": "row",
 "f": "rt",
 "label": "TOP 10|KENNISBANK",
-"box": "#E9F25A",
+"box": "#FFDD57",
 "title": "Van pela tot de Kota Inten: tien kennisbankvragen voor aan tafel",
 "sub": "Van Molukkers of Indo's tot Mena Muria."
 },
@@ -151,10 +151,10 @@
 {
 "t": "kb",
 "f": "kn1",
-"bg": "#E9F25A",
+"bg": "#FFDD57",
 "dot": "rgba(0,0,0,.16)",
 "label": "KENNISBANK · NIEUW",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
 "title": "Welke Molukse koekjes en zoetigheden zijn er?",
 "text": "Kuping gajah in de stopfles, kue lapis en spekkoek uit de toko: wat er op Molukse feesten staat en wat echt uit de Molukken komt.",
 "link": "Lees het artikel"
@@ -162,10 +162,10 @@
 {
 "t": "kb",
 "f": "kn2",
-"bg": "#FF7AB6",
+"bg": "#EE6AA4",
 "dot": "rgba(0,0,0,.16)",
 "label": "KENNISBANK · NIEUW",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
 "title": "Wat betekent Nona Manis?",
 "text": "Nona manis betekent mooi of lief meisje. Daarom zit het in veel liedjes, zoals Waarom huil je toch, Nona Manis.",
 "link": "Lees het artikel"
@@ -173,7 +173,7 @@
 {
 "t": "kb",
 "f": "kn3",
-"bg": "#1F3BD1",
+"bg": "#2A339C",
 "dot": "rgba(255,255,255,.22)",
 "label": "KENNISBANK · NIEUW",
 "icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
@@ -184,12 +184,17 @@
 {
 "t": "kb",
 "f": "kn4",
-"bg": "#8EE6C4",
+"bg": "#FFDD57",
 "dot": "rgba(0,0,0,.16)",
 "label": "KENNISBANK · NIEUW",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
 "title": "Wat is Moluks immaterieel erfgoed?",
 "text": "Wat een gemeenschap zelf waardevol vindt en doorgeeft: van papeda en de Molukse wijkcultuur tot totobuang en menare.",
 "link": "Lees het artikel"
+},
+{
+"t": "stand",
+"f": "stand",
+"text": "MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. Sinds november kun je Vriend van MOZA.nu worden. Er zijn er al meer dan 25. Dank je wel! We zoeken minimaal 100 donateurs die ons willen steunen. Maak MOZA.nu mogelijk en doneer."
 }
 ]
