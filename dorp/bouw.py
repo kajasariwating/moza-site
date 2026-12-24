@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import data as D  # noqa: E402
 import taal as T  # noqa: E402
 import og as OG  # noqa: E402
+import kalender as KAL  # noqa: E402
 from shapely.geometry import Polygon, MultiPolygon, Point, box  # noqa: E402
 from shapely.strtree import STRtree  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
@@ -2013,6 +2014,10 @@ def main():
     (uit / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     (uit / '404.html').write_text(pagina('Niet gevonden | Kabar Maluku Live', 'Deze pagina bestaat niet.', '/404.html',
                                          '<main class="w"><section><h2>Dit dorp vinden we niet</h2><p><a href="/">Zoek je dorp →</a></p></section></main>', robots='noindex'))
+    try:  # Molukse kalender: /kalender.ics, /kalender-vieren.ics en /kalender/
+        KAL.maak(uit, pagina, nu)
+    except Exception as ex:  # noqa
+        print('  kalender mislukt:', ex)
     dag = nu.strftime('%Y-%m-%d')
     urls = [f'{SITE}/'] + [f'{SITE}/eiland/{g}/' for g in D.GROEPEN] + [f'{SITE}/{d["slug"]}/' for d in rows]
     (uit / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
