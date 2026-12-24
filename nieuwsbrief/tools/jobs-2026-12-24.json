@@ -256,5 +256,30 @@
 ]
 ],
 "link": "Zoek jouw dorp"
+},
+{
+"t": "social",
+"f": "s4",
+"img": "../2026-12-24/bron/ou.jpg",
+"pos": "center 40%",
+"h": 300,
+"l1": "Oproep",
+"l2": "Open Universiteit",
+"sticker": "30<br>minuten",
+"sts": 20,
+"sty": 60,
+"title": "Hoe werkt de geschiedenis van je ouders <em>door</em>?",
+"fs": 32,
+"hr": 130,
+"credit": "Beeld: archieffoto",
+"sub": "Studenten van de Open Universiteit zoeken mensen van 18 jaar of ouder met Molukse of Indische ouders of grootouders. Anoniem en online.",
+"link": "Doe mee"
+},
+{
+"t": "row",
+"f": "r4",
+"label": "OPROEP",
+"title": "Onderzoek: hoe werkt de geschiedenis van je ouders en grootouders door?",
+"sub": "Een online vragenlijst van ongeveer 30 minuten."
 }
 ]
