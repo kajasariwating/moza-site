@@ -328,10 +328,22 @@ LIJST_VELDEN = ('id', 'collectionId', 'recordType', 'recordTypeLabel', 'addedOn'
 LIJST_COLL = ('id', 'title', 'navigationTitle', 'urlId', 'fullUrl', 'itemCount', 'pageSize', 'tags', 'categories', 'typeName')
 
 
+def _datum_vast():
+    """Oorspronkelijke updatedOn van posts waarvan op 24-12-2026 alleen het adres uit 'location' is gehaald
+    (backups/adres-locatie-2026-12-24.json). Zo toont de site niet ineens 'Bijgewerkt op 24 december' bij honderden artikelen."""
+    try:
+        f = Path(__file__).resolve().parent.parent / 'backups' / 'adres-locatie-2026-12-24.json'
+        d = json.loads(f.read_text(encoding='utf-8'))
+        return {x['id']: x['updatedOn'] for x in d.get('items', []) if x.get('updatedOn')}, d.get('van', 0), d.get('tot', 0)
+    except Exception:
+        return {}, 0, 0
+
+
 def lijst(collectie, paginas=40):
     """Lichte lijst van een blog op moza.nu (zonder body en per-artikel-code) voor moza.nu zelf:
     de site haalt lijsten hieruit in plaats van uit /lezen?format=json (dat is 700 kB per 20 artikelen)."""
     items, coll, url = [], None, f'https://www.moza.nu/{collectie}?format=json'
+    vast, van, tot = _datum_vast()
     for _ in range(paginas):
         j = get_json(url, timeout=90)
         if not j:
@@ -341,6 +353,8 @@ def lijst(collectie, paginas=40):
             coll = {k: c[k] for k in LIJST_COLL if k in c}
         for it in j.get('items', []):
             x = {k: it[k] for k in LIJST_VELDEN if k in it and it[k] not in (None, '')}
+            if x.get('id') in vast and van <= (x.get('updatedOn') or 0) <= tot:
+                x['updatedOn'] = vast[x['id']]
             a = it.get('author') or {}
             if a:
                 x['author'] = {k: a[k] for k in ('id', 'displayName', 'firstName', 'lastName', 'avatarUrl') if a.get(k)}
