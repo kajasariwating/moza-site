@@ -63,14 +63,15 @@
 "sub": "Elke ochtend om 06:00 een nieuwe foto."
 },
 {
-"t": "kb",
+"t": "social",
 "f": "t10",
-"bg": "#FFDD57",
-"dot": "rgba(0,0,0,.16)",
-"label": "TOP 10 · KENNISBANK",
-"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h16v11H9l-5 4z'/><path d='M8 9h8M8 12h5'/></svg>",
-"title": "Van pela tot de Kota Inten: tien vragen om met de feestdagen aan tafel te stellen",
-"text": "De tien meest gelezen vragen uit de kennisbank. Met bij elke vraag iets om aan je familie te vragen.",
+"img": "../2026-12-24/bron/top10-cover.png",
+"pos": "center",
+"h": 296,
+"l1": "",
+"l2": "",
+"title": "",
+"sub": "De tien meest gelezen vragen uit de kennisbank. Met bij elke vraag iets om aan je familie te vragen.",
 "link": "Bekijk de top 10"
 },
 {

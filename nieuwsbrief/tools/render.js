@@ -130,7 +130,7 @@ const T = {
   .s{font-size:13px;line-height:1.55;color:#333;font-weight:500}
   .l{flex:none;font-weight:800;font-size:12px;background:${d.btn||'#FFDD57'};color:${op(d.btn||'#FFDD57')};border:2.5px solid #1A1E45;padding:8px 11px;white-space:nowrap}</style>
   <div class="k"><div class="ph">${d.fade?`<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(42,51,156,.96) 0%,rgba(42,51,156,.75) 30%,rgba(42,51,156,0) 68%)"></div>`:''}${d.big?`<div class="big">${d.big}</div>`:''}${d.covers?`<div class="cv">${d.covers.map((c,i)=>`<img src="${IMG(c)}" style="box-shadow:6px 6px 0 ${['#EE6AA4','#2A339C','#FFDD57'][i]}">`).join('')}</div>`:''}
-  <span class="lab ll">${esc(d.l1)}</span><span class="lab lr">${esc(d.l2)}</span>${d.sticker?`<div class="st">${d.sticker}</div>`:''}
+  ${d.l1?`<span class="lab ll">${esc(d.l1)}</span>`:''}${d.l2?`<span class="lab lr">${esc(d.l2)}</span>`:''}${d.sticker?`<div class="st">${d.sticker}</div>`:''}
   <h2>${d.title}</h2>${d.credit?`<div class="cr">${esc(d.credit)}</div>`:''}</div>
   ${d.noband?'':`<div class="b"><div class="s">${esc(d.sub)}</div><span class="l">${esc(d.link||'Lees verder')} →</span></div>`}</div>`,
 
