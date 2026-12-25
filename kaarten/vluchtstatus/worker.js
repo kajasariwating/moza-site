@@ -84,8 +84,34 @@ export async function fr24(env, nu = new Date()) {
   return uit;
 }
 
+/* Live status voor het vluchtenbord. Cron elke 20 minuten van 17 tot 13 uur UTC. Bewaart per vlucht alleen vertrek en landing,
+   afgerond op 5 minuten, hooguit 20 uur. MAX is een rem: Explorer geeft 30.000 credits per maand. */
+const MAX = 27000;
+const rond = t => { if (!t) return null; const n = Date.parse(/[zZ+]/.test(t.slice(10)) ? t : t + 'Z'); return isNaN(n) ? null : Math.round(n / 3e5) * 3e5; };
+export async function live(env, nu = new Date()) {
+  if (!env.FR24_KEY) return 'geen sleutel';
+  const mnd = 'credits:' + nu.toISOString().slice(0, 7), op = +(await env.VLUCHTEN.get(mnd) || 0);
+  if (op > MAX) return 'tegoed op';
+  const oud = JSON.parse(await env.VLUCHTEN.get('status') || '{"v":{}}').v, v = {};
+  for (const [id, x] of Object.entries(oud)) if (+nu - (x.l || x.t) < 20 * 36e5) v[id] = x;
+  const iso = n => new Date(n).toISOString().slice(0, 19) + 'Z'; let cr = 0, fout = null;
+  for (const [k, richting, uren] of [['V', 'outbound', 2], ['A', 'inbound', 5]]) {   // Jakarta - Ambon duurt 3,5 uur
+    const r = await fetch(FR + '?' + new URLSearchParams({ flight_datetime_from: iso(+nu - uren * 36e5), flight_datetime_to: iso(+nu), airports: richting + ':AMQ', limit: '20' }),
+      { headers: { authorization: 'Bearer ' + env.FR24_KEY, 'accept-version': 'v1', accept: 'application/json' } });
+    if (r.status !== 200) { fout = 'antwoord ' + r.status; continue; }
+    for (const f of (await r.json()).data || []) {
+      cr += f.flight_ended ? 2 : 1;
+      const t = rond(f.datetime_takeoff), l = rond(f.datetime_landed);
+      if (f.flight && (t || l)) v[k + ' ' + f.flight + ' ' + f.fr24_id] = { t, l };
+    }
+  }
+  await env.VLUCHTEN.put('status', JSON.stringify({ t: +nu, fout, v }));
+  await env.VLUCHTEN.put(mnd, String(op + cr), { expirationTtl: 70 * 864e2 });
+  return fout || 'ok ' + cr;
+}
+
 export default {
-  async scheduled(e, env, ctx) { ctx.waitUntil(ophalen(env)); },
+  async scheduled(e, env, ctx) { ctx.waitUntil(e.cron.startsWith('*/20') ? live(env) : ophalen(env)); },
   async fetch(req, env) {
     const h = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' };
     const p = new URL(req.url).pathname;
@@ -93,6 +119,11 @@ export default {
       const f = JSON.parse(await env.VLUCHTEN.get('fout') || 'null');
       if (!await env.VLUCHTEN.get('bord') && !(f && Date.now() - Date.parse(f.t) < 6e4)) await ophalen(env);
       return new Response(JSON.stringify(await rapport(env), null, 1), { headers: { ...h, 'cache-control': 'no-store' } });
+    }
+    if (p === '/status') {   // voor het vluchtenbord op moza.nu: [soort, vluchtnummer, vertrek, landing]
+      const s = JSON.parse(await env.VLUCHTEN.get('status') || '{"t":0,"v":{}}');
+      return new Response(JSON.stringify({ t: s.t, bron: 'Flightradar24', v: Object.entries(s.v).map(([id, x]) => [id[0], id.split(' ')[1], x.t, x.l]) }),
+        { headers: { ...h, 'access-control-allow-origin': 'https://www.moza.nu', 'cache-control': 'public, max-age=120' } });
     }
     if (p === '/fr24') return new Response(JSON.stringify(await fr24(env)), { headers: { ...h, 'cache-control': 'no-store' } });
     if (p === '/rapport') return new Response(JSON.stringify(await rapport(env), null, 1), { headers: h });
