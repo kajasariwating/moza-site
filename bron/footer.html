@@ -4,7 +4,9 @@
       Klas mz-krijgt-hero (mz-cls-js) staat er alleen als het artikel echt een eigen foto heeft.
    2) Haal het wachtscherm (mz-wacht-js in de injectie) weg zodra onze opmaak staat en stilstaat, in plaats van altijd 3 seconden te wachten. */
 (function(){
-var P=location.pathname,H=document.documentElement,LZ=/^\/lezen\/[^\/]+\/?$/.test(P),KB=/^\/kennisbank\/[^\/]+\/?$/.test(P);
+var P=location.pathname,H=document.documentElement,LZ=/^\/lezen\/[^\/]+\/?$/.test(P),KB=/^\/kennisbank\/(?!(category|tag)\/)[^\/]+(\/[^\/]+)?\/?$/.test(P),
+ /* een artikel met een langer adres (/kennisbank/a/b) heeft de driekolomsopmaak niet: daar is de tekst zelf het teken dat het klaarstaat */
+ KLAAR=/^\/kennisbank\/[^\/]+\/[^\/]+/.test(P)?'article.h-entry .blog-item-content':'.mkb-left';
 if(!LZ&&!KB)return;
 function q(s){return document.querySelector(s)}
 if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
@@ -14,10 +16,10 @@ if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
   f.appendChild(i);cw.insertBefore(f,cw.firstChild);
   /* adres uit de gegevens van het artikel: het adres in og:image stuurt door naar de foto op volle grootte */
   fetch(P+'?format=json').then(function(r){return r.json()}).then(function(j){var u=j.item&&j.item.assetUrl;if(!u)throw 0;i.src=u.split('?')[0]+'?format='+(window.innerWidth<768?'1000w':'1500w')}).catch(function(){i.src=og});
-  /* tekst onder de foto pas tonen als auteur en datum er staan en alles stilstaat (uiterlijk na 2,5 s): zo verspringt er niets */
+  /* tekst onder de foto pas tonen als auteur en datum er staan en alles stilstaat (uiterlijk 1,5 s na het wachtscherm): zo verspringt er niets */
   if(!q('.moza-dateline')){H.classList.add('mz-vk');var st=document.createElement('style');st.textContent='html.mz-vk .blog-item-content>:not(.moza-hero){opacity:0!important}';document.head.appendChild(st);
-   var vrij=function(){H.classList.remove('mz-vk')},v0='',vs=0;setTimeout(vrij,2500);
-   (function vk(){if(!H.classList.contains('mz-vk'))return;var d=q('.moza-dateline'),l=cw.querySelector('.sqs-layout');if(d&&l){var y=Math.round(l.getBoundingClientRect().top-cw.getBoundingClientRect().top)+'';vs=y===v0?vs+1:0;v0=y;if(vs>=4){vrij();return}}setTimeout(vk,40)})()}
+   var vrij=function(){H.classList.remove('mz-vk')},v0='',vs=0,open=0;setTimeout(vrij,7000);
+   (function vk(){if(!H.classList.contains('mz-vk'))return;if(!H.classList.contains('mz-wacht')){open=open||Date.now();if(Date.now()-open>1500){vrij();return}}var d=q('.moza-dateline'),l=cw.querySelector('.sqs-layout');if(d&&l){var y=Math.round(l.getBoundingClientRect().top-cw.getBoundingClientRect().top)+'';vs=y===v0?vs+1:0;v0=y;if(vs>=4){vrij();return}}setTimeout(vk,40)})()}
   /* labeltje Schrijfwijzer (mz-sw-js) hoort in de kop, naast de leestijd */
   var k=0,iv=setInterval(function(){var c=q('.mz-sw-chip'),r=q('.moza-chiprow');if(c&&r){clearInterval(iv);if(!r.contains(c)){var t=r.querySelector('.moza-leestijd'),d=r.querySelector('.blog-item-author-date-wrapper')||r;if(t)t.parentNode.insertBefore(c,t.nextSibling);else d.appendChild(c)}}else if(++k>100)clearInterval(iv)},200)}
 }catch(e){}
@@ -27,16 +29,19 @@ if(KB&&window.MZleestijd)try{window.MZleestijd()}catch(e){}
 var tel=KB&&window.innerWidth<980&&window.ResizeObserver&&window.MZfixOverlap;
 if(tel)try{
  var tw=H.classList.contains('mz-tw')?1:0,KH='mzKopH'+tw+'-'+window.innerWidth,bek=0;try{bek=+localStorage.getItem(KH)||0}catch(e){}
- var klaarKop=0,reserveer=function(){if(!klaarKop&&q('.mkb-left'))window.MZfixOverlap(2,bek||(window.innerWidth<768?(tw?225:173):0))};
+ var klaarKop=0,reserveer=function(){if(!klaarKop&&q(KLAAR))window.MZfixOverlap(2,bek||(window.innerWidth<768?(tw?225:173):0))};
  var onder=function(){var h=q('#header'),z=q('#mz-kop .zv-mw');if(!h||!z||!z.offsetHeight||(window.scrollY||0)>4)return;var hb=Math.round(h.getBoundingClientRect().bottom);
   if(hb<z.getBoundingClientRect().bottom-8)return;klaarKop=1;window.MZfixOverlap(2);try{localStorage.setItem(KH,hb)}catch(e){}};
  var hd=q('#header');if(hd){var ro=new ResizeObserver(onder);ro.observe(hd);setTimeout(function(){ro.disconnect()},12000)}
 }catch(e){tel=0}
 /* Computer: schuif mee zodra de kop groeit en onthoud de eindhoogte voor het volgende artikel */
-if(KB&&!tel&&window.MZfixOverlap&&window.ResizeObserver)try{
- var KB2='mzKopB-'+window.innerWidth,vast=0,mee=function(){var h=q('#header');if(!h||(window.scrollY||0)>4)return;window.MZfixOverlap(2,Math.max(vast,Math.round(h.getBoundingClientRect().bottom)))};
+if((KB||(LZ&&window.innerWidth>=980))&&!tel&&window.MZfixOverlap&&window.ResizeObserver)try{
+ var KB2='mzKopB-'+window.innerWidth,vast=0,mee=function(){var h=q('#header');if(!h||(window.scrollY||0)>4)return;var hoog=Math.max(vast,Math.round(h.getBoundingClientRect().bottom)),f=LZ&&q('.blog-item-content>.moza-hero');
+  if(!f){window.MZfixOverlap(2,hoog);return}
+  /* nieuwsartikel: de kopfoto begint 12 pixels onder de kop */
+  var nu=parseFloat(getComputedStyle(H).getPropertyValue('--moza-extra'))||0,weg=hoog+12-Math.round(f.getBoundingClientRect().top);if(Math.abs(weg)>2)H.style.setProperty('--moza-extra',Math.max(0,nu+weg)+'px')};
  try{vast=+localStorage.getItem(KB2)||0}catch(e){}if(vast>400)vast=0;
- window.__mzOnder=mee;var hb2=q('#header');if(hb2){var ro2=new ResizeObserver(function(){if(q('.mkb-left'))mee()});ro2.observe(hb2);
+ window.__mzOnder=mee;var hb2=q('#header');if(hb2){var ro2=new ResizeObserver(function(){if(LZ?H.classList.contains('moza-nl'):q(KLAAR))mee()});ro2.observe(hb2);
   var bewaar=function(){vast=0;mee();if((window.scrollY||0)<=4)try{localStorage.setItem(KB2,Math.round(hb2.getBoundingClientRect().bottom))}catch(e){}};
   window.addEventListener('load',function(){setTimeout(bewaar,2500)});setTimeout(function(){ro2.disconnect()},12000)}
 }catch(e){}
@@ -44,12 +49,21 @@ if(KB&&!tel&&window.MZfixOverlap&&window.ResizeObserver)try{
    opnieuw zodra het wachtscherm weg is: dan klopt de gemeten laadtijd (Plausible, doel Laadtijd) met wat de lezer ziet. Je ziet er niets van. */
 if(H.classList.contains('mz-wacht')&&window.MutationObserver)try{var mw=new MutationObserver(function(){if(H.classList.contains('mz-wacht'))return;mw.disconnect();
  setTimeout(function(){var e=q('.blog-item-content'),g=q('.moza-hero img');if(e)e.style.textShadow='0 0 0 transparent';if(g)g.style.objectPosition='50% 49.9%';setTimeout(function(){if(e)e.style.textShadow='';if(g)g.style.objectPosition=''},400)},60)});mw.observe(H,{attributes:true,attributeFilter:['class']})}catch(e){}
+/* Nieuws op de computer: toon de rechterkolom pas als agenda en winkel erin staan (uiterlijk 3 s na het wachtscherm), anders schuiven de blokken onder elkaar weg */
+if(LZ&&window.innerWidth>=980)try{
+ H.classList.add('mz-rk');var rs=document.createElement('style');rs.textContent='.moza-right{transition:opacity .2s}html.mz-rk .moza-right{opacity:0!important}';document.head.appendChild(rs);
+ var rw='',rn=0,ro3=0;setTimeout(function(){H.classList.remove('mz-rk')},9000);
+ (function rk(){var a=q('.moza-right');if(!H.classList.contains('mz-rk'))return;if(!H.classList.contains('mz-wacht'))ro3=ro3||Date.now();
+  if(!a){setTimeout(rk,50);return}
+  var v=[].map.call(a.querySelectorAll('section'),function(s){return Math.round(s.getBoundingClientRect().top-a.getBoundingClientRect().top)}).slice(0,4).join();rn=v===rw&&q('.mr-store .ml-store')?rn+1:0;rw=v;
+  if(rn>=5||(ro3&&Date.now()-ro3>3000)){H.classList.remove('mz-rk');return}setTimeout(rk,50)})();
+}catch(e){H.classList.remove('mz-rk')}
 var n=0,ok=0,stil=0,was='';
 (function kijk(){
  if(!H.classList.contains('mz-wacht'))return;
- if(!ok&&(KB?q('.mkb-left'):(H.classList.contains('moza-nl')&&!H.classList.contains('moza-wait'))))ok=1;
+ if(!ok&&(KB?q(KLAAR):(H.classList.contains('moza-nl')&&!H.classList.contains('moza-wait'))))ok=1;
  if(ok){
-  if(tel)reserveer();else if(KB&&window.__mzOnder)window.__mzOnder();
+  if(tel)reserveer();else if(window.__mzOnder)window.__mzOnder();
   var h=q('#header'),z=q('#mz-kop .zv-mw'),c=q('.blog-item-content'),hb=h?h.getBoundingClientRect().bottom:0,nu=Math.round(hb)+'|'+(c?Math.round(c.getBoundingClientRect().top):0);
   var kop=tel||!z||!z.offsetHeight||hb>=z.getBoundingClientRect().bottom-60;
   stil=nu===was&&kop?stil+1:0;was=nu;
