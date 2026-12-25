@@ -1,3 +1,35 @@
+<script id="mz-vroeg-js">
+/* Artikelen sneller in beeld (25-12-2026).
+   1) Nieuwsartikel: zet het vak voor de kopfoto er meteen in. Eerst wachtte dat op alle scripts van Squarespace en op de banner-plugin.
+      Klas mz-krijgt-hero (mz-cls-js) staat er alleen als het artikel echt een eigen foto heeft.
+   2) Haal het wachtscherm (mz-wacht-js in de injectie) weg zodra onze opmaak staat en stilstaat, in plaats van altijd 3 seconden te wachten. */
+(function(){
+var P=location.pathname,H=document.documentElement,LZ=/^\/lezen\/[^\/]+\/?$/.test(P),KB=/^\/kennisbank\/[^\/]+\/?$/.test(P);
+if(!LZ&&!KB)return;
+function q(s){return document.querySelector(s)}
+if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
+ var cw=q('.blog-item-content'),m=q('meta[property="og:image"]'),og=m&&(m.getAttribute('content')||'').replace(/^http:/,'https:');
+ if(cw&&og&&q('.wm-blog-banner')&&!q('.moza-hero')){
+  var f=document.createElement('figure'),i=document.createElement('img');f.className='moza-hero';i.alt='';i.setAttribute('fetchpriority','high');
+  f.appendChild(i);cw.insertBefore(f,cw.firstChild);
+  /* adres uit de gegevens van het artikel: het adres in og:image stuurt door naar de foto op volle grootte */
+  fetch(P+'?format=json').then(function(r){return r.json()}).then(function(j){var u=j.item&&j.item.assetUrl;if(!u)throw 0;i.src=u.split('?')[0]+'?format='+(window.innerWidth<768?'1000w':'1500w')}).catch(function(){i.src=og});
+  /* labeltje Schrijfwijzer (mz-sw-js) hoort in de kop, naast de leestijd */
+  var k=0,iv=setInterval(function(){var c=q('.mz-sw-chip'),r=q('.moza-chiprow');if(c&&r){clearInterval(iv);if(!r.contains(c)){var t=r.querySelector('.moza-leestijd'),d=r.querySelector('.blog-item-author-date-wrapper')||r;if(t)t.parentNode.insertBefore(c,t.nextSibling);else d.appendChild(c)}}else if(++k>100)clearInterval(iv)},200)}
+}catch(e){}
+var n=0,ok=0,stil=0,was='';
+(function kijk(){
+ if(!H.classList.contains('mz-wacht'))return;
+ if(!ok&&(KB?q('.mkb-left'):(H.classList.contains('moza-nl')&&!H.classList.contains('moza-wait'))))ok=1;
+ if(ok){
+  var h=q('#header'),z=q('#mz-kop .zv-mw'),c=q('.blog-item-content'),hb=h?h.getBoundingClientRect().bottom:0,nu=Math.round(hb)+'|'+(c?Math.round(c.getBoundingClientRect().top):0);
+  var kop=!z||!z.offsetHeight||hb>=z.getBoundingClientRect().bottom-60;
+  stil=nu===was&&kop?stil+1:0;was=nu;
+  if(stil>=4){if(window.mzKlaar)window.mzKlaar();return}
+ }
+ if(++n<120)setTimeout(kijk,40)})();
+})();
+</script>
 <!-- ===== GOATCOUNTER-SLEUTEL: plak je sleutel tussen de twee aanhalingstekens hieronder ===== -->
 
 <script id="mz-blogmove">(function(){function run(){var art=document.querySelector(".blog-item-wrapper article.entry");var bl=document.querySelectorAll("div.blog-item-inner-wrapper div.code-block+div.image-block");if(art){[].forEach.call(bl,function(b){art.parentNode.insertBefore(b,art)})}var tw=document.querySelector(".blog-item-top-wrapper");var tg=document.querySelector("div.blog-item-wrapper>.image-block .image-block-wrapper");if(tw&&tg)tg.appendChild(tw)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(run,0)});else setTimeout(run,0)})();</script>
@@ -196,10 +228,14 @@
 
     Promise.all([cached('moza-glossary', loadGlossary), cached('moza-books', loadBooks)]).then(function (res) {
       var glossary = res[0], books = res[1];
+      /* Snelheid (25-12-2026): eerst kijken of een woord wel in de tekst staat. Zonder deze check liep voor elk van de
+         ruim 550 woorden een zware zoekopdracht door de hele tekst en stond een telefoon seconden stil. */
+      var alleTekst = root.textContent.toLowerCase();
+      var staatErin = function (w) { return alleTekst.indexOf(String(w).toLowerCase()) !== -1; };
       books.sort(function (a, b) { return b.title.length - a.title.length; });
       var doneBooks = {};
       books.forEach(function (b) {
-        if (doneBooks[b.url]) return;
+        if (doneBooks[b.url] || !staatErin(b.title)) return;
         var re; try { re = new RegExp('(^|[^\\p{L}\\p{N}])(?<!Universitas |Universiteit |University )(' + esc(b.title) + ')(?![\\p{L}\\p{N}])', 'u'); } catch (e1) { re = new RegExp('(^|[^\\p{L}\\p{N}])(' + esc(b.title) + ')(?![\\p{L}\\p{N}])', 'u'); }
         var single = !/\s/.test(b.title);
         if (linkFirst(root, re, function (w) {
@@ -217,7 +253,7 @@
           names.forEach(function(x){if(x.length>=4||/^[A-Z]{3}$/.test(x))cand.push({t:x,r:r})})});
         cand.sort(function(a,b){return b.t.length-a.t.length});
         var done={};
-        cand.forEach(function(c){if(done[c.r[0]])return;
+        cand.forEach(function(c){if(done[c.r[0]]||!staatErin(c.t))return;
           var re=new RegExp('(^|[^\\p{L}\\p{N}])('+esc(c.t)+')(?![\\p{L}\\p{N}])','u');
           if(linkFirst(root,re,function(w){var btn=document.createElement('button');btn.type='button';btn.className='moza-term moza-org';btn.textContent=w;btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','moza-pop');
             btn.addEventListener('click',function(e){e.stopPropagation();btn.getAttribute('aria-expanded')==='true'?hide():showOrg(btn,c.r)});
@@ -228,6 +264,7 @@
       var mzTitle = ((document.querySelector('h1') || {}).textContent || '').toLowerCase();
       glossary = glossary.slice().sort(function (a, b) { return b.term.length - a.term.length; });
       glossary.forEach(function (g) {
+        if (!staatErin(g.term)) return;
         if ([].some.call(root.querySelectorAll('.moza-org'), function (o) { return o.textContent.trim().toLowerCase() === String(g.term).trim().toLowerCase(); })) return; /* al gelinkt als organisatie: niet ook als begrip */
         if (/^\/kennisbank\//.test(location.pathname) && mzTitle.indexOf(String(g.term).toLowerCase()) !== -1) return; /* alleen in de kennisbank: begrip uit de titel niet onderstrepen */
         var pat = esc(g.term), fl = 'iu'; if (/^belang$/i.test(g.term)) { pat = 'belang(?=-bo)|Belang'; fl = 'u'; } /* belang is ook een gewoon Nederlands woord: alleen Belang met hoofdletter of belang-boot(en) */
@@ -731,8 +768,11 @@ function put(){var anchor=document.querySelector('.product-meta .moza-support')|
 (function loop(){try{put()}catch(e){}if(++n<40)setTimeout(loop,300)})()})();
 </script>
 <script id="mz-soldout-nl">
-(function(){var RE=/^\s*sold\s*out\s*$/i;function fix(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,null),n,list=[];while(n=w.nextNode()){if(RE.test(n.nodeValue))list.push(n)}list.forEach(function(t){t.nodeValue=t.nodeValue.replace(/sold\s*out/i,'Uitverkocht')});[].forEach.call(document.querySelectorAll('[aria-label],[title],input[value]'),function(e){['aria-label','title','value'].forEach(function(a){var v=e.getAttribute(a);if(v&&RE.test(v))e.setAttribute(a,'Uitverkocht')})})}
-function go(){try{fix()}catch(e){}try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1)fix(x);else if(x.nodeType===3&&RE.test(x.nodeValue))x.nodeValue='Uitverkocht'})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+(function(){var RE=/^\s*sold\s*out\s*$/i;function fix(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,null),n,list=[];while(n=w.nextNode()){if(RE.test(n.nodeValue))list.push(n)}list.forEach(function(t){t.nodeValue=t.nodeValue.replace(/sold\s*out/i,'Uitverkocht')})}
+/* Snelheid (25-12-2026): de labels van de hele pagina nog maar een keer per 300 ms nakijken, niet meer bij elk nieuw stukje pagina. */
+var T=0;function straks(){if(!T)T=setTimeout(function(){T=0;labels()},300)}
+function labels(){[].forEach.call(document.querySelectorAll('[aria-label],[title],input[value]'),function(e){['aria-label','title','value'].forEach(function(a){var v=e.getAttribute(a);if(v&&RE.test(v))e.setAttribute(a,'Uitverkocht')})})}
+function go(){try{fix();labels()}catch(e){}try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1){fix(x);straks()}else if(x.nodeType===3&&RE.test(x.nodeValue))x.nodeValue='Uitverkocht'})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 </script>
 <script id="mz-spec-date">(function(){if(!/^\/store\/p\//.test(location.pathname))return;var M=MZ.MAANDEN;function fix(){[].forEach.call(document.querySelectorAll(".moza-specs li.s-isbn,.moza-specs li.s-datum"),function(li){var t=li.textContent.trim();var m=/^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(t);if(!m)return;li.classList.remove("s-isbn");li.classList.add("s-datum");var p=li.querySelector("p")||li;p.textContent=(+m[1])+" "+M[+m[2]-1]+" "+m[3];});var tt=(document.querySelector(".product-detail h1")||{}).textContent;if(tt){tt=tt.trim();[].forEach.call(document.querySelectorAll(".product-gallery img,.product-detail .product-gallery-thumbnails img"),function(im,ix){if(!im.alt||!im.alt.trim()){im.alt=ix?tt+" – extra foto":"Omslag van "+tt;}});}}var n=0,iv=setInterval(function(){fix();if(++n>20)clearInterval(iv);},300);document.addEventListener("DOMContentLoaded",fix);})();</script>
