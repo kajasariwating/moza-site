@@ -122,6 +122,10 @@ const DAG = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], UUR = { CGK: 7, SUB: 7, 
 const ZEKER = ['JT', 'ID', 'QG', 'GA'];
 /* Rond kerst 2026 wijken de niet-dagelijkse vluchten af van het rooster. Tot die datum tellen alleen dagelijkse vluchten mee voor uitval. */
 const VAST = '2026-12-28';
+/* Dagen waarop vluchten volgens FlightsFrom niet in het rooster staan (feestdagen, bekeken op 25-12-2026). Die tellen niet mee en het bord laat ze weg. */
+const JT880 = ['2026-12-25', '2026-12-31', '2027-01-01', '2027-01-05', '2027-01-12'], NBX = ['2026-12-29', '2026-12-31', '2027-01-02', '2027-01-04', '2027-01-06', '2027-01-08', '2027-01-09', '2027-01-11', '2027-01-13', '2027-01-15'];
+export const niet = dag => [...(JT880.includes(dag) ? ['VJT880', 'AJT881'] : []), ...(NBX.includes(dag) ? ['VID6170', 'AID6171'] : []), ...(dag === '2026-12-25' ? ['VIW1514', 'VIW1530', 'AIW1515', 'AIW1531', 'VJT889', 'AJT890'] : [])];
+const LOS = dag => dag < VAST || JT880.includes(dag) ? ['AJT888', 'AJT881'] : [];   // hangen aan het toestel van JT 880
 /* Het rooster staat op een plek: var S in de code van de vluchtenpagina. */
 const PAGINA = 'https://raw.githubusercontent.com/kajasariwating/moza-site/main/stijl-klaar/kaarten/vluchten.html';
 export function leesrooster(h) {
@@ -141,12 +145,13 @@ const vliegt = (x, dag) => x.d === 'dagelijks' || x.d.split(' ').includes(DAG[ne
 /* stand per vlucht: weg (vertrokken of geland), komt, wacht (nog geen vertrek gezien), uit (3 uur later nog niets), blind (kunnen we niet zien) */
 export function dagstand(ro, v, dag, nu) {
   const recs = Object.entries(v).map(([id, x]) => ({ k: id[0], nr: id.split(' ')[1], t: x.t, l: x.l }));
-  return ro.filter(x => vliegt(x, dag)).map(x => {
+  const weg = niet(dag), los = LOS(dag);
+  return ro.filter(x => vliegt(x, dag) && !weg.includes(x.k + x.nr)).map(x => {
     const p = plan(x, dag), r = recs.find(r => r.k === x.k && r.nr === x.nr && (r.t || r.l) > p - 36e5 && (r.t || r.l) < p + (r.t ? 12 : 16) * 36e5);
     let s, m = null;
     if (r) { s = 'weg'; if (r.t) m = Math.max(0, Math.round((r.t - p) / 6e4) - 10); }
     else if (nu < p + 25 * 6e4) s = 'komt';
-    else if (!ZEKER.includes(x.nr.slice(0, 2)) || x.los || (x.d !== 'dagelijks' && x.nr !== 'GA647' && x.nr !== 'GA646' && dag < VAST)) s = 'blind';
+    else if (!ZEKER.includes(x.nr.slice(0, 2)) || x.los || los.includes(x.k + x.nr) || (x.d !== 'dagelijks' && x.nr !== 'GA647' && x.nr !== 'GA646' && dag < VAST)) s = 'blind';
     else s = nu < p + 3 * 36e5 ? 'wacht' : 'uit';
     return [x.k, x.nr, x.p, p, s, m];
   });
@@ -214,7 +219,7 @@ export default {
     if (p === '/dag') return new Response(await env.VLUCHTEN.get('dag') || '{}', { headers: { ...h, 'cache-control': 'public, max-age=120' } });
     if (p === '/status') {   // voor het vluchtenbord op moza.nu: [soort, vluchtnummer, vertrek, landing]
       const s = JSON.parse(await env.VLUCHTEN.get('status') || '{"t":0,"v":{}}');
-      return new Response(JSON.stringify({ t: s.t, bron: 'Flightradar24', v: Object.entries(s.v).map(([id, x]) => [id[0], id.split(' ')[1], x.t, x.l]) }),
+      return new Response(JSON.stringify({ t: s.t, niet: niet(witdag(Date.now())), bron: 'Flightradar24', v: Object.entries(s.v).map(([id, x]) => [id[0], id.split(' ')[1], x.t, x.l]) }),
         { headers: { ...h, 'access-control-allow-origin': 'https://www.moza.nu', 'cache-control': 'public, max-age=120' } });
     }
     if (p === '/fr24') return new Response(JSON.stringify(await fr24(env)), { headers: { ...h, 'cache-control': 'no-store' } });

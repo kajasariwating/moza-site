@@ -21,11 +21,15 @@ var T=[{soort:'steun',u:URL,ev:'balk-tip',ic:HART,l:'Steun MOZA',lm:'Steun',k:'â
 function nieuwsTip(u,t){return {soort:'nieuws',u:u+UTM,ev:'balk-nieuws',ic:KRANT,l:'Nieuws',lm:'Nieuws',k:'',d:esc(t),m:esc(kort(t)),a:'Nieuws: '+esc(t)}}
 /* Valt er veel uit op Ambon, dan staat dat vooraan (data/vluchten-melding.json op GitHub, via balk.json) */
 var VLIEG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-7-7 18-3-8z"/></svg>';
-function laden(j){
+/* Elke dag de stand van de vluchten van en naar Ambon (Worker moza-vluchten): ook 'geen uitval gezien' is nieuws */
+function vluchtTip(g){var z=g&&NU-g.t<8*36e5&&(g.zin||(g.gisteren&&g.gisteren.zeker&&g.gisteren));if(!z||!z.kort||P==='/kaarten/vluchten')return null;
+ return {uit:((g.zin?g.vandaag:g.gisteren).uit||0),tip:{soort:'nieuws',u:'/kaarten/vluchten'+UTM,ev:'balk-vlucht',ic:VLIEG,l:'Vluchten Ambon',lm:'Vluchten',k:'',d:esc(z.kort),m:esc(z.kort),a:'Vluchten van en naar Ambon: '+esc(z.kort)}}}
+function laden(j,g){
  var f=j&&j.vlucht;
  if(f&&f.t&&Date.parse(f.tot)>+NU&&P!=='/kaarten/vluchten')T.unshift({soort:'nieuws',u:'/kaarten/vluchten'+UTM,ev:'balk-vlucht',ic:VLIEG,l:'Vluchten Ambon',lm:'Vluchten',k:'',d:esc(f.t),m:esc(f.t),a:'Vluchten Ambon: '+esc(f.t)});
  var v=VAST.filter(function(n){return vandaag<=n.TOT&&n.u!==P})[0]||((j&&j.nieuws)||[]).filter(function(n){return n&&/^\/lezen\/[\w%.-]+$/.test(n.u)&&n.u!==P})[0];
  if(v)T.push(nieuwsTip(v.u,v.t));
+ var vt=(f&&f.t)?null:vluchtTip(g);if(vt){if(vt.uit>2)T.unshift(vt.tip);else T.push(vt.tip)}
  var x=j&&j.live&&j.live[0];
  if(x&&/^[a-z0-9-]+$/.test(x.s||'')&&NU-new Date(j.gebouwd)<864e5&&NU-new Date(x.t)<7*864e5){var w=wanneer(x.t),x1=x.x.charAt(0).toLowerCase()+x.x.slice(1),
   /* beving: 'Zondag licht voelbaar bij â€¦'; brand en nieuws: dag achteraan */
@@ -54,7 +58,11 @@ function mob(){var r=document.querySelector('#mz-kop .r2');if(!r)return false;if
 var gestart=false;
 function start(){if(gestart)return;gestart=true;var n=0;(function k(){var d=desk(),m=mob();if((d&&m)||++n>80)return;setTimeout(k,250)})()}
 /* Lukt het ophalen niet binnen 2,5 seconde, dan draait de balk zonder live */
-var klaar=false;function een(j){if(klaar)return;klaar=true;laden(j)}
-setTimeout(function(){een(null)},2500);
-try{fetch('https://live.moza.nu/balk.json').then(function(r){return r.ok?r.json():null}).then(een).catch(function(){een(null)})}catch(e){een(null)}
+var klaar=false,BJ=null,VJ=null;function een(){if(klaar)return;klaar=true;laden(BJ,VJ)}
+setTimeout(een,2500);
+try{var haal=function(u){return fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+ Promise.all([haal('https://live.moza.nu/balk.json').then(function(x){BJ=x}),haal('https://moza-vluchten.frosty-darkness-0a9d.workers.dev/dag').then(function(x){VJ=x})]).then(een)}catch(e){een()}
+/* Blok met de vluchten van en naar Ambon (nieuw/vlucht.js) op de voorpagina, /reizen, de vluchtenkaart en deze kennisbankartikelen */
+var VK=['vluchten-ambon-uitgevallen-door-rook','binnenlandse-vluchten-molukken-boeken','vlucht-naar-ambon-vertraagd-of-geannuleerd-wat-zijn-je-rechten','aankomen-op-luchthaven-pattimura-in-ambon-van-vliegveld-naar-de-stad','hoelang-is-het-vliegen-naar-de-molukken','hoe-vaak-hebben-vluchten-naar-ambon-vertraging'];
+if((/^\/?$|^\/reizen$|^\/kaarten\/vluchten$/.test(P)||(P.indexOf('/kennisbank/')===0&&VK.indexOf(P.slice(12))>=0))&&window.top===window){var vs=document.createElement('script');vs.src='https://live.moza.nu/reserve/nieuw/vlucht.js';vs.async=true;document.head.appendChild(vs)}
 })();
