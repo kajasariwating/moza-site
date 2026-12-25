@@ -23,7 +23,9 @@ function nieuwsTip(u,t){return {soort:'nieuws',u:u+UTM,ev:'balk-nieuws',ic:KRANT
 var VLIEG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-7-7 18-3-8z"/></svg>';
 /* Elke dag de stand van de vluchten van en naar Ambon (Worker moza-vluchten): ook 'geen uitval gezien' is nieuws */
 function vluchtTip(g){var z=g&&NU-g.t<8*36e5&&(g.zin||(g.gisteren&&g.gisteren.zeker&&g.gisteren));if(!z||!z.kort||P==='/kaarten/vluchten')return null;
- return {uit:((g.zin?g.vandaag:g.gisteren).uit||0),tip:{soort:'nieuws',u:'/kaarten/vluchten'+UTM,ev:'balk-vlucht',ic:VLIEG,l:'Vluchten Ambon',lm:'Vluchten',k:'',d:esc(z.kort),m:esc(z.kort),a:'Vluchten van en naar Ambon: '+esc(z.kort)}}}
+ /* 'Vandaag al 14 vluchten, …' wordt 'Vandaag 14 van en naar Ambon, …' (het label ervoor is 'Vluchten') */
+ var s=esc(z.kort.replace(/^Vandaag al /,'Vandaag ').replace(/ vlucht(en)?,/,' van en naar Ambon,'));
+ return {uit:((g.zin?g.vandaag:g.gisteren).uit||0),tip:{soort:'nieuws',u:'/kaarten/vluchten'+UTM,ev:'balk-vlucht',ic:VLIEG,l:'Vluchten',lm:'Vluchten',k:'',d:s,m:s,a:'Vluchten: '+s}}}
 function laden(j,g){
  var f=j&&j.vlucht;
  if(f&&f.t&&Date.parse(f.tot)>+NU&&P!=='/kaarten/vluchten')T.unshift({soort:'nieuws',u:'/kaarten/vluchten'+UTM,ev:'balk-vlucht',ic:VLIEG,l:'Vluchten Ambon',lm:'Vluchten',k:'',d:esc(f.t),m:esc(f.t),a:'Vluchten Ambon: '+esc(f.t)});
