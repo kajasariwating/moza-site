@@ -1,6 +1,6 @@
 # Voorlezen met een AI-stem
 
-Staat UIT. Elke stap hieronder is nodig voordat lezers iets merken.
+Staat AAN sinds 25-12-2026. Uitzetten: variabele `VOORLEZEN_AAN` op `nee` (inspreken stopt) en `AAN=false` in blok `mz-stem-js` (lezers horen weer de stem van hun apparaat).
 
 ## Onderdelen
 - `maak.py` spreekt artikelen van /lezen en /kennisbank in met Google (Chirp 3 HD) en zet mp3's in Cloudflare Workers KV (gratis abonnement: over de grens volgt een fout, geen rekening). Geen R2: dat kan wel geld kosten.

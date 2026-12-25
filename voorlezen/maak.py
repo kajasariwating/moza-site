@@ -256,7 +256,7 @@ def draai(a, opslag, spreek):
         for p in [p for p in index if PAD.match(p) and p not in alles]:
             print('Weg van de site:', p); del index[p]
     vers = (dt.date.today() - dt.timedelta(days=7)).isoformat()
-    klaar = tekens = 0
+    klaar = tekens = mis = 0
     for p in rij:
         if klaar >= a.max:
             break
@@ -300,6 +300,11 @@ def draai(a, opslag, spreek):
                 mp3, duur = naar_mp3(wavs)
             except Op:
                 print('Grens bereikt.'); break
+            except (RuntimeError, OSError) as e:       # een storing bij een artikel houdt de rest niet tegen
+                print('MISLUKT:', p, e); mis += 1
+                if mis >= 3:
+                    break
+                continue
             opslag.zet(f'geluid{p}-{h}.mp3', mp3)
             oud = index.get(p)
             index[p] = [h, duur]
@@ -312,6 +317,8 @@ def draai(a, opslag, spreek):
     if not a.proef:
         opslag.zet_json('index.json', index)
     print(f'{klaar} artikelen, {tekens} tekens. Deze maand: {teller.op()} van {inst["grens_per_maand"]}. Met geluid: {sum(1 for p in index if PAD.match(p))} van {len(alles)}.')
+    if mis:
+        raise SystemExit(f'{mis} artikelen mislukt, zie hierboven. De volgende keer probeert de taak het opnieuw.')
 
 
 def versie(inst, lijst):

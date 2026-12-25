@@ -55,5 +55,14 @@ for v in json.loads((maak.HIER / 'woorden-schrijfwijze.json').read_text(encoding
     stem, ipa = woorden_py.ontleed(v, basis); maak.keur(stem[:5], ipa)
 try: maak.keur('id-ID', [('x', 'ˈpeːla')]); assert 0
 except SystemExit: pass
+with tempfile.TemporaryDirectory() as m:                                                # een storing: de rest gaat door
+    keer = [0]
+    def hik(t, st, w):
+        keer[0] += 1
+        if keer[0] == 1: raise RuntimeError('Google 503')
+        return stem(t, st, w)
+    try: maak.draai(argparse.Namespace(alleen='', max=2, proef=False, rust=0, map=m), maak.Map(m), hik); assert 0
+    except SystemExit: pass
+    assert len(json.loads((pathlib.Path(m) / 'index.json').read_text())) == 2
 lang = maak.stukken(['é' * 10 + ' woord' * 3000, 'Zin een. ' * 900]); assert all(len(x.encode()) <= maak.MAX_BYTES for x in lang)
 print('ALLES GOED')

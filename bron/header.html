@@ -1732,9 +1732,9 @@ html body li.mz-wl-li>button.mzd-w{margin:-4px 0 0 auto!important}
 </style>
 <script id="mz-stem-js">
 /* AI-stem: speelt het vooraf ingesproken geluid van een artikel (zie voorlezen/README.md). Leeg adres = uit, dan leest het apparaat voor.
-   Nu alleen als luisterproef: ?stem=1 zet hem aan in dit tabblad, ?stem=0 weer uit. Voor iedereen aan: AAN=true. */
+   Sinds 25-12-2026 aan voor iedereen. Uit: AAN=false, dan is hij alleen te horen met ?stem=1 achter het adres. */
 (function(){
-  var AAN=false,BASIS=window.MZ_STEM_BASIS||'';
+  var AAN=true,BASIS=window.MZ_STEM_BASIS||'';
   try{var q=location.search;if(/[?&]stem=1(&|$)/.test(q))sessionStorage.setItem('mzStem','1');if(/[?&]stem=0(&|$)/.test(q))sessionStorage.removeItem('mzStem');
     if(!BASIS&&(AAN||sessionStorage.getItem('mzStem')==='1'))BASIS='https://moza-voorlezen.frosty-darkness-0a9d.workers.dev';}catch(e){}
   var A=null,info=null,vraag=null,kapot=false,luister=[],tempo=1,pad=location.pathname.replace(/\/+$/,'');
