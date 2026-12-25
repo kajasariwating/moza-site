@@ -1,0 +1,10 @@
+{
+  "uitleg": "Gele melding boven het vluchtenbord op /kaarten/vluchten. actief = true toont de melding. tot = moment waarop hij vanzelf verdwijnt (met tijdzone, hooguit 36 uur vooruit). De dagelijkse controle werkt dit bestand bij.",
+  "actief": false,
+  "titel": "",
+  "tekst": "",
+  "bron_naam": "",
+  "bron_url": "",
+  "tot": "",
+  "bijgewerkt": "2026-12-25"
+}
