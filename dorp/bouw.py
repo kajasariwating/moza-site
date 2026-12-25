@@ -1968,6 +1968,17 @@ def main():
     for c, lj in (locals().get('lijsten') or {}).items():
         if lj and lj.get('items'):
             (uit / f'lijst-{c}.json').write_text(json.dumps(lj, ensure_ascii=False, separators=(',', ':')))
+    # De gele balk op moza.nu: nieuwste grote stuk en het laatste uit een dorp (zie balk.py)
+    try:
+        import balk as BALK
+        def dorp_op(la, lo):
+            pt = Point(lo, la)
+            return next((int(j) for j in boom.query(pt) if geos[j].contains(pt)), None)
+        bj = BALK.maak(rows, punten, bevlijst, ((locals().get('lijsten') or {}).get('lezen') or {}).get('items'), nu, dorp_op)
+        (uit / 'balk.json').write_text(json.dumps(bj, ensure_ascii=False, separators=(',', ':')))
+        print('balk:', bj)
+    except Exception as ex:  # noqa
+        print('  balk mislukt:', ex)
     if famidx:
         (uit / 'fam.json').write_text(json.dumps(famidx, ensure_ascii=False, separators=(',', ':')))
     # Index van de kennisbank voor 'Verder lezen' op moza.nu (pad, titel, categorie, inhoudelijke tags)

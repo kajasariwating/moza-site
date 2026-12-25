@@ -25,6 +25,9 @@ Een pagina per dorp op de Molukken (2.420 dorpen): brand, weer, lucht, zee, aard
 - Nieuws: moza.nu/lezen.
 - Foto's: de beeldbank van moza.nu. Afspraak: de **eerste tag** van een foto is het dorp waar hij gemaakt is (bijvoorbeeld Porto, Saparua, Lease-eilanden, Kerk). Heeft een dorpsnaam meer dorpen, dan moet de streek (eiland of kecamatan) ook in de tags of de titel staan. Verborgen foto's komen niet op de dorpspagina. Foto's die 'niet beschikbaar' zijn (geen licentie te koop) wel.
 
+## Gele balk op moza.nu
+`balk.py` maakt elk uur `balk.json`: het nieuwste grote stuk op /lezen en het laatste uit een dorp (grote brand, voelbare aardbeving of nieuws). Het blok `mz-tip-js` in de footer-injectie van Squarespace leest dit. Hitte die op 4 of meer dagen op dezelfde plek zit (vulkaan, smelterij) telt niet als brand.
+
 ## Lokaal testen
 ```
 pip install shapely mapbox-vector-tile pillow
