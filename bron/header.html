@@ -1718,7 +1718,14 @@ window.__mzoMain();
 
 <style id="mz-stem-css">
 /* Woordenlijst: na bewaren in de editor zet Squarespace een <p> in elke regel; geen extra witruimte */
-li.mz-wl-li>span>p{margin:0!important;white-space:normal!important}
+html body li.mz-wl-li{list-style:none!important;padding:8px 0!important}
+html body li.mz-wl-li::marker{content:""}
+/* Squarespace zet een bullet op het eerste kind van elke regel: dat is hier de luidsprekerknop */
+html body li.mz-wl-li>*::before{content:none!important;display:none!important}
+html body li.mz-wl-li>span,html body li.mz-wl-li>span>p{margin:0!important}
+html body li.mz-wl-li>span>p{white-space:normal!important}
+html body li.mz-wl-li>button.mz-wl-say{margin:1px 0 0!important}
+html body li.mz-wl-li>button.mzd-w{margin:-4px 0 0 auto!important}
 .mz-lp .lp-tijd{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .mz-lp .lp-tijd[hidden]{display:none}
 .mz-lp .lp-tijd input{flex:1;min-width:0;height:28px;margin:0;accent-color:currentColor;cursor:pointer}
