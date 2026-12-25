@@ -21,6 +21,23 @@ Sinds 21-12-2026 maakt `bouw.py` ook `dist/header.css` (alle opmaak uit de heade
 
 Kleine losse blokken in de code-injectie (zoals `mz-verborgen-*`, `mz-gc-shim` en `mz-rustig-css`) mogen blijven staan. Laat blokken van anderen ongemoeid.
 
+### Pin altijd een commit van de tak `dist-live` (sinds 25-12-2026)
+
+jsDelivr weigert repositories boven 50 MB (foutmelding 403) en deze is 162 MB. Pin daarom in de injectie geen commit van `main`, maar een commit van de tak `dist-live`. Daar staat alleen de map `dist` in. Na het bouwen, committen en pushen van `main`:
+
+```
+T=$(printf '040000 tree %s\tdist\n' $(git rev-parse HEAD:dist) | git mktree)
+git fetch origin dist-live
+C=$(git commit-tree $T -p FETCH_HEAD -m "dist van $(git rev-parse --short HEAD)")
+git push origin $C:refs/heads/dist-live && echo $C
+```
+
+Zet `$C` als pin bij header.css en header.js. Controleer eerst dat `https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@$C/dist/header.js` status 200 geeft.
+
+## Feest- en herdenkingsdagen
+
+Blok `mz-feest-js` in `bron/header.html` regelt het logo en de groet per dag. Uitproberen: `?feest=kerst` achter het adres (ook nieuwjaar, moedertaal, idulfitri, pasen, pattimura, iduladha, schepen). Vul elk jaar `MAAN` aan met Idul Fitri en Idul Adha en controleer die data kort van tevoren. "Op deze dag" toont alleen wat precies op vandaag valt; is er niets, dan is er geen regel.
+
 ## Nieuwe stijl (sinds 23-12-2026)
 
 Kleuren: blauw #2A339C, geel #FFDD57, roze #EE6AA4, mint #8EE6C4 (alleen voor live en dorpen), ondergrond #FBF6EE, zwart #1A1E45. Uitleg en losse onderdelen staan in `stijl-klaar/README.md`.
