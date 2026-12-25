@@ -1,6 +1,7 @@
 """Spreekt de losse woorden van de woordenlijst Moluks Maleis in met een Indonesische stem, voor de knopjes achter de woorden.
 Zelfde teller en opslag als maak.py. Klinkt een woord niet goed: zet in woorden-schrijfwijze.json hoe de stem het moet lezen:
-een andere spelling ("péla") of de klank per woord in IPA ({"pela": "pe.la"}; Indonesisch kent geen klemtoonteken of lange klinker, schrijf een lange a als aa)."""
+een andere spelling ("péla") of de klank per woord in IPA ({"pela": "pe.la"}; Indonesisch kent geen klemtoonteken of lange klinker, schrijf een lange a als aa).
+Met "stem": "nl" spreekt de Nederlandse stem het woord uit, voor klanken die het Indonesisch niet heeft (de e van pet).."""
 import argparse, hashlib, io, json, re, subprocess, time, unicodedata, wave
 import maak
 from bs4 import BeautifulSoup
@@ -34,11 +35,18 @@ def mp3(w):
     return r.stdout, max(1, round(duur))
 
 
+def ontleed(v, inst):
+    """Geeft (stem, klanken) van een regel uit woorden-schrijfwijze.json."""
+    if not isinstance(v, dict):
+        return inst['stem_maleis'], []
+    return inst['stem' if v.get('stem') == 'nl' else 'stem_maleis'], sorted((k, i) for k, i in v.items() if k != 'stem')
+
+
 def draai(opslag, spreek, proef=False):
     inst, anders = maak.lees_json('instellingen.json'), maak.lees_json('woorden-schrijfwijze.json')
     for v in anders.values():
-        if isinstance(v, dict):
-            maak.keur(inst['stem_maleis'][:5], v.items())
+        stem, ipa = ontleed(v, inst)
+        maak.keur(stem[:5], ipa)
     index, teller = opslag.json('index.json') or {}, maak.Teller(opslag, inst['grens_per_maand'])
     lijst = woorden(json.loads(maak.haal(f'{maak.SITE}{PAGINA}?format=json'))['item']['body'])
     if len(lijst) < 40:
@@ -46,26 +54,26 @@ def draai(opslag, spreek, proef=False):
     werk = []
     for w in lijst:
         a = anders.get(w.lower())
-        ipa = sorted(a.items()) if isinstance(a, dict) else []
+        stem, ipa = ontleed(a, inst)
         t = a if isinstance(a, str) else re.sub(r'\s*\.\.\.\s*', ' ', w).strip()
         t = t if t[-1] in '?!.' else t + '.'
-        h = hashlib.sha256(json.dumps([t, inst['stem_maleis'], 2] + ([ipa] if ipa else [])).encode()).hexdigest()[:12]
+        h = hashlib.sha256(json.dumps([t, stem, 2] + ([ipa] if ipa else [])).encode()).hexdigest()[:12]
         if (index.get('/woord/' + slug(w)) or [''])[0] != h:
-            werk.append((w, t, h, ipa))
-    n = sum(len(t) for _, t, _, _ in werk)
+            werk.append((w, t, h, ipa, stem))
+    n = sum(len(t) for _, t, *_ in werk)
     print(f'{len(lijst)} woorden, {len(werk)} nieuw of gewijzigd, {n} tekens')
     for w in anders:
         if w not in [x.lower() for x in lijst]:
             print('Staat niet in de woordenlijst:', w)
-    for w, t, _, ipa in werk:
+    for w, t, _, ipa, _ in werk:
         for deel, _ in ipa:
             assert re.search(r'(?<!\w)' + re.escape(deel) + r'(?!\w)', t), f'{deel} staat niet in {t}'
     if proef or not werk:
         return
     teller.boek(n)
     oud = []
-    for w, t, h, ipa in werk:
-        geluid, duur = mp3(spreek(t, inst['stem_maleis'], ipa, 0.9))
+    for w, t, h, ipa, stem in werk:
+        geluid, duur = mp3(spreek(t, stem, ipa, 0.9))
         k = '/woord/' + slug(w)
         opslag.zet(f'geluid/kennisbank/woord-{slug(w)}-{h}.mp3', geluid)
         if k in index:

@@ -1,7 +1,7 @@
 """Test zonder internet, Google of Cloudflare: python3 voorlezen/test_maak.py"""
 import argparse, datetime as dt, io, json, math, pathlib, struct, sys, tempfile, wave
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import maak
+import maak, woorden as woorden_py
 
 VANDAAG = dt.date.today().isoformat()
 site = {f'/lezen/stuk-{i}': dict(title=f'Stuk {i}', body='<p>' + f'Dit is zin {i} over pela. ' * 40 + '</p><h3>Lees ook</h3><ul><li><p>GEHEIM</p></li></ul><h3>Slot</h3><p>Einde</p><h3>Bronnen</h3><p>GEHEIM</p>', categories=['nieuws']) for i in range(305)}
@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as m:                                        
     assert sum(json.loads((pathlib.Path(m) / 'stand.json').read_text()).values()) > 0
 maak.keur('nl-NL', json.loads((maak.HIER / 'uitspraak.json').read_text(encoding='utf8')).items())
 for v in json.loads((maak.HIER / 'woorden-schrijfwijze.json').read_text(encoding='utf8')).values():
-    maak.keur('id-ID', v.items())
+    stem, ipa = woorden_py.ontleed(v, basis); maak.keur(stem[:5], ipa)
 try: maak.keur('id-ID', [('x', 'ˈpeːla')]); assert 0
 except SystemExit: pass
 lang = maak.stukken(['é' * 10 + ' woord' * 3000, 'Zin een. ' * 900]); assert all(len(x.encode()) <= maak.MAX_BYTES for x in lang)

@@ -7,8 +7,8 @@
   "raja": {"raja": "raadʒa"},
   "soa": {"soa": "so.wa"},
   "kepala soa": {"soa": "so.wa"},
-  "pela": {"pela": "pe.la"},
-  "panas pela": {"pela": "pe.la"},
+  "pela": {"stem": "nl", "pela": "ˈpɛlɑː"},
+  "panas pela": {"stem": "nl", "panas": "ˈpɑːnɑs", "pela": "ˈpɛlɑː"},
   "kawin": {"kawin": "kaawin"},
   "pesta kawin": {"kawin": "kaawin"},
   "sageru": {"sageru": "saageru"}
