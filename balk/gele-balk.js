@@ -12,8 +12,8 @@ var NU=new Date(),vandaag=dag(NU);
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function wanneer(t){var d=new Date(t),n=Math.round((Date.parse(vandaag)-Date.parse(dag(d)))/864e5);if(n<=0)return 'vandaag';if(n===1)return 'gisteren';
  try{return new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'long'}).format(d)}catch(e){return n+' dagen geleden'}}
-/* lange titel: alleen het deel voor de dubbele punt, als dat genoeg zegt */
-function kort(t){var i=t.indexOf(': ');return t.length>60&&i>=25?t.slice(0,i):t}
+/* lange titel op de telefoon: het deel voor de dubbele punt als dat genoeg zegt, anders het deel erna */
+function kort(t){var i=t.indexOf(': ');if(t.length<=60||i<0)return t;return i>=25?t.slice(0,i):t.charAt(i+2).toUpperCase()+t.slice(i+3)}
 var HART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',KRANT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/></svg>',STIP='<span class="mzt-stip" aria-hidden="true"></span>';
 var P_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',S_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
 /* l=label ic=icoon k=klein vet d=tekst computer m=tekst telefoon */
@@ -24,7 +24,7 @@ function laden(j){
  if(v)T.push(nieuwsTip(v.u,v.t));
  var x=j&&j.live&&j.live[0];
  if(x&&/^[a-z0-9-]+$/.test(x.s||'')&&NU-new Date(j.gebouwd)<864e5&&NU-new Date(x.t)<7*864e5){var w=wanneer(x.t);
-  T.push({soort:'live',u:'https://live.moza.nu/'+x.s+'/'+UTM,ev:'balk-live',ic:STIP,l:'Live',lm:'Live',k:esc(x.kop),d:esc(x.x)+', '+w,m:'<b>'+esc(x.kop)+'</b> '+esc(x.x)+', '+w,a:'Live: '+esc(x.kop)+', '+esc(x.x)+', '+w})}
+  T.push({soort:'live',u:'https://live.moza.nu/'+x.s+'/'+UTM,ev:'balk-live',ic:STIP,l:'Live',lm:'Live',k:esc(x.kop),d:esc(x.x)+', '+w,m:'<b>'+esc(x.kop)+':</b> '+esc(x.k==='nieuws'?x.x:x.x.charAt(0).toLowerCase()+x.x.slice(1))+', '+w,a:'Live: '+esc(x.kop)+', '+esc(x.x)+', '+w})}
  start()}
 function zie(el,aan){if(aan)el.style.removeProperty('display');else el.style.setProperty('display','none','important')}
 function desk(){var t=document.querySelector('#header .moza-toko');if(!t)return false;if(t.querySelector('.mzt-d'))return true;
