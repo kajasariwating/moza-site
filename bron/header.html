@@ -1697,9 +1697,12 @@ window.__mzoMain();
 .mz-lp .lp-tijd input{flex:1;min-width:0;height:28px;margin:0;accent-color:currentColor;cursor:pointer}
 </style>
 <script id="mz-stem-js">
-/* AI-stem: speelt het vooraf ingesproken geluid van een artikel (zie voorlezen/README.md). Leeg adres = uit, dan leest het apparaat voor. */
+/* AI-stem: speelt het vooraf ingesproken geluid van een artikel (zie voorlezen/README.md). Leeg adres = uit, dan leest het apparaat voor.
+   Nu alleen als luisterproef: ?stem=1 zet hem aan in dit tabblad, ?stem=0 weer uit. Voor iedereen aan: AAN=true. */
 (function(){
-  var BASIS=window.MZ_STEM_BASIS||'';
+  var AAN=false,BASIS=window.MZ_STEM_BASIS||'';
+  try{var q=location.search;if(/[?&]stem=1(&|$)/.test(q))sessionStorage.setItem('mzStem','1');if(/[?&]stem=0(&|$)/.test(q))sessionStorage.removeItem('mzStem');
+    if(!BASIS&&(AAN||sessionStorage.getItem('mzStem')==='1'))BASIS='https://moza-voorlezen.frosty-darkness-0a9d.workers.dev';}catch(e){}
   var A=null,info=null,vraag=null,kapot=false,luister=[],tempo=1,pad=location.pathname.replace(/\/+$/,'');
   function meld(x){luister.forEach(function(f){try{f(x);}catch(e){}});}
   function laad(){if(vraag||!BASIS||!/^\/(lezen|kennisbank)\/[^\/]+$/.test(pad))return;
@@ -1719,6 +1722,23 @@ window.__mzoMain();
     tempo:function(t){tempo=t;if(A)A.playbackRate=t;},
     nu:function(){return A?A.currentTime:0;},duur:function(){return A&&isFinite(A.duration)&&A.duration>0?A.duration:(info?info[1]:0);},
     naar:function(t){if(A)A.currentTime=t;}};
+  /* Woordenlijst Moluks Maleis: de knopjes achter de woorden spelen het ingesproken woord (voorlezen/woorden.py).
+     Is er geen geluid, dan doet het blok mz-wl-js in de injectie het met de stem van het apparaat. */
+  if(BASIS&&pad==='/kennisbank/woordenlijst-moluks-maleis'){
+    var W=null,wa=null,slug=function(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');};
+    fetch(BASIS+'/index.json').then(function(r){return r.ok?r.json():null;}).then(function(d){W=d;}).catch(function(){});
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('.mz-wl-say');if(!b||b.mzStuk||!W)return;
+      var st=b.parentNode.querySelector('strong'),k=st?slug(st.textContent):'',i=W['/woord/'+k];if(!i)return;
+      e.stopImmediatePropagation();e.preventDefault();
+      if(wa)wa.pause();if(window.speechSynthesis)speechSynthesis.cancel();
+      [].forEach.call(document.querySelectorAll('.mz-wl-say.on'),function(x){x.classList.remove('on');});
+      var a=wa=new Audio(BASIS+'/geluid/kennisbank/woord-'+k+'-'+i[0]+'.mp3');b.classList.add('on');
+      a.onended=a.onpause=function(){b.classList.remove('on');};
+      a.onerror=function(){b.classList.remove('on');b.mzStuk=1;b.click();};
+      var p=a.play();if(p&&p.catch)p.catch(function(){b.classList.remove('on');});
+      try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'woordenlijst-voorlezen',event:true});}catch(x){}
+    },true);}
 })();
 </script>
 <script id="moza-v3y-js">

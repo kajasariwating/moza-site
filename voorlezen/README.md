@@ -8,7 +8,8 @@ Staat UIT. Elke stap hieronder is nodig voordat lezers iets merken.
 - `uitspraak.json`: woorden met hun klank in IPA, bijvoorbeeld `{"woord": "klank"}`. Een ander teken betekent dat alleen artikelen met dat woord opnieuw worden ingesproken.
 - `worker.js`: Cloudflare Worker die het geluid doorgeeft. Nodig omdat moza.nu niet via Cloudflare loopt.
 - `.github/workflows/voorlezen.yml`: draait elke nacht als de variabele `VOORLEZEN_AAN` op `ja` staat.
-- De speler staat in `bron/header.html`, blok `mz-stem-js`. `BASIS` leeg = uit.
+- De speler staat in `bron/header.html`, blok `mz-stem-js`. `AAN=false`: alleen te horen met `?stem=1` achter het adres (luisterproef). `AAN=true`: voor iedereen.
+- `woorden.py`: losse woorden van de woordenlijst Moluks Maleis met een Indonesische stem, voor de knopjes achter de woorden. Schrijfwijze bijsturen in `woorden-schrijfwijze.json`. Starten met het vinkje 'woorden'.
 
 ## Teller
 Google: 1.000.000 tekens per maand gratis (gecontroleerd in december 2026). De taak stopt bij 950.000. Oude artikelen mogen tot 750.000, zodat er ruimte blijft voor nieuwe. Er wordt geteld voordat er iets verstuurd wordt.
@@ -26,7 +27,7 @@ Proefaccount, project My First Project. Niet op Upgrade klikken: zolang dat niet
 2. Cloudflare-sleutel met alleen het recht Workers KV Storage: Edit, in GitHub als geheim `CF_KV_TOKEN`.
 3. Branch `voorlezen` samenvoegen met `main` (handmatig starten kan pas dan).
 4. Actions > Artikelen inspreken: drie paden invullen, `proef` uit. Luisteren en `uitspraak.json` aanvullen.
-5. Adres van de Worker (zonder / aan het eind) in `BASIS` zetten (blok `mz-stem-js`), `python3 bouw.py`, pushen en de pin in de injectie bijwerken.
+5. `AAN=true` zetten in blok `mz-stem-js`, `python3 bouw.py`, pushen en de pin in de injectie bijwerken.
 6. Variabele `VOORLEZEN_AAN` op `ja`.
 
 Test: `python3 voorlezen/test_maak.py` (geen internet nodig).
