@@ -44,7 +44,7 @@ def alineas(titel, html):
         if e.find_parent('li') or (e.name == 'p' and e.find_parent('blockquote')):
             continue
         t = schoon(e.get_text(' ' if e.name in ('li', 'blockquote') else ''))
-        if len(t) < 2:
+        if len(t) < 2 or re.match(r'(meer weten|lees ook|zie ook|lees verder):', t, re.I):
             continue
         if e.name[0] == 'h' and re.fullmatch(r'(gebruikte\s+)?bronnen:?', t, re.I):
             break
@@ -58,7 +58,8 @@ def alineas(titel, html):
 def schoon(t):
     t = re.sub(r'https?://\S+', '', t or '')
     t = re.sub(r'\s+', ' ', t.replace('\u00ad', '').replace('\u200b', '')).strip()
-    return re.sub(r'\s+([.,;:!?])', r'\1', t)
+    t = re.sub(r'\s+([.,;:!?])', r'\1', t)
+    return re.sub(r'([?!])\.(?!\.)', r'\1', t)
 
 
 def stukken(delen, grens=MAX_BYTES):
