@@ -61,6 +61,11 @@ export default {
   async fetch(req, env) {
     const h = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' };
     const p = new URL(req.url).pathname;
+    if (p === '/start') {   // eerste keer ophalen; werkt alleen zolang er nog geen bord is, met een minuut tussen pogingen
+      const f = JSON.parse(await env.VLUCHTEN.get('fout') || 'null');
+      if (!await env.VLUCHTEN.get('bord') && !(f && Date.now() - Date.parse(f.t) < 6e4)) await ophalen(env);
+      return new Response(JSON.stringify(await rapport(env), null, 1), { headers: { ...h, 'cache-control': 'no-store' } });
+    }
     if (p === '/rapport') return new Response(JSON.stringify(await rapport(env), null, 1), { headers: h });
     if (p === '/bord') return new Response(await env.VLUCHTEN.get('bord') || '{"t":null,"vluchten":[]}', { headers: h });
     return new Response('{"moza":"vluchten"}', { headers: h });
