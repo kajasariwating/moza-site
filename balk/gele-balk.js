@@ -19,7 +19,11 @@ var P_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4
 /* l=label ic=icoon k=klein vet d=tekst computer m=tekst telefoon */
 var T=[{soort:'steun',u:URL,ev:'balk-tip',ic:HART,l:'Steun MOZA',lm:'Steun',k:'€ 20 per jaar',d:'Word vriend van MOZA.nu en houd de website gratis voor iedereen',m:'<b>Word vriend</b> van MOZA.nu, €&nbsp;20&nbsp;per&nbsp;jaar',a:'Steun MOZA: word vriend van MOZA.nu voor 20 euro per jaar'}];
 function nieuwsTip(u,t){return {soort:'nieuws',u:u+UTM,ev:'balk-nieuws',ic:KRANT,l:'Nieuws',lm:'Nieuws',k:'',d:esc(t),m:esc(kort(t)),a:'Nieuws: '+esc(t)}}
+/* Valt er veel uit op Ambon, dan staat dat vooraan (data/vluchten-melding.json op GitHub, via balk.json) */
+var VLIEG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-7-7 18-3-8z"/></svg>';
 function laden(j){
+ var f=j&&j.vlucht;
+ if(f&&f.t&&Date.parse(f.tot)>+NU&&P!=='/kaarten/vluchten')T.unshift({soort:'nieuws',u:'/kaarten/vluchten'+UTM,ev:'balk-vlucht',ic:VLIEG,l:'Vluchten Ambon',lm:'Vluchten',k:'',d:esc(f.t),m:esc(f.t),a:'Vluchten Ambon: '+esc(f.t)});
  var v=VAST.filter(function(n){return vandaag<=n.TOT&&n.u!==P})[0]||((j&&j.nieuws)||[]).filter(function(n){return n&&/^\/lezen\/[\w%.-]+$/.test(n.u)&&n.u!==P})[0];
  if(v)T.push(nieuwsTip(v.u,v.t));
  var x=j&&j.live&&j.live[0];

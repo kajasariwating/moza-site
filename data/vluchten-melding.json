@@ -1,7 +1,8 @@
 {
-  "uitleg": "Gele melding boven het vluchtenbord op /kaarten/vluchten. actief = true toont de melding. tot = moment waarop hij vanzelf verdwijnt (met tijdzone, hooguit 36 uur vooruit). De dagelijkse controle werkt dit bestand bij.",
+  "uitleg": "Gele melding boven het vluchtenbord op /kaarten/vluchten. actief = true toont de melding. tot = moment waarop hij vanzelf verdwijnt (met tijdzone, hooguit 36 uur vooruit). De dagelijkse controle werkt dit bestand bij. balk = korte regel (hooguit 60 tekens) voor de gele balk bovenaan elke pagina.",
   "actief": false,
   "titel": "",
+  "balk": "",
   "tekst": "",
   "bron_naam": "",
   "bron_url": "",

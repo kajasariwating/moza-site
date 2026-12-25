@@ -3,10 +3,13 @@
 nieuws  het nieuwste grote stuk op /lezen: geen vaste rubriek, top 10, spel of oproep
 live    het laatste dat er in een dorp speelde: een grote brand, een voelbare aardbeving of nieuws over dat dorp,
         met een link naar de dorpspagina. Speelt er niets, dan is live leeg en slaat de balk die regel over.
+vlucht  alleen als er veel vluchten van en naar Ambon uitvallen (data/vluchten-melding.json), anders null.
 """
+import json
 import re
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
+from pathlib import Path
 
 import taal as T
 
@@ -97,6 +100,17 @@ def dorpsnieuws(rows, items, nu):
                             't': datetime.fromtimestamp(ms / 1000, timezone.utc).isoformat(), 's': d['slug']}
 
 
+def vluchtmelding(nu, pad=Path(__file__).resolve().parent.parent / 'data' / 'vluchten-melding.json'):
+    """Veel uitval op Ambon: dezelfde melding als boven het vluchtenbord (/kaarten/vluchten). Anders None."""
+    try:
+        m = json.loads(pad.read_text(encoding='utf-8'))
+        tekst = (m.get('balk') or m.get('titel') or '').strip()
+        if m.get('actief') and tekst and datetime.fromisoformat(m['tot'].replace('Z', '+00:00')) > nu:
+            return {'t': tekst, 'tot': m['tot']}
+    except Exception as ex:  # noqa
+        print('  balk vluchtmelding overgeslagen:', ex)
+
+
 def maak(rows, punten, bevlijst, lezen, nu, dorp_op):
     live = []
     for naam, fn in (('brand', lambda: grote_brand(rows, punten, nu, dorp_op)), ('beving', lambda: beving(bevlijst)),
@@ -114,4 +128,4 @@ def maak(rows, punten, bevlijst, lezen, nu, dorp_op):
         stukken.append(s)
         if len(stukken) == 2:   # de tweede is voor wie het eerste stuk al aan het lezen is
             break
-    return {'gebouwd': nu.isoformat(timespec='minutes'), 'nieuws': stukken, 'live': live[:1]}
+    return {'gebouwd': nu.isoformat(timespec='minutes'), 'nieuws': stukken, 'live': live[:1], 'vlucht': vluchtmelding(nu)}

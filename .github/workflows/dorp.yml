@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dorp/**', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', '.github/workflows/dorp.yml']
+    paths: ['dorp/**', 'data/vluchten-melding.json', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', '.github/workflows/dorp.yml']
 
 permissions:
   contents: read
