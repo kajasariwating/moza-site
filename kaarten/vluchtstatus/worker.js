@@ -184,7 +184,7 @@ async function tel(env, nu, v, wijd, credits) {
   uit.compleet = wijd || oud.dag === vd && oud.compleet ? 1 : 0;
   uit.zin = uit.compleet ? zinnen(vd, uit.vandaag, false) : null;
   await env.VLUCHTEN.put('d:' + vd, JSON.stringify(lijst), { expirationTtl: 400 * 864e2 });
-  if (wijd || !uit.maand || uit.maand.dagen < 29 || uit.maand.ver !== 2) uit.maand = await maand(env, ro, nu);
+  if (wijd || !uit.maand || uit.maand.dagen < 29 || uit.maand.ver !== 3) uit.maand = await maand(env, ro, nu);
   await env.VLUCHTEN.put('dag', JSON.stringify(uit));
 }
 /* Laatste 30 dagen: hoe vaak vertrok een vlucht op tijd? Uit d:<dag> (eigen telling) of fr24:<dag> (nagehaald). */
@@ -201,6 +201,8 @@ export async function maand(env, ro, nu) {
       if ((k === 'A' && l) || t) { m = later(x, p, t, l); const ruw = ((k === 'A' && l ? l : t) - p) / 6e4; if (ruw < -45 || m > 720) m = null; }
       rij.push([k, f[0], m]);
     }
+    // Garuda op zondag vóór VAST: de geplande tijd in die weken is onzeker, dus wel tellen als gezien maar niet meten
+    if (dag < VAST && new Date(dag + 'T12:00Z').getUTCDay() === 0) for (const r of rij) if (r[1].startsWith('GA')) r[2] = null;
     if (!rij.length) continue;
     dagen++; eerste = dag;
     for (const [k, nr, m] of rij) {
@@ -210,7 +212,7 @@ export async function maand(env, ro, nu) {
     }
   }
   for (const n of Object.values(nrs)) n[3] = n[1] ? Math.round(n[3] / n[1]) : null;   // [gezien, gemeten, op tijd, gemiddeld later]
-  return { ver: 2, dagen, van: eerste, gemeten: tot, optijd: op, al, nrs };
+  return { ver: 3, dagen, van: eerste, gemeten: tot, optijd: op, al, nrs };
 }
 
 export default {
