@@ -22,4 +22,4 @@ Is punten.json van een oude cover weg? Dan zet `python3 kaartcover/omkleuren.py 
 
 # Omslag voor een kennisbankartikel
 
-`python3 kaartcover/kennisbank.py <slug> "<Thema>" "<Titel?>" geel` maakt `kaartcover/kennisbank/<slug>.png` (2400 x 1260) in de stijl van 2027. Reizen is geel, geschiedenis is blauw.
+`python3 kaartcover/kennisbank.py uit/ <slug> "<Thema>" "<Titel?>" geel` of `... uit/ lijst.json` maakt PNG-bestanden (2400 x 1260) in de stijl van 2027. Kleuren wisselen: blauw, geel, donker. De bestanden staan op de tak `omslagen`, niet op main.
