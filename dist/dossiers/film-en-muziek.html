@@ -1,0 +1,85 @@
+<div class="mzdo" id="mzdo-film-en-muziek">
+<style>
+section:has(.mzdo) .fluid-engine{grid-template-rows:none!important;grid-auto-rows:auto!important;row-gap:0!important}
+section:has(.mzdo) .fluid-engine>.fe-block:has(.mzdo){grid-column:2/-2!important}
+.mzdo{--i:#1A1E45;--v:#fff;--b:#2A339C;font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.5;color:var(--i);max-width:1100px;margin:0 auto}
+html.moza-dark .mzdo{--i:#ececf1;--v:#23265A;--b:#8F98F0}
+.mzdo *{box-sizing:border-box}
+.mzdo a{color:inherit}
+.mzdo p{margin:0 0 .8rem;font-size:1.05rem;max-width:44rem}
+.mzdo .hero{border:3px solid #1A1E45;padding:2rem 1.8rem 1.6rem;margin:0 8px 2rem 0;box-shadow:8px 8px 0 #1A1E45}
+html.moza-dark .mzdo .hero{border-color:#ececf1;box-shadow:8px 8px 0 #ececf1}
+.mzdo .hero .lab{display:inline-block;background:#1A1E45;color:#FFDD57;font-weight:900;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem}
+.mzdo .hero h1{font-weight:900;font-size:clamp(2.1rem,6vw,3.9rem);line-height:1;margin:.9rem 0 .7rem;letter-spacing:-.01em;color:inherit}
+.mzdo em{font-family:'Fraunces',serif;font-style:italic;font-weight:600}
+.mzdo .hero p{margin:0;font-size:1.12rem}
+.mzdo .h-geel{background:#FFDD57;color:#1A1E45}.mzdo .h-roze{background:#EE6AA4;color:#1A1E45}.mzdo .h-blauw{background:#2A339C;color:#fff}.mzdo .h-zwart{background:#1A1E45;color:#fff}.mzdo .h-licht{background:#FBF6EE;color:#1A1E45}
+.mzdo .h-blauw .lab,.mzdo .h-zwart .lab{background:#FFDD57;color:#1A1E45}
+.mzdo .h-blauw h1,.mzdo .h-zwart h1{color:#FFDD57}.mzdo .h-blauw h1 em,.mzdo .h-zwart h1 em{color:#fff}
+.mzdo h2{font-weight:900;font-size:1.7rem;line-height:1.1;margin:2.6rem 0 .9rem;color:inherit}
+.mzdo h3{font-weight:900;font-size:1.15rem;line-height:1.2;margin:0 0 .5rem;color:inherit}
+.mzdo .g2,.mzdo .g3,.mzdo .g4{display:grid;gap:.9rem}
+.mzdo .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.mzdo .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.mzdo .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mzdo .k{border:2px solid var(--i);background:var(--v);padding:1rem 1.1rem;min-width:0}
+.mzdo .k p{font-size:1rem}.mzdo .k p:last-child{margin-bottom:0}
+.mzdo a.t{display:block;border:2px solid var(--i);background:var(--v);padding:.75rem .9rem;text-decoration:none!important;font-weight:700}
+.mzdo a.t:hover{box-shadow:4px 4px 0 var(--b)}
+.mzdo small{display:block;font-weight:400;font-size:.82rem;opacity:.8;margin-top:.2rem}
+.mzdo ul.r{list-style:none;margin:0;padding:0}
+.mzdo ul.r li{margin:0;padding:0;border-top:1px solid var(--i)}
+.mzdo ul.r li:first-child{border-top:0}
+.mzdo ul.r a{display:block;padding:.6rem 0;font-weight:700;text-decoration:none!important}
+.mzdo ul.r a:hover{text-decoration:underline!important}
+.mzdo .n b{display:block;font-weight:900;font-size:2.2rem;line-height:1}
+.mzdo .n span{display:block;margin-top:.35rem;font-size:.97rem}
+.mzdo .bron{font-size:.88rem;opacity:.85;margin-top:.8rem}
+.mzdo .live{display:inline-block;background:#8EE6C4;color:#1A1E45;border:2px solid #1A1E45;font-weight:900;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .4rem;margin-bottom:.4rem}
+.mzdo details{border:2px solid var(--i);background:var(--v);margin:0 0 .7rem}
+.mzdo summary{cursor:pointer;font-weight:900;font-size:1.12rem;padding:.9rem 1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.mzdo summary::-webkit-details-marker{display:none}
+.mzdo summary:after{content:"+";font-size:1.4rem;line-height:1}
+.mzdo details[open] summary:after{content:"\2212"}
+.mzdo details>div{padding:0 1rem 1rem}
+.mzdo .tl{border-left:4px solid var(--i);margin-left:.4rem;padding-left:1.4rem}
+.mzdo .tl>div{position:relative;padding:0 0 1.3rem}
+.mzdo .tl>div:before{content:"";position:absolute;left:-1.95rem;top:.25rem;width:.85rem;height:.85rem;background:#EE6AA4;border:2px solid var(--i)}
+.mzdo .tl b{display:block;font-weight:900;font-size:1.2rem}
+.mzdo .tl p{margin:.1rem 0 .2rem}
+.mzdo table{width:100%;border-collapse:collapse;border:2px solid var(--i);background:var(--v)}
+.mzdo td{border-top:1px solid var(--i);padding:.65rem .9rem;font-size:1.02rem;vertical-align:top;width:50%}
+.mzdo tr:first-child td{border-top:0}.mzdo td:first-child{font-weight:900}
+.mzdo .tel{display:flex;flex-wrap:wrap;gap:.5rem}
+.mzdo .tel span{border:2px solid var(--i);background:var(--v);padding:.35rem .7rem;font-weight:700}
+.mzdo .tel b{font-weight:900;margin-right:.35rem}
+.mzdo .slot{border-top:3px solid var(--i);margin-top:2.6rem;padding-top:1.1rem}
+@media(max-width:900px){.mzdo .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mzdo .g2,.mzdo .g3{grid-template-columns:minmax(0,1fr)}.mzdo .hero{padding:1.6rem 1.1rem 1.3rem}}
+@media(max-width:430px){.mzdo .g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero h-licht"><span class="lab">Dossier</span><h1>Molukse film en <em>muziek</em></h1><p>Van Massada tot SMANDEM. en van De Punt tot films uit Ambon. Kijk, luister en leer de makers kennen.</p></div>
+<h2>Wat ga je <em>kijken</em>?</h2><div class="g3">
+<div class="k"><h3>Films</h3><p>De Punt (2009) gaat over de treinkaping. Pulang (2024) over een vader die teruggaat naar zijn oude wijk.</p><ul class="r"><li><a href="/kennisbank/films-documentaires-podcasts-over-molukkers">Alle films, series en podcasts<small>Kennisbank</small></a></li><li><a href="/lezen/film-over-genegeerde-genocide-op-west-papoeas-draait-sinds-vandaag-in-de-bioscoop">The Promise, over West-Papoea<small>22 mei 2025</small></a></li></ul></div>
+<div class="k"><h3>Series en podcast</h3><p>Willem Hully vraagt wat het Molukse verhaal betekent voor de vierde generatie. Kaja Sariwating zoekt naar thuis.</p><ul class="r"><li><a href="/lezen/dekat-di-hati-docuserie-tv-drenthe">Dekat di Hati<small>24 november 2026</small></a></li><li><a href="/lezen/eerste-vier-afleveringen-rindu-te-zien-ik-ben-geen-filmmaker-ik-wil-gewoon-een-verhaal-vertellen-exfjm">RINDU: bekijk de afleveringen<small>13 september 2024</small></a></li><li><a href="/lezen/podcast-over-molukkers-die-terugkeerden-genomineerd-voor-prijs-verhalen-die-zelden-worden-gehoord">Podcast over Molukkers die terugkeerden<small>19 juni 2025</small></a></li></ul></div>
+<div class="k"><h3>Films uit Ambon</h3><p>Korte films in het Ambonees Maleis, met Nederlandse ondertiteling.</p><ul class="r"><li><a href="/lezen/pandangan-maluku-filmreeks-amp-filmavond-met-molukse-verhalen">Filmreeks Pandangan Maluku<small>22 mei 2025</small></a></li><li><a href="/lezen/filmavond-maluku-shorts-met-totaal-moluks-deze-film-komt-wel-binnen">Filmavond Maluku Shorts<small>18 november 2023</small></a></li></ul></div>
+</div>
+<h2>Maak kennis met de <em>makers</em></h2>
+<div class="g4">
+<a class="t" href="/lezen/eerste-molukse-filmmaker-op-het-international-film-festival-rotterdam-dit-is-een-droom-die-uitkomt">Uriël Matahelumual<small>Filmmaker</small></a>
+<a class="t" href="/lezen/crowdfunding-filmmaker-morris-maturbongs-voor-en-leid-ons-niet-in-bekoring">Morris Maturbongs<small>Filmmaker</small></a>
+<a class="t" href="/lezen/maak-de-documentaire-salam-sarane-op-maluku-mogelijk-en-doneer">Het team van Salam Sarane<small>Documentaire</small></a>
+<a class="t" href="/lezen/jooz-over-de-echtheid-van-zijn-muziek-de-juiste-mensen-bereiken-en-doen-wat-mij-gelukkig-maakt-dan-heb-ik-altijd-gewonnen">Jooz<small>Rapper en songwriter</small></a>
+<a class="t" href="/lezen/het-frisse-geluid-van-smandem-een-band-om-als-molukkers-trots-op-te-zijn">SMANDEM.<small>Band</small></a>
+<a class="t" href="/lezen/de-molukse-rockband-satu-garis-verlegt-met-een-nieuwe-single-wederom-de-grenzen-van-de-muziekscene-op-de-molukken">Satu Garis<small>Rockband van de Molukken</small></a>
+<a class="t" href="/kennisbank/de-molukse-band-massada">Massada<small>Kennisbank</small></a>
+<a class="t" href="/lezen/waarom-we-vaker-naar-molukse-theatermakers-moeten-gaan">Noreen Tatuhey en Menno Bandini<small>Theater</small></a>
+</div>
+<h2>Bijna honderd jaar <em>muziek</em></h2><div class="g2"><div class="k"><h3>Van Hawaiian tot hiphop</h3><p>Vanaf de jaren twintig speelden Molukse muzikanten een grote rol in de Hawaiian-muziek. In 1980 had Massada een nummer 1-hit met Sajang é.</p><ul class="r"><li><a href="/kennisbank/wat-is-molukse-muziek-van-hawaiian-tot-hiphop">De geschiedenis in het kort<small>Kennisbank</small></a></li><li><a href="/kennisbank/de-hawaiiangitaar-bij-molukkers-hoe-werd-hij-zo-populair">De Hawaiiangitaar<small>Kennisbank</small></a></li><li><a href="/kennisbank/wat-is-lagu-lagu">Wat is lagu-lagu?<small>Kennisbank</small></a></li><li><a href="/kennisbank/ambon-unesco-muziekstad">Ambon, muziekstad van UNESCO<small>Kennisbank</small></a></li></ul></div><div class="k"><h3>Trom, gong en dans</h3><p>De tifa is de Molukse trom, totobuang is een gongspel. Wil je zelf leren spelen of dansen? Dat kan ook in Nederland.</p><ul class="r"><li><a href="/kennisbank/wat-is-een-tifa">Wat is een tifa?<small>Kennisbank</small></a></li><li><a href="/kennisbank/wat-is-totobuang">Wat is totobuang?<small>Kennisbank</small></a></li><li><a href="/kennisbank/welke-traditionele-molukse-dansen-zijn-er-van-cakalele-tot-lenso">Welke dansen zijn er?<small>Kennisbank</small></a></li><li><a href="/kennisbank/molukse-dans-of-tifa-leren-in-nederland">Dans of tifa leren in Nederland<small>Kennisbank</small></a></li></ul></div></div>
+<h2>Op het <em>podium</em></h2>
+<div class="g2" data-dossier-nieuws="film en muziek">
+<a class="t" href="/lezen/over-n-generatie-zijn-molukkers-een-eeuw-in-nederland-zijn-wij-moluks-genoeg-in-2051">Moluks in 2051: makers over de toekomst<small>5 december 2024</small></a>
+<a class="t" href="/lezen/handtohand-brengt-een-stedelijke-vibe-naar-ambon-cocktails-van-sopi-en-een-moshpit">HANDTOHAND: underground op Ambon<small>29 april 2024</small></a>
+<a class="t" href="/lezen/fotos-van-north-sea-jazz-ook-de-molukse-geschiedenis-klinkt-door-in-de-nederlandse-jazz-en-hiphop">Foto's van North Sea Jazz<small>14 juli 2023</small></a>
+<a class="t" href="/lezen/organisatie-moluccan-vibes-is-klaar-voor-3e-editie-in-de-laurenskerk">Moluccan Vibes in de Laurenskerk<small>18 januari 2023</small></a>
+</div>
+<div class="slot"><p>Wil je erheen? In de <a href="/evenementen">agenda</a> staan concerten, filmavonden en pesta’s.</p><p>Mis je iets of klopt er iets niet? <a href="/tip-de-redactie">Tip de redactie</a>.</p></div>
+</div>

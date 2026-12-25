@@ -1,0 +1,92 @@
+<div class="mzdo" id="mzdo-natuur-en-rampen">
+<style>
+section:has(.mzdo) .fluid-engine{grid-template-rows:none!important;grid-auto-rows:auto!important;row-gap:0!important}
+section:has(.mzdo) .fluid-engine>.fe-block:has(.mzdo){grid-column:2/-2!important}
+.mzdo{--i:#1A1E45;--v:#fff;--b:#2A339C;font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.5;color:var(--i);max-width:1100px;margin:0 auto}
+html.moza-dark .mzdo{--i:#ececf1;--v:#23265A;--b:#8F98F0}
+.mzdo *{box-sizing:border-box}
+.mzdo a{color:inherit}
+.mzdo p{margin:0 0 .8rem;font-size:1.05rem;max-width:44rem}
+.mzdo .hero{border:3px solid #1A1E45;padding:2rem 1.8rem 1.6rem;margin:0 8px 2rem 0;box-shadow:8px 8px 0 #1A1E45}
+html.moza-dark .mzdo .hero{border-color:#ececf1;box-shadow:8px 8px 0 #ececf1}
+.mzdo .hero .lab{display:inline-block;background:#1A1E45;color:#FFDD57;font-weight:900;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem}
+.mzdo .hero h1{font-weight:900;font-size:clamp(2.1rem,6vw,3.9rem);line-height:1;margin:.9rem 0 .7rem;letter-spacing:-.01em;color:inherit}
+.mzdo em{font-family:'Fraunces',serif;font-style:italic;font-weight:600}
+.mzdo .hero p{margin:0;font-size:1.12rem}
+.mzdo .h-geel{background:#FFDD57;color:#1A1E45}.mzdo .h-roze{background:#EE6AA4;color:#1A1E45}.mzdo .h-blauw{background:#2A339C;color:#fff}.mzdo .h-zwart{background:#1A1E45;color:#fff}.mzdo .h-licht{background:#FBF6EE;color:#1A1E45}
+.mzdo .h-blauw .lab,.mzdo .h-zwart .lab{background:#FFDD57;color:#1A1E45}
+.mzdo .h-blauw h1,.mzdo .h-zwart h1{color:#FFDD57}.mzdo .h-blauw h1 em,.mzdo .h-zwart h1 em{color:#fff}
+.mzdo h2{font-weight:900;font-size:1.7rem;line-height:1.1;margin:2.6rem 0 .9rem;color:inherit}
+.mzdo h3{font-weight:900;font-size:1.15rem;line-height:1.2;margin:0 0 .5rem;color:inherit}
+.mzdo .g2,.mzdo .g3,.mzdo .g4{display:grid;gap:.9rem}
+.mzdo .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.mzdo .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.mzdo .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mzdo .k{border:2px solid var(--i);background:var(--v);padding:1rem 1.1rem;min-width:0}
+.mzdo .k p{font-size:1rem}.mzdo .k p:last-child{margin-bottom:0}
+.mzdo a.t{display:block;border:2px solid var(--i);background:var(--v);padding:.75rem .9rem;text-decoration:none!important;font-weight:700}
+.mzdo a.t:hover{box-shadow:4px 4px 0 var(--b)}
+.mzdo small{display:block;font-weight:400;font-size:.82rem;opacity:.8;margin-top:.2rem}
+.mzdo ul.r{list-style:none;margin:0;padding:0}
+.mzdo ul.r li{margin:0;padding:0;border-top:1px solid var(--i)}
+.mzdo ul.r li:first-child{border-top:0}
+.mzdo ul.r a{display:block;padding:.6rem 0;font-weight:700;text-decoration:none!important}
+.mzdo ul.r a:hover{text-decoration:underline!important}
+.mzdo .n b{display:block;font-weight:900;font-size:2.2rem;line-height:1}
+.mzdo .n span{display:block;margin-top:.35rem;font-size:.97rem}
+.mzdo .bron{font-size:.88rem;opacity:.85;margin-top:.8rem}
+.mzdo .live{display:inline-block;background:#8EE6C4;color:#1A1E45;border:2px solid #1A1E45;font-weight:900;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .4rem;margin-bottom:.4rem}
+.mzdo details{border:2px solid var(--i);background:var(--v);margin:0 0 .7rem}
+.mzdo summary{cursor:pointer;font-weight:900;font-size:1.12rem;padding:.9rem 1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.mzdo summary::-webkit-details-marker{display:none}
+.mzdo summary:after{content:"+";font-size:1.4rem;line-height:1}
+.mzdo details[open] summary:after{content:"\2212"}
+.mzdo details>div{padding:0 1rem 1rem}
+.mzdo .tl{border-left:4px solid var(--i);margin-left:.4rem;padding-left:1.4rem}
+.mzdo .tl>div{position:relative;padding:0 0 1.3rem}
+.mzdo .tl>div:before{content:"";position:absolute;left:-1.95rem;top:.25rem;width:.85rem;height:.85rem;background:#EE6AA4;border:2px solid var(--i)}
+.mzdo .tl b{display:block;font-weight:900;font-size:1.2rem}
+.mzdo .tl p{margin:.1rem 0 .2rem}
+.mzdo table{width:100%;border-collapse:collapse;border:2px solid var(--i);background:var(--v)}
+.mzdo td{border-top:1px solid var(--i);padding:.65rem .9rem;font-size:1.02rem;vertical-align:top;width:50%}
+.mzdo tr:first-child td{border-top:0}.mzdo td:first-child{font-weight:900}
+.mzdo .tel{display:flex;flex-wrap:wrap;gap:.5rem}
+.mzdo .tel span{border:2px solid var(--i);background:var(--v);padding:.35rem .7rem;font-weight:700}
+.mzdo .tel b{font-weight:900;margin-right:.35rem}
+.mzdo .slot{border-top:3px solid var(--i);margin-top:2.6rem;padding-top:1.1rem}
+@media(max-width:900px){.mzdo .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mzdo .g2,.mzdo .g3{grid-template-columns:minmax(0,1fr)}.mzdo .hero{padding:1.6rem 1.1rem 1.3rem}}
+@media(max-width:430px){.mzdo .g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero h-geel"><span class="lab">Dossier</span><h1>Natuur en rampen op de <em>Molukken</em></h1><p>Brandt het nog op Buru? Beefde de aarde bij Kei? Hier vind je de live kaarten, het laatste nieuws en uitleg.</p></div>
+<h2>Kijk wat er <em>nu</em> gebeurt</h2>
+<div class="g4"><a class="t" href="/kaarten/bosbranden"><span class="live">Kaart</span><br>Bosbranden<small>Waar satellieten hitte zien</small></a><a class="t" href="/kaarten/aardbevingen"><span class="live">Kaart</span><br>Aardbevingen<small>Kracht, diepte en plek</small></a><a class="t" href="/kaarten/luchtkwaliteit"><span class="live">Kaart</span><br>Luchtkwaliteit<small>Fijnstof en rook</small></a><a class="t" href="/kaarten/weer-en-zee"><span class="live">Kaart</span><br>Weer en zee<small>Wind, regen en golven</small></a><a class="t" href="/kaarten/vulkanen"><span class="live">Kaart</span><br>Vulkanen<small>Waarschuwingsniveaus</small></a><a class="t" href="/kaarten/bos-en-ontbossing"><span class="live">Kaart</span><br>Bos en ontbossing<small>Waar bos verdween</small></a><a class="t" href="/kaarten/koraal"><span class="live">Kaart</span><br>Koraal<small>Warmte in zee</small></a><a class="t" href="/kaarten/rampen"><span class="live">Kaart</span><br>Rampen<small>Meldingen op de kaart</small></a></div>
+<h2>Het laatste <em>nieuws</em></h2>
+<div class="g2" data-dossier-nieuws="natuur">
+<a class="t" href="/lezen/kaart-van-de-week-branden-nemen-af-7-december-2026">Branden op Buru en Tanimbar nemen flink af<small>7 december 2026</small></a>
+<a class="t" href="/lezen/kamer-bosfonds-tfff-west-papoea-molukken">Kamer: bosfonds moet ook gemeenschappen op de Molukken helpen<small>3 december 2026</small></a>
+<a class="t" href="/lezen/kaart-van-de-week-buru-30-november-2026">Satelliet ziet vuur bij 25 dorpen op Buru<small>30 november 2026</small></a>
+<a class="t" href="/lezen/twee-stevige-bevingen-kei-romang">Twee stevige bevingen in vijf dagen, bij Kei en Romang<small>23 november 2026</small></a>
+<a class="t" href="/lezen/regen-dooft-vuur-ambon">Regen dooft het vuur op Ambon<small>16 november 2026</small></a>
+<a class="t" href="/lezen/staan-de-molukken-in-brand">Staan de Molukken in brand? Wat de stippen wel en niet zeggen<small>9 november 2026</small></a>
+</div>
+<h2>De natuur in <em>drie</em> delen</h2><div class="g3">
+<div class="k"><h3>Vuur en rook</h3><p>De meeste branden beginnen door mensen, vaak bij het vrijbranden van grond voor een tuin of akker.</p><ul class="r"><li><a href="/kennisbank/bosbranden-in-de-molukken">Hoe ontstaan bosbranden?<small>Kennisbank</small></a></li><li><a href="/kennisbank/bosbranden-in-de-molukken-wat-betekent-een-warmtepunt-van-nasa-op-de-moza-kaart">Wat betekent een warmtepunt op de kaart?<small>Kennisbank</small></a></li><li><a href="/kennisbank/rook-en-fijnstof-boven-ambon-wat-betekent-het-voor-je-gezondheid">Rook boven Ambon: wat doet dat met je gezondheid?<small>Kennisbank</small></a></li><li><a href="/kennisbank/vluchten-ambon-uitgevallen-door-rook">Waarom vallen vluchten uit door rook?<small>Kennisbank</small></a></li><li><a href="/kennisbank/land-vrijmaken-met-vuur-wet-indonesie">Wat zegt de wet over vuur?<small>Kennisbank</small></a></li></ul></div>
+<div class="k"><h3>Aarde en water</h3><p>Rond de Bandazee komen aardplaten samen. Daarom beeft de aarde er vaak en zijn er vulkanen.</p><ul class="r"><li><a href="/kennisbank/de-molukken-en-de-ring-van-vuur-waarom-beeft-de-aarde-er-zo-vaak">Waarom beeft de aarde er zo vaak?<small>Kennisbank</small></a></li><li><a href="/kennisbank/tsunamis-in-de-molukken-hoe-vaak-komen-ze-voor-en-waar-is-het-risico-het-grootst">Tsunami's: waar is het risico het grootst?<small>Kennisbank</small></a></li><li><a href="/kennisbank/welke-vulkanen-zijn-er-in-de-molukken">Welke vulkanen zijn er?<small>Kennisbank</small></a></li><li><a href="/kennisbank/aardbeving-ambon-2019">De aardbeving van Ambon in 2019<small>Kennisbank</small></a></li><li><a href="/kennisbank/overstromingen-en-aardverschuivingen-op-ambon-waar-en-wanneer">Overstromingen op Ambon<small>Kennisbank</small></a></li></ul></div>
+<div class="k"><h3>Bos, zee en dieren</h3><p>In het noorden verdween tussen 2001 en 2024 ongeveer 180.000 hectare oud bos, het meeste op Halmahera.</p><ul class="r"><li><a href="/kennisbank/ontbossing-in-de-molukken">Hoeveel bos verdwijnt er?<small>Kennisbank</small></a></li><li><a href="/kennisbank/nikkelmijnen-halmahera">Nikkelmijnen op Halmahera<small>Kennisbank</small></a></li><li><a href="/kennisbank/klimaatverandering-in-de-molukken">Wat merkt je familie van klimaatverandering?<small>Kennisbank</small></a></li><li><a href="/kennisbank/welke-dieren-leven-alleen-in-de-molukken-van-molukse-kakatoe-tot-babirusa">Welke dieren leven alleen hier?<small>Kennisbank</small></a></li><li><a href="/kennisbank/sasi-op-haruku-kei-en-aru-hoe-beschermt-het-molukse-adatverbod-nu-zee-en-bos">Hoe beschermt sasi zee en bos?<small>Kennisbank</small></a></li></ul></div>
+</div>
+<h2>Je familie woont er. Wat kun je <em>doen</em>?</h2>
+<div class="g2">
+<a class="t" href="/kennisbank/familie-helpen-na-aardbeving-molukken">Zo help je familie na een aardbeving<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/hulp-bij-rampen-in-de-molukken">Zo geef je veilig geld na een ramp<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/nieuws-over-rampen-in-de-molukken">Waar vind je betrouwbaar nieuws?<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/tsunamialarm-in-de-molukken-hoe-werken-de-waarschuwingen-van-de-bmkg">Zo werkt het tsunamialarm<small>Kennisbank</small></a>
+</div>
+<h2>Mensen die in <em>actie</em> komen</h2>
+<div class="g2">
+<a class="t" href="/lezen/de-helden-die-zorgen-voor-de-schone-stranden-op-ambon">De helden van de schone stranden op Ambon<small>14 januari 2025</small></a>
+<a class="t" href="/lezen/ambon-green-festival-voor-beter-afvalbeheer">Ambon Green Festival<small>4 maart 2024</small></a>
+<a class="t" href="/lezen/the-mulung-verzamelt-61-vuilniszakken-en-660-kilo-afval-voor-de-kust-van-latuhalat">The Mulung haalt 660 kilo afval op<small>12 februari 2024</small></a>
+<a class="t" href="/lezen/jongerenbeweging-uit-bati-wederom-de-straten-van-ambon-op">Jongeren uit Bati gaan opnieuw de straat op<small>10 februari 2023</small></a>
+</div>
+<h2>Eerder <em>gebeurd</em></h2><div class="k"><ul class="r"><li><a href="/lezen/kaart-van-de-week-branden-2-november-2026">Veel branden op Tanimbar<small>2 november 2026</small></a></li><li><a href="/lezen/lucht-boven-ambon-klaart-op-vliegveld-weer-open">Lucht boven Ambon klaart op, vliegveld weer open<small>23 oktober 2026</small></a></li><li><a href="/lezen/rook-van-bosbranden-hangt-over-ambon-scholen-dicht-vluchten-geschrapt">Rook over Ambon: scholen dicht, vluchten geschrapt<small>15 oktober 2026</small></a></li><li><a href="/lezen/al-weken-bos-en-landbranden-op-seram-buru-en-taliabu">Al weken branden op Seram, Buru en Taliabu<small>9 oktober 2026</small></a></li><li><a href="/lezen/ambon-geteisterd-door-noodweer-modderstromen-en-aardverschuiving-eisen-hun-tol">Noodweer op Ambon<small>24 juni 2025</small></a></li><li><a href="/lezen/zware-aardbeving-van-79-treft-eiland-babar-tsunami-waarschuwing-afgegeven-verspreid-over-molukken">Zware aardbeving bij Tanimbar en Babar<small>9 januari 2023</small></a></li></ul></div>
+<div class="slot"><p>De verdere uitleg over natuur vind je in de <a href="/kennisbank">kennisbank</a>.</p><p>Mis je iets of klopt er iets niet? <a href="/tip-de-redactie">Tip de redactie</a>.</p></div>
+</div>

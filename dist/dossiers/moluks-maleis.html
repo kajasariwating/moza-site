@@ -1,0 +1,92 @@
+<div class="mzdo" id="mzdo-moluks-maleis">
+<style>
+section:has(.mzdo) .fluid-engine{grid-template-rows:none!important;grid-auto-rows:auto!important;row-gap:0!important}
+section:has(.mzdo) .fluid-engine>.fe-block:has(.mzdo){grid-column:2/-2!important}
+.mzdo{--i:#1A1E45;--v:#fff;--b:#2A339C;font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.5;color:var(--i);max-width:1100px;margin:0 auto}
+html.moza-dark .mzdo{--i:#ececf1;--v:#23265A;--b:#8F98F0}
+.mzdo *{box-sizing:border-box}
+.mzdo a{color:inherit}
+.mzdo p{margin:0 0 .8rem;font-size:1.05rem;max-width:44rem}
+.mzdo .hero{border:3px solid #1A1E45;padding:2rem 1.8rem 1.6rem;margin:0 8px 2rem 0;box-shadow:8px 8px 0 #1A1E45}
+html.moza-dark .mzdo .hero{border-color:#ececf1;box-shadow:8px 8px 0 #ececf1}
+.mzdo .hero .lab{display:inline-block;background:#1A1E45;color:#FFDD57;font-weight:900;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem}
+.mzdo .hero h1{font-weight:900;font-size:clamp(2.1rem,6vw,3.9rem);line-height:1;margin:.9rem 0 .7rem;letter-spacing:-.01em;color:inherit}
+.mzdo em{font-family:'Fraunces',serif;font-style:italic;font-weight:600}
+.mzdo .hero p{margin:0;font-size:1.12rem}
+.mzdo .h-geel{background:#FFDD57;color:#1A1E45}.mzdo .h-roze{background:#EE6AA4;color:#1A1E45}.mzdo .h-blauw{background:#2A339C;color:#fff}.mzdo .h-zwart{background:#1A1E45;color:#fff}.mzdo .h-licht{background:#FBF6EE;color:#1A1E45}
+.mzdo .h-blauw .lab,.mzdo .h-zwart .lab{background:#FFDD57;color:#1A1E45}
+.mzdo .h-blauw h1,.mzdo .h-zwart h1{color:#FFDD57}.mzdo .h-blauw h1 em,.mzdo .h-zwart h1 em{color:#fff}
+.mzdo h2{font-weight:900;font-size:1.7rem;line-height:1.1;margin:2.6rem 0 .9rem;color:inherit}
+.mzdo h3{font-weight:900;font-size:1.15rem;line-height:1.2;margin:0 0 .5rem;color:inherit}
+.mzdo .g2,.mzdo .g3,.mzdo .g4{display:grid;gap:.9rem}
+.mzdo .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.mzdo .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.mzdo .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mzdo .k{border:2px solid var(--i);background:var(--v);padding:1rem 1.1rem;min-width:0}
+.mzdo .k p{font-size:1rem}.mzdo .k p:last-child{margin-bottom:0}
+.mzdo a.t{display:block;border:2px solid var(--i);background:var(--v);padding:.75rem .9rem;text-decoration:none!important;font-weight:700}
+.mzdo a.t:hover{box-shadow:4px 4px 0 var(--b)}
+.mzdo small{display:block;font-weight:400;font-size:.82rem;opacity:.8;margin-top:.2rem}
+.mzdo ul.r{list-style:none;margin:0;padding:0}
+.mzdo ul.r li{margin:0;padding:0;border-top:1px solid var(--i)}
+.mzdo ul.r li:first-child{border-top:0}
+.mzdo ul.r a{display:block;padding:.6rem 0;font-weight:700;text-decoration:none!important}
+.mzdo ul.r a:hover{text-decoration:underline!important}
+.mzdo .n b{display:block;font-weight:900;font-size:2.2rem;line-height:1}
+.mzdo .n span{display:block;margin-top:.35rem;font-size:.97rem}
+.mzdo .bron{font-size:.88rem;opacity:.85;margin-top:.8rem}
+.mzdo .live{display:inline-block;background:#8EE6C4;color:#1A1E45;border:2px solid #1A1E45;font-weight:900;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .4rem;margin-bottom:.4rem}
+.mzdo details{border:2px solid var(--i);background:var(--v);margin:0 0 .7rem}
+.mzdo summary{cursor:pointer;font-weight:900;font-size:1.12rem;padding:.9rem 1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.mzdo summary::-webkit-details-marker{display:none}
+.mzdo summary:after{content:"+";font-size:1.4rem;line-height:1}
+.mzdo details[open] summary:after{content:"\2212"}
+.mzdo details>div{padding:0 1rem 1rem}
+.mzdo .tl{border-left:4px solid var(--i);margin-left:.4rem;padding-left:1.4rem}
+.mzdo .tl>div{position:relative;padding:0 0 1.3rem}
+.mzdo .tl>div:before{content:"";position:absolute;left:-1.95rem;top:.25rem;width:.85rem;height:.85rem;background:#EE6AA4;border:2px solid var(--i)}
+.mzdo .tl b{display:block;font-weight:900;font-size:1.2rem}
+.mzdo .tl p{margin:.1rem 0 .2rem}
+.mzdo table{width:100%;border-collapse:collapse;border:2px solid var(--i);background:var(--v)}
+.mzdo td{border-top:1px solid var(--i);padding:.65rem .9rem;font-size:1.02rem;vertical-align:top;width:50%}
+.mzdo tr:first-child td{border-top:0}.mzdo td:first-child{font-weight:900}
+.mzdo .tel{display:flex;flex-wrap:wrap;gap:.5rem}
+.mzdo .tel span{border:2px solid var(--i);background:var(--v);padding:.35rem .7rem;font-weight:700}
+.mzdo .tel b{font-weight:900;margin-right:.35rem}
+.mzdo .slot{border-top:3px solid var(--i);margin-top:2.6rem;padding-top:1.1rem}
+@media(max-width:900px){.mzdo .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mzdo .g2,.mzdo .g3{grid-template-columns:minmax(0,1fr)}.mzdo .hero{padding:1.6rem 1.1rem 1.3rem}}
+@media(max-width:430px){.mzdo .g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero h-blauw"><span class="lab">Dossier</span><h1>Leer <em>Moluks Maleis</em></h1><p>De taal van thuis, van oma en van Ambon. Begin met een paar zinnen en kijk daarna waar je verder leert.</p></div>
+<h2>Zeg het <em>vandaag</em></h2><table><tbody><tr><td lang="abs">Ale bae?</td><td>Gaat het goed met je?</td></tr><tr><td lang="abs">Beta bae.</td><td>Het gaat goed met mij.</td></tr><tr><td lang="abs">Dangke!</td><td>Dank je wel!</td></tr><tr><td lang="abs">Beta pung nama …</td><td>Mijn naam is …</td></tr><tr><td lang="abs">Beta seng tau.</td><td>Ik weet het niet.</td></tr><tr><td lang="abs">Selamat ulang tahun</td><td>Gefeliciteerd met je verjaardag</td></tr></tbody></table><p class="bron">Let op: <b>ale</b> en <b>ose</b> (jij) gebruik je bij vrienden en leeftijdgenoten. Bij ouderen gebruik je een familiewoord of titel. Er is geen vaste spelling, dus je ziet ook andere schrijfwijzen.</p>
+<div class="g2">
+<a class="t" href="/kennisbank/hoe-zeg-je-hallo-en-dank-je-wel-in-het-moluks-maleis">Meer groeten en wensen<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/beleefd-praten-met-je-molukse-oma-of-opa-welke-woorden-gebruik-je">Beleefd praten met oma en opa<small>Kennisbank</small></a>
+</div>
+<h2>Tel tot <em>tien</em></h2><div class="tel"><span><b>1</b><i lang="abs" style="font-style:normal">satu</i></span><span><b>2</b><i lang="abs" style="font-style:normal">dua</i></span><span><b>3</b><i lang="abs" style="font-style:normal">tiga</i></span><span><b>4</b><i lang="abs" style="font-style:normal">ampa</i></span><span><b>5</b><i lang="abs" style="font-style:normal">lima</i></span><span><b>6</b><i lang="abs" style="font-style:normal">anam</i></span><span><b>7</b><i lang="abs" style="font-style:normal">tuju</i></span><span><b>8</b><i lang="abs" style="font-style:normal">dalapang</i></span><span><b>9</b><i lang="abs" style="font-style:normal">sambilang</i></span><span><b>10</b><i lang="abs" style="font-style:normal">sapulu</i></span></div>
+<h2>Zo leer je <em>verder</em></h2><div class="g3">
+<div class="k"><h3>1. Leer woorden</h3><p>Schrijf op wat je thuis hoort en leer elke dag een paar woorden.</p><ul class="r"><li><a href="/kennisbank/woordenlijst-moluks-maleis">Woordenlijst met 82 woorden<small>Kennisbank</small></a></li><li><a href="/kennisbank/tellen-in-het-moluks-maleis-getallen-dagen-en-maanden">Getallen, dagen en maanden<small>Kennisbank</small></a></li><li><a href="/kennisbank/nederlandse-woorden-in-het-moluks-maleis-welke-ken-je">Nederlandse woorden die je al kent<small>Kennisbank</small></a></li></ul></div>
+<div class="k"><h3>2. Maak zinnen</h3><p>Eerst wie iets doet, dan wat er gebeurt. Werkwoorden veranderen nooit.</p><ul class="r"><li><a href="/kennisbank/zin-in-het-moluks-maleis-beta-pung-seng-su">Zo werkt een zin<small>Kennisbank</small></a></li><li><a href="/kennisbank/moluks-maleis-voor-op-reis-zinnen-voor-in-ambon">Zinnen voor op reis<small>Kennisbank</small></a></li></ul></div>
+<div class="k"><h3>3. Volg les</h3><p>Er zijn cursussen, lesboeken en een app. Vraag familie om Maleis tegen je te praten.</p><ul class="r"><li><a href="/kennisbank/hoe-leer-ik-ambonees-maleis">Cursus, lesboek of online<small>Kennisbank</small></a></li><li><a href="/kennisbank/hoe-leer-je-je-kind-moluks-maleis">Zo leer je het je kind<small>Kennisbank</small></a></li></ul></div>
+</div>
+<h2>Woorden met een <em>verhaal</em></h2>
+<div class="g4">
+<a class="t" href="/kennisbank/wat-betekent-ale-rasa-beta-rasa">Ale rasa beta rasa<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/wat-betekenen-molukse-uitroepen-zoals-sio">Sio en andere uitroepen<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/wat-betekent-pulang-terug-naar-huis-in-de-molukken">Pulang<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/molukse-spreekwoorden-en-uitdrukkingen-wat-betekenen-ze">Spreekwoorden<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/molukse-bijnamen-en-koosnaampjes-wat-betekenen-ze">Bijnamen en koosnaampjes<small>Kennisbank</small></a>
+<a class="t" href="/kennisbank/moluks-maleis-social-media-jongeren-woorden">Woorden van jongeren<small>Kennisbank</small></a>
+<a class="t" href="/lezen/woord-van-de-week-rapat">Rapat<small>20 november 2026</small></a>
+<a class="t" href="/lezen/de-molukse-ik-hou-van-jou-die-hoor-je-niet-maar-voel-je-wl">De Molukse ‘ik hou van jou’<small>2 juli 2023</small></a>
+</div>
+<h2>Welke taal is het <em>eigenlijk</em>?</h2><div class="g2"><div class="k"><h3>Maleis is geen Indonesisch</h3><p>Allebei komen ze uit het Maleis, maar het zijn twee aparte talen. Moluks Maleis heeft veel woorden uit het Portugees en het Nederlands.</p><ul class="r"><li><a href="/kennisbank/moluks-maleis-en-bahasa-indonesia-wat-is-het-verschil">Wat is het verschil?<small>Kennisbank</small></a></li><li><a href="/kennisbank/welke-taal-spreken-molukkers">Welke taal spreken Molukkers?<small>Kennisbank</small></a></li></ul></div><div class="k"><h3>De oude talen van de eilanden</h3><p>Naast het Maleis zijn er bahasa tanah, de talen van het dorp en het eiland.</p><ul class="r"><li><a href="/kennisbank/hoe-leer-ik-de-oude-taal-van-mijn-dorp-bahasa-tanah">Hoe leer ik bahasa tanah?<small>Kennisbank</small></a></li><li><a href="/kaarten/talen-molukken">Talen op de kaart<small>Kaart</small></a></li><li><a href="/kennisbank/papoea-talen-in-de-noord-molukken">Papoea-talen op Ternate en Halmahera<small>Kennisbank</small></a></li></ul></div></div>
+<h2>Verhalen over de <em>taal</em></h2>
+<div class="g2" data-dossier-nieuws="moluks maleis">
+<a class="t" href="/lezen/leeswijzer-feestdagen-ambon-taal">Met de feestdagen naar Ambon: praat en zing mee<small>2 december 2026</small></a>
+<a class="t" href="/lezen/terugblik-op-lancering-taalplatform-totaal-moluks">Totaal Moluks: 4000 downloads in de eerste dagen<small>22 mei 2024</small></a>
+<a class="t" href="/lezen/het-gemak-van-moluks-maleis-leren-anno-2024">Het gemak van Moluks-Maleis leren<small>22 mei 2024</small></a>
+<a class="t" href="/lezen/7-vragen-aan-jamie-schaduw-over-investeren-in-het-moluks-maleis">7 vragen aan Jamie Schaduw<small>19 november 2022</small></a>
+<a class="t" href="/lezen/maleise-les-op-school-wat-was-het-en-waarom-is-het-er-niet-meer">Maleise les op school: waarom is het er niet meer?<small>2 juli 2022</small></a>
+</div>
+<div class="slot"><p>Zoek je een woord uit de geschiedenis of de politiek? Kijk in de <a href="/begrippen">begrippenlijst</a>.</p><p>Mis je iets of klopt er iets niet? <a href="/tip-de-redactie">Tip de redactie</a>.</p></div>
+</div>
