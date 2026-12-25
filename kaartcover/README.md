@@ -19,3 +19,7 @@ JSON.stringify(Object.values(g).map(o=>[+(o.a/o.n).toFixed(3),+(o.b/o.n).toFixed
 De kustlijn komt uit Natural Earth (1:10 miljoen, vrij te gebruiken).
 
 Is punten.json van een oude cover weg? Dan zet `python3 kaartcover/omkleuren.py oud.png nieuw.png` de donkere cover om naar de nieuwe kleuren, met dezelfde stippen.
+
+# Omslag voor een kennisbankartikel
+
+`python3 kaartcover/kennisbank.py <slug> "<Thema>" "<Titel?>" geel` maakt `kaartcover/kennisbank/<slug>.png` (2400 x 1260) in de stijl van 2027. Reizen is geel, geschiedenis is blauw.
