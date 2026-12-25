@@ -53,8 +53,9 @@ html.moza-dark .mzdo .hero{border-color:#ececf1;box-shadow:8px 8px 0 #ececf1}
 .mzdo .tl>div:before{content:"";position:absolute;left:-1.95rem;top:.25rem;width:.85rem;height:.85rem;background:#EE6AA4;border:2px solid var(--i)}
 .mzdo .tl b{display:block;font-weight:900;font-size:1.2rem}
 .mzdo .tl p{margin:.1rem 0 .2rem}
+.mzdo .tl a,.mzdo .slot a{font-weight:800;text-decoration:underline!important;text-underline-offset:3px}
 .mzdo table{width:100%;border-collapse:collapse;border:2px solid var(--i);background:var(--v)}
-.mzdo td{border-top:1px solid var(--i);padding:.65rem .9rem;font-size:1.02rem;vertical-align:top;width:50%}
+.mzdo td{font-family:'Hanken Grotesk',system-ui,sans-serif!important;border-top:1px solid var(--i);padding:.65rem .9rem;font-size:1.02rem;vertical-align:top;width:50%}
 .mzdo tr:first-child td{border-top:0}.mzdo td:first-child{font-weight:900}
 .mzdo .tel{display:flex;flex-wrap:wrap;gap:.5rem}
 .mzdo .tel span{border:2px solid var(--i);background:var(--v);padding:.35rem .7rem;font-weight:700}
@@ -62,7 +63,7 @@ html.moza-dark .mzdo .hero{border-color:#ececf1;box-shadow:8px 8px 0 #ececf1}
 .mzdo .slot{border-top:3px solid var(--i);margin-top:2.6rem;padding-top:1.1rem}
 @media(max-width:900px){.mzdo .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.mzdo .g2,.mzdo .g3{grid-template-columns:minmax(0,1fr)}.mzdo .hero{padding:1.6rem 1.1rem 1.3rem}}
-@media(max-width:430px){.mzdo .g4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.mzdo .g4{gap:.6rem}.mzdo .g4 a.t{padding:.6rem .65rem;font-size:.95rem;overflow-wrap:anywhere;hyphens:auto}}
 """
 e = lambda s: html.escape(s, quote=False)
 class P:
