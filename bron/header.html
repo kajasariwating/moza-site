@@ -19,7 +19,12 @@ var VAST={'12-25':'kerst','12-26':'kerst','12-31':'nieuwjaar','1-1':'nieuwjaar',
 /* Aankomsten in 1951. Data: Museum Maluku. 1 op het eind = het Nationaal Archief noemt een dag verschil, dan staat er 'Rond deze dag'. */
 var SCHIP={'3-21':['Kota Inten','Rotterdam','1951-kota-inten'],'3-23':['Atlantis','Rotterdam'],'4-8':['Roma','Rotterdam'],'4-24':['Castelbianco','Rotterdam'],'4-29':['New Australia','Amsterdam','1951-javakade'],'5-10':['Skaubryn','Rotterdam'],'5-12':['Groote Beer','Amsterdam','',1],'5-16':['Somersetshire','Amsterdam','',1],'5-17':['Asturias','Amsterdam','',1],'6-5':['Fairsea','Rotterdam'],'6-15':['Goya','Rotterdam'],'6-21':['Kota Inten','Rotterdam','',1,'voor de tweede keer ']};
 /* Feest: alleen de groet. Pattimura en schepen (herdenken): gewone regel Op deze dag, en het logo beweegt niet. */
-var T={kerst:'Selamat Hari Natal!',nieuwjaar:'Selamat Tahun Baru!',pasen:'Selamat Hari Paskah!',idulfitri:'Selamat Hari Raya Idul Fitri!',iduladha:'Selamat Hari Raya Idul Adha!',moedertaal:'Internationale Moedertaaldag. Welk Moluks woord gebruik jij elke dag?'};
+var T={kerst:'Selamat Hari Natal. ',nieuwjaar:'Selamat Tahun Baru. ',pasen:'Selamat Hari Paskah. ',idulfitri:'Selamat Hari Raya Idul Fitri. ',iduladha:'Selamat Hari Raya Idul Adha. ',moedertaal:'Internationale Moedertaaldag. Welk Moluks woord gebruik jij elke dag?'};
+/* Nederlandse groet erachter, met de voornaam als de lezer is ingelogd: 'Selamat Hari Natal. Fijne feestdagen, Kaja' (vraag Kaja, 25-12-2026) */
+var NL={kerst:'Fijne feestdagen',nieuwjaar:'Gelukkig nieuwjaar',pasen:'Fijne paasdagen',idulfitri:'Fijn Suikerfeest',iduladha:'Fijn Offerfeest'};
+function inl(){return /SiteUserInfo=[^;]*authenticated(%22%3A|":)true/.test(document.cookie)}
+function naam(){if(!inl())return '';var f='';try{f=localStorage.getItem('mz-fn')||window.__mzFn||''}catch(e){f=window.__mzFn||''}return f.trim().split(' ')[0].slice(0,30)}
+function groet(k){return (T[k]||'')+(NL[k]?NL[k]+(naam()?', '+naam():''):'')}
 /* [x en y van het midden, kleur van de binnenring overdag, vorm]. M=mint Y=geel R=ring W=wijzers */
 var G={
 kerst:[80,92,"#EE6AA4","<circle cx='80' cy='12' r='7' fill='none' stroke='Y' stroke-width='4'/><path fill='Y' d='M66 18H94V32H66Z'/><circle cx='80' cy='92' r='65' fill='M'/><g transform='translate(0 12)'><path d='M80 21 L91.1 31.3 L105.6 26.8 L111.2 40.9 L126.1 43.2 L125 58.3 L137.5 66.9 L130 80 L137.5 93.1 L125 101.7 L126.1 116.8 L111.2 119.1 L105.6 133.2 L91.1 128.7 L80 139 L68.9 128.7 L54.4 133.2 L48.8 119.1 L33.9 116.8 L35 101.7 L22.5 93.1 L30 80 L22.5 66.9 L35 58.3 L33.9 43.2 L48.8 40.9 L54.4 26.8 L68.9 31.3 Z' fill='R'/></g>"],
@@ -37,7 +42,9 @@ function zelfde(x){return md===(x.getMonth()+1)+'-'+x.getDate()}
 var q=/[?&]feest=([a-z]+)/.exec(location.search),s=SCHIP[md],k=MAAN[j+'-'+md]||(zelfde(p1)||zelfde(p2)?'pasen':'')||VAST[md]||(s?'schepen':'');
 if(q){k=q[1];if(k==='schepen'&&!s)s=SCHIP['4-8']}
 if(!k||!G[k])return;
-var F={k:k,t:T[k]||''},H=document.documentElement;
+var F={k:k,t:groet(k)},H=document.documentElement;
+/* Voornaam nog niet bekend (eerste bezoek na inloggen)? Dan aanvullen zodra mz-hoi hem heeft opgehaald */
+if(NL[k]&&inl()&&!naam()){var tel=0,wt=setInterval(function(){if(naam()){clearInterval(wt);var o=F.t;F.t=groet(k);[].forEach.call(document.querySelectorAll('.mz-toen.feest .tx'),function(x){if(x.textContent===o)x.textContent=F.t})}else if(++tel>40)clearInterval(wt)},500)}
 if(s)F.schip={s:'g',m:n.getMonth()+1,d:n.getDate(),j:1951,t:'De '+s[0]+' komt '+(s[4]||'')+'aan in '+s[1],g:0,u:s[2]?'/jaartallen#'+s[2]:'',r:s[3]||0};
 /* Pattimura altijd als eerste op 15 mei */
 if(k==='pattimura')F.schip={s:'g',m:n.getMonth()+1,d:n.getDate(),j:1817,t:'Begin van het verzet op Saparua onder Pattimura',g:0,u:'/jaartallen#1817-pattimura'};
