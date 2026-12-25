@@ -56,15 +56,15 @@ export async function rapport(env) {
     fout: JSON.parse(await env.VLUCHTEN.get('fout') || 'null'), dagen: uit };
 }
 
-/* Proef met Flightradar24 (geheim FR24_KEY): wat zagen zij de afgelopen 7 dagen van Ambon? Elke dag wordt een keer
-   opgehaald en daarna bewaard, dus /fr24 kan nooit veel tegoed kosten (ongeveer 80 credits per dag, 560 in totaal). */
+/* Proef met Flightradar24 (geheim FR24_KEY): wat zagen zij de afgelopen 29 dagen van Ambon? Elke dag wordt een keer
+   opgehaald en daarna bewaard, dus /fr24 kan nooit veel tegoed kosten (ongeveer 80 credits per dag, 2.300 in totaal). */
 const FR = 'https://fr24api.flightradar24.com/api/flight-summary/light';
 const wit = t => t ? new Date(Date.parse(/[zZ+]/.test(t.slice(10)) ? t : t + 'Z') + 9 * 36e5).toISOString().slice(11, 16) : null;
 export async function fr24(env, nu = new Date()) {
   const uit = { sleutel: !!env.FR24_KEY, fout: null, dagen: {} };
   let over = 4;   // 4 dagen = 8 verzoeken, binnen de grens van 10 per minuut
   const op = JSON.parse(await env.VLUCHTEN.get('fr24laatst') || '0'), mag = nu - op > 65e3;
-  for (let i = 1; i <= 7; i++) {
+  for (let i = 1; i <= 29; i++) {
     const dag = new Date(+nu + 9 * 36e5 - i * 864e5).toISOString().slice(0, 10);
     const oud = await env.VLUCHTEN.get('fr24:' + dag);
     if (oud) { uit.dagen[dag] = JSON.parse(oud); continue; }
@@ -78,7 +78,7 @@ export async function fr24(env, nu = new Date()) {
       d[k] = ((await r.json()).data || []).map(f => [f.flight || f.callsign || '?', wit(f.datetime_takeoff), wit(f.datetime_landed)]);
     }
     if (uit.fout) { uit.dagen[dag] = null; continue; }
-    await env.VLUCHTEN.put('fr24:' + dag, JSON.stringify(d), { expirationTtl: 14 * 864e2 });
+    await env.VLUCHTEN.put('fr24:' + dag, JSON.stringify(d), { expirationTtl: 45 * 864e2 });
     uit.dagen[dag] = d;
   }
   return uit;
@@ -95,8 +95,11 @@ export async function live(env, nu = new Date()) {
   const oud = JSON.parse(await env.VLUCHTEN.get('status') || '{"v":{}}').v, v = {};
   for (const [id, x] of Object.entries(oud)) if (+nu - (x.l || x.t) < 20 * 36e5) v[id] = x;
   const iso = n => new Date(n).toISOString().slice(0, 19) + 'Z'; let cr = 0, fout = null;
+  /* twee keer per dag de hele dag in een keer (ongeveer 70 credits), zodat er niets tussen de rondes door valt */
+  const vd = witdag(+nu), avond = new Date(+nu + 9 * 36e5).getUTCHours() >= 20, wk = 'wijd' + (avond ? 2 : 1) + ':' + vd, wijd = !await env.VLUCHTEN.get(wk);
+  const begin = Date.parse(vd + 'T00:00:00+09:00') - 36e5;
   for (const [k, richting, uren] of [['V', 'outbound', 2], ['A', 'inbound', 5]]) {   // Jakarta - Ambon duurt 3,5 uur
-    const r = await fetch(FR + '?' + new URLSearchParams({ flight_datetime_from: iso(+nu - uren * 36e5), flight_datetime_to: iso(+nu), airports: richting + ':AMQ', limit: '20' }),
+    const r = await fetch(FR + '?' + new URLSearchParams({ flight_datetime_from: iso(wijd ? begin : +nu - uren * 36e5), flight_datetime_to: iso(+nu), airports: richting + ':AMQ', limit: '20' }),
       { headers: { authorization: 'Bearer ' + env.FR24_KEY, 'accept-version': 'v1', accept: 'application/json' } });
     if (r.status !== 200) { fout = 'antwoord ' + r.status; continue; }
     for (const f of (await r.json()).data || []) {
@@ -107,7 +110,95 @@ export async function live(env, nu = new Date()) {
   }
   await env.VLUCHTEN.put('status', JSON.stringify({ t: +nu, fout, v }));
   await env.VLUCHTEN.put(mnd, String(op + cr), { expirationTtl: 70 * 864e2 });
+  if (wijd && !fout) await env.VLUCHTEN.put(wk, '1', { expirationTtl: 3 * 864e2 });
+  await tel(env, nu, v, wijd, op + cr);
   return fout || 'ok ' + cr;
+}
+
+/* ---------- Dagtelling: wat ging op tijd, wat later en wat viel waarschijnlijk uit ---------- */
+export const witdag = n => new Date(n + 9 * 36e5).toISOString().slice(0, 10);
+const DAG = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], UUR = { CGK: 7, SUB: 7, UPG: 8 }, WEEK = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+/* Van deze maatschappijen ziet Flightradar24 vrijwel elke vlucht. Alleen daar durven we iets over uitval te zeggen. */
+const ZEKER = ['JT', 'ID', 'QG', 'GA'];
+/* Rond kerst 2026 wijken de niet-dagelijkse vluchten af van het rooster. Tot die datum tellen alleen dagelijkse vluchten mee voor uitval. */
+const VAST = '2026-12-28';
+/* Het rooster staat op een plek: var S in de code van de vluchtenpagina. */
+const PAGINA = 'https://raw.githubusercontent.com/kajasariwating/moza-site/main/stijl-klaar/kaarten/vluchten.html';
+export function leesrooster(h) {
+  const uit = [];
+  for (const m of h.matchAll(/^\['([VA])','([A-Z0-9]{2}) (\d+)','([^']+)','([A-Z]{3})','(\d\d:\d\d)','([^']+)','([^']*)'(?:,'(\d\d:\d\d)')?\]/gm))
+    uit.push({ k: m[1], nr: m[2] + m[3], al: m[4], p: m[5], v: m[1] === 'V' ? m[6] : m[9], d: m[7], los: /minder vaak/.test(m[8]) });
+  return uit.filter(x => x.v);
+}
+async function rooster(env, nu) {
+  const o = JSON.parse(await env.VLUCHTEN.get('rooster') || 'null');
+  if (o && +nu - o.t < 12 * 36e5) return o.r;
+  try { const r = leesrooster(await (await fetch(PAGINA)).text()); if (r.length > 20) { await env.VLUCHTEN.put('rooster', JSON.stringify({ t: +nu, r })); return r; } } catch (e) { /* oude versie houden */ }
+  return o ? o.r : [];
+}
+const plan = (x, dag) => Date.parse(dag + 'T' + x.v + ':00Z') - (x.k === 'V' ? 9 : UUR[x.p] || 9) * 36e5;
+const vliegt = (x, dag) => x.d === 'dagelijks' || x.d.split(' ').includes(DAG[new Date(dag + 'T00:00Z').getUTCDay()]);
+/* stand per vlucht: weg (vertrokken of geland), komt, wacht (nog geen vertrek gezien), uit (3 uur later nog niets), blind (kunnen we niet zien) */
+export function dagstand(ro, v, dag, nu) {
+  const recs = Object.entries(v).map(([id, x]) => ({ k: id[0], nr: id.split(' ')[1], t: x.t, l: x.l }));
+  return ro.filter(x => vliegt(x, dag)).map(x => {
+    const p = plan(x, dag), r = recs.find(r => r.k === x.k && r.nr === x.nr && (r.t || r.l) > p - 36e5 && (r.t || r.l) < p + (r.t ? 12 : 16) * 36e5);
+    let s, m = null;
+    if (r) { s = 'weg'; if (r.t) m = Math.max(0, Math.round((r.t - p) / 6e4) - 10); }
+    else if (nu < p + 25 * 6e4) s = 'komt';
+    else if (!ZEKER.includes(x.nr.slice(0, 2)) || x.los || (x.d !== 'dagelijks' && x.nr !== 'GA647' && x.nr !== 'GA646' && dag < VAST)) s = 'blind';
+    else s = nu < p + 3 * 36e5 ? 'wacht' : 'uit';
+    return [x.k, x.nr, x.p, p, s, m];
+  });
+}
+export function som(l) {
+  const n = s => l.filter(x => x[4] === s).length, laat = l.filter(x => x[4] === 'weg' && x[5] >= 15);
+  return { gepland: l.length, weg: n('weg'), later: laat.length, uit: n('uit'), wacht: n('wacht'), komt: n('komt'), blind: n('blind'),
+    ergst: laat.sort((a, b) => b[5] - a[5]).slice(0, 1).map(x => [x[0], x[1], x[2], x[5]])[0] || null };
+}
+const vl = n => n + (n === 1 ? ' vlucht' : ' vluchten');
+export function zinnen(dag, s, af) {   // af = dag is voorbij
+  const w = WEEK[new Date(dag + 'T00:00Z').getUTCDay()], W = w[0].toUpperCase() + w.slice(1);
+  const uit = s.uit ? s.uit + ' waarschijnlijk uitgevallen' : 'geen uitval gezien';
+  if (af) return { kort: W + ': ' + vl(s.weg) + ', ' + uit, dag: w };
+  if (s.weg + s.uit < 4) return null;
+  return { kort: 'Vandaag al ' + vl(s.weg) + ', ' + uit, dag: w };
+}
+async function tel(env, nu, v, wijd, credits) {
+  const ro = await rooster(env, nu); if (!ro.length) return;
+  const vd = witdag(+nu), gd = witdag(+nu - 864e5), oud = JSON.parse(await env.VLUCHTEN.get('dag') || '{}');
+  const lijst = dagstand(ro, v, vd, +nu), uit = { t: +nu, bron: 'Flightradar24', dag: vd, vandaag: som(lijst), lijst, credits };
+  if (oud.dag === vd) { uit.gisteren = oud.gisteren; uit.maand = oud.maand; }
+  else if (oud.dag === gd) uit.gisteren = { dag: gd, ...oud.vandaag, ...zinnen(gd, oud.vandaag, true), zeker: oud.compleet === 1 };
+  uit.compleet = wijd || oud.dag === vd && oud.compleet ? 1 : 0;
+  uit.zin = uit.compleet ? zinnen(vd, uit.vandaag, false) : null;
+  await env.VLUCHTEN.put('d:' + vd, JSON.stringify(lijst), { expirationTtl: 400 * 864e2 });
+  if (wijd || !uit.maand || uit.maand.dagen < 29) uit.maand = await maand(env, ro, nu);
+  await env.VLUCHTEN.put('dag', JSON.stringify(uit));
+}
+/* Laatste 30 dagen: hoe vaak vertrok een vlucht op tijd? Uit d:<dag> (eigen telling) of fr24:<dag> (nagehaald). */
+export async function maand(env, ro, nu) {
+  const al = {}, nrs = {}; let dagen = 0, eerste = null, tot = 0, op = 0;
+  const min = h => +h.slice(0, 2) * 60 + +h.slice(3);
+  for (let i = 1; i <= 30; i++) {
+    const dag = witdag(+nu - i * 864e5), a = JSON.parse(await env.VLUCHTEN.get('d:' + dag) || 'null'), b = a ? null : JSON.parse(await env.VLUCHTEN.get('fr24:' + dag) || 'null'), rij = [];
+    if (a) for (const x of a) { if (x[4] === 'weg') rij.push([x[0], x[1], x[5]]); }
+    else if (b) for (const k of ['V', 'A']) for (const f of b[k]) {
+      const x = ro.find(x => x.k === k && x.nr === f[0]); if (!x) continue;
+      let m = null;
+      if (f[1]) { const p = new Date(plan(x, dag) + 9 * 36e5).toISOString().slice(11, 16); m = min(f[1]) - min(p) - 10; if (m < -720) m += 1440; if (m < -40 || m > 720) m = null; else m = Math.max(0, m); }
+      rij.push([k, f[0], m]);
+    }
+    if (!rij.length) continue;
+    dagen++; eerste = dag;
+    for (const [k, nr, m] of rij) {
+      const c = nr.slice(0, 2), A = al[c] = al[c] || { gezien: 0, gemeten: 0, optijd: 0 }, N = nrs[k + ' ' + nr] = nrs[k + ' ' + nr] || [0, 0, 0, 0];
+      A.gezien++; N[0]++; if (m === null) continue;
+      A.gemeten++; tot++; N[1]++; N[3] += m; if (m < 15) { A.optijd++; op++; N[2]++; }
+    }
+  }
+  for (const n of Object.values(nrs)) n[3] = n[1] ? Math.round(n[3] / n[1]) : null;   // [gezien, gemeten, op tijd, gemiddeld later]
+  return { dagen, van: eerste, gemeten: tot, optijd: op, al, nrs };
 }
 
 export default {
@@ -120,6 +211,7 @@ export default {
       if (!await env.VLUCHTEN.get('bord') && !(f && Date.now() - Date.parse(f.t) < 6e4)) await ophalen(env);
       return new Response(JSON.stringify(await rapport(env), null, 1), { headers: { ...h, 'cache-control': 'no-store' } });
     }
+    if (p === '/dag') return new Response(await env.VLUCHTEN.get('dag') || '{}', { headers: { ...h, 'cache-control': 'public, max-age=120' } });
     if (p === '/status') {   // voor het vluchtenbord op moza.nu: [soort, vluchtnummer, vertrek, landing]
       const s = JSON.parse(await env.VLUCHTEN.get('status') || '{"t":0,"v":{}}');
       return new Response(JSON.stringify({ t: s.t, bron: 'Flightradar24', v: Object.entries(s.v).map(([id, x]) => [id[0], id.split(' ')[1], x.t, x.l]) }),
