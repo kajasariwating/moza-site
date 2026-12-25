@@ -23,8 +23,10 @@ function laden(j){
  var v=VAST.filter(function(n){return vandaag<=n.TOT&&n.u!==P})[0]||((j&&j.nieuws)||[]).filter(function(n){return n&&/^\/lezen\/[\w%.-]+$/.test(n.u)&&n.u!==P})[0];
  if(v)T.push(nieuwsTip(v.u,v.t));
  var x=j&&j.live&&j.live[0];
- if(x&&/^[a-z0-9-]+$/.test(x.s||'')&&NU-new Date(j.gebouwd)<864e5&&NU-new Date(x.t)<7*864e5){var w=wanneer(x.t);
-  T.push({soort:'live',u:'https://live.moza.nu/'+x.s+'/'+UTM,ev:'balk-live',ic:STIP,l:'Live',lm:'Live',k:esc(x.kop),d:esc(x.x)+', '+w,m:'<b>'+esc(x.kop)+':</b> '+esc(x.k==='nieuws'?x.x:x.x.charAt(0).toLowerCase()+x.x.slice(1))+', '+w,a:'Live: '+esc(x.kop)+', '+esc(x.x)+', '+w})}
+ if(x&&/^[a-z0-9-]+$/.test(x.s||'')&&NU-new Date(j.gebouwd)<864e5&&NU-new Date(x.t)<7*864e5){var w=wanneer(x.t),x1=x.x.charAt(0).toLowerCase()+x.x.slice(1),
+  /* beving: 'Zondag licht voelbaar bij …'; brand en nieuws: dag achteraan */
+  dz=x.k==='beving'?w.charAt(0).toUpperCase()+w.slice(1)+' '+x1:x.x+', '+w,mz=x.k==='beving'?w+' '+x1:(x.k==='nieuws'?x.x:x1)+', '+w;
+  T.push({soort:'live',u:'https://live.moza.nu/'+x.s+'/'+UTM,ev:'balk-live',ic:STIP,l:'Live',lm:'Live',k:esc(x.kop),d:esc(dz),m:'<b>'+esc(x.kop)+':</b> '+esc(mz),a:'Live: '+esc(x.kop)+', '+esc(mz)})}
  start()}
 function zie(el,aan){if(aan)el.style.removeProperty('display');else el.style.setProperty('display','none','important')}
 function desk(){var t=document.querySelector('#header .moza-toko');if(!t)return false;if(t.querySelector('.mzt-d'))return true;
