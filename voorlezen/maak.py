@@ -87,6 +87,19 @@ def stukken(delen, grens=MAX_BYTES):
     return uit + ([nu] if nu else [])
 
 
+# Klanken die Google per taal toestaat (docs.cloud.google.com/text-to-speech/docs/phonemes). Een ander teken geeft een fout.
+KLANK = {'nl-NL': 'ɛɪ ʌu œʏ ɑː eː øː ɛː ɔː oː b d k p t g ɦ f v ʋ s z ʃ ʒ x h m n ŋ l ɾ j ə ɑ ɛ ɪ ɔ ʏ u y ˈ .'.split(),
+         'id-ID': 'tʃ dʒ aɪ aʊ ɔɪ p t k b d g ʔ f s ʃ x h m n ɲ ŋ l r j w a ə e i o u .'.split()}
+
+
+def keur(taal, paren):
+    """Stopt met een duidelijke melding als een klank niet bestaat in die taal."""
+    for w, ipa in paren:
+        rest = re.sub('|'.join(map(re.escape, KLANK[taal])), '', ipa)
+        if rest:
+            raise SystemExit(f'Klank {rest!r} in {w}: {ipa} bestaat niet voor {taal}. Zie KLANK in maak.py.')
+
+
 def uitspraak_voor(tekst, lijst):
     return [(w, ipa) for w, ipa in sorted(lijst.items()) if re.search(r'(?<!\w)' + re.escape(w) + r'(?!\w)', tekst)]
 
@@ -225,6 +238,7 @@ def volgorde(lijst, index, vandaag):
 
 def draai(a, opslag, spreek):
     inst, lijst = lees_json('instellingen.json'), lees_json('uitspraak.json')
+    keur(inst['stem'][:5], lijst.items())
     index = opslag.json('index.json') or {}
     teller, vandaag = Teller(opslag, inst['grens_per_maand']), dt.date.today().isoformat()
     gecheckt = opslag.json('gecheckt.json') or {}

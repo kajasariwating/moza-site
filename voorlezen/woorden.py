@@ -1,6 +1,6 @@
 """Spreekt de losse woorden van de woordenlijst Moluks Maleis in met een Indonesische stem, voor de knopjes achter de woorden.
 Zelfde teller en opslag als maak.py. Klinkt een woord niet goed: zet in woorden-schrijfwijze.json hoe de stem het moet lezen:
-een andere spelling ("péla") of de klank per woord in IPA ({"pela": "ˈpeːla"})."""
+een andere spelling ("péla") of de klank per woord in IPA ({"pela": "pe.la"}; Indonesisch kent geen klemtoonteken of lange klinker, schrijf een lange a als aa)."""
 import argparse, hashlib, io, json, re, subprocess, time, unicodedata, wave
 import maak
 from bs4 import BeautifulSoup
@@ -36,6 +36,9 @@ def mp3(w):
 
 def draai(opslag, spreek, proef=False):
     inst, anders = maak.lees_json('instellingen.json'), maak.lees_json('woorden-schrijfwijze.json')
+    for v in anders.values():
+        if isinstance(v, dict):
+            maak.keur(inst['stem_maleis'][:5], v.items())
     index, teller = opslag.json('index.json') or {}, maak.Teller(opslag, inst['grens_per_maand'])
     lijst = woorden(json.loads(maak.haal(f'{maak.SITE}{PAGINA}?format=json'))['item']['body'])
     if len(lijst) < 40:

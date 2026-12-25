@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as m:
     assert ga(m, max=1)['/lezen/stuk-9'][0] != oud and len(gestuurd) == 1               # gewijzigd: opnieuw
     mp3 = next(pathlib.Path(m).glob('geluid/lezen/*.mp3')); assert mp3.stat().st_size > 1000
     assert len(list(pathlib.Path(m).glob('geluid/lezen/stuk-9-*'))) == 1                 # oude versie opgeruimd
-    woorden['pela'] = 'pəla'; ga(m, alleen='/lezen/stuk-5'); assert len(gestuurd) == 1  # andere uitspraak: opnieuw
+    woorden['pela'] = 'pəlɑː'; ga(m, alleen='/lezen/stuk-5'); assert len(gestuurd) == 1  # andere uitspraak: opnieuw
 with tempfile.TemporaryDirectory() as m:
     inst.update(grens_per_maand=3000, grens_oude_artikelen=2500); ga(m, max=300)
     t = sum(json.loads((pathlib.Path(m) / 'stand.json').read_text()).values())
@@ -50,5 +50,10 @@ with tempfile.TemporaryDirectory() as m:                                        
     try: maak.draai(argparse.Namespace(alleen='', max=1, proef=False, rust=0, map=m), maak.Map(m), lambda *a: 1 / 0)
     except ZeroDivisionError: pass
     assert sum(json.loads((pathlib.Path(m) / 'stand.json').read_text()).values()) > 0
+maak.keur('nl-NL', json.loads((maak.HIER / 'uitspraak.json').read_text(encoding='utf8')).items())
+for v in json.loads((maak.HIER / 'woorden-schrijfwijze.json').read_text(encoding='utf8')).values():
+    maak.keur('id-ID', v.items())
+try: maak.keur('id-ID', [('x', 'ˈpeːla')]); assert 0
+except SystemExit: pass
 lang = maak.stukken(['é' * 10 + ' woord' * 3000, 'Zin een. ' * 900]); assert all(len(x.encode()) <= maak.MAX_BYTES for x in lang)
 print('ALLES GOED')
