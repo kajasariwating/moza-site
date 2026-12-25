@@ -131,7 +131,7 @@ const PAGINA = 'https://raw.githubusercontent.com/kajasariwating/moza-site/main/
 export function leesrooster(h) {
   const uit = [];
   for (const m of h.matchAll(/^\['([VA])','([A-Z0-9]{2}) (\d+)','([^']+)','([A-Z]{3})','(\d\d:\d\d)','([^']+)','([^']*)'(?:,'(\d\d:\d\d)')?\]/gm))
-    uit.push({ k: m[1], nr: m[2] + m[3], al: m[4], p: m[5], v: m[1] === 'V' ? m[6] : m[9], d: m[7], los: /minder vaak/.test(m[8]) });
+    uit.push({ k: m[1], nr: m[2] + m[3], al: m[4], p: m[5], v: m[1] === 'V' ? m[6] : m[9], a: m[1] === 'A' ? m[6] : null, d: m[7], los: /minder vaak/.test(m[8]) });
   return uit.filter(x => x.v);
 }
 async function rooster(env, nu) {
@@ -142,6 +142,12 @@ async function rooster(env, nu) {
 }
 const plan = (x, dag) => Date.parse(dag + 'T' + x.v + ':00Z') - (x.k === 'V' ? 9 : UUR[x.p] || 9) * 36e5;
 const vliegt = (x, dag) => x.d === 'dagelijks' || x.d.split(' ').includes(DAG[new Date(dag + 'T00:00Z').getUTCDay()]);
+/* Hoeveel minuten later? Uit Ambon: opstijgen, min 10 minuten taxien. Naar Ambon: landing plus 5 minuten taxien, want daar gaat het de reiziger om.
+   Is er nog geen landing, dan het vertrek (in Jakarta staat een vliegtuig ongeveer 20 minuten te taxien). */
+const later = (x, p, t, l) => {
+  if (x.k === 'A' && l && x.a) { let a = Date.parse(new Date(p + 9 * 36e5).toISOString().slice(0, 10) + 'T' + x.a + ':00+09:00'); if (a < p) a += 864e5; return Math.max(0, Math.round((l - a) / 6e4) + 5); }
+  return t ? Math.max(0, Math.round((t - p) / 6e4) - (x.k === 'A' && x.p === 'CGK' ? 20 : 10)) : null;
+};
 /* stand per vlucht: weg (vertrokken of geland), komt, wacht (nog geen vertrek gezien), uit (3 uur later nog niets), blind (kunnen we niet zien) */
 export function dagstand(ro, v, dag, nu) {
   const recs = Object.entries(v).map(([id, x]) => ({ k: id[0], nr: id.split(' ')[1], t: x.t, l: x.l }));
@@ -149,7 +155,7 @@ export function dagstand(ro, v, dag, nu) {
   return ro.filter(x => vliegt(x, dag) && !weg.includes(x.k + x.nr)).map(x => {
     const p = plan(x, dag), r = recs.find(r => r.k === x.k && r.nr === x.nr && (r.t || r.l) > p - 36e5 && (r.t || r.l) < p + (r.t ? 12 : 16) * 36e5);
     let s, m = null;
-    if (r) { s = 'weg'; if (r.t) m = Math.max(0, Math.round((r.t - p) / 6e4) - 10); }
+    if (r) { s = 'weg'; m = later(x, p, r.t, r.l); }
     else if (nu < p + 25 * 6e4) s = 'komt';
     else if (!ZEKER.includes(x.nr.slice(0, 2)) || x.los || los.includes(x.k + x.nr) || (x.d !== 'dagelijks' && x.nr !== 'GA647' && x.nr !== 'GA646' && dag < VAST)) s = 'blind';
     else s = nu < p + 3 * 36e5 ? 'wacht' : 'uit';
@@ -189,9 +195,10 @@ export async function maand(env, ro, nu) {
     const dag = witdag(+nu - i * 864e5), a = JSON.parse(await env.VLUCHTEN.get('d:' + dag) || 'null'), b = a ? null : JSON.parse(await env.VLUCHTEN.get('fr24:' + dag) || 'null'), rij = [];
     if (a) for (const x of a) { if (x[4] === 'weg') rij.push([x[0], x[1], x[5]]); }
     else if (b) for (const k of ['V', 'A']) for (const f of b[k]) {
-      const x = ro.find(x => x.k === k && x.nr === f[0]); if (!x) continue;
+      const x = ro.find(x => x.k === k && x.nr === f[0] && vliegt(x, dag)) || ro.find(x => x.k === k && x.nr === f[0]); if (!x) continue;
       let m = null;
-      if (f[1]) { const p = new Date(plan(x, dag) + 9 * 36e5).toISOString().slice(11, 16); m = min(f[1]) - min(p) - 10; if (m < -720) m += 1440; if (m < -40 || m > 720) m = null; else m = Math.max(0, m); }
+      const p = plan(x, dag), abs = h => { if (!h) return null; let n = Date.parse(dag + 'T' + h + ':00+09:00'); if (n < p - 6 * 36e5) n += 864e5; return n; }, t = abs(f[1]), l = abs(f[2]);
+      if ((k === 'A' && l) || t) { m = later(x, p, t, l); const ruw = ((k === 'A' && l ? l : t) - p) / 6e4; if (ruw < -45 || m > 720) m = null; }
       rij.push([k, f[0], m]);
     }
     if (!rij.length) continue;

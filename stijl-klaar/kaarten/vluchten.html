@@ -143,7 +143,7 @@ mzKaart({id:'vluchten',path:'/kaarten/vluchten',live:false,
  function duur(m){m=Math.round(m/5)*5;return m<60?m+' min':Math.floor(m/60)+' uur'+(m%60?' en '+(m%60)+' min':'')}
  function status(x,p){var nu=Date.now(),nr=x[1].replace(/\s/g,''),r=null;
   if(LIVE&&nu-LIVE.t<54e5)LIVE.v.forEach(function(v){if(v[0]!==x[0]||v[1]!==nr)return;var m=v[2]||v[3];if(m>p-36e5&&m<p+(v[2]?432e5:576e5))r=v});
-  if(r){var l=r[2]?(r[2]-p)/6e4-10:0,tx=r[2]&&l>=15?', '+duur(l)+' later':r[2]?', op tijd':'';
+  if(r){var l=r[2]?(r[2]-p)/6e4-(x[0]==='A'&&x[3]==='CGK'?20:10):0,tx=r[2]&&l>=15?', '+duur(l)+' later':r[2]?', op tijd':'';
    return {weg:1,c:l>=15?'laat':'goed',h:(r[3]?'Geland':'Vertrokken')+(r[3]&&l>=15?', '+duur(l)+' later vertrokken':r[3]?'':tx)}}
   if(nu<p+15e5)return {h:'',c:''};
   return DEKT[nr.slice(0,2)]&&LIVE&&nu-LIVE.t<54e5?{c:'laat',link:1,h:'Nog geen vertrek gezien'}:{c:'leeg',h:'Geen live gegevens'}}
