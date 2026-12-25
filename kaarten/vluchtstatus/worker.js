@@ -84,7 +84,7 @@ export async function fr24(env, nu = new Date()) {
   return uit;
 }
 
-/* Live status voor het vluchtenbord. Cron elke 20 minuten van 17 tot 13 uur UTC. Bewaart per vlucht alleen vertrek en landing,
+/* Live status voor het vluchtenbord. Cron elke 10 minuten van 17 tot 13 uur UTC (kost ongeveer 8 credits per keer). Bewaart per vlucht alleen vertrek en landing,
    afgerond op 5 minuten, hooguit 20 uur. MAX is een rem: Explorer geeft 30.000 credits per maand. */
 const MAX = 27000;
 const rond = t => { if (!t) return null; const n = Date.parse(/[zZ+]/.test(t.slice(10)) ? t : t + 'Z'); return isNaN(n) ? null : Math.round(n / 3e5) * 3e5; };
@@ -135,9 +135,9 @@ export function leesrooster(h) {
   return uit.filter(x => x.v);
 }
 async function rooster(env, nu) {
-  const o = JSON.parse(await env.VLUCHTEN.get('rooster') || 'null');
+  const o = JSON.parse(await env.VLUCHTEN.get('rooster2') || 'null');
   if (o && +nu - o.t < 12 * 36e5) return o.r;
-  try { const r = leesrooster(await (await fetch(PAGINA)).text()); if (r.length > 20) { await env.VLUCHTEN.put('rooster', JSON.stringify({ t: +nu, r })); return r; } } catch (e) { /* oude versie houden */ }
+  try { const r = leesrooster(await (await fetch(PAGINA)).text()); if (r.length > 20) { await env.VLUCHTEN.put('rooster2', JSON.stringify({ t: +nu, r })); return r; } } catch (e) { /* oude versie houden */ }
   return o ? o.r : [];
 }
 const plan = (x, dag) => Date.parse(dag + 'T' + x.v + ':00Z') - (x.k === 'V' ? 9 : UUR[x.p] || 9) * 36e5;
@@ -184,7 +184,7 @@ async function tel(env, nu, v, wijd, credits) {
   uit.compleet = wijd || oud.dag === vd && oud.compleet ? 1 : 0;
   uit.zin = uit.compleet ? zinnen(vd, uit.vandaag, false) : null;
   await env.VLUCHTEN.put('d:' + vd, JSON.stringify(lijst), { expirationTtl: 400 * 864e2 });
-  if (wijd || !uit.maand || uit.maand.dagen < 29) uit.maand = await maand(env, ro, nu);
+  if (wijd || !uit.maand || uit.maand.dagen < 29 || uit.maand.ver !== 2) uit.maand = await maand(env, ro, nu);
   await env.VLUCHTEN.put('dag', JSON.stringify(uit));
 }
 /* Laatste 30 dagen: hoe vaak vertrok een vlucht op tijd? Uit d:<dag> (eigen telling) of fr24:<dag> (nagehaald). */
@@ -210,11 +210,11 @@ export async function maand(env, ro, nu) {
     }
   }
   for (const n of Object.values(nrs)) n[3] = n[1] ? Math.round(n[3] / n[1]) : null;   // [gezien, gemeten, op tijd, gemiddeld later]
-  return { dagen, van: eerste, gemeten: tot, optijd: op, al, nrs };
+  return { ver: 2, dagen, van: eerste, gemeten: tot, optijd: op, al, nrs };
 }
 
 export default {
-  async scheduled(e, env, ctx) { ctx.waitUntil(e.cron.startsWith('*/20') ? live(env) : ophalen(env)); },
+  async scheduled(e, env, ctx) { ctx.waitUntil(e.cron.startsWith('*/') ? live(env) : ophalen(env)); },
   async fetch(req, env) {
     const h = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' };
     const p = new URL(req.url).pathname;
