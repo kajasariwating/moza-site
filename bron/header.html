@@ -1717,6 +1717,8 @@ window.__mzoMain();
 <!-- ===== moza-v3y: Hulp bij lezen (voorlezen, vertalen, kort samengevat, grotere letters, rustig lezen) op artikelpagina's ===== -->
 
 <style id="mz-stem-css">
+/* Woordenlijst: na bewaren in de editor zet Squarespace een <p> in elke regel; geen extra witruimte */
+li.mz-wl-li>span>p{margin:0!important;white-space:normal!important}
 .mz-lp .lp-tijd{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .mz-lp .lp-tijd[hidden]{display:none}
 .mz-lp .lp-tijd input{flex:1;min-width:0;height:28px;margin:0;accent-color:currentColor;cursor:pointer}
