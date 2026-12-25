@@ -2163,16 +2163,16 @@ var D=[
  {u:'/slavernijverleden',t:'Slavernij en koloniaal verleden',x:'Een tijdlijn van 1599 tot nu, met uitleg, nieuws en boeken.',w:'slavernij slavernijverleden slaaf slaven koloniaal koloniale kolonialisme voc coen perkenier perkeniers perkeniersstelsel hongi hongitochten hoamoal specerijen nootmuskaat kruidnagel roofkunst wandan hikayat banda 1621'},
  {u:'/moluks-maleis',t:'Leer Moluks Maleis',x:'Begin met een paar zinnen, tel tot tien en vind een cursus.',w:'maleis taal taalles talen bahasa ambonees melayu woordenlijst woordenboek spreekwoorden tellen getallen dangke cursus taalcursus totaal'},
  {u:'/film-en-muziek',t:'Molukse film en muziek',x:'Wat je kunt kijken en luisteren en wie het maakt.',w:'film films filmmaker documentaire documentaires docu serie series podcast podcasts muziek muzikant band bands massada smandem rapper jooz rindu tifa totobuang hawaiian lagu liedjes liederen zanger'},
- {u:'/peiling-erkenning?panel=1#mz-doe-mee',l:1,k:'Doe mee',t:'MOZA-panel',x:'Elke maand een paar korte vragen per mail. Zo zien we wat Molukkers vinden en wat er verandert.',w:'moza-panel mozapanel panel panellid panelleden peiling peilingen enquete enquetes vragenlijst meedoen mening stem stemmen vertrouwen meting'},
- {u:'/peilingen',l:1,k:'Peilingen',t:'Alle peilingen en uitslagen',x:'Doe mee met de peilingen of bekijk wat anderen vinden.',w:'peiling peilingen enquete enquetes uitslag uitslagen tussenstand mening stemmen'}
+ {u:'/peiling-erkenning?panel=1#mz-doe-mee',l:1,k:'Doe mee',t:'MOZA-panel',x:'Elke maand een paar korte vragen per mail. Zo zien we wat Molukkers vinden en wat er verandert.',w:'moza-panel mozapanel panel panellid panelleden peiling peilingen enquete enquetes vragenlijst meedoen mening stem stemmen vertrouwen meting',b:'erkenning excuses kabinet doe mee maandelijkse maand'},
+ {u:'/peilingen',l:1,k:'Peilingen',t:'Alle peilingen en uitslagen',x:'Doe mee met de peilingen of bekijk wat anderen vinden.',w:'peiling peilingen enquete enquetes uitslag uitslagen tussenstand mening stemmen',b:'erkenning excuses kabinet geschiedenis onderzoek'}
 ];
 var LOS={moza:1,moluks:1,molukse:1,molukken:1,molukkers:1,molukker:1,maluku:1,ambon:1,en:1,de:1,het:1,een:1,van:1,in:1,op:1,met:1,voor:1,naar:1,is:1,wat:1,hoe:1,ik:1,je:1,over:1,aan:1,bij:1,dossier:1,nieuws:1,waar:1,wie:1,waarom:1,wanneer:1,zijn:1,er:1,mijn:1};
 var klaar=0;
 function norm(q){return String(q||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-D.forEach(function(d){d.lab=d.k||'Dossier';d.k=d.w.split(' ')});
+D.forEach(function(d){d.lab=d.k||'Dossier';d.k=d.w.split(' ');d.bij=(d.b||'').split(' ')});
 function esc(q){return String(q).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function vind(q){var W=norm(q).split(/[^a-z0-9-]+/).filter(function(w){return w&&!LOS[w]});if(!W.length)return [];
- return D.map(function(d){if(!d.l)return null;var n=0,ok=W.every(function(w){var i=-1;for(var k=0;k<d.k.length;k++){if(d.k[k]===w){i=2;break}if(w.length>2&&d.k[k].indexOf(w)===0)i=1}if(i>0)n+=i;return i>0});return ok?[n,d]:null}).filter(Boolean).sort(function(a,b){return b[0]-a[0]}).slice(0,2).map(function(x){return x[1]})}
+ return D.map(function(d){if(!d.l)return null;var n=0,ok=W.every(function(w){var i=-1;for(var k=0;k<d.k.length;k++){if(d.k[k]===w){i=2;break}if(w.length>2&&d.k[k].indexOf(w)===0)i=1}if(i<0&&d.bij.indexOf(w)>-1)return true;if(i>0)n+=i;return i>0});return ok&&n?[n,d]:null}).filter(Boolean).sort(function(a,b){return b[0]-a[0]}).slice(0,2).map(function(x){return x[1]})}
 function html(q,hl){var L=vind(q);return L.length?'<ul class="ms-list mzdz">'+L.map(function(d){return '<li><a href="'+d.u+'"><i>'+d.lab+'</i><b>'+(hl?hl(d.t):esc(d.t))+'</b><small>'+esc(d.x)+'</small></a></li>'}).join('')+'</ul>':''}
 function laad(f){if(klaar)return;klaar=1;Promise.all(D.filter(function(d){return !d.l}).map(function(d){return fetch(d.u,{method:'HEAD',credentials:'omit'}).then(function(r){if(r.ok)d.l=1}).catch(function(){})})).then(function(){if(f)f()})}
 window.MZDOS={vind:vind,html:html,laad:laad};
