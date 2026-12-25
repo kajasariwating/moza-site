@@ -15,6 +15,8 @@ Staat AAN sinds 25-12-2026. Uitzetten: variabele `VOORLEZEN_AAN` op `nee` (inspr
 Google: 1.000.000 tekens per maand gratis (gecontroleerd in december 2026). De taak stopt bij 950.000. Oude artikelen mogen tot 750.000, zodat er ruimte blijft voor nieuwe. Er wordt geteld voordat er iets verstuurd wordt.
 De teller ziet alleen deze taak. Gebruik het Google-project dus nergens anders voor en stel ook in Google zelf een budgetmelding in.
 
+Tot en met 10-1-2027 gelden hogere grenzen (`tijdelijk` in `instellingen.json`): 3 miljoen tekens, betaald uit het proeftegoed, met akkoord van Kaja. Daarna gaan ze vanzelf terug. Hoogstens 200 artikelen per dag vanwege Cloudflare.
+
 ## Opslag
 Workers KV gratis: 1 GB, 1.000 keer schrijven per dag, 100.000 keer lezen per dag. De taak stopt bij 900 MB en ruimt de oude versie van een gewijzigd artikel op.
 KV-opslagplek en Worker heten allebei `moza-voorlezen` (account info@moza.nu). Adres: https://moza-voorlezen.frosty-darkness-0a9d.workers.dev

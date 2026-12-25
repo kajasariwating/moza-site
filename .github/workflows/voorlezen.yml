@@ -31,7 +31,7 @@ jobs:
   spreek:
     if: github.event_name == 'workflow_dispatch' || vars.VOORLEZEN_AAN == 'ja'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,7 +45,7 @@ jobs:
           CF_ACCOUNT_ID: 111bf1c8c3e85f5eddef047c769eec01
           CF_KV_ID: 6369852cd28648039eb063acb257469e
           ALLEEN: ${{ inputs.alleen }}
-          MAX: ${{ inputs.max || '60' }}
+          MAX: ${{ inputs.max || '200' }}
           PROEF: ${{ inputs.proef }}
           WOORDEN: ${{ inputs.woorden }}
         run: |

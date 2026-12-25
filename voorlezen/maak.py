@@ -1,6 +1,6 @@
 """Spreekt de artikelen van moza.nu in met een AI-stem van Google en zet het geluid in Cloudflare Workers KV.
 Zie README.md. Nooit sleutels in dit bestand: alles komt uit geheimen (omgevingsvariabelen)."""
-import argparse, base64, datetime as dt, hashlib, io, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, wave
+import argparse, base64, concurrent.futures, datetime as dt, hashlib, io, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, wave
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
@@ -239,12 +239,28 @@ def volgorde(lijst, index, vandaag):
     return sorted(sorted(lijst, key=lijst.get, reverse=True), key=lambda p: (0 if lijst[p] >= vers else 1, top.get(p, 9999)))
 
 
+def grenzen(inst, vandaag=None):
+    """Zolang 'tijdelijk' loopt gelden die hogere grenzen (proeftegoed van Google). Daarna vanzelf weer de gewone."""
+    t = inst.get('tijdelijk')
+    return {**inst, **{k: v for k, v in t.items() if k != 'tot'}} if t and (vandaag or dt.date.today().isoformat()) <= t['tot'] else inst
+
+
 def draai(a, opslag, spreek):
-    inst, lijst = lees_json('instellingen.json'), lees_json('uitspraak.json')
+    inst, lijst = grenzen(lees_json('instellingen.json')), lees_json('uitspraak.json')
     keur(inst['stem'][:5], lijst.items())
     index = opslag.json('index.json') or {}
     teller, vandaag = Teller(opslag, inst['grens_per_maand']), dt.date.today().isoformat()
     gecheckt = opslag.json('gecheckt.json') or {}
+    utc = dt.datetime.now(dt.timezone.utc).date().isoformat()        # Cloudflare telt per dag in UTC
+    dag = gecheckt.get('_dag') or ['', 0]
+    ruimte = inst.get('artikelen_per_dag', 200) - (dag[1] if dag[0] == utc else 0)
+    begin, vuil = time.time(), 0
+
+    def bewaar(alles=False):
+        nonlocal vuil                                                # samen opslaan spaart schrijfacties
+        vuil += 1
+        if not a.proef and (alles or vuil >= 15):
+            opslag.zet_json('gecheckt.json', gecheckt); vuil = 0
     alles = artikelen()
     if a.alleen:
         rij = [p.strip().replace(SITE, '') for p in a.alleen.split(',') if p.strip()]
@@ -258,8 +274,10 @@ def draai(a, opslag, spreek):
     vers = (dt.date.today() - dt.timedelta(days=7)).isoformat()
     klaar = tekens = mis = 0
     for p in rij:
-        if klaar >= a.max:
+        if klaar >= a.max or time.time() - begin > a.uren * 3600:
             break
+        if klaar >= ruimte and not a.alleen:
+            print('Genoeg voor vandaag (Cloudflare staat 1.000 keer opslaan per dag toe).'); break
         # Alleen opnieuw ophalen als het artikel sinds de vorige controle gewijzigd kan zijn
         g = gecheckt.get(p)
         if not a.alleen and g and g[1] == versie(inst, lijst) and alles[p] < g[0]:
@@ -275,7 +293,7 @@ def draai(a, opslag, spreek):
         time.sleep(a.rust)
         def af():
             if not a.proef:
-                gecheckt[p] = [vandaag, versie(inst, lijst)]; opslag.zet_json('gecheckt.json', gecheckt)
+                gecheckt[p] = [vandaag, versie(inst, lijst)]; bewaar()
         soort = {c.lower() for c in item.get('categories') or []} | ({'podium'} & {t.lower() for t in item.get('tags') or []})
         if p in inst['niet_inspreken'] or (soort & {c.lower() for c in inst['eerst_vragen']} and p not in inst['toestemming']):
             print('Eerst toestemming vragen:', p); index.pop(p, None); af(); continue
@@ -296,7 +314,8 @@ def draai(a, opslag, spreek):
                 tekens += n; klaar += 1; continue
             try:
                 teller.boek(n)
-                wavs = [spreek(s, inst['stem'], uitspraak_voor(s, lijst)) for s in st]
+                with concurrent.futures.ThreadPoolExecutor(4) as pool:
+                    wavs = list(pool.map(lambda s: spreek(s, inst['stem'], uitspraak_voor(s, lijst)), st))
                 mp3, duur = naar_mp3(wavs)
             except Op:
                 print('Grens bereikt.'); break
@@ -312,23 +331,26 @@ def draai(a, opslag, spreek):
             if oud:                              # vorige versie opruimen, de gratis opslag is 1 GB
                 opslag.weg(f'geluid{p}-{oud[0]}.mp3')
             klaar += 1; tekens += n
+            gecheckt['_dag'] = [utc, inst.get('artikelen_per_dag', 200) - ruimte + klaar]
             print(f'Klaar: {p} ({n} tekens, {duur} s)')
         af()
     if not a.proef:
         opslag.zet_json('index.json', index)
-    print(f'{klaar} artikelen, {tekens} tekens. Deze maand: {teller.op()} van {inst["grens_per_maand"]}. Met geluid: {sum(1 for p in index if PAD.match(p))} van {len(alles)}.')
+        bewaar(True)
+    print(f'{klaar} artikelen, {tekens} tekens in {round((time.time() - begin) / 60)} min. Deze maand: {teller.op()} van {inst["grens_per_maand"]}. Met geluid: {sum(1 for p in index if PAD.match(p))} van {len(alles)}.')
     if mis:
         raise SystemExit(f'{mis} artikelen mislukt, zie hierboven. De volgende keer probeert de taak het opnieuw.')
 
 
 def versie(inst, lijst):
-    return hashlib.sha256(json.dumps([inst, lijst], sort_keys=True).encode()).hexdigest()[:8]
+    return hashlib.sha256(json.dumps([inst['stem'], inst['eerst_vragen'], inst['toestemming'], inst['niet_inspreken'], lijst], sort_keys=True).encode()).hexdigest()[:8]
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--alleen', default='', help='paden, met komma ertussen')
     ap.add_argument('--max', type=int, default=60, help='hoogstens zoveel artikelen per keer')
+    ap.add_argument('--uren', type=float, default=5, help='stop netjes na zoveel uur')
     ap.add_argument('--proef', action='store_true', help='alleen tonen, niets versturen')
     ap.add_argument('--rust', type=float, default=1.0, help='seconden tussen artikelen')
     ap.add_argument('--map', help='opslag in een map in plaats van Cloudflare')

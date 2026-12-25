@@ -43,7 +43,7 @@ def ontleed(v, inst):
 
 
 def draai(opslag, spreek, proef=False):
-    inst, anders = maak.lees_json('instellingen.json'), maak.lees_json('woorden-schrijfwijze.json')
+    inst, anders = maak.grenzen(maak.lees_json('instellingen.json')), maak.lees_json('woorden-schrijfwijze.json')
     for v in anders.values():
         stem, ipa = ontleed(v, inst)
         maak.keur(stem[:5], ipa)

@@ -21,10 +21,10 @@ def stem(t, s, w):
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(24000)
         f.writeframes(b''.join(struct.pack('<h', int(3000 * math.sin(i / 9))) for i in range(24000)))
     return b.getvalue()
-inst = maak.lees_json('instellingen.json'); basis = dict(inst); woorden = {}
+inst = maak.lees_json('instellingen.json'); basis = dict(inst); inst.pop('tijdelijk'); woorden = {}
 maak.lees_json = lambda n: inst if n == 'instellingen.json' else woorden
 def ga(m, **k):
-    gestuurd.clear(); maak.draai(argparse.Namespace(**{**dict(alleen='', max=4, proef=False, rust=0, map=m), **k}), maak.Map(m), stem)
+    gestuurd.clear(); maak.draai(argparse.Namespace(**{**dict(alleen='', max=4, proef=False, rust=0, uren=1, map=m), **k}), maak.Map(m), stem)
     return json.loads((pathlib.Path(m) / 'index.json').read_text()) if (pathlib.Path(m) / 'index.json').exists() else {}
 
 with tempfile.TemporaryDirectory() as m:
@@ -45,9 +45,9 @@ with tempfile.TemporaryDirectory() as m:
     inst.update(grens_per_maand=3000, grens_oude_artikelen=2500); ga(m, max=300)
     t = sum(json.loads((pathlib.Path(m) / 'stand.json').read_text()).values())
     assert t == sum(map(len, gestuurd)) and 0 < t <= 2500, t                            # stopt voor de grens
-    inst.update(basis)
+    inst.update(basis); inst.pop('tijdelijk')
 with tempfile.TemporaryDirectory() as m:                                                # Google valt uit: toch geteld
-    try: maak.draai(argparse.Namespace(alleen='', max=1, proef=False, rust=0, map=m), maak.Map(m), lambda *a: 1 / 0)
+    try: maak.draai(argparse.Namespace(alleen='', max=1, proef=False, rust=0, uren=1, map=m), maak.Map(m), lambda *a: 1 / 0)
     except ZeroDivisionError: pass
     assert sum(json.loads((pathlib.Path(m) / 'stand.json').read_text()).values()) > 0
 maak.keur('nl-NL', json.loads((maak.HIER / 'uitspraak.json').read_text(encoding='utf8')).items())
@@ -61,8 +61,13 @@ with tempfile.TemporaryDirectory() as m:                                        
         keer[0] += 1
         if keer[0] == 1: raise RuntimeError('Google 503')
         return stem(t, st, w)
-    try: maak.draai(argparse.Namespace(alleen='', max=2, proef=False, rust=0, map=m), maak.Map(m), hik); assert 0
+    try: maak.draai(argparse.Namespace(alleen='', max=2, proef=False, rust=0, uren=1, map=m), maak.Map(m), hik); assert 0
     except SystemExit: pass
     assert len(json.loads((pathlib.Path(m) / 'index.json').read_text())) == 2
+assert maak.grenzen(basis, '2027-01-10')['grens_per_maand'] == 3000000 and maak.grenzen(basis, '2027-01-11')['grens_per_maand'] == 950000
+with tempfile.TemporaryDirectory() as m:                                                # hoogstens zoveel per dag, ook over meer rondes
+    inst['artikelen_per_dag'] = 5
+    assert len(ga(m, max=3)) == 3 and len(ga(m, max=9)) == 5 and len(ga(m, max=9)) == 5
+    inst.update(basis); inst.pop('tijdelijk')
 lang = maak.stukken(['é' * 10 + ' woord' * 3000, 'Zin een. ' * 900]); assert all(len(x.encode()) <= maak.MAX_BYTES for x in lang)
 print('ALLES GOED')

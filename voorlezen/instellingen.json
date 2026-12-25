@@ -3,8 +3,20 @@
   "stem_maleis": "id-ID-Chirp3-HD-Kore",
   "grens_per_maand": 950000,
   "grens_oude_artikelen": 750000,
+  "tijdelijk": {
+    "tot": "2027-01-10",
+    "grens_per_maand": 3000000,
+    "grens_oude_artikelen": 2900000
+  },
+  "artikelen_per_dag": 200,
   "grens_opslag_mb": 900,
-  "eerst_vragen": ["opinie", "podium", "gedichten", "Molukse verhalen", "oral history"],
+  "eerst_vragen": [
+    "opinie",
+    "podium",
+    "gedichten",
+    "Molukse verhalen",
+    "oral history"
+  ],
   "toestemming": [],
   "niet_inspreken": []
 }
