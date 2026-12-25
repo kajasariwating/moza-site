@@ -39,6 +39,7 @@ with tempfile.TemporaryDirectory() as m:
     site['/lezen/stuk-9']['body'] += '<p>x</p>'; site['/lezen/stuk-9']['title'] = 'Nieuwe titel'
     assert ga(m, max=1)['/lezen/stuk-9'][0] != oud and len(gestuurd) == 1               # gewijzigd: opnieuw
     mp3 = next(pathlib.Path(m).glob('geluid/lezen/*.mp3')); assert mp3.stat().st_size > 1000
+    assert len(list(pathlib.Path(m).glob('geluid/lezen/stuk-9-*'))) == 1                 # oude versie opgeruimd
     woorden['pela'] = 'pəla'; ga(m, alleen='/lezen/stuk-5'); assert len(gestuurd) == 1  # andere uitspraak: opnieuw
 with tempfile.TemporaryDirectory() as m:
     inst.update(grens_per_maand=3000, grens_oude_artikelen=2500); ga(m, max=300)

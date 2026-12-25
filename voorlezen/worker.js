@@ -1,27 +1,26 @@
-/* Cloudflare Worker: geeft index.json en de geluidsbestanden uit R2 door. De teller en andere bestanden blijven dicht.
-   Koppeling (binding) naar de bucket heet GELUID. */
+/* Cloudflare Worker "moza-voorlezen": geeft index.json en de geluidsbestanden uit Workers KV door.
+   De teller en andere gegevens blijven dicht. De koppeling (binding) naar de KV heet GELUID. */
 export default {
   async fetch(req, env) {
     const kop = new Headers({ 'Access-Control-Allow-Origin': '*' });
-    if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Niet toegestaan', { status: 405, headers: kop });
-    const k = decodeURIComponent(new URL(req.url).pathname.slice(1));
-    if (k !== 'index.json' && !/^geluid\/(lezen|kennisbank)\/[^/]+\.mp3$/.test(k)) return new Response('Niet gevonden', { status: 404, headers: kop });
-    const wil = req.headers.get('range');
-    let o;
-    try { o = req.method === 'HEAD' ? await env.GELUID.head(k) : await env.GELUID.get(k, wil ? { range: req.headers } : {}); }
-    catch (e) { return new Response('Bereik klopt niet', { status: 416, headers: kop }); }
-    if (!o) return new Response('Niet gevonden', { status: 404, headers: kop });
-    o.writeHttpMetadata(kop);
-    kop.set('ETag', o.httpEtag);
+    const fout = (t, s) => new Response(t, { status: s, headers: kop });
+    if (req.method !== 'GET' && req.method !== 'HEAD') return fout('Niet toegestaan', 405);
+    let k; try { k = decodeURIComponent(new URL(req.url).pathname.slice(1)); } catch (e) { return fout('Niet gevonden', 404); }
+    const lijst = k === 'index.json';
+    if (!lijst && !/^geluid\/(lezen|kennisbank)\/[^/]+\.mp3$/.test(k)) return fout('Niet gevonden', 404);
+    const d = await env.GELUID.get(k, { type: 'arrayBuffer' });
+    if (!d) return fout('Niet gevonden', 404);
+    kop.set('Content-Type', lijst ? 'application/json; charset=utf-8' : 'audio/mpeg');
+    kop.set('Cache-Control', lijst ? 'public, max-age=300' : 'public, max-age=31536000, immutable');
     kop.set('Accept-Ranges', 'bytes');
-    kop.set('Cache-Control', k === 'index.json' ? 'public, max-age=300' : 'public, max-age=31536000, immutable');
-    let status = 200, lengte = o.size;
-    if (wil && o.range && req.method === 'GET') {           // Safari speelt geluid alleen af met deelverzoeken
-      const start = o.range.suffix != null ? Math.max(0, o.size - o.range.suffix) : (o.range.offset || 0);
-      lengte = o.range.suffix != null ? o.size - start : (o.range.length ?? o.size - start);
-      kop.set('Content-Range', `bytes ${start}-${start + lengte - 1}/${o.size}`); status = 206;
+    const n = d.byteLength, m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+    let van = 0, tot = n - 1, status = 200;
+    if (m && (m[1] || m[2])) {                    // Safari speelt geluid alleen af met deelverzoeken
+      if (m[1]) { van = +m[1]; if (m[2]) tot = Math.min(+m[2], n - 1); } else van = Math.max(0, n - +m[2]);
+      if (van > tot) { kop.set('Content-Range', `bytes */${n}`); return fout('Bereik klopt niet', 416); }
+      kop.set('Content-Range', `bytes ${van}-${tot}/${n}`); status = 206;
     }
-    kop.set('Content-Length', String(lengte));
-    return new Response(req.method === 'HEAD' ? null : o.body, { status, headers: kop });
+    kop.set('Content-Length', String(tot - van + 1));
+    return new Response(req.method === 'HEAD' ? null : status === 206 ? d.slice(van, tot + 1) : d, { status, headers: kop });
   }
 };

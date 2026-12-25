@@ -2,6 +2,7 @@
   "stem": "nl-NL-Chirp3-HD-Kore",
   "grens_per_maand": 950000,
   "grens_oude_artikelen": 750000,
+  "grens_opslag_mb": 900,
   "eerst_vragen": ["opinie", "podium", "gedichten", "Molukse verhalen", "oral history"],
   "toestemming": [],
   "niet_inspreken": []

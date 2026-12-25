@@ -1,6 +1,6 @@
-"""Spreekt de artikelen van moza.nu in met een AI-stem van Google en zet het geluid in Cloudflare R2.
+"""Spreekt de artikelen van moza.nu in met een AI-stem van Google en zet het geluid in Cloudflare Workers KV.
 Zie README.md. Nooit sleutels in dit bestand: alles komt uit geheimen (omgevingsvariabelen)."""
-import argparse, base64, datetime as dt, hashlib, io, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request, wave
+import argparse, base64, datetime as dt, hashlib, io, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, wave
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
@@ -116,28 +116,44 @@ class Teller:
 
 
 # ---- opslag ----
-class R2:
+class KV:
+    """Cloudflare Workers KV, gratis abonnement: over de grens geeft een fout, geen rekening."""
     def __init__(self):
-        import boto3
-        self.b = os.environ['R2_BUCKET']
-        self.c = boto3.client('s3', endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
-                              aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],
-                              aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'], region_name='auto')
+        self.u = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/storage/kv/namespaces/{os.environ['CF_KV_ID']}/values/"
+        self.laatst = {}
+
+    def vraag(self, soort, k, data=None):
+        for i in range(5):
+            v = urllib.request.Request(self.u + urllib.parse.quote(k, safe=''), method=soort, data=data,
+                headers={'Authorization': 'Bearer ' + os.environ['CF_KV_TOKEN'], 'Content-Type': 'application/octet-stream'})
+            try:
+                with urllib.request.urlopen(v, timeout=180) as r:
+                    return r.read()
+            except urllib.error.HTTPError as e:
+                if e.code == 404 and soort != 'PUT':
+                    return None    # elke andere fout stopt de taak: zonder teller sturen we niets
+                if e.code not in (429, 500, 502, 503) or i == 4:
+                    raise RuntimeError(f'Cloudflare {e.code} bij {k}: {e.read().decode(errors="replace")[:200]}') from None
+                time.sleep(3 * (i + 1))
 
     def json(self, k):
-        try:
-            return json.loads(self.c.get_object(Bucket=self.b, Key=k)['Body'].read())
-        except self.c.exceptions.NoSuchKey:
-            return None        # elke andere fout stopt de taak: zonder teller sturen we niets
+        d = self.vraag('GET', k)
+        return json.loads(d) if d else None
 
-    def zet(self, k, data, soort):
-        self.c.put_object(Bucket=self.b, Key=k, Body=data, ContentType=soort)
+    def zet(self, k, data):
+        wacht = 1.2 - (time.time() - self.laatst.get(k, 0))    # dezelfde sleutel mag 1x per seconde
+        if wacht > 0:
+            time.sleep(wacht)
+        self.vraag('PUT', k, data); self.laatst[k] = time.time()
+
+    def weg(self, k):
+        self.vraag('DELETE', k)
 
     def zet_json(self, k, d):
-        self.zet(k, json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(), 'application/json')
+        self.zet(k, json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode())
 
 
-class Map(R2):
+class Map(KV):
     """Opslag in een gewone map, voor testen."""
     def __init__(self, pad):
         self.p = pathlib.Path(pad)
@@ -146,9 +162,12 @@ class Map(R2):
         f = self.p / k
         return json.loads(f.read_text(encoding='utf8')) if f.exists() else None
 
-    def zet(self, k, data, soort):
+    def zet(self, k, data):
         f = self.p / k
         f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(data)
+
+    def weg(self, k):
+        (self.p / k).unlink(missing_ok=True)
 
 
 # ---- stem ----
@@ -175,7 +194,7 @@ def naar_mp3(wavs):
         with wave.open(io.BytesIO(w)) as f:
             assert (f.getframerate(), f.getsampwidth(), f.getnchannels()) == (24000, 2, 1), 'onverwacht geluid'
             pcm += (stilte if i else b'') + f.readframes(f.getnframes())
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-b:a', '48k', '-f', 'mp3', '-'],
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-b:a', '32k', '-f', 'mp3', '-'],
                        input=pcm, capture_output=True, check=True)
     return r.stdout, round(len(pcm) / 48000)
 
@@ -252,20 +271,23 @@ def draai(a, opslag, spreek):
             st = stukken(delen); n = sum(map(len, st))
             if not teller.past(n, grens):
                 print(f'Grens bereikt, volgende maand verder: {p} ({n} tekens)'); continue
+            if sum(x[1] for x in index.values()) * 4000 > inst['grens_opslag_mb'] * 1e6:
+                print('De gratis opslag is bijna vol. Gestopt.'); break
             if a.proef:
                 print(f'Zou inspreken: {p} ({n} tekens, {len(st)} stukken, {len(woorden)} uitspraakwoorden)')
                 tekens += n; klaar += 1; continue
             try:
-                wavs = []
-                for s in st:
-                    teller.boek(len(s))
-                    wavs.append(spreek(s, inst['stem'], uitspraak_voor(s, lijst)))
+                teller.boek(n)
+                wavs = [spreek(s, inst['stem'], uitspraak_voor(s, lijst)) for s in st]
                 mp3, duur = naar_mp3(wavs)
             except Op:
                 print('Grens bereikt.'); break
-            opslag.zet(f'geluid{p}-{h}.mp3', mp3, 'audio/mpeg')
+            opslag.zet(f'geluid{p}-{h}.mp3', mp3)
+            oud = index.get(p)
             index[p] = [h, duur]
             opslag.zet_json('index.json', index)
+            if oud:                              # vorige versie opruimen, de gratis opslag is 1 GB
+                opslag.weg(f'geluid{p}-{oud[0]}.mp3')
             klaar += 1; tekens += n
             print(f'Klaar: {p} ({n} tekens, {duur} s)')
         af()
@@ -284,6 +306,6 @@ if __name__ == '__main__':
     ap.add_argument('--max', type=int, default=60, help='hoogstens zoveel artikelen per keer')
     ap.add_argument('--proef', action='store_true', help='alleen tonen, niets versturen')
     ap.add_argument('--rust', type=float, default=1.0, help='seconden tussen artikelen')
-    ap.add_argument('--map', help='opslag in een map in plaats van R2')
+    ap.add_argument('--map', help='opslag in een map in plaats van Cloudflare')
     a = ap.parse_args()
-    draai(a, Map(a.map) if a.map else R2(), google)
+    draai(a, Map(a.map) if a.map else KV(), google)

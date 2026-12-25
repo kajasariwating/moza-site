@@ -33,14 +33,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4 boto3 && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
+      - run: pip install beautifulsoup4 && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
       - name: Inspreken
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: moza-voorlezen
+          CF_KV_TOKEN: ${{ secrets.CF_KV_TOKEN }}
+          CF_ACCOUNT_ID: 111bf1c8c3e85f5eddef047c769eec01
+          CF_KV_ID: 6369852cd28648039eb063acb257469e
           ALLEEN: ${{ inputs.alleen }}
           MAX: ${{ inputs.max || '60' }}
           PROEF: ${{ inputs.proef }}
