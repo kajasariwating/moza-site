@@ -39,6 +39,8 @@ jobs:
         run: mkdir -p _site/preacher-man && cp -r preacher-man/. _site/preacher-man/
       - name: Nieuwe voorpagina (testversie) meenemen
         run: python3 thuis/bouw.py --uit _site || echo "thuis overgeslagen"
+      - name: Klein productlijstje voor de winkel
+        run: python3 thuis/winkel.py --uit _site || echo "winkel overgeslagen"
       - name: Nieuwe beeldbank (testversie) meenemen
         run: python3 thuis/beeldbank/bouw.py --uit _site || echo "beeldbank overgeslagen"
       - name: Reservekopie van de sitecode (als jsdelivr even niet werkt)

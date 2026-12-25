@@ -146,9 +146,12 @@ function put(k,v){db().then(function(d){if(!d)return;try{d.transaction('c','read
 function mk(x){return new Response(x.b,{status:200,headers:{'Content-Type':x.c||'application/json'}})}
 /* Snelheid (25-12-2026): op een artikel eerst de tekst in beeld, dan pas winkel, agenda, begrippen en andere artikelen ophalen.
    mzRust() is klaar zodra het wachtscherm weg is en de browser even niets te doen heeft, uiterlijk 6 seconden na het openen. Op andere pagina's wacht hij niet. */
-var ART=/^\/(lezen|kennisbank)\/[^\/]+\/?$|^\/kennisbank\/(?!category\/|tag\/)[^\/]+\/[^\/]+\/?$/.test(location.pathname),RU=null,HIER=location.pathname.replace(/\/+$/,'');
-window.mzRust=function(){if(!ART)return Promise.resolve();return RU||(RU=new Promise(function(ok){var n=0;setTimeout(ok,Math.max(0,6000-performance.now()));
- (function kijk(){if(document.body&&!document.documentElement.classList.contains('mz-wacht')&&document.querySelector('.blog-item-content')){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(function(){ok()},{timeout:1000}):ok()},250);return}
+var ART=/^\/(lezen|kennisbank)\/[^\/]+\/?$|^\/kennisbank\/(?!category\/|tag\/)[^\/]+\/[^\/]+\/?$/.test(location.pathname),RU=null,HIER=location.pathname.replace(/\/+$/,''),
+ /* winkel (moza-v3r-js bouwt zich op uit een klein lijstje): de zware productgegevens ook pas daarna. mzGeenRust = lijstje mislukt, dus niet wachten */
+ WK=/^\/store(\/(?!p\/)[^\/]+)?\/?$/.test(location.pathname);if(HIER==='/store')HIER='-';
+window.mzRust=function(){if((!ART&&!WK)||window.mzGeenRust)return Promise.resolve();return RU||(RU=new Promise(function(ok){var n=0;setTimeout(ok,Math.max(0,6000-performance.now()));
+ (function kijk(){if(document.body&&!document.documentElement.classList.contains('mz-wacht')&&document.querySelector(WK?'#tk':'.blog-item-content')){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(function(){ok()},{timeout:1000}):ok()},250);return}
+ if(window.mzGeenRust){ok();return}
  if(++n<120)setTimeout(kijk,50)})()}))};
 function straks(u,ext){return ext||new URL(u,location.href).pathname.replace(/\/+$/,'')===HIER?Promise.resolve():window.mzRust()}
 function net(u,k,ext){return straks(u,ext).then(function(){return F.call(window,u,ext?{}:{credentials:'same-origin'})}).then(function(r){if(!r.ok)throw new Error('http');var c=r.headers.get('content-type');return r.text().then(function(b){var x={t:Date.now(),b:b,c:c};if(b.length<2500000)put(k,x);return x})})}

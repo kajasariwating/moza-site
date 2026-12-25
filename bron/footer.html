@@ -5,9 +5,11 @@
    2) Haal het wachtscherm (mz-wacht-js in de injectie) weg zodra onze opmaak staat en stilstaat, in plaats van altijd 3 seconden te wachten. */
 (function(){
 var P=location.pathname,H=document.documentElement,LZ=/^\/lezen\/[^\/]+\/?$/.test(P),KB=/^\/kennisbank\/(?!(category|tag)\/)[^\/]+(\/[^\/]+)?\/?$/.test(P),
+ /* de winkel: klaar zodra de producten van onze eigen opmaak er staan */
+ WK=/^\/store(\/(?!p\/)[^\/]+)?\/?$/.test(P),
  /* een artikel met een langer adres (/kennisbank/a/b) heeft de driekolomsopmaak niet: daar is de tekst zelf het teken dat het klaarstaat */
- KLAAR=/^\/kennisbank\/[^\/]+\/[^\/]+/.test(P)?'article.h-entry .blog-item-content':'.mkb-left';
-if(!LZ&&!KB)return;
+ KLAAR=WK?'#tk .tk-grid > *':/^\/kennisbank\/[^\/]+\/[^\/]+/.test(P)?'article.h-entry .blog-item-content':'.mkb-left';
+if(!LZ&&!KB&&!WK)return;
 function q(s){return document.querySelector(s)}
 if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
  var cw=q('.blog-item-content'),m=q('meta[property="og:image"]'),og=m&&(m.getAttribute('content')||'').replace(/^http:/,'https:');
@@ -26,18 +28,20 @@ if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
 /* Kennisbank op telefoon: het artikel begint meteen op zijn goede plek, onder de volledige vaste kop (met zoekveld en strook Vandaag), ook als die er nog niet staat.
    Eerst stond de titel seconden half achter de kop en versprong daarna de hele pagina. De hoogte van de kop wordt per scherm onthouden. */
 if(KB&&window.MZleestijd)try{window.MZleestijd()}catch(e){}
-var tel=KB&&window.innerWidth<980&&window.ResizeObserver&&window.MZfixOverlap;
+/* Winkel: Squarespace geeft het eerste blok pas na alle scripts ruimte boven zich (zo hoog als de kop). Wij zetten die er meteen in. */
+var plek=WK?function(s,hoog){var v=q('#sections > section'),k=q('#header');if(v&&k)v.style.paddingTop=(hoog||Math.round(k.getBoundingClientRect().bottom))+'px'}:window.MZfixOverlap;
+var tel=(KB||WK)&&window.innerWidth<980&&window.ResizeObserver&&window.MZfixOverlap;
 if(tel)try{
  var tw=H.classList.contains('mz-tw')?1:0,KH='mzKopH'+tw+'-'+window.innerWidth,bek=0;try{bek=+localStorage.getItem(KH)||0}catch(e){}
- var klaarKop=0,reserveer=function(){if(!klaarKop&&q(KLAAR))window.MZfixOverlap(2,bek||(window.innerWidth<768?(tw?225:173):0))};
+ var klaarKop=0,reserveer=function(){if(!klaarKop&&q(KLAAR))plek(2,bek||(window.innerWidth<768?(tw?225:173):0))};
  var onder=function(){var h=q('#header'),z=q('#mz-kop .zv-mw');if(!h||!z||!z.offsetHeight||(window.scrollY||0)>4)return;var hb=Math.round(h.getBoundingClientRect().bottom);
-  if(hb<z.getBoundingClientRect().bottom-8)return;klaarKop=1;window.MZfixOverlap(2);try{localStorage.setItem(KH,hb)}catch(e){}};
+  if(hb<z.getBoundingClientRect().bottom-8)return;klaarKop=1;plek(2);try{localStorage.setItem(KH,hb)}catch(e){}};
  var hd=q('#header');if(hd){var ro=new ResizeObserver(onder);ro.observe(hd);setTimeout(function(){ro.disconnect()},12000)}
 }catch(e){tel=0}
 /* Computer: schuif mee zodra de kop groeit en onthoud de eindhoogte voor het volgende artikel */
-if((KB||(LZ&&window.innerWidth>=980))&&!tel&&window.MZfixOverlap&&window.ResizeObserver)try{
+if((KB||WK||(LZ&&window.innerWidth>=980))&&!tel&&window.MZfixOverlap&&window.ResizeObserver)try{
  var KB2='mzKopB-'+window.innerWidth,vast=0,mee=function(){var h=q('#header');if(!h||(window.scrollY||0)>4)return;var hoog=Math.max(vast,Math.round(h.getBoundingClientRect().bottom)),f=LZ&&q('.blog-item-content>.moza-hero');
-  if(!f){window.MZfixOverlap(2,hoog);return}
+  if(!f){plek(2,hoog);return}
   /* nieuwsartikel: de kopfoto begint 12 pixels onder de kop */
   var nu=parseFloat(getComputedStyle(H).getPropertyValue('--moza-extra'))||0,weg=hoog+12-Math.round(f.getBoundingClientRect().top);if(Math.abs(weg)>2)H.style.setProperty('--moza-extra',Math.max(0,nu+weg)+'px')};
  try{vast=+localStorage.getItem(KB2)||0}catch(e){}if(vast>400)vast=0;
@@ -48,7 +52,7 @@ if((KB||(LZ&&window.innerWidth>=980))&&!tel&&window.MZfixOverlap&&window.ResizeO
 /* De browser meet een tekst of foto die van doorzichtig naar zichtbaar gaat pas als hij opnieuw wordt getekend. Teken het artikel daarom een keer
    opnieuw zodra het wachtscherm weg is: dan klopt de gemeten laadtijd (Plausible, doel Laadtijd) met wat de lezer ziet. Je ziet er niets van. */
 if(H.classList.contains('mz-wacht')&&window.MutationObserver)try{var mw=new MutationObserver(function(){if(H.classList.contains('mz-wacht'))return;mw.disconnect();
- setTimeout(function(){var e=q('.blog-item-content'),g=q('.moza-hero img');if(e)e.style.textShadow='0 0 0 transparent';if(g)g.style.objectPosition='50% 49.9%';setTimeout(function(){if(e)e.style.textShadow='';if(g)g.style.objectPosition=''},400)},60)});mw.observe(H,{attributes:true,attributeFilter:['class']})}catch(e){}
+ setTimeout(function(){var e=q('.blog-item-content')||q('#tk'),g=q('.moza-hero img');if(e)e.style.textShadow='0 0 0 transparent';if(g)g.style.objectPosition='50% 49.9%';setTimeout(function(){if(e)e.style.textShadow='';if(g)g.style.objectPosition=''},400)},60)});mw.observe(H,{attributes:true,attributeFilter:['class']})}catch(e){}
 /* Nieuws op de computer: toon de rechterkolom pas als agenda en winkel erin staan (uiterlijk 3 s na het wachtscherm), anders schuiven de blokken onder elkaar weg */
 if(LZ&&window.innerWidth>=980)try{
  H.classList.add('mz-rk');var rs=document.createElement('style');rs.textContent='.moza-right{transition:opacity .2s}html.mz-rk .moza-right{opacity:0!important}';document.head.appendChild(rs);
@@ -61,7 +65,7 @@ if(LZ&&window.innerWidth>=980)try{
 var n=0,ok=0,stil=0,was='';
 (function kijk(){
  if(!H.classList.contains('mz-wacht'))return;
- if(!ok&&(KB?q(KLAAR):(H.classList.contains('moza-nl')&&!H.classList.contains('moza-wait'))))ok=1;
+ if(!ok&&(KB||WK?q(KLAAR):(H.classList.contains('moza-nl')&&!H.classList.contains('moza-wait'))))ok=1;
  if(ok){
   if(tel)reserveer();else if(window.__mzOnder)window.__mzOnder();
   var h=q('#header'),z=q('#mz-kop .zv-mw'),c=q('.blog-item-content'),hb=h?h.getBoundingClientRect().bottom:0,nu=Math.round(hb)+'|'+(c?Math.round(c.getBoundingClientRect().top):0);
