@@ -1,0 +1,48 @@
+name: Artikelen inspreken (AI-stem)
+
+on:
+  schedule:
+    - cron: '43 2 * * *'   # elke nacht; doet niets zolang de variabele VOORLEZEN_AAN niet 'ja' is
+  workflow_dispatch:
+    inputs:
+      alleen:
+        description: 'Alleen deze paden, met komma ertussen (leeg = gewone volgorde)'
+        default: ''
+      max:
+        description: 'Hoogstens zoveel artikelen'
+        default: '3'
+      proef:
+        description: 'Alleen tonen, niets inspreken'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:              # nooit twee tegelijk: dan klopt de teller niet
+  group: voorlezen
+  cancel-in-progress: false
+
+jobs:
+  spreek:
+    if: github.event_name == 'workflow_dispatch' || vars.VOORLEZEN_AAN == 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
+      - name: Inspreken
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          CF_KV_TOKEN: ${{ secrets.CF_KV_TOKEN }}
+          CF_ACCOUNT_ID: 111bf1c8c3e85f5eddef047c769eec01
+          CF_KV_ID: 6369852cd28648039eb063acb257469e
+          ALLEEN: ${{ inputs.alleen }}
+          MAX: ${{ inputs.max || '60' }}
+          PROEF: ${{ inputs.proef }}
+        run: |
+          extra=(); [ "$PROEF" = "true" ] && extra+=(--proef)
+          python3 voorlezen/maak.py --alleen "$ALLEEN" --max "$MAX" "${extra[@]}"

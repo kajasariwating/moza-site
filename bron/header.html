@@ -1691,6 +1691,36 @@ window.__mzoMain();
 <!-- ===== /moza-v3x ===== -->
 <!-- ===== moza-v3y: Hulp bij lezen (voorlezen, vertalen, kort samengevat, grotere letters, rustig lezen) op artikelpagina's ===== -->
 
+<style id="mz-stem-css">
+.mz-lp .lp-tijd{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.mz-lp .lp-tijd[hidden]{display:none}
+.mz-lp .lp-tijd input{flex:1;min-width:0;height:28px;margin:0;accent-color:currentColor;cursor:pointer}
+</style>
+<script id="mz-stem-js">
+/* AI-stem: speelt het vooraf ingesproken geluid van een artikel (zie voorlezen/README.md). Leeg adres = uit, dan leest het apparaat voor. */
+(function(){
+  var BASIS=window.MZ_STEM_BASIS||'';
+  var A=null,info=null,vraag=null,kapot=false,luister=[],tempo=1,pad=location.pathname.replace(/\/+$/,'');
+  function meld(x){luister.forEach(function(f){try{f(x);}catch(e){}});}
+  function laad(){if(vraag||!BASIS||!/^\/(lezen|kennisbank)\/[^\/]+$/.test(pad))return;
+    vraag=fetch(BASIS+'/index.json').then(function(r){return r.ok?r.json():{};}).then(function(d){info=d[pad]||null;if(info)meld();}).catch(function(){});}
+  function maak(){if(A)return;A=new Audio();A.preload='none';A.src=BASIS+'/geluid'+pad+'-'+info[0]+'.mp3';
+    ['play','playing','pause','ended','timeupdate','loadedmetadata'].forEach(function(n){A.addEventListener(n,function(){meld();});});
+    A.addEventListener('error',function(){kapot=true;meld('fout');});}
+  var api=window.mzAI={
+    laad:laad,bij:function(f){luister.push(f);},
+    heeft:function(){return !!info&&!kapot;},
+    speelt:function(){return !!A&&!kapot&&!A.paused&&!A.ended;},
+    pauze:function(){return !!A&&!kapot&&A.paused&&!A.ended&&A.currentTime>0;},
+    speel:function(){maak();A.playbackRate=tempo;var p=A.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')meld();});
+      try{if(navigator.mediaSession&&window.MediaMetadata){var h=document.querySelector('#page h1');navigator.mediaSession.metadata=new MediaMetadata({title:h?h.textContent.trim():document.title,artist:'MOZA.nu, AI-stem'});}}catch(e){}},
+    rust:function(){if(A)A.pause();},
+    stop:function(){if(A){A.pause();try{A.currentTime=0;}catch(e){}meld();}},
+    tempo:function(t){tempo=t;if(A)A.playbackRate=t;},
+    nu:function(){return A?A.currentTime:0;},duur:function(){return A&&isFinite(A.duration)&&A.duration>0?A.duration:(info?info[1]:0);},
+    naar:function(t){if(A)A.currentTime=t;}};
+})();
+</script>
 <script id="moza-v3y-js">
 (function(){
   if(!/^\/(lezen|kennisbank|kennis|podium|boekenplank)\/[^\/]+\/?$/.test(location.pathname))return;
@@ -1734,13 +1764,15 @@ window.__mzoMain();
     waak=setTimeout(function(){if(my===tok&&playing&&!paused&&!started&&!synth.speaking)fout();},4000);
   }
   function fout(){stop();if(window.mzhSay)mzhSay('Het voorlezen start niet. Hoor je niets? Zet het geluid van je apparaat aan (ook de stilknop) en tik nog een keer op Voorlezen.');}
-  function play(){if(!synth)return;voice=pickVoice();
+  function ai(){return window.mzAI&&mzAI.heeft();}
+  if(window.mzAI)mzAI.bij(function(x){if(x==='fout'){playing=paused=false;sync();return;}if(!ai())return;playing=mzAI.speelt()||mzAI.pauze();paused=mzAI.pauze();sync();});
+  function play(){if(ai()){mzAI.tempo(parseFloat(rateSel&&rateSel.value||'1'));mzAI.speel();return;}if(!synth)return;voice=pickVoice();
     if(paused){synth.resume();paused=false;playing=true;sync();return;}
     tok++;if(synth.speaking||synth.pending)synth.cancel();
     queue=parts();idx=0;playing=true;sync();speakNext();
     clearInterval(keep);if(!MOB)keep=setInterval(function(){if(playing&&!paused&&synth.speaking){synth.pause();synth.resume();}},10000);}
-  function pause(){if(!synth||!playing)return;synth.pause();paused=true;sync();}
-  function stop(){tok++;clearTimeout(waak);clearInterval(keep);if(synth&&(synth.speaking||synth.pending||paused))synth.cancel();playing=false;paused=false;clearHL();sync();}
+  function pause(){if(ai()){mzAI.rust();return;}if(!synth||!playing)return;synth.pause();paused=true;sync();}
+  function stop(){if(ai()){mzAI.stop();playing=paused=false;sync();return;}tok++;clearTimeout(waak);clearInterval(keep);if(synth&&(synth.speaking||synth.pending||paused))synth.cancel();playing=false;paused=false;clearHL();sync();}
   var btn,panel,player,bPlay,bPause,bStop,rateSel,speakRow;
   function sync(){if(!player)return;player.hidden=!(playing||paused);bPlay.classList.toggle('on',playing&&!paused);bPause.classList.toggle('on',paused);bPlay.textContent=paused?'Verder':'Afspelen';speakRow.querySelector('.mzh-x').textContent=playing?(paused?'gepauzeerd':'bezig…'):'';}
   function toggleClass(cls,row){var on=!document.documentElement.classList.contains(cls);document.documentElement.classList.toggle(cls,on);row.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem(cls,on?'1':'0');}catch(e){}}
@@ -1786,12 +1818,12 @@ window.__mzoMain();
       var onder=innerHeight,oud=panel.style.display;panel.style.display='none';[innerWidth*0.25,innerWidth*0.5,innerWidth*0.75].forEach(function(x){(document.elementsFromPoint?document.elementsFromPoint(x,innerHeight-4):[]).forEach(function(el){for(var n=el;n&&n!==document.body;n=n.parentElement){if(getComputedStyle(n).position==='fixed'){var r=n.getBoundingClientRect();if(r.height>0&&r.height<200)onder=Math.min(onder,r.top);break;}}});});panel.style.display=oud;
       panel.style.cssText='position:fixed;left:12px;right:12px;top:auto;width:auto;bottom:'+(innerHeight-onder+12)+'px;max-height:'+(onder-90)+'px;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:2147482000';}
     window.addEventListener('resize',plaats);
-    btn.addEventListener('click',function(e){e.preventDefault();var open=panel.hidden;kRow.style.display=kort()?'':'none';panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');if(open){plaats();var f=panel.querySelector('.mzh-row');f&&f.focus({preventScroll:true});}});
+    btn.addEventListener('click',function(e){e.preventDefault();var open=panel.hidden;if(window.mzAI)mzAI.laad();kRow.style.display=kort()?'':'none';panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');if(open){plaats();var f=panel.querySelector('.mzh-row');f&&f.focus({preventScroll:true});}});
     document.addEventListener('click',function(e){if(!wrap.contains(e.target)&&!panel.contains(e.target)&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
     panel.addEventListener('keydown',function(e){if(e.key==='Escape'){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}});
-    speakRow.addEventListener('click',function(){if(!synth){say('Voorlezen werkt niet in deze browser.');return;}if(!pickVoice())say('Je apparaat heeft geen Nederlandse voorleesstem. Je kunt er een toevoegen in de instellingen van je telefoon of computer.');else say('');if(playing&&!paused)pause();else play();});
+    speakRow.addEventListener('click',function(){if(ai()){say('Een AI-stem leest dit artikel voor. Namen kunnen soms anders klinken.');if(playing&&!paused)pause();else play();return;}if(!synth){say('Voorlezen werkt niet in deze browser.');return;}if(!pickVoice())say('Je apparaat heeft geen Nederlandse voorleesstem. Je kunt er een toevoegen in de instellingen van je telefoon of computer.');else say('');if(playing&&!paused)pause();else play();});
     bPlay.addEventListener('click',play);bPause.addEventListener('click',pause);bStop.addEventListener('click',stop);
-    rateSel.addEventListener('change',function(){if(playing&&!paused){tok++;synth.cancel();setTimeout(speakNext,80);}});
+    rateSel.addEventListener('change',function(){if(ai()){mzAI.tempo(parseFloat(rateSel.value));return;}if(playing&&!paused){tok++;synth.cancel();setTimeout(speakNext,80);}});
     var langSel=wrap.querySelector('[data-a=lang]');langSel.value=gtTaal();langSel.addEventListener('change',function(){var l=this.value;if(!l){gtUit();return;}gtZet(l);say('De pagina wordt vertaald door Google. Dat gaat automatisch en kan fouten bevatten.');});
     var kRow=wrap.querySelector('[data-a=kort]');
     kRow.addEventListener('click',function(){var k=kort();if(!k){say('Dit artikel heeft geen korte samenvatting.');return;}var t=(k.innerText||'').replace(/^\s*(in het kort|kort antwoord)\s*/i,'').replace(/\s+/g,' ').trim();if(t.length>700)t=t.slice(0,700).replace(/\s\S*$/,'')+'…';say(t);note.classList.add('mzh-sum');plaats();});
@@ -2249,15 +2281,23 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
   function stukken(t){var s=t.match(/[^.!?…]+[.!?…]+["”’)]*|[^.!?…]+$/g)||[t];var out=[],cur='';s.forEach(function(x){if((cur+x).length>220){if(cur)out.push(cur);cur=x;}else cur+=x;});if(cur.trim())out.push(cur);return out;}
   var beurt=0;
   function next(){if(!queue.length){stop();return;}if(queue[0]===''){queue.shift();var b=beurt;setTimeout(function(){if(speaking&&b===beurt)next();},350);return;}var nr=beurt,u=new SpeechSynthesisUtterance(queue.shift());u.lang='nl-NL';if(voice)u.voice=voice;u.rate=S.slow?.82:1;u.onend=u.onerror=function(){if(speaking&&nr===beurt)next();};synth.speak(u);}
-  function play(){if(!synth)return;if(speaking){stop();return;}speaking=true;ui();getText().then(function(t){if(!speaking)return;queue=chunks(t);beurt++;synth.cancel();next();});}
+  function ai(){return window.mzAI&&mzAI.heeft();}
+  if(window.mzAI)mzAI.bij(function(x){if(x==='fout'&&panel){ui();if(panel.classList.contains('on'))play();return;}ui();});
+  function play(){if(ai()){if(speaking)stop();if(mzAI.speelt())mzAI.rust();else{mzAI.tempo(S.slow?.82:1);mzAI.speel();}return;}if(!synth)return;if(speaking){stop();return;}speaking=true;ui();getText().then(function(t){if(!speaking)return;queue=chunks(t);beurt++;synth.cancel();next();});}
   function stop(){speaking=false;queue=[];beurt++;if(synth)synth.cancel();ui();}
   window.addEventListener('pagehide',function(){if(synth)synth.cancel();});
   /* ---- paneel ---- */
   var panel,btn;
+  var PAUZE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg>';
+  function mm(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function tijd(){var t=panel.querySelector('.lp-tijd'),w=panel.querySelector('.lp-what');if(!t)return;var a=ai(),d=a?mzAI.duur():0,n=a?mzAI.nu():0,i=t.querySelector('input');t.hidden=!a;
+    var tx=a?'Een AI-stem leest dit artikel voor. Namen kunnen soms anders klinken.':'De stem van je eigen apparaat leest de tekst voor.';if(w.textContent!==tx)w.textContent=tx;if(!a)return;
+    i.max=Math.round(d);if(document.activeElement!==i||!i.mzS)i.value=Math.round(n);i.setAttribute('aria-valuetext',mm(n)+' van '+mm(d));t.querySelector('span').textContent=mm(n)+' / '+mm(d);}
   function ui(){if(!panel)return;[].forEach.call(panel.querySelectorAll('.lp-seg button'),function(b,i){b.setAttribute('aria-pressed',String(S.size===i));});
     ['rustig','links','still'].forEach(function(k){var b=panel.querySelector('[data-k="'+k+'"]');if(b)b.setAttribute('aria-pressed',String(!!S[k]));});
     var r=panel.querySelector('.lp-rate');if(r)r.setAttribute('aria-pressed',String(!!S.slow));
-    var p=panel.querySelector('.lp-play');if(p)p.innerHTML=speaking?STOP+'Stop met voorlezen':PLAY+'Lees '+what()+' voor';
+    var p=panel.querySelector('.lp-play');if(p){var lab=ai()&&!speaking?(mzAI.speelt()?PAUZE+'Pauze':mzAI.pauze()?PLAY+'Verder luisteren':PLAY+'Luister naar dit artikel'):speaking?STOP+'Stop met voorlezen':PLAY+'Lees '+what()+' voor';if(p.mzL!==lab){p.mzL=lab;p.innerHTML=lab;}}
+    tijd();
     var on=S.size>0||S.rustig||S.links||S.still;[].forEach.call(document.querySelectorAll('.mz-lbtn'),function(b){b.classList.toggle('act',on&&!panel.classList.contains('on'));});}
   function set(k,v){S[k]=v;save();classes();if(k==='size')applySize();ui();}
   function build(){if(panel)return;panel=document.createElement('div');panel.className='mz-lp';panel.id='mz-lp';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Leeshulp');
@@ -2266,15 +2306,17 @@ out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.
       '<div><button type="button" class="lp-tg" data-k="rustig"><span><b>Rustig lezen</b><small>Meer ruimte tussen regels en woorden. Fijn bij dyslexie.</small></span><i class="lp-sw" aria-hidden="true"></i></button>'+
       '<button type="button" class="lp-tg" data-k="links"><span><b>Links onderstrepen</b><small>Zo zie je links niet alleen aan de kleur.</small></span><i class="lp-sw" aria-hidden="true"></i></button>'+
       '<button type="button" class="lp-tg" data-k="still"><span><b>Sobere weergave</b><small>Alleen blauw en wit. Geen animaties en overgangen.</small></span><i class="lp-sw" aria-hidden="true"></i></button></div>'+
-      (synth?'<div><span class="lp-l">Voorlezen</span><div class="lp-read"><button type="button" class="lp-play"></button><button type="button" class="lp-rate" aria-label="Rustig voorleestempo">Rustig tempo</button></div><p class="lp-what">De stem van je eigen apparaat leest de tekst voor.</p></div>':'')+
+      (synth?'<div><span class="lp-l">Voorlezen</span><div class="lp-read"><button type="button" class="lp-play"></button><button type="button" class="lp-rate" aria-label="Rustig voorleestempo">Rustig tempo</button></div><div class="lp-tijd" hidden><input type="range" min="0" max="0" step="1" value="0" aria-label="Plek in het artikel"><span>0:00</span></div><p class="lp-what">De stem van je eigen apparaat leest de tekst voor.</p></div>':'')+
       '<button type="button" class="lp-reset">Alles terugzetten</button>';
     document.body.appendChild(panel);
     [].forEach.call(panel.querySelectorAll('.lp-seg button'),function(b,i){b.addEventListener('click',function(){set('size',i);});});
     [].forEach.call(panel.querySelectorAll('.lp-tg'),function(b){b.addEventListener('click',function(){set(b.dataset.k,!S[b.dataset.k]);});});
-    var r=panel.querySelector('.lp-rate');if(r)r.addEventListener('click',function(){set('slow',!S.slow);if(speaking){stop();play();}});
+    var r=panel.querySelector('.lp-rate');if(r)r.addEventListener('click',function(){set('slow',!S.slow);if(ai())mzAI.tempo(S.slow?.82:1);if(speaking){stop();play();}});
     var p=panel.querySelector('.lp-play');if(p)p.addEventListener('click',play);
+    var sl=panel.querySelector('.lp-tijd input');if(sl){sl.addEventListener('input',function(){sl.mzS=1;panel.querySelector('.lp-tijd span').textContent=mm(+sl.value)+' / '+mm(mzAI.duur());});sl.addEventListener('change',function(){sl.mzS=0;mzAI.naar(+sl.value);});}
+    if(window.mzAI)mzAI.laad();
     panel.querySelector('.lp-x').addEventListener('click',close);
-    panel.querySelector('.lp-reset').addEventListener('click',function(){stop();S={size:0,rustig:false,links:false,still:false,slow:false};save();classes();applySize();ui();});
+    panel.querySelector('.lp-reset').addEventListener('click',function(){stop();if(window.mzAI)mzAI.stop();S={size:0,rustig:false,links:false,still:false,slow:false};save();classes();applySize();ui();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('on'))close();});
     document.addEventListener('mousedown',function(e){if(panel.classList.contains('on')&&!panel.contains(e.target)&&!(e.target.closest&&e.target.closest('.mz-lbtn,.mm-lees')))close();});
     ui();}
