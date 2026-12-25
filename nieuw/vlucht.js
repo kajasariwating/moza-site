@@ -44,7 +44,7 @@ function kaart(){wacht(function(){return window._mzvX&&window._mzvX.map&&window.
  css();zet();setInterval(function(){if(!d.hidden)zet()},12e4)})}
 fetch(W+'/dag').then(function(r){return r.json()}).then(function(j){if(!j||!j.t||Date.now()-j.t>8*36e5)return;
  if(P==='/')wacht(function(){return d.querySelector('#mzth [data-b="reizen"]')},function(x){var e=blok(j,'h2',0,1);if(!e)return;var s=d.createElement('section');s.className='vak lui';s.setAttribute('data-b','vluchten');e.style.marginBottom='0';s.appendChild(e);x.parentNode.insertBefore(s,x)});
- else if(P==='/reizen')wacht(function(){return d.getElementById('mzrz-tools')},function(x){var e=blok(j,'h2',1,1);if(e)x.parentNode.insertBefore(e,x)});
+ else if(P==='/reizen')wacht(function(){return d.getElementById('mzrz-tools')},function(x){var e=blok(j,'h2',1,1);if(e){e.style.marginTop='28px';x.parentNode.insertBefore(e,x)}});
  else if(P==='/kaarten/vluchten')wacht(function(){return d.querySelector('#mzv-bord .bar')},function(x){var e=blok(j,'h2',1,0);if(e){e.querySelector('.mzvl-n:last-child').remove();x.parentNode.insertBefore(e,x)}});
  else if(P.indexOf('/kennisbank/')===0)wacht(function(){return d.querySelector('.blog-item-content .sqs-html-content h3')},function(x){var e=blok(j,'h2',1,1);if(e){e.style.margin='28px 0 36px';x.parentNode.insertBefore(e,x)}})
 }).catch(function(){});

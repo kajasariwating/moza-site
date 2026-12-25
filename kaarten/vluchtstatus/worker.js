@@ -84,7 +84,7 @@ export async function fr24(env, nu = new Date()) {
   return uit;
 }
 
-/* Live status voor het vluchtenbord. Cron elke 10 minuten van 17 tot 13 uur UTC (kost ongeveer 8 credits per keer). Bewaart per vlucht alleen vertrek en landing,
+/* Live status voor het vluchtenbord. Cron elke 15 minuten van 17 tot 13 uur UTC (kost ongeveer 9 credits per keer, dus zo'n 22.000 per maand). Bewaart per vlucht alleen vertrek en landing,
    afgerond op 5 minuten, hooguit 20 uur. MAX is een rem: Explorer geeft 30.000 credits per maand. */
 const MAX = 27000;
 const rond = t => { if (!t) return null; const n = Date.parse(/[zZ+]/.test(t.slice(10)) ? t : t + 'Z'); return isNaN(n) ? null : Math.round(n / 3e5) * 3e5; };
