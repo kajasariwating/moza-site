@@ -125,9 +125,14 @@ def bundels_maken(html):
         k = b.get('klasse', '')
         loader.append("if(%s)laad(%s,%s,%s);" % (b['test'], json.dumps(b['naam']), json.dumps(k), 'true' if b.get('kort') else 'false'))
     js = ("\n/* paginabundels (zie BUNDELS in bouw.py) */\ntry{(function(){var B=(cs.src||'').replace(/header\\.js(\\?.*)?$/,''),H=document.documentElement,"
-          "P=location.pathname.replace(/\\/+$/,'').toLowerCase()||'/';if(!B)return;"
+          "P=location.pathname.replace(/\\/+$/,'').toLowerCase()||'/',R='https://live.moza.nu/reserve/dist/';if(!B)B=R;"
           "function laad(n,k,kort){if(k){H.classList.add(k);if(kort)setTimeout(function(){H.classList.remove(k)},3000)}"
-          "var s=document.createElement('script');s.src=B+'bundel-'+n+'.js';s.async=true;s.onerror=function(){if(k)H.classList.remove(k)};document.head.appendChild(s)}"
+          # Laadt een bundel niet, dan proberen we de reserve op live.moza.nu. Lukt ook dat niet, dan pas de gewone pagina
+          # (en op /mijn-moza een duidelijke melding, want daaronder zit alleen een 404-pagina).
+          "function haal(b,mis){var s=document.createElement('script');s.src=b+'bundel-'+n+'.js';s.async=true;s.onerror=mis;document.head.appendChild(s)}"
+          "function op(){if(k)H.classList.remove(k);if(n==='mijnmoza')(function m(t){var e=document.querySelector('main .system-page');if(!e){if(t<60)setTimeout(function(){m(t+1)},150);return}"
+          "document.title='Mijn MOZA — MOZA';e.innerHTML='<h1>Mijn MOZA laadt even niet</h1><p>Controleer je internet en probeer het nog een keer.</p><p><a href=\"/mijn-moza\">Opnieuw proberen</a> · <a href=\"/account\">Direct naar je account</a></p>'})(0)}"
+          "haal(B,function(){if(B===R)op();else haal(R,op)})}"
           + ''.join(loader) + "})()}catch(e){}\n")
     return html, js
 
