@@ -27,7 +27,7 @@ function zeg(j){ /* [kop, uitleg, telling] */
  return null}
 function maand(j){var m=j.maand;if(!m||m.dagen<14||m.gemeten<100)return '';
  var a=Object.keys(m.al).filter(function(k){return AL[k]&&m.al[k].gemeten>=20}).map(function(k){return [AL[k],Math.round(m.al[k].optijd/m.al[k].gemeten*100)]}).sort(function(x,y){return y[1]-x[1]});
- return '<p class="mzvl-n"><b>De laatste '+m.dagen+' dagen:</b> '+Math.round(m.optijd/m.gemeten*100)+'% van de vluchten was op tijd.'+(a.length>1?' '+a.map(function(x){return x[0]+' '+x[1]+'%'}).join(', ')+'.':'')+' Op tijd is binnen een kwartier.</p>'}
+ return '<p class="mzvl-n"><b>De laatste '+m.dagen+' dagen:</b> '+Math.round(m.optijd/m.gemeten*100)+'% van de vluchten was op tijd.'+(a.length>1?' '+a.map(function(x){return x[0]+' '+x[1]+'%'}).join(', ')+'.':'')+' Op tijd is binnen een kwartier. Dit is een eigen telling van MOZA.nu.</p>'}
 var UIT='<p class="mzvl-n">Bron: Flightradar24. Van Trigana Air, Smart Air en een deel van Wings Air zijn er geen gegevens. Je maatschappij weet het als eerste.</p>';
 function blok(j,tag,extra,knop){var z=zeg(j);if(!z&&!extra)return null;css();var e=d.createElement('section');e.className='mzvl';e.setAttribute('aria-label','Vluchten van en naar Ambon');
  e.innerHTML='<'+tag+'>Vluchten van en naar Ambon</'+tag+'>'+(z?'<p><span class="mzvl-dg">'+z[0]+':</span> '+z[1]+'</p>'+vakken(z[2]):'')+(extra?maand(j):'')+UIT+(knop?'<a class="mzvl-b" href="'+K+'">Bekijk het vluchtenbord →</a>':'');return e}
