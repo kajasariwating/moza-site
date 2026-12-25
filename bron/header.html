@@ -2142,6 +2142,44 @@ html.moza-dark .mz-search .ms-fam a.ms-fam-v,html.moza-dark .mz-search .ms-fam-b
 html.moza-dark .mz-search .ms-fam-d>span{background:#32367A;color:#ECECF1!important;border-color:#ECECF1}
 html.moza-dark .mz-search .ms-fam-d .ms-fam-g{background:#23265A;color:#ECECF1!important;border-color:#ECECF1}
 </style>
+<!-- mz-doszoek: dossierpagina's bovenaan in het zoekvenster en op /search. Alleen dossiers die live staan. Woorden: begin van een woord is genoeg. -->
+<style id="mz-doszoek-css">
+.mzdz{margin:0 0 22px!important;padding:0!important;list-style:none!important;display:grid;gap:10px}
+.mzdz li{margin:0!important;padding:0!important;border:0!important;list-style:none!important}
+html body .mzdz a{display:block!important;border:3px solid #1A1E45!important;background:#FFDD57!important;color:#1A1E45!important;-webkit-text-fill-color:#1A1E45;padding:14px 18px!important;text-decoration:none!important;box-shadow:5px 5px 0 #2A339C;margin:0 5px 5px 0!important}
+html body .mzdz a:hover,html body .mzdz a.sel,html body .mzdz a:focus-visible{box-shadow:5px 5px 0 #EE6AA4;outline:0}
+.mzdz i{display:inline-block;font-style:normal;background:#1A1E45;color:#FFDD57;-webkit-text-fill-color:#FFDD57;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;margin:0 0 6px}
+html body .mzdz b{display:block!important;font-size:20px!important;font-weight:900!important;line-height:1.2!important;color:inherit!important}
+html body .mzdz small{display:block!important;font-size:15px!important;line-height:1.4!important;color:inherit!important;opacity:1!important;margin-top:3px}
+html body .mzdz mark{background:#fff;color:inherit}
+html.moza-dark body .mzdz a{border-color:#ececf1!important}
+</style>
+<script id="mz-doszoek-js">
+(function(){
+var D=[
+ {u:'/erkenning',l:1,t:'Van excuses naar erkenning',x:'Wat is er beloofd, wat gebeurt er en wat is nog open? Met tijdlijn en al het nieuws.',w:'excuses excuus erkenning erkend erkennen motie-ceder ceder motie kitlv jetten kabinet nationale agenda erkenningsagenda erkenningstraject onderzoeksagenda backpay soldij weduwe weduwen gebaar limo ulu kora monument grafrechten graven grafstatus rechtsherstel compensatie herstel'},
+ {u:'/natuur-en-rampen',t:'Natuur en rampen op de Molukken',x:'Live kaarten, het laatste nieuws en uitleg over vuur, aarde en zee.',w:'natuur rampen ramp brand branden bosbrand bosbranden rook fijnstof aardbeving aardbevingen beving bevingen tsunami vulkaan vulkanen overstroming overstromingen aardverschuiving noodweer ontbossing bos bossen nikkel mijnbouw klimaat klimaatverandering koraal kakatoe dieren afval plastic sasi luchtkwaliteit'},
+ {u:'/zorg-en-gezondheid',t:'Zorg en gezondheid in de Molukse familie',x:'Hulp bij dementie, mantelzorg, wonen met zorg en je eigen gezondheid.',w:'zorg gezondheid dementie alzheimer vergeetachtig mantelzorg mantelzorger diabetes suikerziekte bloeddruk hart verpleeghuis zorghuis pgb trauma traumas psycholoog hulpverlener rouw eenzaam eenzaamheid ouderen ziek ziekte huisarts pelita lsmo'},
+ {u:'/slavernijverleden',t:'Slavernij en koloniaal verleden',x:'Een tijdlijn van 1599 tot nu, met uitleg, nieuws en boeken.',w:'slavernij slavernijverleden slaaf slaven koloniaal koloniale kolonialisme voc coen perkenier perkeniers perkeniersstelsel hongi hongitochten hoamoal specerijen nootmuskaat kruidnagel roofkunst wandan hikayat banda 1621'},
+ {u:'/moluks-maleis',t:'Leer Moluks Maleis',x:'Begin met een paar zinnen, tel tot tien en vind een cursus.',w:'maleis taal taalles talen bahasa ambonees melayu woordenlijst woordenboek spreekwoorden tellen getallen dangke cursus taalcursus totaal'},
+ {u:'/film-en-muziek',t:'Molukse film en muziek',x:'Wat je kunt kijken en luisteren en wie het maakt.',w:'film films filmmaker documentaire documentaires docu serie series podcast podcasts muziek muzikant band bands massada smandem rapper jooz rindu tifa totobuang hawaiian lagu liedjes liederen zanger pulang punt'}
+];
+var LOS={moluks:1,molukse:1,molukken:1,molukkers:1,molukker:1,maluku:1,ambon:1,en:1,de:1,het:1,een:1,van:1,in:1,op:1,met:1,voor:1,naar:1,is:1,wat:1,hoe:1,ik:1,je:1,over:1,aan:1,bij:1,dossier:1,nieuws:1,waar:1,wie:1,waarom:1,wanneer:1,zijn:1,er:1,mijn:1};
+var klaar=0;
+function norm(q){return String(q||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+D.forEach(function(d){d.k=d.w.split(' ')});
+function esc(q){return String(q).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function vind(q){var W=norm(q).split(/[^a-z0-9-]+/).filter(function(w){return w&&!LOS[w]});if(!W.length)return [];
+ return D.map(function(d){if(!d.l)return null;var n=0,ok=W.every(function(w){var i=-1;for(var k=0;k<d.k.length;k++){if(d.k[k]===w){i=2;break}if(w.length>2&&d.k[k].indexOf(w)===0)i=1}if(i>0)n+=i;return i>0});return ok?[n,d]:null}).filter(Boolean).sort(function(a,b){return b[0]-a[0]}).slice(0,2).map(function(x){return x[1]})}
+function html(q,hl){var L=vind(q);return L.length?'<ul class="ms-list mzdz">'+L.map(function(d){return '<li><a href="'+d.u+'"><i>Dossier</i><b>'+(hl?hl(d.t):esc(d.t))+'</b><small>'+esc(d.x)+'</small></a></li>'}).join('')+'</ul>':''}
+function laad(f){if(klaar)return;klaar=1;Promise.all(D.filter(function(d){return !d.l}).map(function(d){return fetch(d.u,{method:'HEAD',credentials:'omit'}).then(function(r){if(r.ok)d.l=1}).catch(function(){})})).then(function(){if(f)f()})}
+window.MZDOS={vind:vind,html:html,laad:laad};
+/* zoekpagina: dossier boven de resultaten */
+if(/^\/search\/?$/.test(location.pathname)){var zet=function(){var m=document.querySelector('.zp-main');if(!m)return;var i=document.querySelector('.mzs-hero input, .sqs-search-page-input input'),q=(i&&i.value.trim())||'';if(!q)try{q=new URLSearchParams(location.search).get('q')||''}catch(e){}
+  var o=m.querySelector('.mzdz'),h=html(q);if(o&&o.mzq===h)return;if(o)o.remove();if(!h)return;var t=document.createElement('div');t.innerHTML=h;var u=t.firstChild;u.mzq=h;m.insertBefore(u,m.firstChild)};
+ laad(zet);setInterval(zet,600)}
+})();
+</script>
 <script id="mz-search-js">
 (function(){
   var desk=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
@@ -2239,18 +2277,18 @@ function hl(t,ws){var s=esc(t);ws.forEach(function(w){if(w.length<2)return;var r
   var GS={},gsT=null;function gsGet(q){var k=norm(q).trim();if(GS[k])return GS[k];clearTimeout(gsT);gsT=setTimeout(function(){if(GS[k])return;GS[k]={busy:1,L:[]};fetch('/api/search/GeneralSearch'+Q+'q'+EQ+encodeURIComponent(q)+AMP+'p'+EQ+'0').then(function(r){return r.json();}).then(function(d){GS[k]={L:(d.items||[]).filter(function(i){return /^\/(lezen|kennisbank)\//.test(i.itemUrl||'');}).map(function(i){var o={t:strip(i.title),u:i.itemUrl,x:strip(i.excerpt)||(i.publishOn?new Date(i.publishOn).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):''),g:'',d:i.publishOn||0};o.nt=norm(o.t);o.na=o.nt;return o;})};}).catch(function(){GS[k]={L:[]};}).then(onPage);},250);return {busy:1,L:[]};}
   function gsMix(q,kb,lz){var g=gsGet(q),seen={};kb.concat(lz).forEach(function(i){seen[String(i.u).replace(/\/$/,'')]=1;});g.L.forEach(function(o){var u=String(o.u).replace(/\/$/,'');if(seen[u])return;seen[u]=1;var L=/^\/kennisbank\//.test(u)?kb:lz;if(L.length<5)L.push(o);});return g.busy;}
   function render(soft){var q=input.value.trim();var mf=out&&out.querySelector('.mza');if(soft&&mf&&(mf.contains(document.activeElement)||mf.querySelector('.mza-dank:not([hidden])')))return;if(q.length<2){idle();return;}
-var ws=norm(q).split(/\s+/).filter(Boolean);var all='/search'+Q+'q'+EQ+encodeURIComponent(q);
+var ws=norm(q).split(/\s+/).filter(Boolean);var all='/search'+Q+'q'+EQ+encodeURIComponent(q);var DZ=window.MZDOS?MZDOS.html(q,function(t){return hl(t,ws)}):'';if(window.MZDOS)MZDOS.laad(onPage);
 if(!data)load();
 var kb=find(data.kb,ws,5),lz=find(data.lz,ws,5);gsMix(q,kb,lz);var fh=famHits(q).h;if(fh.length&&ws.length===1){var fw=ws[0],vk=function(l){var a=[],b=[];l.forEach(function(i){var t=norm(i.t+' '+(i.x||''));if(t.indexOf(fw)>-1)a.push(i);else{b.push(i);}});b.forEach(function(i){i.fm=1;});return a.concat(b);};kb=vk(kb);lz=vk(lz);}var pr=find(data.pr,ws,4),on=find(data.on,ws,3),ka=find(data.ka,ws,3),og=find(data.og||[],ws,4),mn=find(data.mn||[],ws,3),ev=find(data.ev||[],ws,4),dp=find(data.dp||[],ws,4),bg=find(data.bg||[],ws,3),jt=find(data.jt||[],ws,4),bb=find(data.bb||[],ws,4);
 var none=!bb.length&&!dp.length&&!bg.length&&!jt.length&&!ev.length&&!mn.length&&!og.length&&!kb.length&&!lz.length&&!pr.length&&!on.length&&!ka.length;
-if(none&&(!data.done||(GS[norm(q).trim()]||{busy:1}).busy)){var FBl=FAM?famBlok(q,false):'';out.innerHTML=FBl+'<p class="ms-none">Zoeken…</p>';return;}
+if(none&&(!data.done||(GS[norm(q).trim()]||{busy:1}).busy)){var FBl=FAM?famBlok(q,false):'';out.innerHTML=DZ+FBl+'<p class="ms-none">Zoeken…</p>';return;}
 var nTr=bb.length+kb.length+lz.length+pr.length+on.length+ka.length+og.length+mn.length+ev.length+dp.length+bg.length+jt.length;if(data.done)zMeet(q,nTr,kb.length);
-if(none){var FB0=famBlok(q,true);if(FB0){out.innerHTML=FB0+'<a class="ms-all" href="'+all+'">Zoek overal naar “'+esc(q)+'” →</a>';sel=-1;return;}out.innerHTML='<p class="ms-none">Geen snelle treffers voor <b>“'+esc(q)+'”</b>. Zoek in de hele site:</p><a class="ms-all" href="'+all+'">Zoek overal naar “'+esc(q)+'” →</a>';sel=-1;return;}
+if(none){var FB0=famBlok(q,true);if(FB0){out.innerHTML=DZ+FB0+'<a class="ms-all" href="'+all+'">Zoek overal naar “'+esc(q)+'” →</a>';sel=-1;return;}out.innerHTML=DZ+(DZ?'<p class="ms-none">Zoek verder op <b>“'+esc(q)+'”</b>:</p><a class="ms-all" href="'+all+'">Alle resultaten →</a>':'<p class="ms-none">Geen snelle treffers voor <b>“'+esc(q)+'”</b>. Zoek in de hele site:</p><a class="ms-all" href="'+all+'">Zoek overal naar “'+esc(q)+'” →</a>');sel=-1;return;}
 function grp(l,lab,cls,fn){return l.length?'<div class="ms-g"><span class="ms-l">'+lab+'</span><ul class="ms-list'+(cls?' '+cls:'')+'">'+l.map(function(x){return fn(x,ws);}).join('')+'</ul></div>':'';}
 var OG=grp(og,'Organisaties','ms-og',li),ogTop=og.length&&ws.every(function(w){return og[0].nt.indexOf(w)>-1;});function top(l){return l.length&&ws.every(function(w){return l[0].nt.indexOf(w)>-1;});}var JT=grp(jt,'Jaartallen','ms-jt',li),BG=grp(bg,'Begrippen','ms-bg',li),DP=grp(dp,'Dorpen op Kabar Maluku Live','ms-ka',kli),jtTop=top(jt),bgTop=top(bg),dpTop=top(dp);
 var A=(jtTop?JT:'')+(bgTop?BG:'')+(ogTop?OG:'')+grp(kb,'Kennisbank','',li)+(ogTop?'':OG)+(bgTop?'':BG)+(jtTop?'':JT)+grp(on,'Onderzoek','ms-on',li),B=(dpTop?DP:'')+grp(ev,'Agenda','ms-ev',li)+grp(lz,'Artikelen','',li)+grp(mn,'Expositie MENA','',li)+grp(ka,'Kaarten','ms-ka',kli)+(dpTop?'':DP),C=grp(bb,'Beeldbank','ms-bb',bli)+grp(pr,'Toko Buku','ms-prods',pli);
 var cols=[];if(A)cols.push('<div class="ms-c">'+A+'</div>');if(B)cols.push('<div class="ms-c">'+B+'</div>');if(C)cols.push('<div class="ms-c ms-prc">'+C+'</div>');
-out.innerHTML=famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.join('')+'</div><a class="ms-all" href="'+all+'">Alle resultaten voor “'+esc(q)+'” →</a>';sel=-1;}
+out.innerHTML=DZ+famBlok(q,false)+'<div class="ms-cols ms-n'+cols.length+'">'+cols.join('')+'</div><a class="ms-all" href="'+all+'">Alle resultaten voor “'+esc(q)+'” →</a>';sel=-1;}
   function pli(i,ws){var img=i.i?'<img src="'+esc(i.i)+Q+'format'+EQ+'100w" alt="" loading="eager" decoding="async">':'<i></i>';var pz=i.so?'Uitverkocht':(i.p!==''?'\u20ac\u00a0'+Number(i.p).toFixed(2).replace('.',','):'');return '<li><a href="'+esc(i.u)+'">'+img+'<span><b>'+hl(i.t,ws)+'</b>'+(pz?'<small>'+pz+'</small>':'')+'</span></a></li>';}
   function items(){return [].slice.call(out.querySelectorAll('.ms-list a'));}
   function mark(){items().forEach(function(a,i){a.classList.toggle('sel',i===sel);if(i===sel)a.scrollIntoView({block:'nearest'});});}
