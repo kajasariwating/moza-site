@@ -16,4 +16,6 @@ De testpagina gebruikt het palet "Sticker met geel" (`PALET` in bouw.py). `scrip
 
 ## Winkel: lijst-winkel.json
 
-`winkel.py` maakt elk uur `live.moza.nu/lijst-winkel.json`: alle producten van de Toko Buku met titel, foto, prijs en voorraad (18 kB ingepakt in plaats van 165 kB). Het blok `moza-v3r-js` in de header-injectie bouwt `/store` daar meteen mee op en haalt na het laden de actuele prijzen en voorraad uit Squarespace. Ontbreekt het lijstje of is het ouder dan 6 uur, dan wacht de winkel gewoon op Squarespace. In `winkel/` staan kleine versies van heel zware omslagen.
+`winkel.py` maakt elk uur `live.moza.nu/lijst-winkel.json`: alle producten van de Toko Buku met titel, foto, prijs en voorraad (18 kB ingepakt in plaats van 165 kB). Het blok `moza-v3r-js` in de header-injectie bouwt `/store` daar meteen mee op en haalt na het laden de actuele prijzen en voorraad uit Squarespace. Ontbreekt het lijstje of is het ouder dan 12 uur, dan wacht de winkel gewoon op Squarespace. In `winkel/` staan kleine versies van heel zware omslagen.
+
+De winkelcode zelf (`moza-v3r-js`) staat niet in de algemene injectie, maar in Squarespace bij de pagina Toko Buku: Page settings → Advanced → Page Header Code Injection. `mz-vroeg-js` (footer) en `mz-fetchcache` (header) houden rekening met deze code: wijzig je de een, test dan ook de ander.

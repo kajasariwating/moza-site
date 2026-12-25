@@ -40,7 +40,7 @@ def main():
     s = json.dumps({'t': int(time.time() * 1000), 'items': out}, ensure_ascii=False, separators=(',', ':'))
     (uit / 'lijst-winkel.json').write_text(s); print('lijst-winkel.json', len(out), 'producten', len(s))
 def veilig():
-    """Lukt het ophalen niet, neem dan het vorige lijstje mee. De winkel gebruikt het alleen als het jonger is dan 6 uur."""
+    """Lukt het ophalen niet, neem dan het vorige lijstje mee. De winkel gebruikt het alleen als het jonger is dan 12 uur."""
     try: main()
     except (Exception, SystemExit) as x:
         print('LET OP:', x); uit = pathlib.Path(next((s for a, s in zip(__import__('sys').argv, __import__('sys').argv[1:]) if a == '--uit'), '_site'))
