@@ -94,6 +94,9 @@ KLANK = {'nl-NL': 'ɛɪ ʌu œʏ ɑː eː øː ɛː ɔː oː b d k p t g ɦ f v 
 
 def keur(taal, paren):
     """Stopt met een duidelijke melding als een klank niet bestaat in die taal."""
+    paren = list(paren)
+    if len({w.lower() for w, _ in paren}) < len(paren):
+        raise SystemExit('Een woord staat dubbel in de uitspraaklijst (Google let niet op hoofdletters).')
     for w, ipa in paren:
         rest = re.sub('|'.join(map(re.escape, KLANK[taal])), '', ipa)
         if rest:
@@ -101,7 +104,7 @@ def keur(taal, paren):
 
 
 def uitspraak_voor(tekst, lijst):
-    return [(w, ipa) for w, ipa in sorted(lijst.items()) if re.search(r'(?<!\w)' + re.escape(w) + r'(?!\w)', tekst)]
+    return [(w, ipa) for w, ipa in sorted(lijst.items()) if re.search(r'(?<!\w)' + re.escape(w) + r'(?!\w)', tekst, re.I)]
 
 
 # ---- teller ----
