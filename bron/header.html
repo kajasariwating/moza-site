@@ -39,6 +39,8 @@ if(q){k=q[1];if(k==='schepen'&&!s)s=SCHIP['4-8']}
 if(!k||!G[k])return;
 var F={k:k,t:T[k]||''},H=document.documentElement;
 if(s)F.schip={s:'g',m:n.getMonth()+1,d:n.getDate(),j:1951,t:'De '+s[0]+' komt '+(s[4]||'')+'aan in '+s[1],g:0,u:s[2]?'/jaartallen#'+s[2]:'',r:s[3]||0};
+/* Pattimura altijd als eerste op 15 mei */
+if(k==='pattimura')F.schip={s:'g',m:n.getMonth()+1,d:n.getDate(),j:1817,t:'Begin van het verzet op Saparua onder Pattimura',g:0,u:'/jaartallen#1817-pattimura'};
 window.mzFeest=F;
 function maak(kern,letter,ring,wijzer){var g=G[k],kl={M:'#8EE6C4',Y:'#FFDD57',R:ring,W:wijzer};
  return 'url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='1 1 158 158'>"+g[3].replace(/'([MYRW])'/g,function(a,b){return "'"+kl[b]+"'"})+"<circle cx='"+g[0]+"' cy='"+g[1]+"' r='43' fill='"+kern+"'/><g transform='translate("+(g[0]-43)+" "+(g[1]-43)+") scale(.86)'><path transform='translate(13.532 58.672) scale(.02488)' fill='"+letter+"' d='"+MZ+"'/></g></svg>").replace(/'/g,'%27')+'")'}
