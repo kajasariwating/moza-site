@@ -90,9 +90,12 @@ const MAX = 27000;
 const rond = t => { if (!t) return null; const n = Date.parse(/[zZ+]/.test(t.slice(10)) ? t : t + 'Z'); return isNaN(n) ? null : Math.round(n / 3e5) * 3e5; };
 export async function live(env, nu = new Date()) {
   if (!env.FR24_KEY) return 'geen sleutel';
-  const mnd = 'credits:' + nu.toISOString().slice(0, 7), op = +(await env.VLUCHTEN.get(mnd) || 0);
+  /* Zuinig met opslaan: gratis mag het account 1.000 keer per dag schrijven en het voorlezen gebruikt daar 's nachts veel van.
+     Daarom alleen schrijven als er iets verandert, of anders eens per 40 minuten. De tegoedteller staat bij de status. */
+  const mnd = 'credits:' + nu.toISOString().slice(0, 7), so = JSON.parse(await env.VLUCHTEN.get('status') || '{"v":{}}');
+  const op = so.mnd === mnd ? so.cr : +(await env.VLUCHTEN.get(mnd) || 0);
   if (op > MAX) return 'tegoed op';
-  const oud = JSON.parse(await env.VLUCHTEN.get('status') || '{"v":{}}').v, v = {};
+  const oud = so.v, v = {};
   for (const [id, x] of Object.entries(oud)) if (+nu - (x.l || x.t) < 20 * 36e5) v[id] = x;
   const iso = n => new Date(n).toISOString().slice(0, 19) + 'Z'; let cr = 0, fout = null;
   /* twee keer per dag de hele dag in een keer (ongeveer 70 credits), zodat er niets tussen de rondes door valt */
@@ -108,8 +111,9 @@ export async function live(env, nu = new Date()) {
       if (f.flight && (t || l)) v[k + ' ' + f.flight + ' ' + f.fr24_id] = { t, l };
     }
   }
-  await env.VLUCHTEN.put('status', JSON.stringify({ t: +nu, fout, v }));
-  await env.VLUCHTEN.put(mnd, String(op + cr), { expirationTtl: 70 * 864e2 });
+  const rondes = Math.min(3, Math.max(1, Math.round((+nu - (so.t || 0)) / 9e5)));   // overgeslagen rondes tellen mee voor het tegoed
+  if (wijd || fout !== (so.fout || null) || !so.t || so.mnd !== mnd || +nu - so.t > 39 * 6e4 || JSON.stringify(v) !== JSON.stringify(oud))
+    await env.VLUCHTEN.put('status', JSON.stringify({ t: +nu, fout, v, mnd, cr: op + cr * rondes }));
   if (wijd && !fout) await env.VLUCHTEN.put(wk, '1', { expirationTtl: 3 * 864e2 });
   await tel(env, nu, v, wijd, op + cr);
   return fout || 'ok ' + cr;
@@ -183,9 +187,9 @@ async function tel(env, nu, v, wijd, credits) {
   else if (oud.dag === gd) uit.gisteren = { dag: gd, ...oud.vandaag, ...zinnen(gd, oud.vandaag, true), zeker: oud.compleet === 1 };
   uit.compleet = wijd || oud.dag === vd && oud.compleet ? 1 : 0;
   uit.zin = uit.compleet ? zinnen(vd, uit.vandaag, false) : null;
-  await env.VLUCHTEN.put('d:' + vd, JSON.stringify(lijst), { expirationTtl: 400 * 864e2 });
+  if (oud.dag && oud.dag !== vd && oud.lijst) await env.VLUCHTEN.put('d:' + oud.dag, JSON.stringify(oud.lijst), { expirationTtl: 400 * 864e2 });   // dag voorbij: bewaren voor de maandcijfers
   if (wijd || !uit.maand || uit.maand.dagen < 29 || uit.maand.ver !== 3) uit.maand = await maand(env, ro, nu);
-  await env.VLUCHTEN.put('dag', JSON.stringify(uit));
+  if (wijd || oud.dag !== vd || +nu - (oud.t || 0) > 39 * 6e4 || !oud.maand || oud.maand.ver !== uit.maand.ver || JSON.stringify(oud.lijst) !== JSON.stringify(lijst)) await env.VLUCHTEN.put('dag', JSON.stringify(uit));
 }
 /* Laatste 30 dagen: hoe vaak vertrok een vlucht op tijd? Uit d:<dag> (eigen telling) of fr24:<dag> (nagehaald). */
 export async function maand(env, ro, nu) {
