@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as m:                                        
     assert sum(json.loads((pathlib.Path(m) / 'stand.json').read_text()).values()) > 0
 maak.keur('nl-NL', json.loads((maak.HIER / 'uitspraak.json').read_text(encoding='utf8')).items())
 for v in json.loads((maak.HIER / 'woorden-schrijfwijze.json').read_text(encoding='utf8')).values():
-    stem, ipa = woorden_py.ontleed(v, basis); maak.keur(stem[:5], ipa)
+    naam, ipa = woorden_py.ontleed(v, basis); maak.keur(naam[:5], ipa)
 try: maak.keur('id-ID', [('x', 'ˈpeːla')]); assert 0
 except SystemExit: pass
 with tempfile.TemporaryDirectory() as m:                                                # een storing: de rest gaat door
