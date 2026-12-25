@@ -21,15 +21,39 @@ if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
   /* labeltje Schrijfwijzer (mz-sw-js) hoort in de kop, naast de leestijd */
   var k=0,iv=setInterval(function(){var c=q('.mz-sw-chip'),r=q('.moza-chiprow');if(c&&r){clearInterval(iv);if(!r.contains(c)){var t=r.querySelector('.moza-leestijd'),d=r.querySelector('.blog-item-author-date-wrapper')||r;if(t)t.parentNode.insertBefore(c,t.nextSibling);else d.appendChild(c)}}else if(++k>100)clearInterval(iv)},200)}
 }catch(e){}
+/* Kennisbank op telefoon: het artikel begint meteen op zijn goede plek, onder de volledige vaste kop (met zoekveld en strook Vandaag), ook als die er nog niet staat.
+   Eerst stond de titel seconden half achter de kop en versprong daarna de hele pagina. De hoogte van de kop wordt per scherm onthouden. */
+if(KB&&window.MZleestijd)try{window.MZleestijd()}catch(e){}
+var tel=KB&&window.innerWidth<980&&window.ResizeObserver&&window.MZfixOverlap;
+if(tel)try{
+ var tw=H.classList.contains('mz-tw')?1:0,KH='mzKopH'+tw+'-'+window.innerWidth,bek=0;try{bek=+localStorage.getItem(KH)||0}catch(e){}
+ var klaarKop=0,reserveer=function(){if(!klaarKop&&q('.mkb-left'))window.MZfixOverlap(2,bek||(window.innerWidth<768?(tw?225:173):0))};
+ var onder=function(){var h=q('#header'),z=q('#mz-kop .zv-mw');if(!h||!z||!z.offsetHeight||(window.scrollY||0)>4)return;var hb=Math.round(h.getBoundingClientRect().bottom);
+  if(hb<z.getBoundingClientRect().bottom-8)return;klaarKop=1;window.MZfixOverlap(2);try{localStorage.setItem(KH,hb)}catch(e){}};
+ var hd=q('#header');if(hd){var ro=new ResizeObserver(onder);ro.observe(hd);setTimeout(function(){ro.disconnect()},12000)}
+}catch(e){tel=0}
+/* Computer: schuif mee zodra de kop groeit en onthoud de eindhoogte voor het volgende artikel */
+if(KB&&!tel&&window.MZfixOverlap&&window.ResizeObserver)try{
+ var KB2='mzKopB-'+window.innerWidth,vast=0,mee=function(){var h=q('#header');if(!h||(window.scrollY||0)>4)return;window.MZfixOverlap(2,Math.max(vast,Math.round(h.getBoundingClientRect().bottom)))};
+ try{vast=+localStorage.getItem(KB2)||0}catch(e){}if(vast>400)vast=0;
+ window.__mzOnder=mee;var hb2=q('#header');if(hb2){var ro2=new ResizeObserver(function(){if(q('.mkb-left'))mee()});ro2.observe(hb2);
+  var bewaar=function(){vast=0;mee();if((window.scrollY||0)<=4)try{localStorage.setItem(KB2,Math.round(hb2.getBoundingClientRect().bottom))}catch(e){}};
+  window.addEventListener('load',function(){setTimeout(bewaar,2500)});setTimeout(function(){ro2.disconnect()},12000)}
+}catch(e){}
+/* De browser meet een tekst of foto die van doorzichtig naar zichtbaar gaat pas als hij opnieuw wordt getekend. Teken het artikel daarom een keer
+   opnieuw zodra het wachtscherm weg is: dan klopt de gemeten laadtijd (Plausible, doel Laadtijd) met wat de lezer ziet. Je ziet er niets van. */
+if(H.classList.contains('mz-wacht')&&window.MutationObserver)try{var mw=new MutationObserver(function(){if(H.classList.contains('mz-wacht'))return;mw.disconnect();
+ setTimeout(function(){var e=q('.blog-item-content'),g=q('.moza-hero img');if(e)e.style.textShadow='0 0 0 transparent';if(g)g.style.objectPosition='50% 49.9%';setTimeout(function(){if(e)e.style.textShadow='';if(g)g.style.objectPosition=''},400)},60)});mw.observe(H,{attributes:true,attributeFilter:['class']})}catch(e){}
 var n=0,ok=0,stil=0,was='';
 (function kijk(){
  if(!H.classList.contains('mz-wacht'))return;
  if(!ok&&(KB?q('.mkb-left'):(H.classList.contains('moza-nl')&&!H.classList.contains('moza-wait'))))ok=1;
  if(ok){
+  if(tel)reserveer();else if(KB&&window.__mzOnder)window.__mzOnder();
   var h=q('#header'),z=q('#mz-kop .zv-mw'),c=q('.blog-item-content'),hb=h?h.getBoundingClientRect().bottom:0,nu=Math.round(hb)+'|'+(c?Math.round(c.getBoundingClientRect().top):0);
-  var kop=!z||!z.offsetHeight||hb>=z.getBoundingClientRect().bottom-60;
+  var kop=tel||!z||!z.offsetHeight||hb>=z.getBoundingClientRect().bottom-60;
   stil=nu===was&&kop?stil+1:0;was=nu;
-  if(stil>=4){if(window.mzKlaar)window.mzKlaar();return}
+  if(stil>=(tel?1:4)){if(window.mzKlaar)window.mzKlaar();return}
  }
  if(++n<120)setTimeout(kijk,40)})();
 })();
@@ -330,6 +354,7 @@ var n=0,ok=0,stil=0,was='';
     if(/^\/kennisbank\/[^/]+/.test(p)) kort();
     if(/^\/lezen\/[^/]+/.test(p)) side();
   }
+  if(/^\/kennisbank\/[^/]+/.test(location.pathname)) kort(); /* meteen: het artikel staat al boven dit script, zo verspringt het niet later */
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('mercury:load', run);
 })();

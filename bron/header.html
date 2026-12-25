@@ -304,6 +304,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
       var last=items[items.length-1]; last.parentNode.insertBefore(chip, last.nextSibling);
     });
   }
+  window.MZleestijd=leestijd; /* kennisbank: mz-vroeg-js roept dit al aan voor het artikel in beeld komt */
   function run(){
     document.querySelectorAll('.header-nav-list').forEach(function(list){
       if(list.getAttribute('data-moza')) return; list.setAttribute('data-moza','1');
@@ -488,20 +489,23 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
     H.classList.toggle('moza-menu-open',h.classList.contains('header--menu-open'));
   }
   var fixedDone=false;
-  function fixOverlap(vroeg){
+  function fixOverlap(vroeg,verwacht){
     if(fixedDone||(window.scrollY||0)>4) return; var h=header(), pg=document.getElementById('sections')||document.getElementById('page'); if(!h||!pg) return;
     var hb=h.getBoundingClientRect().bottom, min=1e9, n=0, it=document.createTreeWalker(pg,4), t;
+    if(verwacht) hb=verwacht;
     /* Vroeg (telefoon): de strook Op deze dag komt nog in de kop; tel zijn hoogte alvast mee zodat er later niets verschuift */
-    if(vroeg&&H.classList.contains('mz-tw')&&!document.querySelector('.mz-toen-in')) hb+=52;
+    if(vroeg&&vroeg!==2&&H.classList.contains('mz-tw')&&!document.querySelector('.mz-toen-in')) hb+=52;
     while((t=it.nextNode())&&n<600){ if(!t.nodeValue.trim()) continue; var e=t.parentElement; if(!e||!e.offsetParent) continue; n++;
       var cs=getComputedStyle(e); if(cs.visibility==='hidden'||cs.opacity==='0') continue; var r=e.getBoundingClientRect(); if(r.height<6||r.width<6) continue;
       if(e.closest('[style*="position: fixed"],.sqs-share-buttons,.moza-share,[class*="share"]')) continue; if(r.top<min) min=r.top; }
     if(min===1e9) return; var cur=parseFloat(getComputedStyle(H).getPropertyValue('--moza-extra'))||0;
     if(min<hb+6){ H.style.setProperty('--moza-extra',Math.round(cur+hb+12-min)+'px'); }
+    else if(vroeg===2&&cur>0&&min>hb+14){ H.style.setProperty('--moza-extra',Math.max(0,Math.round(cur+hb+12-min))+'px'); }
     if(!vroeg) fixedDone=true;
   }
   /* Eigen blokken die bij het laden al hun inhoud hebben (zoals /reizen) roepen dit direct na het opbouwen aan, voor de eerste tekening. Zo staat de pagina meteen goed onder de kop in plaats van later omlaag te springen. */
-  window.MZfixOverlap=function(){ measure(); fixOverlap(true); };
+  /* MZfixOverlap(2): de kop heeft zijn eindhoogte al, dus niets extra meetellen. MZfixOverlap(2,hoogte): reserveer alvast ruimte voor een kop van die hoogte (mz-vroeg-js) */
+  window.MZfixOverlap=function(s,verwacht){ measure(); fixOverlap(s===2?2:true,s===2?verwacht:0); };
   function onScroll(){ if(!raf) raf=requestAnimationFrame(measure); }
   window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll);
   /* "Store" heet voortaan Toko Buku in zichtbare teksten */
