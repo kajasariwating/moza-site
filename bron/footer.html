@@ -72,7 +72,7 @@ var n=0,ok=0,stil=0,was='';
 
   function loadGlossary() {
     /* Squarespace 7.1 zet sectie-inhoud niet in ?format=json, dus we lezen de pagina-HTML zelf */
-    return fetch(GLOSSARY_URL).then(function (r) { return r.text(); }).then(function (html) {
+    return (window.mzRust ? window.mzRust() : Promise.resolve()).then(function () { return fetch(GLOSSARY_URL); }).then(function (r) { return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var root = doc.querySelector('#sections') || doc;
       var out = [];
