@@ -3074,6 +3074,8 @@ html.moza-dark #mz-hn .hn-2 a{background:#16183A!important}
 html.moza-dark #mz-hn .hn-2 .hn-t,html.moza-dark #mz-hn .hn-2 i{color:#FBF6EE!important}
 html.moza-dark #mz-hn .hn-2 .hn-l{color:#FFDD57!important}
 html.moza-dark #mz-hn .hn-2 a:hover,html.moza-dark #mz-hn .hn-2 a:focus-visible{background:#23265A!important}
+/* Vangnet: komt het uitgelichte verhaal toch in het raster, dan onderaan */
+.blog-item-content-wrapper>a.mzc-uit{order:9!important;grid-column:1/-1}
 /* Staat "Lees hierna" er, dan gaan de andere leesblokken weg (ze blijven in de code en komen terug als dit blok er niet is) */
 html.mz-hn-aan .mzd-vr,html.mz-hn-aan a.mz-mid,html.mz-hn-aan a.mz-rend,html.mz-hn-aan .moza-leesook,html.mz-hn-aan .mz-next:not(.mz-vv),
 html.mz-hn-aan .mz-vv .vv-h,html.mz-hn-aan .mz-vv .vv-big,html.mz-hn-aan .mz-vv .vv-list,html.mz-hn-aan .mzc-uit.mz-hn-dubbel{display:none!important}
@@ -3178,7 +3180,8 @@ html.mz-hn-steun .mz-nbcta,html.mz-hn-nb .mzda-inline,html.mz-hn-am .mz-nbcta,ht
       var u=document.querySelector('.mzc-uit');
       if(u&&!u.__hn){u.__hn=1;
         if(L.slice(0,3).some(function(x){return pad(x[0])===pad(u.getAttribute('href'))}))u.classList.add('mz-hn-dubbel');
-        else{var lo=document.querySelector('.moza-leesook');if(KB&&lo)lo.parentNode.insertBefore(u,lo);else c.appendChild(u)}}
+        else{/* Nooit los in het raster (.mkb-grid): daar krijgt het op telefoon volgorde 0 en springt het boven het artikel */
+          var lo=document.querySelector('.moza-leesook'),ra=c.closest('.blog-item-content-wrapper');if(KB&&lo&&ra&&ra.contains(lo))ra.parentNode.insertBefore(u,ra.nextSibling);else if(KB&&lo)lo.parentNode.insertBefore(u,lo);else c.appendChild(u)}}
       H.classList.toggle('mz-hn-boek',!!document.querySelector('.mzc-boek'));
       if(++n<1200)setTimeout(bij,n<40?250:1000);
     })();
