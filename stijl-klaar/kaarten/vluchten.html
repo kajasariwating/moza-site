@@ -3,95 +3,93 @@
 var AMQ=[-3.7103,128.089];
 var AL=[['Batik Air','ID'],['Citilink','QG'],['Garuda Indonesia','GA'],['Lion Air','JT'],['Trigana Air','IL'],['Wings Air','IW']];
 /* [plaats, uitleg, luchthaven, iata, lat, lon, groep, vluchten per maand, maatschappijen, seizoen]
-   groep: M = provincie Maluku, U = Maluku Utara, P = Papua, I = rest van Indonesië */
+   groep: M = Maluku, U = Maluku Utara, P = Papua, I = rest van Indonesië */
 var R=[
-['Jakarta','Hoofdstad, overstap naar Europa','Soekarno-Hatta','CGK',-6.1256,106.656,'I',51,'Batik Air, Citilink, Garuda Indonesia, Lion Air',''],
-['Makassar','Sulawesi, veel overstappen','Sultan Hasanuddin','UPG',-5.0755,119.5537,'I',49,'Batik Air, Lion Air',''],
-['Surabaya','Oost-Java','Juanda','SUB',-7.3798,112.787,'I',13,'Lion Air',''],
-['Langgur','Kei-eilanden','Karel Sadsuitubun','LUV',-5.7603,132.7594,'M',19,'Lion Air, Wings Air',''],
-['Dobo','Aru-eilanden','Rar Gwamar','DOB',-5.7737,134.2092,'M',17,'Wings Air','okt–mrt'],
-['Saumlaki','Tanimbar','Mathilda Batlayeri','SXK',-7.8484,131.3371,'M',17,'Wings Air','okt–mrt'],
-['Namlea','Buru','Namniwel','NAM',-3.1432,126.9765,'M',17,'Wings Air','okt–mrt'],
-['Namrole','Zuid-Buru','Namrole','NRE',-3.8552,126.7009,'M',6,'Trigana Air',''],
-['Tiakur','Moa, Maluku Barat Daya','Jos Orno Imsula','JIO',-8.1407,127.9097,'M',6,'Trigana Air',''],
-['Kufar','Seram Bagian Timur','Kufar','KFR',-3.4626,130.7906,'M',4,'Trigana Air',''],
-['Ternate','Maluku Utara','Sultan Babullah','TTE',0.831,127.3816,'U',17,'Wings Air','okt–mrt'],
-['Sanana','Sula, Maluku Utara','Emalamo','SQN',-2.1004,125.9658,'U',4,'Trigana Air',''],
-['Sorong','Papua Barat Daya','Domine Eduard Osok','SOQ',-0.894,131.287,'P',18,'Lion Air',''],
-['Nabire','Papua Tengah','Douw Aturure','NBX',-3.398,135.3931,'P',18,'Batik Air','']];
+['Jakarta','Hoofdstad, overstap naar Europa','Soekarno-Hatta','CGK',-6.1256,106.656,'I',100,'Batik Air, Citilink, Garuda Indonesia, Lion Air',''],
+['Makassar','Sulawesi, veel overstappen','Sultan Hasanuddin','UPG',-5.0755,119.5537,'I',61,'Batik Air, Lion Air',''],
+['Surabaya','Oost-Java','Juanda','SUB',-7.3798,112.787,'I',30,'Lion Air',''],
+['Langgur','Kei-eilanden','Karel Sadsuitubun','LUV',-5.7603,132.7594,'M',30,'Lion Air, Wings Air',''],
+['Dobo','Aru-eilanden','Rar Gwamar','DOB',-5.7737,134.2092,'M',30,'Wings Air',''],
+['Saumlaki','Tanimbar','Mathilda Batlayeri','SXK',-7.8484,131.3371,'M',30,'Wings Air',''],
+['Namlea','Buru','Namniwel','NAM',-3.1432,126.9765,'M',30,'Wings Air',''],
+['Namrole','Zuid-Buru','Namrole','NRE',-3.8552,126.7009,'M',13,'Trigana Air',''],
+['Tiakur','Moa, Maluku Barat Daya','Jos Orno Imsula','JIO',-8.1407,127.9097,'M',13,'Trigana Air',''],
+['Kufar','Seram Bagian Timur','Kufar','KFR',-3.4626,130.7906,'M',9,'Trigana Air','tijden niet online'],
+['Banda Neira','Banda-eilanden','Bandaneira','NDA',-4.5214,129.9054,'M',9,'Smart Air','klein vliegtuig'],
+['Wahai','Noord-Seram','Wahai','WBA',-2.8114,129.484,'M',9,'Smart Air','klein vliegtuig'],
+['Kisar','Maluku Barat Daya','John Becker','KSX',-8.0157,127.2002,'M',13,'Smart Air','klein vliegtuig'],
+['Ternate','Maluku Utara','Sultan Babullah','TTE',0.831,127.3816,'U',30,'Wings Air',''],
+['Sanana','Sula, Maluku Utara','Emalamo','SQN',-2.1004,125.9658,'U',13,'Trigana Air',''],
+['Sorong','Papua Barat Daya','Domine Eduard Osok','SOQ',-0.894,131.287,'P',30,'Lion Air',''],
+['Nabire','Papua Tengah','Douw Aturure','NBX',-3.398,135.3931,'P',30,'Batik Air','']];
 function code(t){return t.split(', ').map(function(n){var a=AL.filter(function(x){return x[0]===n})[0];return a?n+' ('+a[1]+')':n}).join(', ')}
-var BORD_STAND='stand 21 oktober 2026, winterdienstregeling';
+var BORD_STAND='stand 25 december 2026, rooster voor januari 2027';
 var S=[
 ['V','IW 1514','Wings Air','SXK','06:40','dagelijks',''],
 ['V','IW 1530','Wings Air','DOB','06:50','dagelijks',''],
-['V','ID 6267','Batik Air','UPG','06:50','dagelijks',''],
-['V','ID 6165','Batik Air','UPG','06:50','di do za zo',''],
-['V','ID 6164','Batik Air','NBX','07:10','dagelijks',''],
-['V','ID 6170','Batik Air','NBX','07:10','di do za',''],
-['V','JT 889','Lion Air','CGK','07:30','di do zo',''],
-['V','QG 211','Citilink','CGK','07:45','ma do vr zo',''],
-['V','IL 431','Trigana Air','NRE','08:00','ma wo vr za',''],
+['V','ID 6165','Batik Air','UPG','06:50','dagelijks',''],
+['V','ID 6170','Batik Air','NBX','07:10','dagelijks','tot 18 januari minder vaak'],
+['V','JT 889','Lion Air','CGK','07:30','ma wo vr',''],
+['V','QG 211','Citilink','CGK','07:45','dagelijks',''],
+['V','IL 431','Trigana Air','NRE','08:00','ma wo vr',''],
 ['V','IL 415','Trigana Air','SQN','09:40','ma wo vr',''],
-['V','JT 880','Lion Air','LUV','09:45','ma wo do vr zo',''],
-['V','JT 890','Lion Air','LUV','09:45','do zo',''],
-['V','JT 878','Lion Air','SOQ','10:25','ma di wo vr za zo',''],
+['V','JT 880','Lion Air','LUV','09:45','dagelijks','tot 18 januari minder vaak'],
+['V','JT 878','Lion Air','SOQ','10:25','dagelijks',''],
 ['V','IL 429','Trigana Air','JIO','10:30','di do zo',''],
-['V','IW 1180','Wings Air','TTE','10:35','dagelijks',''],
-['V','IW 1532','Wings Air','NAM','11:25','dagelijks',''],
+['V','IW 1180','Wings Air','TTE','10:35','dagelijks','in januari op donderdag 10:50'],
+['V','IW 1532','Wings Air','NAM','11:25','dagelijks','in januari op donderdag 12:15'],
 ['V','ID 6171','Batik Air','CGK','12:20','dagelijks',''],
-['V','JT 881','Lion Air','UPG','13:35','ma wo do vr zo',''],
-['V','JT 879','Lion Air','SUB','14:00','ma di wo vr za zo',''],
-['V','GA 647','Garuda Indonesia','CGK','16:10','dagelijks','zondag 18:10'],
+['V','JT 881','Lion Air','UPG','13:35','dagelijks',''],
+['V','JT 879','Lion Air','SUB','14:00','dagelijks',''],
+['V','GA 647','Garuda Indonesia','CGK','16:10','di wo do vr za',''],
+['V','GA 647','Garuda Indonesia','CGK','18:10','zo',''],
 ['A','ID 6170','Batik Air','CGK','06:00','dagelijks','','00:25'],
-['A','ID 6136','Batik Air','UPG','06:05','dagelijks','','03:20'],
-['A','ID 6164','Batik Air','UPG','06:05','di do za zo','','03:20'],
-['A','JT 890','Lion Air','CGK','06:25','di do zo','','00:50'],
-['A','QG 210','Citilink','CGK','07:15','ma do vr zo','','01:40'],
-['A','JT 888','Lion Air','UPG','09:00','ma wo do vr zo','','06:15'],
-['A','JT 880','Lion Air','UPG','09:00','ma wo do vr zo','','06:15'],
-['A','IL 432','Trigana Air','NRE','09:10','ma wo vr za','','08:40'],
-['A','JT 878','Lion Air','SUB','09:45','ma di wo vr za zo','','05:05'],
-['A','IW 1181','Wings Air','TTE','10:15','dagelijks','','08:40'],
+['A','ID 6164','Batik Air','UPG','06:05','dagelijks','','03:20'],
+['A','JT 890','Lion Air','CGK','06:25','ma wo vr','','00:50'],
+['A','QG 210','Citilink','CGK','07:15','dagelijks','','01:40'],
+['A','JT 888','Lion Air','UPG','09:05','dagelijks','','06:20'],
+['A','IL 432','Trigana Air','NRE','09:10','ma wo vr','','08:40'],
+['A','JT 878','Lion Air','SUB','09:45','dagelijks','','05:05'],
+['A','IW 1181','Wings Air','TTE','10:15','dagelijks','in januari op donderdag 14:25','08:40'],
 ['A','IW 1515','Wings Air','SXK','10:30','dagelijks','','08:50'],
-['A','ID 6171','Batik Air','NBX','11:10','dagelijks','','09:35'],
+['A','ID 6171','Batik Air','NBX','11:10','dagelijks','tot 18 januari minder vaak','09:35'],
 ['A','IW 1531','Wings Air','LUV','11:50','dagelijks','','10:10'],
 ['A','JT 881','Lion Air','LUV','12:55','dagelijks','','11:45'],
-['A','IW 1533','Wings Air','NAM','13:05','dagelijks','','12:25'],
-['A','JT 879','Lion Air','SOQ','13:15','ma di wo vr za zo','','12:10'],
-['A','IL 430','Trigana Air','JIO','13:20','di do za zo','','12:00'],
+['A','IW 1533','Wings Air','NAM','13:05','dagelijks','in januari op donderdag 13:15','12:25'],
+['A','JT 879','Lion Air','SOQ','13:15','dagelijks','','12:10'],
+['A','IL 430','Trigana Air','JIO','13:20','di do zo','','12:00'],
 ['A','IL 416','Trigana Air','SQN','14:00','ma wo vr','','13:10'],
-['A','GA 646','Garuda Indonesia','CGK','15:20','ma di wo do vr za','','09:40'],
-['A','GA 646','Garuda Indonesia','CGK','','zo','zondagtijd','11:30']];
+['A','GA 646','Garuda Indonesia','CGK','15:20','di wo do vr za','','09:40'],
+['A','GA 646','Garuda Indonesia','CGK','17:10','zo','','11:30']];
 var COL={M:'#2A339C',U:'#EE6AA4',P:'#FFDD57',I:'#B9C3F5'};
-var GN={M:'Binnen de provincie Maluku',U:'Maluku Utara',P:'Papua',I:'Rest van Indonesië'};
+var GN={M:'Binnen Maluku',U:'Maluku Utara',P:'Papua',I:'Rest van Indonesië'};
 var FR='https://www.flightradar24.com/data/airports/amq';
-var SRC='https://www.flightconnections.com/flights-from-ambon-maluku-amq';
 mzKaart({id:'vluchten',path:'/kaarten/vluchten',live:false,
  kicker:'Kaart · Vluchten',title:'Vluchten van en naar Ambon',serif:'alle rechtstreekse routes',
- lead:'<span style="display:block;max-width:100%;background:#FFDD57;color:#1A1E45;font-size:15px;font-weight:700;line-height:1.4;padding:10px 14px;margin:0 0 14px;border:2px solid #1A1E45">Actueel: half oktober 2026 zijn door rook van bosbranden dagenlang vluchten van en naar Ambon vertraagd of geschrapt. <a href="https://regional.kompas.com/read/2026/10/19/053404078/5-hari-penerbangan-di-bandara-ambon-dibatalkan-akibat-kabut-asap-karhutla" target="_blank" rel="noopener" style="color:#1A1E45;text-decoration:underline">Lees meer (Kompas)</a></span>Vanaf luchthaven Pattimura vlieg je rechtstreeks naar 14 plaatsen in Indonesië. Op deze kaart zie je waarheen, met welke maatschappij en hoe vaak.',
+ lead:'Vanaf luchthaven Pattimura vlieg je rechtstreeks naar 17 plaatsen in Indonesië. Op deze kaart zie je waarheen, met welke maatschappij en hoe vaak.',
  tabs:[['alle','Alle routes'],['M','Binnen Maluku'],['ver','Buiten Maluku']],tabLabel:'Kies welke routes je ziet',
  stats:['Bestemmingen','Vluchten per maand','Drukste route','Maatschappijen'],
- legend:'<span><i style="background:#2A339C"></i>Provincie Maluku</span><span><i style="background:#EE6AA4"></i>Maluku Utara</span><span><i style="background:#FFDD57"></i>Papua</span><span><i style="background:#B9C3F5"></i>Rest van Indonesië</span><span style="font-size:12px;opacity:.8">Hoe dikker de lijn, hoe meer vluchten</span>',
- sideTitle:'Per bestemming',sideNote:'Aantal vluchten per maand in oktober 2026, in één richting. Routes met “okt–mrt” vliegen alleen in dat seizoen. Dienstregelingen veranderen vaak: kijk altijd bij de maatschappij.',
- bounds:[[-9,105.5],[1.5,136.5]],attr:'Routes: FlightConnections, oktober 2026 · Luchthavens: OurAirports',
+ legend:'<span><i style="background:#2A339C"></i>Maluku</span><span><i style="background:#EE6AA4"></i>Maluku Utara</span><span><i style="background:#FFDD57"></i>Papua</span><span><i style="background:#B9C3F5"></i>Rest van Indonesië</span><span style="font-size:12px;opacity:.8">Hoe dikker de lijn, hoe meer vluchten</span>',
+ sideTitle:'Per bestemming',sideNote:'Geschat aantal vluchten per maand in januari 2027, in één richting. Dienstregelingen veranderen vaak: kijk altijd bij de maatschappij.',
+ bounds:[[-9,105.5],[1.5,136.5]],attr:'Routes: FlightsFrom en luchtvaartdienst Indonesië, december 2026 · Luchthavens: OurAirports',
  mapLabel:'Kaart met rechtstreekse vluchten vanaf Ambon',loading:'Kaart laden…',
  update:function(X){window._mzvX=X;var L=X.L,esc=X.esc,t=X.state.tab||'alle';X.layer.clearLayers();
   var f=R.filter(function(r){return t==='alle'||(t==='M'?r[6]==='M':r[6]!=='M')});
   f.slice().sort(function(a,b){return a[7]-b[7]}).forEach(function(r){var c=COL[r[6]];
-   L.polyline([AMQ,[r[4],r[5]]],{color:'#1A1E45',weight:2+r[7]/6+3,opacity:.9,interactive:false}).addTo(X.layer);
-   L.polyline([AMQ,[r[4],r[5]]],{color:c,weight:2+r[7]/6,opacity:1}).bindPopup('<b>Ambon – '+esc(r[0])+'</b> ('+r[3]+')<br>'+esc(r[1])+'<br>Luchthaven '+esc(r[2])+'<br>Ongeveer '+r[7]+' vluchten per maand'+(r[9]?' ('+r[9]+')':'')+'<br>'+esc(code(r[8]))).addTo(X.layer);
+   L.polyline([AMQ,[r[4],r[5]]],{color:'#1A1E45',weight:5+r[7]/12,opacity:.9,interactive:false}).addTo(X.layer);
+   L.polyline([AMQ,[r[4],r[5]]],{color:c,weight:2+r[7]/12,opacity:1}).bindPopup('<b>Ambon – '+esc(r[0])+'</b> ('+r[3]+')<br>'+esc(r[1])+'<br>Luchthaven '+esc(r[2])+'<br>Ongeveer '+r[7]+' vluchten per maand'+(r[9]?' ('+r[9]+')':'')+'<br>'+esc(code(r[8]))).addTo(X.layer);
    L.circleMarker([r[4],r[5]],{radius:6,color:'#1A1E45',weight:1.5,fillColor:c,fillOpacity:1}).bindPopup('<b>'+esc(r[0])+'</b> ('+r[3]+')<br>'+esc(r[1])+'<br>Ongeveer '+r[7]+' vluchten per maand'+(r[9]?' ('+r[9]+')':'')+'<br>'+esc(code(r[8]))).addTo(X.layer);
    L.marker([r[4],r[5]],{icon:L.divIcon({className:'mzm-lab',html:'<span>'+esc(r[0])+'</span>',iconSize:[0,0]}),interactive:false}).addTo(X.layer)});
   L.circleMarker(AMQ,{radius:11,color:'#1A1E45',weight:2,fillColor:'#fff',fillOpacity:1}).bindPopup('<b>Ambon</b> (AMQ)<br>Luchthaven Pattimura').addTo(X.layer);
   var tot=f.reduce(function(s,r){return s+r[7]},0);var top=f.slice().sort(function(a,b){return b[7]-a[7]})[0];var al={};f.forEach(function(r){r[8].split(', ').forEach(function(a){al[a]=1})});
-  X.stat(0,f.length+'',t==='alle'?'rechtstreeks vanaf Ambon':(t==='M'?'binnen Maluku':'buiten Maluku'));X.stat(1,'± '+tot,'in oktober 2026, één richting');X.stat(2,top?top[0]:'–',top?'± '+top[7]+' vluchten per maand':'');X.stat(3,Object.keys(al).length+'',Object.keys(al).join(', '));
+  X.stat(0,f.length+'',t==='alle'?'rechtstreeks vanaf Ambon':(t==='M'?'binnen Maluku':'buiten Maluku'));X.stat(1,'± '+tot,'in januari 2027, één richting');X.stat(2,top?top[0]:'–',top?'± '+top[7]+' vluchten per maand':'');X.stat(3,Object.keys(al).length+'',Object.keys(al).join(', '));
   if(t==='M')X.map.fitBounds([[-8.6,126.2],[-2.6,134.8]]);else if(t==='ver')X.map.fitBounds([[-8,105.5],[1.5,136.5]]);else X.map.fitBounds([[-9,105.5],[1.5,136.5]]);
   X.side(['M','U','P','I'].map(function(g){var rs=f.filter(function(r){return r[6]===g}).sort(function(a,b){return b[7]-a[7]});if(!rs.length)return '';var mx=Math.max.apply(null,R.map(function(r){return r[7]}));return '<div class="prov">'+GN[g]+'</div>'+rs.map(function(r){return '<button type="button" class="row" data-la="'+r[4]+'" data-lo="'+r[5]+'" data-z="7"><span class="nm">'+esc(r[0])+' <small>'+r[3]+' · '+esc(code(r[8]))+(r[9]?' · '+r[9]:'')+'</small></span><span class="n">'+r[7]+'</span><span class="bar"><b style="width:'+(r[7]/mx*100)+'%;background:'+COL[g]+'"></b></span></button>'}).join('')}).join(''));
   X.load(null)},
  updLabel:'Kaart geladen ',
  info:[['Wat zie je hier?',['Elke lijn is een rechtstreekse route vanaf luchthaven Pattimura bij Ambon. Hoe dikker de lijn, hoe vaker er wordt gevlogen. Klik op een lijn of plaats voor de maatschappijen en het aantal vluchten.','Naar Nederland vlieg je niet rechtstreeks. De meeste reizigers stappen over in Jakarta of Makassar.']],
   ['Wat zie je niet?',['Dit is geen live kaart. Vertragingen en geschrapte vluchten zie je hier niet. In oktober 2026 werden veel vluchten geschrapt door rook van bosbranden. Kijk voor de vluchten van vandaag bij je maatschappij.','Bekijk ook de kaarten met <a href="/kaarten/luchtkwaliteit">rook en fijnstof</a> en <a href="/kaarten/weer-en-zee">weer en zee</a>.']],
-  ['Waar komen de cijfers vandaan?',['De routes en het aantal vluchten komen van <a href="'+SRC+'" target="_blank" rel="noopener">FlightConnections</a> (oktober 2026). De plaats van de luchthavens komt uit de open database <a href="https://ourairports.com" target="_blank" rel="noopener">OurAirports</a>. Mis je een route of klopt er iets niet? Laat het ons weten.']]],
+  ['Waar komen de cijfers vandaan?',['De vaste vluchten komen van <a href="https://www.flightsfrom.com/AMQ/departures" target="_blank" rel="noopener">FlightsFrom</a>. We bekeken op 25 december 2026 het rooster voor januari 2027. De kleine vluchten naar Banda Neira, Wahai, Kisar en Kufar komen van de <a href="https://hubud.kemenhub.go.id/bandara/18" target="_blank" rel="noopener">Indonesische luchtvaartdienst</a>. De plaats van de luchthavens komt uit de open database <a href="https://ourairports.com" target="_blank" rel="noopener">OurAirports</a>. Mis je een route of klopt er iets niet? Laat het ons weten.']]],
  reads:{title:'Lees meer over reizen',re:/vlucht|vliegveld|luchthaven|bandara|reis|reizen|pattimura/i},
  cta:['<b>Reis je binnenkort naar Maluku?</b> Lees in de Kennisbank wat je moet regelen, of stuur ons je reisverhaal.','Naar de Kennisbank →','/weten']});
 
@@ -112,8 +110,9 @@ mzKaart({id:'vluchten',path:'/kaarten/vluchten',live:false,
  var st=document.createElement('style');st.textContent=
  '#mzv-bord{background:#1A1E45;color:#fff;padding:26px 0 30px;margin-top:16px}#mzv-bord .in{max-width:1180px;margin:0 auto;padding:0 20px;box-sizing:border-box}'+
  '#mzv-bord h2{color:#FFDD57!important;margin:0 0 6px!important;font-size:clamp(24px,3.4vw,32px)!important;line-height:1.1!important}#mzv-bord .lead{margin:0 0 16px!important;color:#fff!important;opacity:.85;font-size:15px!important;line-height:1.45!important;max-width:66ch}'+
- '#mzv-bord .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}#mzv-bord .seg{display:inline-flex;border:2px solid #fff}#mzv-bord .seg button{font:inherit;font-weight:800;font-size:16px;padding:10px 16px;background:transparent;color:#fff;border:0;cursor:pointer}#mzv-bord .seg button[aria-pressed=true]{background:#FFDD57;color:#1A1E45}'+
- '#mzv-bord select,#mzv-bord input{font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border:2px solid #fff;background:#1A1E45;color:#fff;min-width:0}#mzv-bord #mzv-van{border-color:#FFDD57;font-size:18px}#mzv-bord .fld{display:inline-flex;align-items:center;gap:8px}#mzv-bord .vlab{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFDD57}#mzv-bord .fld[hidden]{display:none}#mzv-bord input{flex:1 1 220px}#mzv-bord input::placeholder{color:#bbb}'+
+ '#mzv-bord .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr);gap:14px 12px;align-items:end;margin-bottom:18px}#mzv-bord .fld{display:flex;flex-direction:column;gap:6px;min-width:0}#mzv-bord .fld[hidden]{display:none}#mzv-bord .vlab{font-size:14px;font-weight:800;line-height:1.2;margin:0;color:#FFDD57}'+
+ '#mzv-bord .fld select,#mzv-bord .fld input{-webkit-appearance:none!important;appearance:none!important;display:block;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;height:50px!important;margin:0!important;padding:0 10px!important;border:2px solid #fff!important;border-radius:0!important;background:#1A1E45!important;color:#fff!important;font:inherit;font-size:16px!important;font-weight:700!important;text-overflow:ellipsis}#mzv-bord .fld select{padding-right:28px!important;background:#1A1E45 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%229%22%3E%3Cpath d=%22M1 1l6 6 6-6%22 fill=%22none%22 stroke=%22%23FFDD57%22 stroke-width=%222.5%22/%3E%3C/svg%3E") no-repeat right 9px center!important;cursor:pointer}#mzv-bord .fld select:focus-visible,#mzv-bord .fld input:focus-visible{outline:3px solid #FFDD57;outline-offset:2px}#mzv-bord .fld input::placeholder{color:#C9CCE6;opacity:1}'+
+ '#mzv-bord .klein{margin-top:18px;padding:14px 16px;border:2px solid #FFDD57}#mzv-bord .klein b{color:#FFDD57}#mzv-bord .klein p{margin:4px 0 0!important;font-size:15px!important;line-height:1.45!important;color:#fff!important}'+
  '#mzv-bord .tbl{border-top:2px solid #fff}#mzv-bord .r,#mzv-bord .hd{display:grid;grid-template-columns:150px 96px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}'+
  '#mzv-bord .r{padding:11px 6px;border-bottom:1px solid #4A5196;cursor:pointer;width:100%;background:transparent;color:#fff;text-align:left;font:inherit;border-left:0;border-right:0;border-top:0}'+
  '#mzv-bord .r:hover,#mzv-bord .r:focus-visible{background:#23265A;outline:none}#mzv-bord .r.on{background:#2A339C}#mzv-bord .r.weg{opacity:.45}'+
@@ -121,17 +120,18 @@ mzKaart({id:'vluchten',path:'/kaarten/vluchten',live:false,
  '#mzv-bord .nr{font-weight:800;letter-spacing:.04em}#mzv-bord .pl{font-size:18px;font-weight:800}#mzv-bord .al,#mzv-bord .dg{font-size:14px;opacity:.9}#mzv-bord .aa{font-weight:800;font-variant-numeric:tabular-nums}'+
  '#mzv-bord .hd{padding:8px 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7}'+
  '#mzv-bord .leeg{padding:18px 6px;opacity:.85}#mzv-bord .note{margin:14px 0 0!important;font-size:13px!important;opacity:.75;color:#fff!important}'+
- '@media (max-width:720px){#mzv-bord .hd{display:none}#mzv-bord .r{grid-template-columns:110px minmax(0,1fr);row-gap:2px}#mzv-bord .r>*:nth-child(n+3){grid-column:2}#mzv-bord .r .nr{grid-column:2;grid-row:1}#mzv-bord .r .pl{grid-row:2}#mzv-bord .t{grid-row:1/4}#mzv-bord .seg{width:100%}#mzv-bord .seg button{flex:1}}';
+ '@media (max-width:720px){#mzv-bord .hd{display:none}#mzv-bord .r{grid-template-columns:110px minmax(0,1fr);row-gap:2px}#mzv-bord .r>*:nth-child(n+3){grid-column:2}#mzv-bord .r .nr{grid-column:2;grid-row:1}#mzv-bord .r .pl{grid-row:2}#mzv-bord .t{grid-row:1/4}#mzv-bord .bar{grid-template-columns:repeat(2,minmax(0,1fr))}#mzv-bord .fld.zoek,#mzv-bord .fld[hidden]+.fld+.fld+.zoek{grid-column:1/-1}}@media (min-width:721px) and (max-width:1000px){#mzv-bord .bar{grid-template-columns:repeat(4,minmax(0,1fr))}#mzv-bord .fld.zoek{grid-column:1/-1}}';
  document.head.appendChild(st);
  var s=document.createElement('section');s.id='mzv-bord';s.setAttribute('aria-labelledby','mzv-bord-h');
- function datLab(n){var dt=new Date(Date.now()+n*864e5);return new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',weekday:'short',day:'numeric',month:'short'}).format(dt)}
- var dagOpt='<option value="nu">Vandaag ter plaatse ('+datLab(0)+')</option><option value="morgen">Morgen ter plaatse ('+datLab(1)+')</option>'+['ma','di','wo','do','vr','za','zo'].map(function(d){return '<option value="'+d+'">'+DAGL[d]+'</option>'}).join('')+'<option value="alle">Alle dagen</option>';
- s.innerHTML='<div class="in"><h2 id="mzv-bord-h">Vluchtenbord Ambon</h2><p class="lead">Kies bij Vertrek de plaats waar je vertrekt. Kies je Ambon, dan zie je alle vluchten vanaf Ambon. Kies je bijvoorbeeld Jakarta, dan zie je alle vluchten van Jakarta naar Ambon. Je ziet steeds de vertrektijd in de plaatselijke tijd, met de Nederlandse tijd tussen haakjes. Vandaag, morgen en de dagen van de week gaan over de datum op de plaats van vertrek, niet in Nederland. Je ziet alleen vluchten die nog moeten vertrekken. Klik op een vlucht om de route op de kaart te zien.</p>'+
- '<div class="bar"><span class="fld"><label class="vlab" for="mzv-van">Vertrek</label><select id="mzv-van"></select></span><span class="fld" id="mzv-naarw"><label class="vlab" for="mzv-pl">Naar</label><select id="mzv-pl"></select></span>'+
- '<label style="position:absolute;left:-9999px" for="mzv-dag">Dag</label><select id="mzv-dag">'+dagOpt+'</select>'+
- '<label style="position:absolute;left:-9999px" for="mzv-tijd">Tijd</label><select id="mzv-tijd"><option value="">Hele dag</option><option value="00:00-11:59">Vertrek ’s ochtends</option><option value="12:00-17:59">Vertrek ’s middags</option><option value="18:00-23:59">Vertrek ’s avonds</option></select>'+
- '<label style="position:absolute;left:-9999px" for="mzv-q">Zoek</label><input id="mzv-q" type="search" placeholder="Of zoek op vluchtnummer, bijv. JT 890" autocomplete="off"></div>'+
+ function datLab(n){var dt=new Date(Date.now()+n*864e5);return new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',day:'numeric',month:'short'}).format(dt)}
+ var dagOpt='<option value="nu">Vandaag '+datLab(0)+'</option><option value="morgen">Morgen '+datLab(1)+'</option>'+['ma','di','wo','do','vr','za','zo'].map(function(d){return '<option value="'+d+'">'+DAGL[d]+'</option>'}).join('')+'<option value="alle">Alle dagen</option>';
+ s.innerHTML='<div class="in"><h2 id="mzv-bord-h">Vluchtenbord Ambon</h2><p class="lead">Kies waar je vertrekt. Vanaf Ambon zie je alle bestemmingen, vanaf een andere plaats de vluchten naar Ambon. De tijden zijn plaatselijk, met de Nederlandse tijd tussen haakjes. Klik op een vlucht om de route op de kaart te zien.</p>'+
+ '<div class="bar"><span class="fld"><label class="vlab" for="mzv-van">Van</label><select id="mzv-van"></select></span><span class="fld" id="mzv-naarw"><label class="vlab" for="mzv-pl">Naar</label><select id="mzv-pl"></select></span>'+
+ '<span class="fld"><label class="vlab" for="mzv-dag">Dag</label><select id="mzv-dag">'+dagOpt+'</select></span>'+
+ '<span class="fld"><label class="vlab" for="mzv-tijd">Tijd</label><select id="mzv-tijd"><option value="">Hele dag</option><option value="00:00-11:59">Ochtend</option><option value="12:00-17:59">Middag</option><option value="18:00-23:59">Avond</option></select></span>'+
+ '<span class="fld zoek"><label class="vlab" for="mzv-q">Vluchtnummer</label><input id="mzv-q" type="search" placeholder="Bijv. JT 890" autocomplete="off"></span></div>'+
  '<div class="tbl" role="list"><div class="hd" aria-hidden="true"></div><div class="rows"></div></div>'+
+ '<div class="klein"><b>Ook vanaf Ambon: kleine vluchten</b><p>Smart Air vliegt met een klein vliegtuig naar Banda Neira en Wahai (ongeveer 2 keer per week) en naar Kisar (ongeveer 3 keer per week). Trigana Air vliegt ongeveer 2 keer per week naar Kufar op Seram. De vertrektijden staan niet online. Vraag ze na bij de maatschappij.</p></div>'+
  '<p class="note"><b>Let op de datum:</b> de dag die je kiest is de dag op de plaats van vertrek. Tussen haakjes staan de dag en de tijd in Nederland. Voorbeeld: vertrekt een vlucht op donderdag om 00:25 in Jakarta, dan staat er (NL woensdag …), want in Nederland is het dan nog woensdagavond.</p><p class="note">Dit is de vaste dienstregeling ('+BORD_STAND+'). Vertraging of annulering zie je hier niet. Twijfel je? Kijk bij je maatschappij. WIB = tijd in Jakarta en Surabaya, WITA = tijd in Makassar, WIT = tijd in Maluku en Papua.</p></div>';
  tools.before(s);
  var K='V',van=s.querySelector('#mzv-van'),naarw=s.querySelector('#mzv-naarw'),rows=s.querySelector('.rows'),hd=s.querySelector('.hd'),pl=s.querySelector('#mzv-pl'),dag=s.querySelector('#mzv-dag'),tijd=s.querySelector('#mzv-tijd'),q=s.querySelector('#mzv-q');
