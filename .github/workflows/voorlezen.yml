@@ -15,6 +15,10 @@ on:
         description: 'Alleen tonen, niets inspreken'
         type: boolean
         default: true
+      woorden:
+        description: 'Alleen de losse woorden van de woordenlijst inspreken'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,6 +47,8 @@ jobs:
           ALLEEN: ${{ inputs.alleen }}
           MAX: ${{ inputs.max || '60' }}
           PROEF: ${{ inputs.proef }}
+          WOORDEN: ${{ inputs.woorden }}
         run: |
           extra=(); [ "$PROEF" = "true" ] && extra+=(--proef)
+          if [ "$WOORDEN" = "true" ]; then python3 voorlezen/woorden.py "${extra[@]}"; exit; fi
           python3 voorlezen/maak.py --alleen "$ALLEEN" --max "$MAX" "${extra[@]}"

@@ -172,14 +172,14 @@ class Map(KV):
 
 
 # ---- stem ----
-def google(tekst, stem, woorden):
+def google(tekst, stem, woorden, tempo=1.0):
     invoer = {'text': tekst}
     if woorden:
         invoer['customPronunciations'] = {'pronunciations': [
             {'phrase': w, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': i} for w, i in woorden]}
     v = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', method='POST',
-        data=json.dumps({'input': invoer, 'voice': {'languageCode': 'nl-NL', 'name': stem},
-                         'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 24000}}).encode(),
+        data=json.dumps({'input': invoer, 'voice': {'languageCode': stem[:5], 'name': stem},
+                         'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 24000, 'speakingRate': tempo}}).encode(),
         headers={'Content-Type': 'application/json', 'X-Goog-Api-Key': os.environ['GOOGLE_TTS_KEY']})
     try:
         with urllib.request.urlopen(v, timeout=180) as r:
@@ -236,7 +236,7 @@ def draai(a, opslag, spreek):
             raise SystemExit(f'Niet gevonden op de site: {fout}')
     else:
         rij = volgorde(alles, index, vandaag)
-        for p in [p for p in index if p not in alles]:
+        for p in [p for p in index if PAD.match(p) and p not in alles]:
             print('Weg van de site:', p); del index[p]
     vers = (dt.date.today() - dt.timedelta(days=7)).isoformat()
     klaar = tekens = 0
@@ -294,7 +294,7 @@ def draai(a, opslag, spreek):
         af()
     if not a.proef:
         opslag.zet_json('index.json', index)
-    print(f'{klaar} artikelen, {tekens} tekens. Deze maand: {teller.op()} van {inst["grens_per_maand"]}. Met geluid: {len(index)} van {len(alles)}.')
+    print(f'{klaar} artikelen, {tekens} tekens. Deze maand: {teller.op()} van {inst["grens_per_maand"]}. Met geluid: {sum(1 for p in index if PAD.match(p))} van {len(alles)}.')
 
 
 def versie(inst, lijst):

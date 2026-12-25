@@ -1,5 +1,6 @@
 {
   "stem": "nl-NL-Chirp3-HD-Kore",
+  "stem_maleis": "id-ID-Chirp3-HD-Kore",
   "grens_per_maand": 950000,
   "grens_oude_artikelen": 750000,
   "grens_opslag_mb": 900,
