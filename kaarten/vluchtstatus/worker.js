@@ -56,6 +56,34 @@ export async function rapport(env) {
     fout: JSON.parse(await env.VLUCHTEN.get('fout') || 'null'), dagen: uit };
 }
 
+/* Proef met Flightradar24 (geheim FR24_KEY): wat zagen zij de afgelopen 7 dagen van Ambon? Elke dag wordt een keer
+   opgehaald en daarna bewaard, dus /fr24 kan nooit veel tegoed kosten (ongeveer 80 credits per dag, 560 in totaal). */
+const FR = 'https://fr24api.flightradar24.com/api/flight-summary/light';
+const wit = t => t ? new Date(Date.parse(/[zZ+]/.test(t.slice(10)) ? t : t + 'Z') + 9 * 36e5).toISOString().slice(11, 16) : null;
+export async function fr24(env, nu = new Date()) {
+  const uit = { sleutel: !!env.FR24_KEY, fout: null, dagen: {} };
+  let over = 4;   // 4 dagen = 8 verzoeken, binnen de grens van 10 per minuut
+  const op = JSON.parse(await env.VLUCHTEN.get('fr24laatst') || '0'), mag = nu - op > 65e3;
+  for (let i = 1; i <= 7; i++) {
+    const dag = new Date(+nu + 9 * 36e5 - i * 864e5).toISOString().slice(0, 10);
+    const oud = await env.VLUCHTEN.get('fr24:' + dag);
+    if (oud) { uit.dagen[dag] = JSON.parse(oud); continue; }
+    if (!env.FR24_KEY || !mag || over <= 0 || uit.fout) { uit.dagen[dag] = null; continue; }
+    if (over-- === 4) await env.VLUCHTEN.put('fr24laatst', String(+nu));
+    const van = Date.parse(dag + 'T00:00:00+09:00'), iso = n => new Date(n).toISOString().slice(0, 19) + 'Z', d = {};
+    for (const [k, richting] of [['V', 'outbound'], ['A', 'inbound']]) {
+      const r = await fetch(FR + '?' + new URLSearchParams({ flight_datetime_from: iso(van), flight_datetime_to: iso(van + 864e5 - 1e3), airports: richting + ':AMQ', limit: '20' }),
+        { headers: { authorization: 'Bearer ' + env.FR24_KEY, 'accept-version': 'v1', accept: 'application/json' } });
+      if (r.status !== 200) { uit.fout = 'antwoord ' + r.status + ' ' + (await r.text()).slice(0, 160); break; }
+      d[k] = ((await r.json()).data || []).map(f => [f.flight || f.callsign || '?', wit(f.datetime_takeoff), wit(f.datetime_landed)]);
+    }
+    if (uit.fout) { uit.dagen[dag] = null; continue; }
+    await env.VLUCHTEN.put('fr24:' + dag, JSON.stringify(d), { expirationTtl: 14 * 864e2 });
+    uit.dagen[dag] = d;
+  }
+  return uit;
+}
+
 export default {
   async scheduled(e, env, ctx) { ctx.waitUntil(ophalen(env)); },
   async fetch(req, env) {
@@ -66,6 +94,7 @@ export default {
       if (!await env.VLUCHTEN.get('bord') && !(f && Date.now() - Date.parse(f.t) < 6e4)) await ophalen(env);
       return new Response(JSON.stringify(await rapport(env), null, 1), { headers: { ...h, 'cache-control': 'no-store' } });
     }
+    if (p === '/fr24') return new Response(JSON.stringify(await fr24(env)), { headers: { ...h, 'cache-control': 'no-store' } });
     if (p === '/rapport') return new Response(JSON.stringify(await rapport(env), null, 1), { headers: h });
     if (p === '/bord') return new Response(await env.VLUCHTEN.get('bord') || '{"t":null,"vluchten":[]}', { headers: h });
     return new Response('{"moza":"vluchten"}', { headers: h });
