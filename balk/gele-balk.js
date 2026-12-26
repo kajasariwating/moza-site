@@ -37,7 +37,12 @@ function laden(j,g){
   /* beving: 'Zondag licht voelbaar bij …'; brand en nieuws: dag achteraan */
   dz=x.k==='beving'?w.charAt(0).toUpperCase()+w.slice(1)+' '+x1:x.x+', '+w,mz=x.k==='beving'?w+' '+x1:(x.k==='nieuws'?x.x:x1)+', '+w;
   T.push({soort:'live',u:'https://live.moza.nu/'+x.s+'/'+UTM,ev:'balk-live',ic:STIP,l:'Live',lm:'Live',k:esc(x.kop),d:esc(dz),m:'<b>'+esc(x.kop)+':</b> '+esc(mz),a:'Live: '+esc(x.kop)+', '+esc(mz)})}
- start()}
+ /* Wat vandaag in de strook Vandaag staat (mz-vandaag-js), komt hier niet nog eens: donatie, vluchten, live en hetzelfde nieuwsstuk */
+ var vp=window.mzVandaagP;if(!vp)return start();
+ var t0=setTimeout(start,3000);
+ vp.then(function(L){clearTimeout(t0);if(gestart)return;var k={};(L||[]).forEach(function(x){k[x.k]=x});
+  T=T.filter(function(n){if(k.doneer&&n.ev==='balk-tip')return false;if(k.vlucht&&n.ev==='balk-vlucht')return false;if(k.live&&n.ev==='balk-live')return false;if(k.lezen&&n.ev==='balk-nieuws'&&n.u.split('?')[0]===k.lezen.u)return false;return true});
+  start()},function(){clearTimeout(t0);start()})}
 function zie(el,aan){if(aan)el.style.removeProperty('display');else el.style.setProperty('display','none','important')}
 function desk(){var t=document.querySelector('#header .moza-toko');if(!t)return false;if(t.querySelector('.mzt-d'))return true;
  var els=T.map(function(n,i){var a=document.createElement('a');a.className='mzt-d mzt-'+n.soort;a.href=n.u;a.setAttribute('data-ev',n.ev);
