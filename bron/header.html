@@ -149,8 +149,10 @@ function mk(x){return new Response(x.b,{status:200,headers:{'Content-Type':x.c||
 var ART=/^\/(lezen|kennisbank)\/[^\/]+\/?$|^\/kennisbank\/(?!category\/|tag\/)[^\/]+\/[^\/]+\/?$/.test(location.pathname),RU=null,HIER=location.pathname.replace(/\/+$/,''),
  /* winkel (moza-v3r-js bouwt zich op uit een klein lijstje): de zware productgegevens ook pas daarna. mzGeenRust = lijstje mislukt, dus niet wachten */
  WK=/^\/store(\/(?!p\/)[^\/]+)?\/?$/.test(location.pathname);if(HIER==='/store')HIER='-';
-window.mzRust=function(){if((!ART&&!WK)||window.mzGeenRust)return Promise.resolve();return RU||(RU=new Promise(function(ok){var n=0;setTimeout(ok,Math.max(0,6000-performance.now()));
- (function kijk(){if(document.body&&!document.documentElement.classList.contains('mz-wacht')&&document.querySelector(WK?'#tk':'.blog-item-content')){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(function(){ok()},{timeout:1000}):ok()},250);return}
+ /* productpagina: eerst het boek zelf, daarna de rest van de winkel en de agenda */
+ var PP=/^\/store\/p\/[^\/]+\/?$/.test(location.pathname);
+window.mzRust=function(){if((!ART&&!WK&&!PP)||window.mzGeenRust)return Promise.resolve();return RU||(RU=new Promise(function(ok){var n=0;setTimeout(ok,Math.max(0,6000-performance.now()));
+ (function kijk(){if(document.body&&!document.documentElement.classList.contains('mz-wacht')&&document.querySelector(WK?'#tk':PP?'.product-detail':'.blog-item-content')){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(function(){ok()},{timeout:1000}):ok()},250);return}
  if(window.mzGeenRust){ok();return}
  if(++n<120)setTimeout(kijk,50)})()}))};
 function straks(u,ext){return ext||new URL(u,location.href).pathname.replace(/\/+$/,'')===HIER?Promise.resolve():window.mzRust()}
@@ -162,7 +164,7 @@ window.fetch=function(i,o){try{var u=typeof i==='string'?i:(i&&i.url);var m=((o&
    var a=arguments,s=this;return e.p.then(mk,function(){return F.apply(s,a)})}}}catch(err){}return F.apply(this,arguments)};
 setTimeout(function(){db().then(function(d){if(!d)return;try{var st=d.transaction('c','readwrite').objectStore('c');var q=st.openCursor();q.onsuccess=function(){var c=q.result;if(!c)return;if(!c.value||Date.now()-c.value.t>86400000)c.delete();c.continue()}}catch(e){}})},6000);
 /* Artikel: eigen gegevens en kopfoto juist als allereerste (mz-vroeg-js in de footer gebruikt hetzelfde fotoadres) */
-if(ART)window.fetch(location.pathname+'?format=json').then(function(r){return r.json()}).then(function(j){var u=j.item&&j.item.assetUrl;
+if(ART||PP)window.fetch(location.pathname+'?format=json').then(function(r){return r.json()}).then(function(j){var u=j.item&&j.item.assetUrl;
  if(u&&/^\/lezen\//.test(location.pathname)&&document.documentElement.classList.contains('mz-krijgt-hero')){var i=window.__mzHeld=new Image();i.fetchPriority='high';i.src=u.split('?')[0]+'?format='+(window.innerWidth<768?'1000w':'1500w')}}).catch(function(){});
 /* Agenda: meteen ophalen, niet pas als de hele pagina er staat */
 if(/^\/(events|evenementen)\/?$/i.test(location.pathname))window.fetch('/evenementen?format=json').catch(function(){});

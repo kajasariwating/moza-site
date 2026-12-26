@@ -44,3 +44,7 @@ Kleuren: blauw #2A339C, geel #FFDD57, roze #EE6AA4, mint #8EE6C4 (alleen voor li
 
 - De voorpagina is de pagina "Nieuwe voorpagina" en laadt `https://live.moza.nu/thuis.js` (bron: `thuis/`). De oude pagina "Homepage" bestaat nog.
 - Oude infographics en kennisbankcovers worden in de browser gewisseld voor `beeld/2027/<zelfde bestandsnaam>.webp` (blok `mz-beeld2027-js` in `bron/header.html`). In Squarespace staan nog de oude bestanden. Vervang je er daar een, haal de naam dan uit dat blok.
+
+## Productpagina's (sinds 26-12-2026)
+
+De opmaak van `/store/p/…` staat in de Page Header Code Injection van de pagina Toko Buku. `window.mzVroegPD(functie)` draait de blokken zodra de footer in de pagina staat, dus niet pas na alle scripts van Squarespace. Wacht in zo'n blok niet op gegevens voor je iets plaatst: houd de ruimte meteen vrij, anders verspringt de pagina. `mz-vroeg-js` (footer) haalt het wachtscherm weg zodra het kruimelpad er staat.
