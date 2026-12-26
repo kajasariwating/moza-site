@@ -3971,7 +3971,7 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var pos=0,stil=false,boxes=[],PK='mz-toen-pos';
 /* Elke pagina een ander feit: ga verder waar de vorige pagina was gebleven (zelfde dag, zelfde lijst). Nooit met geweld beginnen. */
 try{var sp=JSON.parse(localStorage.getItem(PK)||'null');if(!F&&sp&&sp.d===dz&&sp.n===R.length&&R.length>1){pos=(sp.p+1)%R.length;for(var w2=0;w2<R.length&&R[pos].g;w2++)pos=(pos+1)%R.length}}catch(e){}
-function zet(b){var x=R[pos],a=b.querySelector('.it');a.classList.toggle('nu',!!x.n);var lb=b.querySelector('.lb');if(lb)lb.textContent=(FE||x.n)?'Vandaag':'Op deze dag';if(x.f){a.removeAttribute('href');b.querySelector('.tx').textContent=x.t;return}try{localStorage.setItem(PK,JSON.stringify({d:dz,n:R.length,p:pos}))}catch(e){}if(x.u)a.href=x.u;else a.removeAttribute('href');
+function zet(b){var x=R[pos],a=b.querySelector('.it');a.classList.toggle('nu',!!x.n);var lb=b.querySelector('.lb');if(lb)lb.textContent=(FE||x.n)?'Vandaag':'Op deze dag';if(x.f){a.removeAttribute('href');b.querySelector('.wn').textContent='';b.querySelector('.tx').textContent=x.t;return}try{localStorage.setItem(PK,JSON.stringify({d:dz,n:R.length,p:pos}))}catch(e){}if(x.u)a.href=x.u;else a.removeAttribute('href');
  b.querySelector('.wn').textContent=wanneer(x);b.querySelector('.tx').textContent=x.t; var tl=b.querySelector('.tel');if(tl)tl.textContent=(pos+1)+'/'+R.length;
  var pb=b.querySelector('[data-p]');if(pb){pb.innerHTML=sv(stil?'s':'p');pb.setAttribute('aria-label',stil?'Verder rouleren':'Pauzeer');}}
 function toon(n){pos=(n+R.length)%R.length;boxes.forEach(function(b){var a=b.querySelector('.it');if(RM){zet(b);return}a.classList.add('uit');setTimeout(function(){zet(b);a.classList.remove('uit')},300)})}
