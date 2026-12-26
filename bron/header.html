@@ -3744,6 +3744,9 @@ html.moza-dark .mz-toen .wn{color:#F9C6DC}
 /* Telefoon: compact, twee regels. Label staat als blokje voor de datum. Geen knoppen: de feiten wisselen vanzelf (stil bij muis of focus erop). */
 @media (max-width:979px){.mz-toen .in{gap:10px;min-height:0;padding:7px 16px}.mz-toen .lb{display:none}.mz-toen .it{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mz-toen .wn{font-size:12px;display:flex;align-items:center;gap:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.mz-toen .wn:before{content:'Op deze dag';flex:none;background:#1A1E45;color:#FFDD57;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;line-height:1.2}html.moza-dark .mz-toen .wn:before{background:#FFDD57;color:#1A1E45}.mz-toen .tx{font-size:14px;max-width:100%}}
 @media (max-width:979px){.mz-toen .it.nu .wn:before{content:'Vandaag'}}
+/* Vandaag-items: een regel, geen los label (dat stond dubbel) */
+.mz-toen .it.nu .tx{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:980px){.mz-toen .it.nu .wn{display:none}}
 @media (prefers-reduced-motion:reduce){.mz-toen .it{transition:none}}
 </style>
 <script id="mz-vandaag-js">
@@ -3964,7 +3967,7 @@ if(SC&&!FE)R.unshift(SC);
 if(FE&&R[0].t!==F.t)R.reverse();
 /* Wat vandaag nieuw is op MOZA.nu komt direct na de groet (of het schip), daarna de jubilea */
 R.splice.apply(R,[(FE||SC)&&R.length?1:0,0].concat(NUI));
-function wanneer(x){if(x.n)return x.l;var jr=vj(x)-x.j;if(!x.d){var mn=MND[x.m-1];return mn.charAt(0).toUpperCase()+mn.slice(1)+' '+x.j+' · '+jr+' jaar geleden'}var a=af(x.m,x.d);
+function wanneer(x){if(x.n)return '';var jr=vj(x)-x.j;if(!x.d){var mn=MND[x.m-1];return mn.charAt(0).toUpperCase()+mn.slice(1)+' '+x.j+' · '+jr+' jaar geleden'}var a=af(x.m,x.d);
  return (x.r?'Rond deze dag in '+x.j:a===0?'Vandaag in '+x.j:x.d+' '+MND[x.m-1].slice(0,3)+' '+x.j)+' · '+jr+' jaar geleden'}
 var SVG={l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',p:'<path d="M9 6v12M15 6v12"/>',s:'<path d="M8 5l11 7-11 7z"/>'};
 function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+SVG[k]+'</svg>'}
@@ -4001,7 +4004,7 @@ if(R.length>1)setInterval(function(){if(stil||document.hidden)return;for(var i=0
 }
 /* Wacht op de jaartallen in de footer en de artikelen van MOZA.nu, en bouw dan de balk */
 var NUI=[];
-function go(){var vp=window.mzVandaagP||Promise.resolve([]);function met(v){vp.then(function(n){NUI=(n||[]).map(function(x){return {s:'n',n:1,l:x.l,t:x.t,u:x.u}});start(v)},function(){start(v)})}
+function go(){var vp=window.mzVandaagP||Promise.resolve([]);function met(v){vp.then(function(n){NUI=(n||[]).map(function(x){return {s:'n',n:1,l:x.l,t:(/^(agenda|kennis|lezen)$/.test(x.k)?x.l+': ':'')+x.t,u:x.u}});start(v)},function(){start(v)})}
  if(window.mzFeest&&window.mzFeest.t)return met([]);mozaLaden(met)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
