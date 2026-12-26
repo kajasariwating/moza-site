@@ -1,0 +1,108 @@
+#mzth .pb{--b:#2A339C;--y:#FFDD57;--r:#EE6AA4;--m:#8EE6C4;--z:#1A1E45;--c:#FBF6EE;--s:#4A4E75;background:var(--c);color:var(--z);padding:22px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"groet" "dorp" "vandaag" "puzzel" "weet" "peiling" "foto" "week" "boek" "verder"}
+#mzth .pb-ky{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
+#mzth .pb-groet{grid-area:groet;display:flex;flex-direction:column;gap:6px}
+#mzth .pb-groet h1{font-size:32px;line-height:1.02;font-weight:900;letter-spacing:-.03em}
+#mzth .pb-groet h1 em{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--b)}
+#mzth .pb-groet p{font-size:15px;font-weight:700}
+#mzth .pb-dorp{grid-area:dorp;display:flex;align-items:center;gap:12px;border:2px solid var(--z);background:var(--z);color:var(--c);padding:10px 12px}
+#mzth .pb-dorp i{flex:none;width:40px;height:40px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;color:var(--m)}
+#mzth .pb-dorp span{display:flex;flex-direction:column;gap:2px;min-width:0}
+#mzth .pb-dorp small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+#mzth .pb-dorp b{font-size:14px;line-height:1.3}
+#mzth .pb-vandaag{grid-area:vandaag;display:flex;flex-direction:column}
+#mzth .pb-vandaag ul{margin-top:8px;border-top:2px solid var(--z);border-bottom:2px solid var(--z)}
+#mzth .pb-vandaag li+li{border-top:1px solid var(--z)}
+#mzth .pb-vandaag a{display:block;padding:10px 0;font-size:15px;font-weight:700;line-height:1.35}
+#mzth .pb-vandaag a:hover{color:var(--b)}
+#mzth .pb-puz{grid-area:puzzel;border:2px solid var(--z);background:#fff;box-shadow:6px 6px 0 var(--b);display:flex;flex-direction:column}
+#mzth .pb-puz .bo{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
+#mzth .pb-puz h2{font-size:22px;line-height:1.1}
+#mzth .pb-puz .st{font-size:13px;font-weight:700;color:var(--s)}
+#mzth .pb-cel{display:flex;border-top:2px solid var(--z)}
+#mzth .pb-cel a{flex:1;padding:10px 8px;display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:900}
+#mzth .pb-cel a small{font-size:11px;font-weight:800;text-transform:uppercase}
+#mzth .pb-cel a+a{border-left:2px solid var(--z)}
+#mzth .pb-cel .c1{background:var(--y)}#mzth .pb-cel .c2{background:var(--b);color:var(--c)}#mzth .pb-cel .c2 small{color:var(--y)}#mzth .pb-cel .c3{background:var(--r)}
+#mzth .pb-go{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--z);color:var(--y);font-weight:900;font-size:16px}
+#mzth .pb-weet{grid-area:weet;border:2px solid var(--z);background:var(--m);padding:14px;display:flex;flex-direction:column;gap:8px}
+#mzth .pb-weet h2{font-size:18px;line-height:1.2}
+#mzth .pb-weet button.ant{display:flex;align-items:center;min-height:44px;border:2px dashed var(--z);padding:8px 12px;font:inherit;font-size:14px;font-weight:700;background:var(--c);color:var(--z);text-align:left;cursor:pointer;width:100%}
+#mzth .pb-weet button.ant[aria-expanded=true]{border-style:solid;font-size:16px}
+#mzth .pb-weet .rij{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#mzth .pb-weet [data-wd]{width:40px;height:40px;border:2px solid var(--z);background:#fff;color:var(--z);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#mzth .pb-a{font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+#mzth .pb-peil{grid-area:peiling;border:2px solid var(--z);background:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px}
+#mzth .pb-peil h2{font-size:18px;line-height:1.2}
+#mzth .pb-peil p{font-size:14px}
+#mzth .pb-knop{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;padding:0 14px;background:var(--z);color:var(--y);font-weight:900;font-size:14px}
+#mzth .pb-foto{grid-area:foto;display:flex;flex-direction:column;gap:8px;min-width:0}
+#mzth .pb-kop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#mzth .pb-kop .st{font-size:12px;font-weight:700;color:var(--s)}
+#mzth .pb-pijl{display:none;gap:6px}
+#mzth .pb-pijl button{width:36px;height:36px;border:2px solid var(--z);background:#fff;color:var(--z);font:inherit;font-weight:900;cursor:pointer}
+#mzth .pb-pijl button+button{background:var(--z);color:var(--y)}
+#mzth .pb-strook{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 95px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+#mzth .pb-strook::-webkit-scrollbar{display:none}
+#mzth .pb-strook>a{flex:none;width:200px;scroll-snap-align:center;border:2px solid var(--z);background:#fff;display:flex;flex-direction:column}
+#mzth .pb-strook .im{display:block;aspect-ratio:1/1;background:#E8E1D3;overflow:hidden}
+#mzth .pb-strook .tx{padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+#mzth .pb-strook .tx b{font-size:13px;line-height:1.3}
+#mzth .pb-strook .tx small{font-size:11px;font-weight:600;color:var(--s)}
+#mzth .pb-strook>a.leeg{border-style:dashed;background:var(--y);padding:12px 10px;align-items:flex-end;justify-content:center;gap:6px;text-align:right}
+#mzth .pb-strook>a.leeg i{font-style:normal;font-size:40px;font-weight:900;line-height:1}
+#mzth .pb-strook>a.leeg b{font-size:14px;line-height:1.15}
+#mzth .pb-strook>a.leeg u{font-size:11px;font-weight:800}
+#mzth .pb-stip{display:flex;justify-content:center;gap:6px}
+#mzth .pb-stip span{width:8px;height:8px;border:2px solid var(--z);background:#fff}
+#mzth .pb-stip span:first-child{background:var(--y)}
+#mzth .pb-stip span.aan{background:var(--z)}
+#mzth .pb-week{grid-area:week;display:flex;flex-direction:column;gap:8px}
+#mzth .pb-dagen{display:flex;gap:4px}
+#mzth .pb-dagen button{flex:1;min-height:44px;border:2px solid var(--z);padding:6px 0;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:#fff;color:var(--z);line-height:1.1}
+#mzth .pb-dagen button i{display:block;font-style:normal;font-size:10px;line-height:1;min-height:10px}
+#mzth .pb-dagen button.nu{background:var(--y)}
+#mzth .pb-dagen button[aria-pressed=true]{background:var(--z);color:var(--y)}
+#mzth .pb-lijst{border-top:1px solid var(--z)}
+#mzth .pb-lijst .pb-dh{display:block;padding:8px 0 2px;font-size:12px;font-weight:900;color:#B8306F}
+#mzth .pb-lijst a,#mzth .pb-lijst .niets{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--z);font-size:15px;font-weight:700}
+#mzth .pb-lijst .niets{font-weight:600;color:var(--s)}
+#mzth .pb-lijst a small{flex:none;font-size:12px;font-weight:900}
+#mzth .pb-boek{grid-area:boek;border:2px solid var(--z);background:var(--y);box-shadow:6px 6px 0 var(--r);padding:16px;display:flex;gap:16px;align-items:stretch}
+#mzth .pb-boek .im{flex:none;width:118px;height:188px;border:2px solid var(--z);box-shadow:4px 4px 0 var(--z);background:#fff;overflow:hidden}
+#mzth .pb-boek .tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+#mzth .pb-boek h2{font-size:21px;line-height:1.1}
+#mzth .pb-boek .pr{margin-top:auto;font-size:20px;font-weight:900}
+#mzth .pb-verder{grid-area:verder;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--z);padding-top:12px}
+#mzth .pb-chips{display:flex;flex-wrap:wrap;gap:5px}
+#mzth .pb-chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:2px solid var(--z);background:#fff;font-size:12px;font-weight:800}
+#mzth .pb-chips a:hover{background:var(--y)}
+#mzth .pb-chips a.al{background:var(--z);color:var(--y)}
+@media (min-width:980px){
+#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel weet" "vandaag puzzel peiling" "foto foto foto" "week week boek" "verder verder verder"}
+#mzth .pb-groet h1{font-size:52px;line-height:1}
+#mzth .pb-groet p{font-size:18px}
+#mzth .pb-dorp{align-self:end}
+#mzth .pb-puz,#mzth .pb-vandaag{align-self:start}
+#mzth .pb-puz h2{font-size:28px}
+#mzth .pb-weet h2{font-size:22px}
+#mzth .pb-pijl{display:flex}
+#mzth .pb-kop .st{display:none}
+#mzth .pb-strook{margin:0;padding:0 0 4px;scroll-snap-type:none}
+#mzth .pb-strook>a{width:230px;scroll-snap-align:start}
+#mzth .pb-stip{display:none}
+#mzth .pb-week{grid-column:1/3}
+#mzth .pb-boek .im{width:120px;height:190px}
+#mzth .pb-boek .pb-knop{white-space:nowrap;font-size:13px;padding:0 12px}
+#mzth .pb-boek h2{font-size:26px}
+#mzth .pb-verder{flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px;padding-top:14px}
+#mzth .pb-chips a{font-size:13px;padding:0 12px}
+}
+html.moza-dark #mzth .pb{--c:#16183A;--z:#FBF6EE;--s:#CFCFE6;--b:#F9C6DC}
+html.moza-dark #mzth .pb-puz,html.moza-dark #mzth .pb-strook>a,html.moza-dark #mzth .pb-dagen button,html.moza-dark #mzth .pb-chips a,html.moza-dark #mzth .pb-pijl button{background:#23265A}
+html.moza-dark #mzth .pb-dorp{background:#23265A;color:#FBF6EE}
+html.moza-dark #mzth .pb-weet,html.moza-dark #mzth .pb-peil,html.moza-dark #mzth .pb-boek,html.moza-dark #mzth .pb-strook>a.leeg,html.moza-dark #mzth .pb-cel .c1,html.moza-dark #mzth .pb-cel .c3{color:#1A1E45}
+html.moza-dark #mzth .pb-strook>a.leeg{background:#FFDD57}
+html.moza-dark #mzth .pb-weet button.ant{background:#FBF6EE;color:#1A1E45;border-color:#1A1E45}
+html.moza-dark #mzth .pb-weet,html.moza-dark #mzth .pb-peil,html.moza-dark #mzth .pb-boek{--z:#1A1E45}
+html.moza-dark #mzth .pb-go,html.moza-dark #mzth .pb-chips a.al,html.moza-dark #mzth .pb-dagen button[aria-pressed=true]{background:#FFDD57;color:#1A1E45}
+html.moza-dark #mzth .pb-cel .c2{background:#2A339C;color:#FBF6EE}

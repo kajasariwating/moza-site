@@ -5,6 +5,8 @@ var d=document,H=d.documentElement,P=location.pathname.replace(/\/+$/,'')||'/';
 if(PADEN.indexOf(P)<0||/squarespace\.com$/.test(location.hostname))return;
 if(d.getElementById('mzth-css'))return;
 var D=__DATA__;
+/* proefversie van de nieuwe opzet: alleen met ?proef=1 achter het adres */
+var PB=/[?&]proef=1/.test(location.search)&&D.proef;if(PB){D.css+=D.proef.css;D.html=D.proef.html;D.img=''}
 H.classList.add('mzth');
 var s=d.createElement('style');s.id='mzth-css';s.textContent=D.css;d.head.appendChild(s);
 if(D.img){var l=d.createElement('link');l.rel='preload';l.as='image';l.href=D.img;l.setAttribute('imagesrcset',D.set);l.setAttribute('imagesizes',D.siz);l.setAttribute('fetchpriority','high');d.head.appendChild(l)}
@@ -31,6 +33,33 @@ function boven(){var th=window.mzToenH||0,K='mzthp'+th,b=window.innerWidth,oud=0
   gelijk=p}
  (function tik(){meet();if(++n<30)setTimeout(tik,n<20?120:500)})();
  window.addEventListener('resize',function(){setTimeout(meet,60);setTimeout(meet,250)});}
+function proef(){
+ var q=function(s){return T.querySelector(s)},qa=function(s){return [].slice.call(T.querySelectorAll(s))};
+ /* groet: tijd van de dag, of de feestgroet; voornaam alleen als je bent ingelogd in Mijn MOZA */
+ var n=new Date(),u=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hour:'numeric',hourCycle:'h23'}).format(n);
+ var dl=q('[data-pb-datum]');if(dl)dl.textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'long',day:'numeric',month:'long'}).format(n);
+ var nm='';try{if(/SiteUserInfo=[^;]*authenticated(%22%3A|":)true/.test(d.cookie))nm=(localStorage.getItem('mz-fn')||window.__mzFn||'').trim().split(' ')[0].slice(0,30)}catch(x){}
+ var g=q('[data-pb-groet]'),fe=window.mzFeest,esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ if(g){if(fe&&fe.t&&/^Selamat/.test(fe.t)){var m=/^(.*?)(\.|,\s*(.*))?\s*$/.exec(fe.t);g.innerHTML='<em>'+esc(m[1])+'</em>'+(nm?', '+esc(nm):'')}
+  else g.innerHTML='<em>Selamat '+(u<4||u>=18?'malam':u<11?'pagi':u<15?'siang':'sore')+'</em>'+(nm?', '+esc(nm):'')}
+ /* vandaag: wat de site vandaag zelf meldt (donatie, familienaam, vlucht, live, agenda, nieuws) komt bovenaan, max 4 regels */
+ var ul=q('[data-pb-vd]');if(ul&&window.mzVandaagP)window.mzVandaagP.then(function(L){var al={};qa('[data-pb-vd] a').forEach(function(a){al[a.getAttribute('href')]=1});
+  var h='';L.forEach(function(x){if(x.u&&al[x.u])return;h+='<li><a href="'+esc(x.u||'#')+'">'+esc(x.t)+'</a></li>'});
+  if(h){ul.insertAdjacentHTML('afterbegin',h);while(ul.children.length>4)ul.removeChild(ul.lastChild)}
+  if(!ul.children.length)ul.parentNode.hidden=true});
+ else if(ul&&!ul.children.length)ul.parentNode.hidden=true;
+ /* weet jij het */
+ qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
+ /* weekbalk */
+ qa('[data-pb-dag]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-pb-dag');qa('[data-pb-dag]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});qa('[data-pb-lijst]').forEach(function(x){x.hidden=x.getAttribute('data-pb-lijst')!==k})})});
+ /* beeldbank: eerste foto in het midden, links half de uploadkaart, rechts half de volgende foto */
+ var st=q('[data-pb-strook]');if(st){var K=[].slice.call(st.children),S=qa('.pb-stip span'),breed=function(){return window.innerWidth>=980};
+  var midden=function(el){return el.offsetLeft-st.offsetLeft-(st.clientWidth-el.offsetWidth)/2};
+  var begin=function(){if(!K[1]||st.__aan)return;st.scrollLeft=breed()?K[1].offsetLeft-st.offsetLeft-90:midden(K[1])};begin();requestAnimationFrame(begin);setTimeout(begin,400);st.addEventListener('pointerdown',function(){st.__aan=1},{once:true,passive:true});st.addEventListener('touchstart',function(){st.__aan=1},{once:true,passive:true});
+  var stip=function(){var c=st.scrollLeft+st.clientWidth/2,b=0,bd=1e9;K.forEach(function(el,i){var x=Math.abs(el.offsetLeft-st.offsetLeft+el.offsetWidth/2-c);if(x<bd){bd=x;b=i}});b=Math.min(b,S.length-1);S.forEach(function(s,i){s.classList.toggle('aan',i===b&&i>0)})};
+  stip();st.addEventListener('scroll',function(){clearTimeout(st.__t);st.__t=setTimeout(stip,80)},{passive:true});
+  qa('[data-pb-pijl]').forEach(function(b){b.addEventListener('click',function(){st.__aan=1;st.scrollBy({left:(+b.getAttribute('data-pb-pijl'))*(K[1]?K[1].offsetWidth+14:240),behavior:'smooth'})})})}
+}
 function tijd(){var e=T.querySelector('[data-tijd]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(x){}}
 function ev(n,p){try{if(window.plausible)window.plausible(n,{props:p})}catch(e){}}
 function leef(){
@@ -39,6 +68,7 @@ function leef(){
  /* zolang dit de testpagina is: ook de nieuwe beeldbank laten zien */
  if(P!=='/')[].forEach.call(T.querySelectorAll('a[href="/beeldbank"]'),function(a){a.href='/beeldbank?nieuw'});
  tijd();setInterval(tijd,20000);
+ if(PB)try{proef()}catch(x){}
  /* de site kleurt in nachtstand zelf witte vlakken om (data-dkfix); dit blok heeft eigen nachtkleuren */
  new MutationObserver(function(ms){ms.forEach(function(m){var x=m.target;if(!x.hasAttribute('data-dkfix'))return;['background-color','color','border-top-color','border-color','stroke','fill'].forEach(function(q){x.style.removeProperty(q)});x.removeAttribute('data-dkfix')})}).observe(T,{attributes:true,subtree:true,attributeFilter:['data-dkfix']});
  T.addEventListener('click',function(e){

@@ -145,6 +145,52 @@ def kleur(s):
     return s
 SIZ = '(min-width:900px) 766px, 88vw'
 
+# ---- Proefversie van de nieuwe opzet (Combinatie B), alleen te zien met ?proef=1 ----
+DAGL = 'maandag dinsdag woensdag donderdag vrijdag zaterdag zondag'.split()
+def agenda_week():
+    """Activiteiten van vandaag tot en met zes dagen later, per dag."""
+    j = js(W + '/evenementen?format=json'); r = [[] for _ in range(7)]; d0 = NU.date()
+    for x in sorted(j.get('upcoming') or [], key=lambda x: x.get('startDate', 0)):
+        d = dt(x['startDate']); k = (d.date() - d0).days
+        if not 0 <= k < 7: continue
+        l = x.get('location') or {}; nl = l.get('addressCountry') in ('Netherlands', 'Nederland')
+        plek = (l.get('addressLine2') or '').split(',')[0].strip() or l.get('addressTitle') or ''
+        r[k].append((f'{d:%H:%M}' if (d.hour or d.minute) and nl else '', x['title'] + (f', {plek}' if plek else ''), x['fullUrl']))
+    return r
+def op_deze_dag():
+    s = (HIER.parent / 'bron' / 'header.html').read_text(); a = s.index('<script id="mz-toen-js">')
+    for i, m, d, j, t, _ in re.findall(r"\['([\w-]+)',(\d+),(\d+),(\d+),'((?:[^'\\]|\\.)*)',(\d)\]", s[a:a + 30000]):
+        if int(m) == NU.month and int(d) == NU.day: return (f'Op deze dag in {j}: {t}', f'/jaartallen#{i}')
+    return None
+def proef(h, lijst, nb, ft, wd, bk, wk, odd):
+    ky = lambda t: f'<span class="pb-ky">{t}</span>'
+    nu = NU.timestamp() * 1000
+    vers = sorted((i for i in [h] + lijst + nb if nu - i['publishOn'] < 36 * 36e5), key=lambda i: -i['publishOn'])[:1]
+    vd = [(f'Nieuw: {i["title"]}', i['fullUrl']) for i in vers] + ([odd] if odd else [])
+    o = ['<div class="pb" data-proef>']
+    o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
+    o.append('<a class="pb-dorp" data-b="dorp" href="https://live.moza.nu/?utm_source=moza&amp;utm_medium=voorpagina"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small>In Ambon is het <span data-tijd>&nbsp;</span></small><b>Brand, weer, zee en bevingen in jouw dorp →</b></span></a>')
+    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in vd) + '</ul></section>')
+    o.append('<section class="pb-puz" data-b="dagpuzzel" aria-label="De dagpuzzel"><div class="bo">' + ky('De dagpuzzel') + '<h2>Drie vragen, één minuut</h2><span class="st">Proef: de puzzel zelf komt in stap 3. Nu gaan de vakjes naar de spellen die er al zijn.</span></div>'
+      '<div class="pb-cel"><a class="c1" href="/spellen/raad-het-dorp"><small>Dorp</small>Raad het dorp</a><a class="c2" href="#pb-weet"><small>Woord</small>Woord van de dag</a><a class="c3" href="/jaartallen"><small>Jaar</small>Jaartallen</a></div><a class="pb-go" href="/spellen/raad-het-dorp">Speel mee</a></section>')
+    if wd:
+        o.append(f'<section class="pb-weet" id="pb-weet" data-b="weet jij het" aria-label="Weet jij het?"><span class="pb-ky" style="color:inherit">Weet jij het?</span><h2>Wat betekent <em lang="ms">{e(wd[0])}</em>?</h2><button type="button" class="ant" aria-expanded="false" data-ant="{e(wd[1])}">Tik om het antwoord te zien</button>'
+          f'<span class="rij"><button type="button" data-wd="https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@main/woord/audio/{e(wd[2])}.mp3" aria-label="Luister hoe je {e(wd[0])} zegt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg></button><a class="pb-a" href="/begrippen">Alle begrippen</a></span></section>')
+    o.append('<section class="pb-peil" data-b="peiling" aria-label="Peiling"><span class="pb-ky" style="color:inherit">Peiling</span><h2>Wat vind jij?</h2><p>Doe mee aan de peiling van nu en zie meteen de uitslag.</p><a class="pb-knop" href="/peilingen">Doe mee</a></section>')
+    fot = ''.join(f'<a href="{e(u)}"><span class="im"><img src="{e(beeld(i, 500))}" alt="{e(t)}" loading="lazy" decoding="async" width="500" height="500"></span><span class="tx"><b>{e(t)}</b><small>{y}</small></span></a>' for t, y, u, i in ft)
+    o.append(f'<section class="pb-foto" data-b="beeldbank" aria-label="Uit de beeldbank"><div class="pb-kop">{ky("Uit de beeldbank")}<span class="st">Veeg naar links of rechts</span><span class="pb-pijl"><button type="button" data-pb-pijl="-1" aria-label="Vorige foto">←</button><button type="button" data-pb-pijl="1" aria-label="Volgende foto">→</button></span></div>'
+      f'<div class="pb-strook" data-pb-strook><a class="leeg" href="/foto-insturen"><i aria-hidden="true">+</i><b>Jouw<br>foto<br>{NU.year}</b><u>Stuur in</u></a>{fot}</div><div class="pb-stip" aria-hidden="true">' + '<span></span>' * min(7, len(ft) + 1) + '</div></section>')
+    dg = ''.join(f'<button type="button" data-pb-dag="{k}" aria-pressed="{"true" if k == 0 else "false"}"{" class=\"nu\"" if k == 0 else ""}>{DAG[(NU.weekday() + k) % 7]}<i>{"•" * min(3, len(wk[k]))}</i></button>' for k in range(7))
+    lst = ''.join(f'<div data-pb-lijst="{k}"{"" if k == 0 else " hidden"}><span class="pb-dh">{"Vandaag" if k == 0 else "Morgen" if k == 1 else DAGL[(NU.weekday() + k) % 7].capitalize()}</span>'
+      + (''.join(f'<a href="{e(u)}">{f"<small>{t}</small>" if t else ""}<span>{e(w)}</span></a>' for t, w, u in wk[k]) or '<span class="niets">Niets in de agenda op deze dag.</span>') + '</div>' for k in range(7))
+    o.append(f'<section class="pb-week" data-b="week" aria-label="Deze week te doen">{ky("Deze week te doen")}<div class="pb-dagen">{dg}</div><div class="pb-lijst">{lst}</div><a class="pb-a" href="/evenementen">Hele agenda</a></section>')
+    if bk:
+        t, pr, u, i = bk[0]
+        o.append(f'<a class="pb-boek" data-b="boek" href="{e(u)}"><span class="im"><img src="{e(beeld(i, 300))}" alt="Omslag van {e(t)}" loading="lazy" decoding="async"></span><span class="tx"><span class="pb-ky" style="color:inherit">Boek van de dag</span><h2>{e(t)}</h2><span class="pr">{pr}</span><span class="pb-knop">Bekijk in de Toko Buku</span></span></a>')
+    ch = [('Kennisbank', '/weten'), ('Begrippen', '/begrippen'), ('Jaartallen', '/jaartallen'), ('Kaarten', '/kaarten'), ('Dorpen', 'https://live.moza.nu/'), ('Beeldbank', '/beeldbank')]
+    o.append(f'<nav class="pb-verder" data-b="verder" aria-label="Verder op MOZA.nu">{ky("Verder op MOZA.nu")}<div class="pb-chips">' + ''.join(f'<a href="{u}">{t}</a>' for t, u in ch) + '<a class="al" href="/lezen">Alle verhalen →</a></div></nav></div>')
+    return ''.join(o)
+
 def bouw():
     voor = haal(W + '/')
     h, lijst, nb, tot = nieuws(voor)
@@ -209,7 +255,8 @@ def bouw():
       + '<div class="geef zw">' + reportage() + '<h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. Verhalen maken we ook als er geen geld voor is. Met jouw steun kunnen we vaker op pad, hier en op de Molukken.</p><div class="gk"><a class="btn ge" href="/maandelijks-doneren">Word vaste donateur →</a><a class="lnk" href="/doneer">Of geef één keer →</a></div></div></div></section>')
     o.append('<section class="vak lui" data-b="volgen" aria-labelledby="th-bl"><h2 id="th-bl" style="margin-bottom:14px">Blijf op de hoogte</h2><div class="blijf"><div class="krt blk"><h3>Nieuwsbrief</h3><p>Elke donderdag het belangrijkste over Molukkers in je mailbox.</p><a class="btn bl" href="/lezen#mzf-nb">Schrijf je in →</a></div><div class="krt blk"><h3>WhatsApp-kanaal</h3><p>Het laatste Molukse nieuws op je telefoon.</p><a class="btn ge" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg MOZA →</a></div><div class="krt blk"><h3>Mijn MOZA</h3><p>Bewaar verhalen en lees ze later terug.</p><a class="btn wi" href="/mijn-moza">Log in →</a></div></div></section></div>')
     css = re.sub(r'\s*\n\s*', '', kleur((HIER / 'stijl.css').read_text()))
-    data = {'css': css, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
+    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None))}, None)
+    data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
     reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)
     reis = "var U='?utm_source=moza&utm_medium=homepage&utm_campaign=reisblok';" + reis[0] + "var fo=d.querySelector('footer,#footer-sections');if(fo&&window.IntersectionObserver)new IntersectionObserver(function(es){rl.style.visibility=es[es.length-1].isIntersecting?'hidden':''}).observe(fo)" if reis else ''
