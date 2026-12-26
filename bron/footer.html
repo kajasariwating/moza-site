@@ -2755,6 +2755,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     if(D){var b0=sheet.querySelector('.ow-body');if(b0)b0.innerHTML=view(t);}else quick(t).then(function(X){var b=sheet.querySelector('.ow-body');if(b&&!D)b.innerHTML=view(t,X);});
     setTimeout(function(){var bk=sheet.querySelector('.ow-back');if(bk)bk.focus();},60);
   }
+  window.mzOwOpen=openSheet;window.mzOwTH=TH.map(function(t){return [t.k,t.n,kc(t)];});
   function closeSheet(){if(!sheet)return;sheet.classList.remove('on');document.documentElement.style.overflow='';}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
   function mmBlock(main){
