@@ -182,7 +182,7 @@ var n=0,ok=0,stil=0,was='';
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        if (n.parentElement.closest('svg,a,h1,h2,h3,h4,h5,h6,button,script,style,figcaption,.moza-term,.moza-book'))
+        if (n.parentElement.closest('svg,a,h1,h2,h3,h4,h5,h6,button,select,option,label,script,style,figcaption,.moza-term,.moza-book'))
           return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -3417,7 +3417,7 @@ function bouw(){
  Promise.all([MZNS.begrip(function(L){L.forEach(function(b){B[b.t.toLowerCase()]=b})}),MZNS.jaren(function(L){L.forEach(function(j){J[j.u.split('#')[1]]=j})})]).then(function(){
   if(art.querySelector('.mz-kbns'))return;
   /* begrippen: precies de woorden die in de tekst al zijn onderstreept; plaatsnamen en heel gewone woorden achteraan */
-  var gez={},T=[];[].forEach.call(art.querySelectorAll('.moza-term:not(.moza-org)'),function(e){var b=B[e.textContent.trim().toLowerCase()];var ui=e.closest('section,aside,nav,[data-nojt],[class*="mz-"],[id^="mz"]');if(b&&!gez[b.t]&&!(ui&&art.contains(ui))&&/^(P|LI|H3|H4|BLOCKQUOTE)$/.test((e.closest('p,li,h3,h4,blockquote')||{}).tagName||'')){gez[b.t]=1;T.push(b)}});
+  var gez={},T=[];[].forEach.call(art.querySelectorAll('.moza-term:not(.moza-org)'),function(e){var b=B[e.textContent.trim().toLowerCase()];var bl=e.closest('.sqs-html-content>p,.sqs-html-content>ul,.sqs-html-content>ol,.sqs-html-content>h3,.sqs-html-content>h4,.sqs-html-content>blockquote');if(b&&!gez[b.t]&&bl&&!bl.hasAttribute('data-nojt')){gez[b.t]=1;T.push(b)}});
   T.sort(function(a,b){return (PLEK.test(a.t)?1:0)-(PLEK.test(b.t)?1:0)});T=T.slice(0,8);
   /* jaartallen: datums in de tekst die al aan de tijdlijn hangen */
   var g2={},Y=[];[].forEach.call(art.querySelectorAll('.mz-jt[data-id]'),function(e){var j=J[e.getAttribute('data-id')];if(j&&!g2[j.u]){g2[j.u]=1;Y.push(j)}});Y=Y.slice(0,3);
