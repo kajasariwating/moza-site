@@ -2840,7 +2840,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
   };
   window.MZZV={SUG:SUG};
   var MIX=[['visum voor Ambon','visum'],['pela en gandong','pela'],['de overtochten van 1951','1951'],['Moluks Maleis','moluks maleis'],['wat is een marga?','marga'],['Molukse wijken','molukse wijk'],['kruidnagel','kruidnagel'],['RMS','rms']];
-  var V=MIX.map(function(x){return x[0];}),CUR=null;
+  var V=/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(location.pathname)?[]:MIX.map(function(x){return x[0];}),CUR=null;
   /* Onderwerp van de pagina: vaste delen op adres, artikelen op hun labels, rubriek of titel */
   function themeOf(tags,cats,title){
     for(var i=0;i<tags.length;i++){var m=/^thema:(\w+)/.exec(tags[i]);if(m&&SUG[m[1]])return m[1];if(m&&m[1]==='eten')return 'cultuur';if(m&&m[1]==='taal')return 'identiteit';if(m&&m[1]==='eilanden')return 'natuur';}
@@ -2855,6 +2855,10 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     if(/\btaal\b/.test(c))return 'identiteit';
     if(/educatie|oral history/.test(c))return 'school';
     if(/deze week toen|75 jaar|1951/.test(c)||/\b(1951|knil)\b/i.test(title))return 'geschiedenis';
+    if(/\b(excuses|erkenning\w*|kitlv|backpay|grafrecht\w*|rechtsherstel)\b/i.test(title))return 'rechten';
+    if(/\b(kabinet|minister|kamer\w*|politiek\w*|limo|gemeenteraad)\b/i.test(title))return 'politiek';
+    if(/\b(festival|film|muziek|concert|expositie|tentoonstelling|boek|roman)\b/i.test(title))return 'cultuur';
+    if(/\b(zorg|dementie|gezondheid|mantelzorg)\b/i.test(title))return 'gezondheid';
     return null;
   }
   function ctx(){
@@ -2865,7 +2869,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     var ck='zv:'+p;try{var c=sessionStorage.getItem(ck);if(c!==null)return Promise.resolve(c||null);}catch(e){}
     return fetch(p+'?format=json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var t=themeOf(it.tags||[],it.categories||[],it.title||'');try{sessionStorage.setItem(ck,t||'');}catch(e){}return t;}).catch(function(){return null;});
   }
-  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];});return CUR;});
+  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];});else if(/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(location.pathname))V=[];/* artikel zonder passend onderwerp: geen losse voorbeelden die er niets mee te maken hebben */return CUR;});
   /* In het zoekvak: rij 'Past bij deze pagina' zolang er nog niets getypt is */
   function sugRow(){
     var pn=document.querySelector('.mz-search.on');if(!pn||!CUR)return;var inp=pn.querySelector('input[name="q"]'),out=pn.querySelector('.ms-out');if(!inp||!out||inp.value.trim())return;
