@@ -4044,7 +4044,7 @@ function mzHdr(){var m=0;[].forEach.call(document.querySelectorAll("header,#head
  if(knop)knop.parentNode.insertBefore(nav,knop);else f.appendChild(nav);
  var tip=document.createElement("p");tip.className="mzstap-tip";nav.parentNode.insertBefore(tip,nav.nextSibling);
  var terug=nav.querySelector(".mzstap-terug"),verder=nav.querySelector(".mzstap-verder"),n=top.querySelector(".mzstap-n"),bar=top.querySelector("i"),i=0;
- function mailOk(){if(!mailStap)return true;var v=mailIn?mailIn.value.trim():"";if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return false;if(v&&akk&&!akk.checked)return false;return true}
+ function mailOk(){if(!mailStap)return true;var v=mailIn?mailIn.value.trim():"";if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return false;if(akk&&!!v!==akk.checked)return false;return true}
  function ok(k){var s=stappen[k];if(s===mailStap)return mailOk();return s.every(function(it){return !verplicht(it)||heeft(it)})}
  function zet(k,dir){items.forEach(function(it){it.classList.remove("mzstap-r","mzstap-l");it.classList.add("mzstap-uit")});
   stappen[k].forEach(function(it){it.classList.remove("mzstap-uit");void it.offsetWidth;if(dir)it.classList.add(dir>0?"mzstap-r":"mzstap-l")});
@@ -4052,8 +4052,10 @@ function mzHdr(){var m=0;[].forEach.call(document.querySelectorAll("header,#head
   terug.hidden=k===0;verder.hidden=last;if(knop)knop.classList.toggle("mzstap-uit",!last);
   var radio=stappen[k][0].querySelector("input[type=radio]");tip.hidden=last||!radio;tip.textContent="Kies een antwoord: de volgende vraag komt vanzelf.";check();
   if(dir){var r=b.getBoundingClientRect(),h=mzHdr();if(r.top<h+10||r.top>window.innerHeight*.6)mzNaar(b,1)}}
- function mailTip(){var v=mailIn?mailIn.value.trim():"";if(!v)return akk&&akk.checked?"Vul ook je e-mailadres in, anders kunnen we je niet mailen.":"";if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return "Vul een volledig e-mailadres in, of maak het veld leeg.";return akk&&!akk.checked?"Vink ook de toestemming aan, of maak het e-mailadres leeg.":""}
- function check(){var goed=ok(i);verder.disabled=!goed;if(stappen[i]===mailStap){var mt=mailTip();if(tip.textContent!==mt)tip.textContent=mt;tip.hidden=!mt}if(knop){var bt=knop.querySelector("button,input[type=submit]");if(bt)bt.disabled=!stappen.every(function(s,k){return ok(k)})}}
+ function mailTip(){var v=mailIn?mailIn.value.trim():"";if(!v)return akk&&akk.checked?"Vul je e-mailadres in, of haal het vinkje weg.":"";if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return "Vul een volledig e-mailadres in, of maak het veld leeg.";return akk&&!akk.checked?"Vink ook de toestemming aan, of maak het e-mailadres leeg.":""}
+ /* toestemming hoort bij een e-mailadres: zonder adres geen toestemmingsblok en geen vinkje */
+ function toest(){if(!akk)return;var leeg=!(mailIn&&mailIn.value.trim());if(leeg&&akk.checked)akk.click();mailStap[1].classList.toggle("mzstap-uit",leeg||stappen[i]!==mailStap)}
+ function check(){toest();var goed=ok(i);verder.disabled=!goed;if(stappen[i]===mailStap){var mt=mailTip();if(tip.textContent!==mt)tip.textContent=mt;tip.hidden=!mt}if(knop){var bt=knop.querySelector("button,input[type=submit]");if(bt)bt.disabled=!stappen.every(function(s,k){return ok(k)})}}
  terug.onclick=function(){if(i>0)zet(i-1,-1)};
  verder.onclick=function(){check();if(!verder.disabled&&i<stappen.length-1)zet(i+1,1)};
  f.addEventListener("change",function(e){check();var s=stappen[i];if(e.target.type==="radio"&&s.length===1&&s[0].contains(e.target)&&i<stappen.length-1)setTimeout(function(){if(stappen[i]===s)zet(i+1,1)},380)});
