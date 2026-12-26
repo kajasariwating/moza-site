@@ -1,0 +1,133 @@
+<!-- MOZA begrippenlijst (26-12-2026, zelfde opmaak en werking als /jaartallen)
+     De begrippen zelf staan gewoon als tekst op de pagina: elk begrip als Kop 3, uitleg eronder als alinea.
+     Dit script maakt daar de lijst met letters, zoeken en filters van. In de editor zie je de gewone tekst.
+     Nieuw begrip? Zet het erbij als Kop 3 met een alinea. Het onderwerp (voor de filterknoppen) staat hieronder in ONDERWERP;
+     zonder onderwerp staat een begrip gewoon onder Alles, bij zijn letter en in de zoeker. -->
+<style id="mz-bg-css">
+html.mzbg-wacht #page{visibility:hidden}
+#mz-tl{--tl-ink:#1A1E45;--tl-paper:#fff;--tl-line:#1A1E45;--tl-acc:#2A339C;--tl-open:#FBF6EE;--tl-stil:#555;max-width:860px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--tl-ink)}
+html.moza-dark #mz-tl{--tl-ink:#ECECF1;--tl-paper:#1E2029;--tl-line:#ECECF1;--tl-acc:#FFDD57;--tl-open:#23265A;--tl-stil:#bbb}
+#mz-tl,#mz-tl *{box-sizing:border-box}
+#mz-tl [hidden]{display:none!important}
+#mz-tl .tl-label{font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin:0}
+#mz-tl h1{font-weight:900;font-size:clamp(2.2rem,7vw,3.8rem);line-height:1;margin:6px 0 12px;letter-spacing:-.02em;text-wrap:balance;color:var(--tl-ink)}
+#mz-tl h1 em{font-family:"Fraunces",Georgia,serif;font-weight:600;font-style:italic;color:var(--tl-acc)}
+#mz-tl .tl-lead{max-width:62ch;margin:0 0 24px}
+#mz-tl .jt-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:28px 0 18px}
+#mz-tl .tl-zoekvak{flex:1 1 260px;min-width:0}
+#mz-tl .tl-search{display:block;width:100%;font:400 16px "Hanken Grotesk",system-ui,sans-serif;border:2px solid var(--tl-line);background:var(--tl-paper);color:var(--tl-ink);padding:10px 12px;border-radius:0;-webkit-appearance:none;appearance:none}
+#mz-tl .tl-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#mz-tl .tl-chip{font:800 13px "Hanken Grotesk",system-ui,sans-serif;border:2px solid var(--tl-line);background:var(--tl-paper);color:var(--tl-ink);padding:6px 10px;cursor:pointer;border-radius:0}
+#mz-tl .tl-chip[aria-pressed="true"]{background:#2A339C;color:#fff}
+html.moza-dark #mz-tl .tl-chip[aria-pressed="true"]{background:#5A63C9}
+#mz-tl button:focus-visible,#mz-tl .tl-search:focus-visible{outline:3px solid #EE6AA4;outline-offset:2px}
+#mz-tl .jt-tabs{display:flex;flex-wrap:wrap;margin:0 0 20px;border-bottom:2px solid var(--tl-line);scrollbar-width:none}
+#mz-tl .jt-tabs::-webkit-scrollbar{display:none}
+#mz-tl .jt-tabs button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;color:#666;padding:10px 12px 8px;font:800 15px/1.15 "Hanken Grotesk",system-ui,sans-serif;text-align:left;cursor:pointer}
+#mz-tl .jt-tabs button small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#666;margin-bottom:2px}
+#mz-tl .jt-tabs button:hover{color:var(--tl-ink)}
+#mz-tl .jt-tabs button[aria-pressed="true"]{color:var(--tl-ink);border-bottom-color:var(--tl-acc)}
+#mz-tl .jt-tabs button:last-child{margin-left:auto;font-size:13px;color:var(--tl-acc);text-decoration:underline}
+html.moza-dark #mz-tl .jt-tabs button,html.moza-dark #mz-tl .jt-tabs button small{color:#C9CBD3}
+html.moza-dark #mz-tl .jt-tabs button[aria-pressed="true"]{color:#fff}
+html.moza-dark #mz-tl .jt-tabs button:last-child{color:#FFDD57}
+#mz-tl .tl-letter{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:1.6rem;line-height:1.2;margin:28px 0 10px;color:var(--tl-acc)}
+#mz-tl.een .tl-letter{display:none}
+#mz-tl .tl-list{list-style:none;margin:0 0 8px;padding:0;border-top:3px solid var(--tl-line)}
+#mz-tl .tl-ev{margin:0;padding:0;border-bottom:2px solid var(--tl-line)}
+#mz-tl .tl-ev h2{margin:0;font:inherit;letter-spacing:0;color:inherit}
+#mz-tl .tl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;width:100%;padding:14px 8px;background:none;border:0;border-radius:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+@media(hover:hover){#mz-tl .tl-row:hover{background:#FFDD5755}}
+#mz-tl .tl-row .t{font-weight:900;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+#mz-tl .tl-row .pl{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--tl-stil);white-space:nowrap}
+#mz-tl .tl-row .d{width:12px;height:12px;border-radius:50%;border:2px solid var(--tl-line);background:#2A339C}
+#mz-tl .tl-ev[data-o="adat"] .d{background:#EE6AA4}#mz-tl .tl-ev[data-o="eten"] .d{background:#FFDD57}#mz-tl .tl-ev[data-o="plek"] .d{background:#fff}#mz-tl .tl-ev[data-o="tijd"] .d{background:#1A1E45}
+#mz-tl .tl-more{display:none;padding:0 8px 18px}
+#mz-tl .tl-ev.open{background:var(--tl-open)}
+#mz-tl .tl-ev.open .tl-more{display:block}
+#mz-tl .tl-more p{margin:0 0 12px;max-width:62ch;color:var(--tl-ink)}
+#mz-tl a{color:var(--tl-acc)}
+#mz-tl .tl-copy{font:800 .85rem "Hanken Grotesk",system-ui,sans-serif;border:2px solid var(--tl-line);background:transparent;color:var(--tl-ink);padding:3px 10px;cursor:pointer;border-radius:0}
+#mz-tl .tl-ev.flash{animation:mzbgflash 1.6s ease-out}
+@keyframes mzbgflash{0%{background:#FFDD57}100%{background:var(--tl-open)}}
+#mz-tl .jt-empty{padding:18px 8px;color:var(--tl-stil)}
+#mz-tl .jt-next{display:flex;justify-content:flex-end;margin:16px 0 32px}
+#mz-tl .jt-next button{font:800 16px "Hanken Grotesk",system-ui,sans-serif;padding:12px 16px;border:3px solid #1A1E45;border-radius:0;background:#FFDD57;color:#1A1E45;cursor:pointer;box-shadow:4px 4px 0 #2A339C;text-align:right}
+#mz-tl .jt-next small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#mz-tl .tl-end{margin-top:40px;font-size:.9rem;color:var(--tl-stil);max-width:65ch}
+@media(max-width:640px){#mz-tl .jt-tabs{flex-wrap:nowrap;overflow-x:auto}#mz-tl .jt-tabs button{font-size:14px;padding:8px 10px 6px}#mz-tl .tl-row{grid-template-columns:minmax(0,1fr) 14px;gap:10px;padding:12px 4px}#mz-tl .tl-row .t{font-size:18px}#mz-tl .tl-row .pl span{display:none}#mz-tl .tl-more{padding:0 4px 16px}}
+@media(prefers-reduced-motion:reduce){#mz-tl .tl-ev.flash{animation:none}}
+</style>
+<script id="mz-bg-js">
+(function(){
+var H=document.documentElement;H.classList.add('mzbg-wacht');setTimeout(function(){H.classList.remove('mzbg-wacht')},3000);
+var NAAM={taal:'Taal',adat:'Adat en cultuur',eten:'Eten',tijd:'Geschiedenis en politiek',plek:'Plek en natuur'};
+var ONDERWERP={
+taal:"ale rasa beta rasa|ambons maleis|anak serani|antua|bahasa|bahasa indonesia|bahasa kei|bahasa tanah|baku|bapa ani|basudara|beta|bung|dangke|fam|kabar duka|kampong|katong|mama ani|marga|melayu sini|mena muria|moluks maleis|nene|nona|nona manis|nyong|ose|oyang|seng|sio|tete|tete nene moyang|usi|potong di kuku rasa di daging|sagu salempeng pata dua|katong samua basudara|ale na, au na|baku timba, baku tolong|baku dapa, baku carita, baku kuat|baku sayang sampe mati|beta pung negeri, ale pung negeri, sama-sama jaga",
+adat:"adat|akar bahar|baileo|baju cele|bambu gila|baniang putih|batu pamali|cakalele|canela|contextgebonden zorg|cuci negeri|dag van de mantelzorg|gandong|gereja|gim|gpm|hadrat|hainuwele|harta kawin|ibadah|idul fitri|kabata|kain|kain berang|kain berkat|kain pikul|kain salele|kain selendang|kain tenun|kapata|kapitan|katreji|kawin|kebaya|kebaya dansa|kepala adat|kepala soa|keramat|kewang|konde|kumpulan|lagu-lagu|larvul ngabal|lenso|lenso merah|malam penghiburan|marinyo|masohi|masuk minta|mata rumah|menari|mustisa|negeri|orang kaya|panas pela|panggil pulang|parang|patalima|patasiwa|pawai obor|pawai takbiran|pawang|pela|pemuda|pesta|petuanan|piring natzar|poco-poco|pukul sapu|pulang|pusaka|raja|rapat|rapat masyarakat|rebana|rumah tua|rumatau|saboah|salam-sarane|salawaku|saniri|sarong|sasi|sasi gereja|saureka-reka|sidi|siwalima|soa|tahuri|tanah dati|tanda mata|tifa|totobuang|tuan tanah|ular mas|hutan adat|penjabat|oleh-oleh|maranatha-kerk",
+eten:"bagea|bakasang|cakalang|cengkeh|colo-colo|enbal|gata-gata|gohu ikan|halua kenari|ikan asar|ikan bakar|ikan kuah kuning|kenari|koho-koho|makan patita|nasi lapola|pala|papeda|sageru|sagu|sagu gula|sagu lempeng|sopi|specerijen|warung",
+tijd:"12 april|25 april|75 jaar molukkers|aksi kamisan|alifuru|alune|apostille|backpay|ballingschap|belanda hitam|bersiap|bupati|cewin|commissariaat ambonezenzorg|dekolonisatie|desa|dukcapil|eerste generatie|hari pattimura|hongitochten|indisch|indo|inspraakorgaan welzijn molukkers|kabupaten|kamp schattenberg|kartu keluarga|kecamatan|kepala negara|kitap|kitas|kitlv|knil|ktp|landelijk moluks monument|limo|lsmw|makar|moloku kie raha|molukse voorrang|molukse wijk|nederlands-indië|njai|perkenier|proclamatie|rms|staatloos|totok|treinkapingen|ulu kora|voc|wandan|wemale|wijkraad|woonoord|zelfbeschikking|eerste kamer|kabinet|motie|tweede kamer|badan persatuan|gezamenlijke verklaring|rietkerk-uitkering",
+plek:"ambon|ambon manise|angkot|awas|bameti|belang|bmkg|bnpb|bpbd|buru|cites|cuti bersama|dengue|dusun|el niño|haruku|hoamoal|inatews|ispu|kabut asap|karhutla|kora-kora|lapangan merdeka|lease-eilanden|leitimur selatan|lola|lompa|magnitude|malaria|maluku utara|meti kei|nunusaku|nusa ina|nusalaut|ojek|pm2,5|puskesmas|pvmbg|roepia|rumpon|saparua|seram|siaga|subductie|vona|wallacea|warmtepunt|waspada"
+};
+var OP={};Object.keys(ONDERWERP).forEach(function(o){ONDERWERP[o].split('|').forEach(function(t){OP[t]=o})});
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’]/g,"'")}
+function letter(t){var c=norm(t).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'0–9'}
+function editing(){return document.body.classList.contains('sqs-edit-mode-active')||!!document.querySelector('#page .ProseMirror, #page [contenteditable="true"]')}
+var W=null,bron=null,D=[],L=[],cur=0,filter='alle',q='',tabs,list,zoek;
+function lees(){D=[];bron=null;
+ document.querySelectorAll('#page .sqs-html-content h3').forEach(function(h){var p=h.nextElementSibling;while(p&&p.tagName!=='P'&&p.tagName!=='H3')p=p.nextElementSibling;var t=h.textContent.trim();if(!t||!p||p.tagName!=='P')return;
+  if(!bron)bron=h.closest('section.page-section')||h.closest('section');D.push({t:t,id:t.toLowerCase(),h:p.innerHTML,l:letter(t),o:OP[t.toLowerCase()]||'',s:norm(t+' '+p.textContent)})});
+ D.sort(function(a,b){return a.t.localeCompare(b.t,'nl',{numeric:true})});
+ L=[];D.forEach(function(d){if(L.indexOf(d.l)<0)L.push(d.l)});if(L[0]==='0–9')L.push(L.shift())}
+function match(d){return(filter==='alle'||d.o===filter)&&(!q||d.s.indexOf(q)>-1)}
+function rij(d){return '<li class="tl-ev" id="'+esc(d.id)+'" data-o="'+d.o+'"><h2><button type="button" class="tl-row" aria-expanded="false"><span class="t">'+esc(d.t)+'</span><span class="pl">'+(d.o?'<i class="d"></i><span>'+NAAM[d.o]+'</span>':'')+'</span></button></h2><div class="tl-more"><p>'+d.h+'</p><button type="button" class="tl-copy">Kopieer link</button></div></li>'}
+function toon(){var alles=cur<0||!!q,h='',S=D.filter(match);
+ W.classList.toggle('een',!alles);
+ L.forEach(function(l,i){if(!alles&&i!==cur)return;var g=S.filter(function(d){return d.l===l});if(alles&&!g.length)return;
+  h+='<p class="tl-letter">'+l+'</p>'+(g.length?'<ol class="tl-list">'+g.map(rij).join('')+'</ol>':'<p class="jt-empty">Geen begrippen bij deze letter met dit filter.</p>')});
+ if(alles&&!S.length)h='<p class="jt-empty">Niets gevonden. Probeer een ander woord.</p>';
+ if(!alles&&L[cur+1])h+='<div class="jt-next"><button type="button"><small>Volgende letter</small>'+L[cur+1]+' →</button></div>';
+ list.innerHTML=h;
+ [].forEach.call(tabs.children,function(b,i){var last=i===tabs.children.length-1,aan=alles?last:i===cur;b.setAttribute('aria-pressed',aan?'true':'false');
+  if(!last)b.firstChild.textContent=D.filter(function(d){return d.l===L[i]&&(filter==='alle'||d.o===filter)}).length;
+  if(aan&&!last&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=b.offsetLeft-tabs.offsetLeft-60})}
+/* hoogte van de vaste kop, zodat de sprong er precies onder uitkomt */
+function kop(){var off=0,x=Math.round(innerWidth/2);for(var y=1;y<400;y+=8){var e=document.elementFromPoint(x,y),f=false;while(e&&e!==document.body){var p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky'){f=true;break}e=e.parentElement}if(!f)break;off=y+8}return off}
+var beurt=0;function spring(kies){var b=++beurt,stop=function(){if(b===beurt)beurt++};['wheel','touchstart','keydown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true})});
+ [0,120,450,1000,1800,2800].forEach(function(t){setTimeout(function(){if(b!==beurt)return;var e=kies();if(!e)return;var m=e.getBoundingClientRect().top-kop()-12;if(Math.abs(m)>4)window.scrollTo({top:Math.max(0,scrollY+m),behavior:'instant'})},t)})}
+function naarTabs(){window.scrollTo({top:Math.max(0,tabs.getBoundingClientRect().top+scrollY-kop()-8),behavior:'smooth'})}
+function kies(i){cur=i;q='';zoek.value='';toon();try{history.replaceState(null,'',i<0?location.pathname:'#letter-'+L[i].toLowerCase())}catch(e){}}
+function open(li,aan){li.classList.toggle('open',aan);li.querySelector('.tl-row').setAttribute('aria-expanded',li.classList.contains('open')?'true':'false')}
+function hash(){var id='';try{id=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}if(!id)return;
+ var m=/^(?:letter|gl)-(.+)$/.exec(id),i=m?L.findIndex(function(l){return l.toLowerCase()===(m[1]==='0'?'0–9':m[1])}):-1;
+ if(i>-1){cur=i;q='';zoek.value='';toon();spring(function(){return tabs});return}
+ var d=D.filter(function(x){return x.id===id||norm(x.id)===norm(id)})[0];if(!d)return;
+ filter='alle';chips();q='';zoek.value='';cur=L.indexOf(d.l);toon();
+ var li=document.getElementById(d.id);open(li,true);li.classList.add('flash');spring(function(){return document.getElementById(d.id)})}
+function chips(){[].forEach.call(W.querySelectorAll('.tl-chip'),function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-f')===filter))})}
+function bouw(){if(W||editing())return;lees();if(!D.length)return;
+ W=document.createElement('div');W.id='mz-tl';
+ W.innerHTML='<p class="tl-label">MOZA.nu · kennisbank</p><h1>Molukse woorden en <em>begrippen</em></h1><p class="tl-lead">Van Alifuru tot zelfbeschikking. Kies een letter en klik op een begrip voor de uitleg. Deze woorden kom je ook onderstreept tegen in onze artikelen.</p>'+
+ '<div class="jt-bar"><div class="tl-zoekvak"><input class="tl-search" type="search" placeholder="Bijvoorbeeld pela of papeda" aria-label="Zoek een begrip"></div><div class="tl-controls" role="group" aria-label="Filter op onderwerp"><button type="button" class="tl-chip" data-f="alle">Alles</button>'+Object.keys(NAAM).map(function(o){return '<button type="button" class="tl-chip" data-f="'+o+'">'+NAAM[o]+'</button>'}).join('')+'</div></div>'+
+ '<div class="jt-tabs" role="toolbar" aria-label="Kies een letter">'+L.map(function(l){return '<button type="button"><small></small>'+l+'</button>'}).join('')+'<button type="button">Alles tonen</button></div><div class="tl-body" aria-live="polite"></div>'+
+ '<p class="tl-end">Deze lijst is een begin en niet compleet. Klopt er iets niet of mis je een begrip? Laat het MOZA.nu weten via <a href="/uploaden">Stuur iets in</a>.</p>';
+ bron.parentNode.insertBefore(W,bron);bron.style.display='none';
+ tabs=W.querySelector('.jt-tabs');list=W.querySelector('.tl-body');zoek=W.querySelector('.tl-search');chips();
+ [].forEach.call(tabs.children,function(b,i){b.addEventListener('click',function(){var s=tabs.scrollLeft;kies(i===L.length?-1:i);tabs.scrollLeft=s;naarTabs()})});
+ [].forEach.call(W.querySelectorAll('.tl-chip'),function(c){c.addEventListener('click',function(){filter=c.getAttribute('data-f');chips();toon()})});
+ zoek.addEventListener('input',function(){q=norm(zoek.value.trim());toon()});
+ list.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+  if(t.closest('.jt-next')){kies(cur+1);naarTabs();return}
+  var li=t.closest('.tl-ev');if(t.classList.contains('tl-row')){open(li,!li.classList.contains('open'));return}
+  if(t.classList.contains('tl-copy')){var u=location.origin+location.pathname.replace(/\/$/,'')+'#'+encodeURIComponent(li.id),ok=function(){t.textContent='Link gekopieerd';setTimeout(function(){t.textContent='Kopieer link'},1800)};try{navigator.clipboard.writeText(u).then(ok,function(){t.textContent=u})}catch(x){t.textContent=u}}});
+ toon();hash();H.classList.remove('mzbg-wacht')}
+function weg(){if(!W)return;W.remove();W=null;bron.style.display='';H.classList.remove('mzbg-wacht')}
+function start(){bouw();if(window.__mzbg)return;window.__mzbg=1;window.addEventListener('hashchange',function(){if(W)hash()});
+ /* in de editor de gewone tekst tonen, zodat je kunt bewerken */
+ new MutationObserver(function(){if(editing())weg();else bouw()}).observe(document.body,{attributes:true,attributeFilter:['class']})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+window.addEventListener('mercury:load',start);
+})();
+</script>
+<script id="mz-gl-h1">(function(){function f(){var s=document.querySelector('h1 .mz-sr');if(s&&/woorden en begrippen/.test(s.textContent))s.textContent='lijst: Molukse woorden, spreekwoorden en meer uitgelegd'}[0,500,1500,3500,7000].forEach(function(t){setTimeout(f,t)});document.addEventListener('DOMContentLoaded',f)})();</script>
