@@ -48,3 +48,7 @@ Kleuren: blauw #2A339C, geel #FFDD57, roze #EE6AA4, mint #8EE6C4 (alleen voor li
 ## Productpagina's (sinds 26-12-2026)
 
 De opmaak van `/store/p/…` staat in de Page Header Code Injection van de pagina Toko Buku. `window.mzVroegPD(functie)` draait de blokken zodra de footer in de pagina staat, dus niet pas na alle scripts van Squarespace. Wacht in zo'n blok niet op gegevens voor je iets plaatst: houd de ruimte meteen vrij, anders verspringt de pagina. `mz-vroeg-js` (footer) haalt het wachtscherm weg zodra het kruimelpad er staat.
+
+## Vaste kop op telefoon (sinds 26-12-2026)
+
+`#mz-kop` (logo en gele balk) is `position:fixed`. Het zoekveld en de strook "Vandaag" staan in `#mz-kopz`, met `position:absolute`: ze horen bij de pagina en scrollen vanzelf mee onder de vaste kop door. Laat ze niet met een scrollscript bewegen of inklappen, want op een iPhone loopt dat achter en dan zie je witruimte.
