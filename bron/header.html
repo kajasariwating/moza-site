@@ -24,7 +24,8 @@ var T={kerst:'Selamat Hari Natal. ',nieuwjaar:'Selamat Tahun Baru. ',pasen:'Sela
 var NL={kerst:'Fijne feestdagen',nieuwjaar:'Gelukkig nieuwjaar',pasen:'Fijne paasdagen',idulfitri:'Fijn Suikerfeest',iduladha:'Fijn Offerfeest'};
 function inl(){return /SiteUserInfo=[^;]*authenticated(%22%3A|":)true/.test(document.cookie)}
 function naam(){if(!inl())return '';var f='';try{f=localStorage.getItem('mz-fn')||window.__mzFn||''}catch(e){f=window.__mzFn||''}return f.trim().split(' ')[0].slice(0,30)}
-function groet(k){return (T[k]||'')+(NL[k]?NL[k]+(naam()?', '+naam():''):'')}
+/* Past op een regel: alleen de Molukse groet met de voornaam, zonder Nederlandse groet erachter (vraag Kaja, 26-12-2026) */
+function groet(k){var t=T[k]||'';return NL[k]?t.replace(/\.\s*$/,'')+(naam()?', '+naam():''):t}
 /* [x en y van het midden, kleur van de binnenring overdag, vorm]. M=mint Y=geel R=ring W=wijzers */
 var G={
 kerst:[80,92,"#EE6AA4","<circle cx='80' cy='12' r='7' fill='none' stroke='Y' stroke-width='4'/><path fill='Y' d='M66 18H94V32H66Z'/><circle cx='80' cy='92' r='65' fill='M'/><g transform='translate(0 12)'><path d='M80 21 L91.1 31.3 L105.6 26.8 L111.2 40.9 L126.1 43.2 L125 58.3 L137.5 66.9 L130 80 L137.5 93.1 L125 101.7 L126.1 116.8 L111.2 119.1 L105.6 133.2 L91.1 128.7 L80 139 L68.9 128.7 L54.4 133.2 L48.8 119.1 L33.9 116.8 L35 101.7 L22.5 93.1 L30 80 L22.5 66.9 L35 58.3 L33.9 43.2 L48.8 40.9 L54.4 26.8 L68.9 31.3 Z' fill='R'/></g>"],
