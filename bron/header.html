@@ -3765,7 +3765,7 @@ function eerste(j,f){var l=(j&&j.items)||[];for(var i=0;i<l.length;i++)if(f(l[i]
 var UIT={};
 var bronnen=[
  haal('https://raw.githubusercontent.com/kajasariwating/moza-site/main/data/donaties.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(function(j){var l=j&&j.laatste;if(l&&vd(l.datum)){var r=String(l.regio||'').replace(/[<>&"]/g,'').trim();UIT.doneer={l:'Donatie',t:'Er is vandaag gedoneerd'+(r?' vanuit '+r:'')+'. Dank je wel!',u:'/doneer'}}}),
- haal('https://live.moza.nu/aanvul.json',{cache:'no-cache'}).then(function(j){var t=(j&&j.t)||{};for(var k in t)if(t[k]&&t[k][1]===VD&&/^[a-z0-9-]+$/.test(k)){UIT.familie={l:'Familienamen',t:'Nieuwe familienaam aangevuld voor '+naamVan(k),u:'https://live.moza.nu/'+k+'/?utm_source=moza&utm_medium=vandaag'};break}}),
+ haal('https://live.moza.nu/aanvul.json',{cache:'no-cache'}).then(function(j){var t=(j&&j.t)||{};for(var k in t)if(t[k]&&t[k][1]===VD&&/^[a-z0-9-]+$/.test(k)){UIT.familie={l:'Familienamen',t:'Lezer vulde info aan voor '+naamVan(k),u:'https://live.moza.nu/'+k+'/?utm_source=moza&utm_medium=vandaag'};break}}),
  haal('/evenementen?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.addedOn)&&x.fullUrl!==P});if(i)UIT.agenda={l:'Nieuw in de agenda',t:i.title,u:i.fullUrl}}),
  haal('/lezen?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.publishOn)&&x.fullUrl!==P});if(i)UIT.lezen={l:'Nieuw op MOZA.nu',t:i.title,u:i.fullUrl}}),
  haal('https://moza-vluchten.frosty-darkness-0a9d.workers.dev/dag').then(function(g){var n=g&&g.vandaag&&g.vandaag.uit;if(n>0&&Date.now()-g.t<8*36e5&&P!=='/kaarten/vluchten')UIT.vlucht={l:'Vluchten Ambon',t:'Vandaag '+(n===1?'is 1 vlucht':'zijn '+n+' vluchten')+' van of naar Ambon uitgevallen',u:'/kaarten/vluchten'}}),
