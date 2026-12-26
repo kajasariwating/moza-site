@@ -3764,11 +3764,11 @@ function naamVan(slug){return String(slug).split('-').map(function(w){return w.c
 function eerste(j,f){var l=(j&&j.items)||[];for(var i=0;i<l.length;i++)if(f(l[i]))return l[i];return null}
 var UIT={};
 var bronnen=[
- haal('https://raw.githubusercontent.com/kajasariwating/moza-site/main/data/donaties.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(function(j){var l=j&&j.laatste;if(l&&vd(l.datum)){var r=String(l.regio||'').replace(/[<>&"]/g,'').trim();UIT.doneer={l:'Donatie',t:'Er is vandaag gedoneerd'+(r?' vanuit '+r:'')+'. Dank je wel!',u:'/doneer'}}}),
+ haal('https://raw.githubusercontent.com/kajasariwating/moza-site/main/data/donaties.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(function(j){var l=j&&j.laatste;if(l&&vd(l.datum)){var r=String(l.regio||'').replace(/[<>&"]/g,'').trim();UIT.doneer={l:'Donatie',t:'Donatie ontvangen'+(r?' uit '+r:'')+'. Dank je wel!',u:'/doneer'}}}),
  haal('https://live.moza.nu/aanvul.json',{cache:'no-cache'}).then(function(j){var t=(j&&j.t)||{};for(var k in t)if(t[k]&&t[k][1]===VD&&/^[a-z0-9-]+$/.test(k)){UIT.familie={l:'Familienamen',t:'Lezer vulde info aan voor '+naamVan(k),u:'https://live.moza.nu/'+k+'/?utm_source=moza&utm_medium=vandaag'};break}}),
  haal('/evenementen?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.addedOn)&&x.fullUrl!==P});if(i)UIT.agenda={l:'Agenda',t:i.title,u:i.fullUrl}}),
  haal('/lezen?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.publishOn)&&x.fullUrl!==P});if(i)UIT.lezen={l:'Nieuws',t:i.title,u:i.fullUrl}}),
- haal('https://moza-vluchten.frosty-darkness-0a9d.workers.dev/dag').then(function(g){var n=g&&g.vandaag&&g.vandaag.uit;if(n>0&&Date.now()-g.t<8*36e5&&P!=='/kaarten/vluchten')UIT.vlucht={l:'Vluchten Ambon',t:'Vandaag '+(n===1?'is 1 vlucht':'zijn '+n+' vluchten')+' van of naar Ambon uitgevallen',u:'/kaarten/vluchten'}}),
+ haal('https://moza-vluchten.frosty-darkness-0a9d.workers.dev/dag').then(function(g){var n=g&&g.vandaag&&g.vandaag.uit;if(n>0&&Date.now()-g.t<8*36e5&&P!=='/kaarten/vluchten')UIT.vlucht={l:'Vluchten Ambon',t:(n===1?'1 vlucht':n+' vluchten')+' van of naar Ambon uitgevallen',u:'/kaarten/vluchten'}}),
  haal('https://live.moza.nu/balk.json').then(function(j){var x=j&&j.live&&j.live[0];if(x&&/^[a-z0-9-]+$/.test(x.s||'')&&vd(x.t))UIT.live={l:'Live',t:x.kop+': '+x.x,u:'https://live.moza.nu/'+x.s+'/?utm_source=moza&utm_medium=vandaag'}})
 ];
 var ORDE=['doneer','familie','vlucht','live','agenda','kennis','lezen'];
