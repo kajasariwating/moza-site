@@ -38,10 +38,10 @@ if(LZ&&H.classList.contains('mz-krijgt-hero'))try{
   f.appendChild(i);cw.insertBefore(f,cw.firstChild);
   /* adres uit de gegevens van het artikel: het adres in og:image stuurt door naar de foto op volle grootte */
   fetch(P+'?format=json').then(function(r){return r.json()}).then(function(j){var u=j.item&&j.item.assetUrl;if(!u)throw 0;i.src=u.split('?')[0]+'?format='+(window.innerWidth<768?'1000w':'1500w')}).catch(function(){i.src=og});
-  /* tekst onder de foto pas tonen als auteur en datum er staan en alles stilstaat (uiterlijk 1,5 s na het wachtscherm): zo verspringt er niets */
+  /* tekst onder de foto pas tonen als auteur en datum er staan en alles stilstaat (uiterlijk 0,4 s na het wachtscherm; korter sinds 26-12-2026 voor Google-snelheid): zo verspringt er niets */
   if(!q('.moza-dateline')){H.classList.add('mz-vk');var st=document.createElement('style');st.textContent='html.mz-vk .blog-item-content>:not(.moza-hero){opacity:0!important}';document.head.appendChild(st);
-   var vrij=function(){H.classList.remove('mz-vk')},v0='',vs=0,open=0;setTimeout(vrij,7000);
-   (function vk(){if(!H.classList.contains('mz-vk'))return;if(!H.classList.contains('mz-wacht')){open=open||Date.now();if(Date.now()-open>1500){vrij();return}}var d=q('.moza-dateline'),l=cw.querySelector('.sqs-layout');if(d&&l){var y=Math.round(l.getBoundingClientRect().top-cw.getBoundingClientRect().top)+'';vs=y===v0?vs+1:0;v0=y;if(vs>=4){vrij();return}}setTimeout(vk,40)})()}
+   var vrij=function(){H.classList.remove('mz-vk')},v0='',vs=0,open=0;setTimeout(vrij,2500);
+   (function vk(){if(!H.classList.contains('mz-vk'))return;if(!H.classList.contains('mz-wacht')){open=open||Date.now();if(Date.now()-open>400){vrij();return}}var d=q('.moza-dateline'),l=cw.querySelector('.sqs-layout');if(d&&l){var y=Math.round(l.getBoundingClientRect().top-cw.getBoundingClientRect().top)+'';vs=y===v0?vs+1:0;v0=y;if(vs>=4){vrij();return}}setTimeout(vk,40)})()}
   /* labeltje Schrijfwijzer (mz-sw-js) hoort in de kop, naast de leestijd */
   var k=0,iv=setInterval(function(){var c=q('.mz-sw-chip'),r=q('.moza-chiprow');if(c&&r){clearInterval(iv);if(!r.contains(c)){var t=r.querySelector('.moza-leestijd'),d=r.querySelector('.blog-item-author-date-wrapper')||r;if(t)t.parentNode.insertBefore(c,t.nextSibling);else d.appendChild(c)}}else if(++k>100)clearInterval(iv)},200)}
 }catch(e){}
