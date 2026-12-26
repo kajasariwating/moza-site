@@ -2843,7 +2843,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
   var V=/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(location.pathname)?[]:MIX.map(function(x){return x[0];}),CUR=null;
   /* Onderwerp van de pagina: vaste delen op adres, artikelen op hun labels, rubriek of titel */
   function themeOf(tags,cats,title){
-    for(var i=0;i<tags.length;i++){var m=/^thema:(\w+)/.exec(tags[i]);if(m&&SUG[m[1]])return m[1];if(m&&m[1]==='eten')return 'cultuur';if(m&&m[1]==='taal')return 'identiteit';if(m&&m[1]==='eilanden')return 'natuur';}
+    for(var i=0;i<tags.length;i++){var m=/^thema:(\w+)/.exec(tags[i]);if(m&&SUG[m[1]])return m[1];if(m&&m[1]==='eten')return 'cultuur';if(m&&m[1]==='taal')return 'identiteit';if(m&&m[1]==='eilanden')return 'natuur';if(m&&m[1]==='slavernij')return 'geschiedenis';}
     var c=cats.concat(tags).join('|').toLowerCase();
     if(/bosbranden/.test(c)||/\b(bosbrand\w*|aardbeving\w*|vulkaan|vulkanen)\b/i.test(title))return 'natuur';
     if(/\b(vlucht\w*|vliegveld|reis|reizen)\b/i.test(title))return 'reizen';
@@ -2861,15 +2861,19 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     if(/\b(zorg|dementie|gezondheid|mantelzorg)\b/i.test(title))return 'gezondheid';
     return null;
   }
+  /* Eigen labels van het artikel als voorbeeld (zonder technische labels zoals gen:, doel:, rubriek of beeldmaker) */
+  var OWN=[];
+  function eigen(tags){var seen={},r=[];tags.forEach(function(x){x=String(x).trim();var k=x.toLowerCase();
+    if(!x||seen[k]||/:/.test(x)||/^(rubriek|foto|beeld|jaren |\d{4}|dit weekend|deze week toen|leeswijzer|kaart van de week|korte verhalen|schrijfwijzer|webshop|jaarverslag|peiling|agenda|molukkers in nederland)/i.test(x)||x.length>28)return;seen[k]=1;r.push([x,k]);});return r.slice(0,5);}
   function ctx(){
     var p=location.pathname.replace(/\/+$/,'')||'/';
     var fixed=[[/^\/reizen/,'reizen'],[/^\/evenementen/,'cultuur'],[/^\/(store|boekenplank)/,'boeken'],[/^\/kaarten/,'natuur'],[/^\/onderzoek/,'onderzoek'],[/^\/beeldbank/,'beeld'],[/^\/(sejarah-maluku|jaartallen)/,'geschiedenis'],[/^\/begrippen/,'identiteit']];
     for(var i=0;i<fixed.length;i++)if(fixed[i][0].test(p))return Promise.resolve(fixed[i][1]);
     if(!/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(p))return Promise.resolve(null);
-    var ck='zv:'+p;try{var c=sessionStorage.getItem(ck);if(c!==null)return Promise.resolve(c||null);}catch(e){}
-    return fetch(p+'?format=json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var t=themeOf(it.tags||[],it.categories||[],it.title||'');try{sessionStorage.setItem(ck,t||'');}catch(e){}return t;}).catch(function(){return null;});
+    var ck='zv2:'+p;try{var c=sessionStorage.getItem(ck);if(c){c=JSON.parse(c);OWN=c.o||[];return Promise.resolve(c.t||null);}}catch(e){}
+    return fetch(p+'?format=json').then(function(r){return r.json();}).then(function(d){var it=d.item||{};var t=themeOf(it.tags||[],it.categories||[],it.title||'');OWN=eigen(it.tags||[]);try{sessionStorage.setItem(ck,JSON.stringify({t:t||'',o:OWN}));}catch(e){}return t;}).catch(function(){return null;});
   }
-  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;if(CUR)V=SUG[CUR].map(function(x){return x[0];});else if(/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(location.pathname))V=[];/* artikel zonder passend onderwerp: geen losse voorbeelden die er niets mee te maken hebben */return CUR;});
+  var ctxP=ctx().then(function(t){CUR=t&&SUG[t]?t:null;var L=OWN.slice(),k={};L.forEach(function(x){k[x[1]]=1;});if(CUR)SUG[CUR].forEach(function(x){if(!k[x[1]]&&L.length<8){k[x[1]]=1;L.push(x);}});if(L.length){SUG.__pagina=L;CUR='__pagina';V=L.map(function(x){return x[0];});}else if(/^\/(kennisbank|lezen|nieuws|podium)\/[^\/]+/.test(location.pathname))V=[];/* artikel zonder labels of onderwerp: geen losse voorbeelden */return CUR;});
   /* In het zoekvak: rij 'Past bij deze pagina' zolang er nog niets getypt is */
   function sugRow(){
     var pn=document.querySelector('.mz-search.on');if(!pn||!CUR)return;var inp=pn.querySelector('input[name="q"]'),out=pn.querySelector('.ms-out');if(!inp||!out||inp.value.trim())return;
@@ -2886,7 +2890,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
   var cv=document.createElement('canvas').getContext('2d');
   function room(el){var c=getComputedStyle(el);return el.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0)-4;}
   function fit(el,x,w){var c=getComputedStyle(el);cv.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;var F=['Zoek bijvoorbeeld: ','Bijvoorbeeld: ','Zoek: '];for(var k=0;k<F.length;k++){if(cv.measureText(F[k]+x).width<=w)return F[k]+x;}return null;}
-  function next(el,state,w){for(var tries=0;tries<V.length;tries++){var t=fit(el,V[state.n%V.length],w);state.n++;if(t)return t;}return 'Zoek op MOZA';}
+  function next(el,state,w){for(var tries=0;tries<V.length;tries++){var t=fit(el,V[state.n%V.length],w);state.n++;if(t)return t;}return 'Zoek op MOZA.nu';}
   function go(){
     var f=document.querySelector('.moza-toko .mt-search'),i=f&&f.querySelector('input[name="q"]');if(!i)return false;
     if(!f.querySelector('.zv-k')){var k=document.createElement('span');k.className='zv-k';k.setAttribute('aria-hidden','true');k.textContent=mac?'⌘K':'Ctrl K';f.appendChild(k);}
@@ -2907,7 +2911,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     /* Wacht op de vaste kop: komt hij te laat, dan belandde het veld eerder onzichtbaar achter de kop */
     var at=mob?mob.querySelector('.mzx-hsp'):(kop?kop.querySelector('.r2'):(cm>=32?document.getElementById('header'):null));if(!at)return false;
     var b=document.createElement('button');b.type='button';b.className='zv-m';b.setAttribute('aria-label','Zoek op MOZA: nieuws, kennis, agenda en boeken');
-    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA</span>';
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Zoek op MOZA.nu</span>';
     var w=document.createElement('div');w.className='zv-mw';w.appendChild(b);
     var kopz=null;if(!mob&&kop&&document.getElementById('header')){kopz=document.createElement('div');kopz.id='mz-kopz';kopz.appendChild(w);kop.parentNode.insertBefore(kopz,kop);kopz.style.top=kop.offsetHeight+'px';document.documentElement.classList.add('zv-los')}
     else at.parentNode.insertBefore(w,at.nextSibling);document.documentElement.classList.add('zv-on','zv-top');
