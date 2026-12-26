@@ -2858,7 +2858,10 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     if(/\b(excuses|erkenning\w*|kitlv|backpay|grafrecht\w*|rechtsherstel)\b/i.test(title))return 'rechten';
     if(/\b(kabinet|minister|kamer\w*|politiek\w*|limo|gemeenteraad)\b/i.test(title))return 'politiek';
     if(/\b(festival|film|muziek|concert|expositie|tentoonstelling|boek|roman)\b/i.test(title))return 'cultuur';
-    if(/\b(zorg|dementie|gezondheid|mantelzorg)\b/i.test(title))return 'gezondheid';
+    if(/\b(zorg|dementie|gezondheid|mantelzorg|diabetes|huisarts)\b/i.test(title))return 'gezondheid';
+    if(/kaart van de week/.test(c))return 'natuur';
+    if(/leeswijzer/.test(c))return 'boeken';
+    if(/dit weekend/.test(c))return 'cultuur';
     return null;
   }
   /* Eigen labels van het artikel als voorbeeld (zonder technische labels zoals gen:, doel:, rubriek of beeldmaker) */
