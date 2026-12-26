@@ -219,7 +219,7 @@ var n=0,ok=0,stil=0,was='';
      een titel (cursief), deel van een langere naam (Tifa Damai, Lawa Mena Hau Lala, Museum X),
      of na woorden als berg, lied, festival (berg Saniri, festival Pesta Pora, nuri raja). */
   var NAAM_VOOR = /(?:^|[^\p{L}])(berg|gunung|bukit|nuri|kora-kora|benang|the|of|dorp|lied|liedje|album|film|telefilm|serie|roman|voorstelling|kindervoorstelling|documentaire|festival|krant|nieuwssites? als|stichting|yayasan|vereniging|kapal|hotel|restaurant|band|grafmonument|ontwerp)\s+$/iu;
-  var EIGENNAAM = /^(ambon|seram|buru|haruku|saparua|nusalaut|nunusaku|hainuwele|wemale|alune|alifuru|siwalima|masohi|kapitan|indisch|indo|totok|proclamatie|bersiap|patasiwa|patalima|pemuda)$/i;
+  var EIGENNAAM = /^(ambon|seram|buru|haruku|saparua|nusalaut|nunusaku|hainuwele|wemale|alune|alifuru|siwalima|masohi|kapitan|indisch|indo|totok|proclamatie|bersiap|patasiwa|patalima|pemuda|halmahera|ternate|tidore|tanimbar|melanesië|banda-eilanden|kei-eilanden|aru-eilanden|midden-molukken|ambonezen|hoamoal|wandan|wallacea|motie-ceder)$/i;
   function naamOk(isOrg) {
     return function (node, m) {
       var t = node.nodeValue, w = m[2], s = m.index + (m[1] ? m[1].length : 0);
@@ -3385,4 +3385,50 @@ html.moza-dark .product-detail .sqs-add-to-cart-button,html.moza-dark .moza-stic
 (function(){var n=0;(function zet(){var e=document.querySelector('#mzf-wijs a[href^="/jaartallen"] .mzw-t');
  if(e){if(e.textContent.indexOf('geel kalendertje')>-1)e.textContent=e.textContent.replace('geel kalendertje','lichtblauw kalendertje');return}
  if(++n<60)setTimeout(zet,300)})()})();
+</script>
+
+<!-- MOZA kennisbank: onder elk artikel de begrippen en jaartallen uit dat artikel (26-12-2026) -->
+<style id="mz-kbns-css">
+.mz-kbns{margin:32px 0;padding:18px;border:3px solid #1A1E45;background:#FBF6EE;color:#1A1E45;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.mz-kbns .k{display:block;margin:0 0 8px;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.mz-kbns div+.k{margin-top:18px}
+.mz-kbns .c{display:flex;flex-wrap:wrap;gap:6px 8px}
+.mz-kbns .c a,.mz-kbns .j a{border:2px solid #1A1E45!important;background:#fff;color:#1A1E45!important;font-weight:800;font-size:.92rem;line-height:1.3;text-decoration:none!important}
+.mz-kbns .c a{padding:5px 10px}
+.mz-kbns .j{display:grid;gap:8px}
+.mz-kbns .j a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;box-shadow:3px 3px 0 #FFDD57}
+.mz-kbns .j a::after{content:'→';flex:none}
+.mz-kbns .c a:hover,.mz-kbns .j a:hover,.mz-kbns a:focus-visible{background:#FFDD57!important}
+.mz-kbns .m{margin:14px 0 0;font-size:.92rem;color:inherit}.mz-kbns .m a{color:#2A339C;font-weight:800}
+html.moza-dark .mz-kbns{background:#23265A;border-color:#8F95C9;color:#ECECF1}
+html.moza-dark .mz-kbns .c a,html.moza-dark .mz-kbns .j a{background:#1A1E45;border-color:#8F95C9!important;color:#ECECF1!important}
+html.moza-dark .mz-kbns .c a:hover,html.moza-dark .mz-kbns .j a:hover{color:#1A1E45!important}
+html.moza-dark .mz-kbns .m a{color:#FFDD57}
+</style>
+<script id="mz-kbns-js">
+(function(){
+if(!/^\/kennisbank\/[^\/]+\/?$/.test(location.pathname)||window.__mzkbns)return;window.__mzkbns=1;
+var PLEK=/^(ambon|seram|buru|haruku|saparua|nusalaut|halmahera|ternate|tidore|tanimbar|roepia|molukse wijk|kabinet|negeri|moluks maleis|midden-molukken|banda-eilanden|kei-eilanden)$/i;
+function klaar(){return document.querySelector('.blog-item-content .moza-bronnen')||document.querySelector('.blog-item-content .mz-kbzoek')}
+function bouw(){
+ var art=document.querySelector('.blog-item-content'),voor=klaar();if(!art||!voor||!window.MZNS)return false;
+ if(document.body.classList.contains('sqs-edit-mode-active')||art.querySelector('.mz-kbns'))return true;
+ var B={},J={};
+ Promise.all([MZNS.begrip(function(L){L.forEach(function(b){B[b.t.toLowerCase()]=b})}),MZNS.jaren(function(L){L.forEach(function(j){J[j.u.split('#')[1]]=j})})]).then(function(){
+  if(art.querySelector('.mz-kbns'))return;
+  /* begrippen: precies de woorden die in de tekst al zijn onderstreept; plaatsnamen en heel gewone woorden achteraan */
+  var gez={},T=[];[].forEach.call(art.querySelectorAll('.moza-term:not(.moza-org)'),function(e){var b=B[e.textContent.trim().toLowerCase()];var ui=e.closest('section,aside,nav,[data-nojt],[class*="mz-"],[id^="mz"]');if(b&&!gez[b.t]&&!(ui&&art.contains(ui))&&/^(P|LI|H3|H4|BLOCKQUOTE)$/.test((e.closest('p,li,h3,h4,blockquote')||{}).tagName||'')){gez[b.t]=1;T.push(b)}});
+  T.sort(function(a,b){return (PLEK.test(a.t)?1:0)-(PLEK.test(b.t)?1:0)});T=T.slice(0,8);
+  /* jaartallen: datums in de tekst die al aan de tijdlijn hangen */
+  var g2={},Y=[];[].forEach.call(art.querySelectorAll('.mz-jt[data-id]'),function(e){var j=J[e.getAttribute('data-id')];if(j&&!g2[j.u]){g2[j.u]=1;Y.push(j)}});Y=Y.slice(0,3);
+  if(!T.length&&!Y.length)return;
+  var s=document.createElement('section');s.className='mz-kbns';s.setAttribute('data-nojt','1');s.setAttribute('aria-label','Begrippen en jaartallen uit dit artikel');
+  function lijst(kop,L,k){if(!L.length)return;var h=document.createElement('span');h.className='k';h.textContent=kop;var d=document.createElement('div');d.className=k;L.forEach(function(o){var a=document.createElement('a');a.href=o.u;a.textContent=o.t;d.appendChild(a)});s.appendChild(h);s.appendChild(d)}
+  lijst('Begrippen uit dit artikel',T,'c');lijst('Op de tijdlijn',Y,'j');
+  var m=document.createElement('p');m.className='m';m.innerHTML='Bekijk <a href="/begrippen">alle begrippen</a> of <a href="/jaartallen">de hele tijdlijn</a>.';s.appendChild(m);
+  voor=klaar();if(voor)voor.parentNode.insertBefore(s,voor);
+ });return true}
+/* wachten tot de woorden en datums in de tekst zijn onderstreept; dat gebeurt pas na het laden */
+var n=0;(function t(){n++;var art=document.querySelector('.blog-item-content');if(n>6&&art&&(art.querySelector('.moza-term:not(.moza-org)')||n>24)&&bouw())return;if(n<60)setTimeout(t,500)})();
+})();
 </script>
