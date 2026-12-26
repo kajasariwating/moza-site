@@ -55,6 +55,6 @@ De opmaak van `/store/p/…` staat in de Page Header Code Injection van de pagin
 
 ## Begrippen en jaartallen (sinds 26-12-2026)
 
-- `/begrippen` heeft dezelfde opmaak en werking als `/jaartallen`. De code staat in de Page Header Code Injection van die pagina (kopie: `paginas/begrippen.html`). De begrippen staan als gewone tekst op de pagina: Kop 3 met een alinea eronder. Een nieuw begrip verschijnt vanzelf; voor de filterknop zet je het in `ONDERWERP`.
+- `/begrippen` heeft dezelfde opmaak en werking als `/jaartallen`. De code staat in de Page Header Code Injection van die pagina (kopie: `paginas/begrippen.html`). De begrippen staan als gewone tekst op de pagina: Kop 3 met een alinea eronder. Een nieuw begrip verschijnt vanzelf; voor de filterknop zet je het in `ONDERWERP`. De pagina kiest zelf artikelen (`kbzoek.json`), jaartallen en verwante begrippen (`relMaak`); klopt een keuze niet, zet het juiste artikel dan in `BIJ`.
 - Een nieuw jaartal hoort op vier plekken: `mz-tijdlijn-full`, `mz-jt-ld` en `mz-tl-static` (Page Header Code Injection van /jaartallen) en `mz-tijdlijn-data` (footer-injectie). De weergave (`mz-jaartallen-compact` en `mz-jaartallen-rust`) staat ook in de footer-injectie.
 - De zoeker haalt beide lijsten op via `window.MZNS` (`bron/header.html`). De bewaarde lijst wordt na 5 minuten op de achtergrond ververst.

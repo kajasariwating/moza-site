@@ -47,6 +47,13 @@ html.moza-dark #mz-tl .jt-tabs button:last-child{color:#FFDD57}
 #mz-tl .tl-ev.open .tl-more{display:block}
 #mz-tl .tl-more p{margin:0 0 12px;max-width:62ch;color:var(--tl-ink)}
 #mz-tl a{color:var(--tl-acc)}
+#mz-tl .tl-lees,#mz-tl .tl-verw{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px}
+#mz-tl .tl-lees b,#mz-tl .tl-verw b{flex:0 0 100%;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tl-stil)}
+#mz-tl .tl-lees a{flex:0 1 340px;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--tl-line);background:var(--tl-paper);color:var(--tl-ink);font-weight:800;font-size:.92rem;line-height:1.3;text-decoration:none;box-shadow:3px 3px 0 #FFDD57}
+#mz-tl .tl-lees a::after{content:'→';flex:none;color:var(--tl-acc);font-weight:900}
+#mz-tl .tl-verw{gap:6px 8px}
+#mz-tl .tl-verw a{padding:5px 10px;border:2px solid var(--tl-line);color:var(--tl-ink);font-weight:800;font-size:.85rem;line-height:1.3;text-decoration:none}
+#mz-tl .tl-lees a:hover,#mz-tl .tl-lees a:focus-visible,#mz-tl .tl-verw a:hover,#mz-tl .tl-verw a:focus-visible{background:#FFDD57;color:#1A1E45}
 #mz-tl .tl-copy{font:800 .85rem "Hanken Grotesk",system-ui,sans-serif;border:2px solid var(--tl-line);background:transparent;color:var(--tl-ink);padding:3px 10px;cursor:pointer;border-radius:0}
 #mz-tl .tl-ev.flash{animation:mzbgflash 1.6s ease-out}
 @keyframes mzbgflash{0%{background:#FFDD57}100%{background:var(--tl-open)}}
@@ -69,15 +76,90 @@ eten:"bagea|bakasang|cakalang|cengkeh|colo-colo|enbal|gata-gata|gohu ikan|halua 
 tijd:"12 april|25 april|75 jaar molukkers|aksi kamisan|alifuru|alune|apostille|backpay|ballingschap|belanda hitam|bersiap|bupati|cewin|commissariaat ambonezenzorg|dekolonisatie|desa|dukcapil|eerste generatie|hari pattimura|hongitochten|indisch|indo|inspraakorgaan welzijn molukkers|kabupaten|kamp schattenberg|kartu keluarga|kecamatan|kepala negara|kitap|kitas|kitlv|knil|ktp|landelijk moluks monument|limo|lsmw|makar|moloku kie raha|molukse voorrang|molukse wijk|nederlands-indië|njai|perkenier|proclamatie|rms|staatloos|totok|treinkapingen|ulu kora|voc|wandan|wemale|wijkraad|woonoord|zelfbeschikking|eerste kamer|kabinet|motie|tweede kamer|badan persatuan|gezamenlijke verklaring|rietkerk-uitkering",
 plek:"ambon|ambon manise|angkot|awas|bameti|belang|bmkg|bnpb|bpbd|buru|cites|cuti bersama|dengue|dusun|el niño|haruku|hoamoal|inatews|ispu|kabut asap|karhutla|kora-kora|lapangan merdeka|lease-eilanden|leitimur selatan|lola|lompa|magnitude|malaria|maluku utara|meti kei|nunusaku|nusa ina|nusalaut|ojek|pm2,5|puskesmas|pvmbg|roepia|rumpon|saparua|seram|siaga|subductie|vona|wallacea|warmtepunt|waspada"
 };
+/* begrippen zonder eigen artikel: hier staat welk artikel ze het best uitlegt (de rest zoekt de pagina zelf) */
+var BIJ={"bahasa-tanah-welke-lokale-talen-worden-in-de-molukken-gesproken":"alune",
+"hoe-leer-ik-ambonees-maleis":"ambons maleis",
+"kinderdoop-in-een-molukse-kerk":"anak serani|bapa ani",
+"hoe-leer-ik-de-oude-taal-van-mijn-dorp-bahasa-tanah":"bahasa kei|kapata",
+"molukse-spreekwoorden-en-uitdrukkingen-wat-betekenen-ze":"baku|sagu salempeng pata dua|ale na, au na|baku timba, baku tolong|baku dapa, baku carita, baku kuat|baku sayang sampe mati|beta pung negeri, ale pung negeri, sama-sama jaga",
+"mangroven-in-de-molukken-hoe-beschermen-ze-de-kust-van-ambon-en-de-visserij":"bameti",
+"wat-is-baju-cele-uitleg-over-molukse-klederdracht":"baniang putih|kain pikul|kain salele|kain selendang|kebaya dansa|canela",
+"wat-is-een-baileo-het-molukse-dorpshuis-uitgelegd":"batu pamali|lenso merah",
+"molukse-knil-militairen-voor-1942-waar-werden-ze-ingezet":"belanda hitam",
+"nieuws-over-rampen-in-de-molukken":"bnpb",
+"tsunamialarm-in-de-molukken-hoe-werken-de-waarschuwingen-van-de-bmkg":"bpbd|inatews",
+"kruidnagel-en-nootmuskaat-waarom-waren-molukse-specerijen-zo-waardevol":"cengkeh|pala",
+"de-molukse-kakatoe-van-seram-waarom-is-deze-vogel-bedreigd-en-wat-wordt-eraan-gedaan":"cites",
+"wat-is-sopi":"cuci negeri",
+"rond-kerst-of-idul-fitri-naar-de-molukken-waar-let-je-op":"cuti bersama",
+"wat-is-een-negeri-en-wat-doet-een-raja-in-de-molukken":"desa|kapitan|kepala soa|penjabat|petuanan",
+"hoe-maak-je-papeda":"gata-gata",
+"wat-zijn-typisch-molukse-gerechten":"gohu ikan|makan patita",
+"waarom-heet-seram-nusa-ina-het-moedereiland-van-de-molukken":"hainuwele|wemale",
+"een-molukse-bruiloft-in-nederland-organiseren-wat-komt-erbij-kijken":"harta kawin|kain berkat",
+"oorzaken-ontbossing-seram-buru-halmahera":"hutan adat",
+"wat-is-fijnstof-pm25-en-wanneer-is-de-lucht-in-de-molukken-ongezond":"ispu",
+"hikayat-neirabatij-handschrift-geschiedenis-banda":"kabata",
+"wie-bestuurt-de-molukken":"kabupaten",
+"een-akte-uit-de-molukken-opvragen-hoe-werkt-dat":"kartu keluarga|ktp",
+"overstromingen-en-aardverschuivingen-op-ambon-waar-en-wanneer":"kecamatan|leitimur selatan",
+"adat-en-geloof-bij-molukkers-hoe-gaan-ze-samen":"kepala adat",
+"welke-tradities-hebben-molukse-moslims":"keramat",
+"wat-is-het-landelijk-moluks-monument":"landelijk moluks monument",
+"wat-is-sasi-het-molukse-verbod-om-te-oogsten-of-te-vissen":"lompa|sasi gereja|tuan tanah",
+"hoe-gaat-een-molukse-rouwperiode-en-uitvaart":"malam penghiburan",
+"wat-is-een-tifa":"marinyo",
+"welke-taal-spreken-molukkers":"melayu sini",
+"welke-traditionele-molukse-dansen-zijn-er-van-cakalele-tot-lenso":"menari|saureka-reka",
+"wat-betekent-sidi":"mustisa",
+"banda-1621-wat-deed-jp-coen-op-de-molukse-banda-eilanden":"orang kaya",
+"moluks-maleis-social-media-jongeren-woorden":"oyang",
+"idul-fitri-in-de-molukken-hoe-wordt-het-gevierd":"pawai takbiran",
+"bersiap-1945-1946-wat-maakten-molukkers-mee":"pemuda",
+"rumah-tua-en-pusaka":"piring natzar",
+"gamalama-op-ternate-hoe-vaak-barst-deze-vulkaan-in-noord-molukken-uit":"pvmbg",
+"de-molukken-en-de-ring-van-vuur-waarom-beeft-de-aarde-er-zo-vaak":"subductie",
+"wat-betekenen-bung-usi-nyong-nona-tete-en-nene":"tete nene moyang",
+"wat-gebeurde-er-bij-de-treinkaping-bij-de-punt-in-1977":"treinkapingen",
+"traditionele-molukse-lichaamsversiering":"ular mas",
+"vulkaanas-boven-de-molukken-wanneer-gaan-de-vliegvelden-van-ternate-en-ambon-dicht":"vona",
+"wat-kost-een-reis-naar-ambon-en-de-molukken":"warung",
+"ik-ben-molukker-en-staatloos-hoe-word-ik-nederlander":"eerste kamer",
+"onderzoek-naar-75-jaar-molukkers-in-nederland-wat-gaat-er-gebeuren":"motie",
+"wat-was-de-badan-persatuan-bp":"gezamenlijke verklaring",
+"wat-is-siwa-lima-patasiwa-en-patalima-in-de-molukken":"siwalima",
+"wie-was-johan-manusama-de-rms-president-in-ballingschap":"kepala negara",
+"wat-is-een-kora-kora":"belang",
+"ternate-en-tidore-de-sultanaten-van-de-noord-molukken":"moloku kie raha"};
+var BY={};Object.keys(BIJ).forEach(function(u){BIJ[u].split('|').forEach(function(t){BY[t]='/kennisbank/'+u})});
 var OP={};Object.keys(ONDERWERP).forEach(function(o){ONDERWERP[o].split('|').forEach(function(t){OP[t]=o})});
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’]/g,"'")}
+/* kiest bij een begrip de best passende kennisbankartikelen, jaartallen en verwante begrippen */
+function relMaak(D,K,J){
+ function nz(s){return ' '+String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' '}
+ D.forEach(function(d){d.n=nz(d.t);d.m=nz(d.p);d.v=d.n.trim().length>3||/^[A-Z]{3}$/.test(d.t)});
+ var KK=(K||[]).map(function(k){return {t:k.t,u:k.u,nt:nz(k.t),nx:nz(k.x),ng:nz(k.g)}}),JJ=(J||[]).map(function(j){return {t:j.t,u:j.u,nt:nz(j.t),nx:nz(j.x)}});
+ function heeft(h,n){return h.indexOf(n)>-1||h.indexOf(n.trimEnd()+'s ')>-1||h.indexOf(n.trimEnd()+'en ')>-1}
+ return function(d){
+  var A=[],by=d.by;KK.forEach(function(k){var s=0;if(by===k.u&&d.id==='belang'){A.push([99,k]);return}if(d.id==='belang')return;
+   if(heeft(k.nt,d.n)){s=20-Math.min(8,k.nt.split(' ').length/2);if(new RegExp('^ (wat (is|zijn|was|waren|betekent|betekenen)|wie (is|was|zijn|waren)|hoe maak je)( een| het| de)?'+d.n.trimEnd()).test(k.nt))s+=12;else if(k.nt.indexOf(d.n)===0)s+=8}
+   else if(heeft(k.ng,d.n))s=7;else if(heeft(k.nx,d.n))s=5;
+   if(d.l1===k.u||by===k.u)s=99;if(s)A.push([s,k])});
+  A.sort(function(a,b){return b[0]-a[0]});
+  /* is er een echt uitlegartikel, dan geen zwakke treffers erbij */
+  var top=A.length?A[0][0]:0;A=A.filter(function(a){return a[0]>=(top>=20?12:5)}).slice(0,3).map(function(a){return a[1]});
+  var cijfer=/^\d/.test(d.t),T=JJ.filter(function(j){return heeft(j.nt,d.n)}).concat(cijfer?[]:JJ.filter(function(j){return !heeft(j.nt,d.n)&&heeft(j.nx,d.n)}));
+  var R=[];D.forEach(function(e){if(e===d)return;var s=0;if(e.v&&d.m.indexOf(e.n)>-1)s+=3;if(d.v&&e.m.indexOf(d.n)>-1)s+=2;if(d.v&&e.v&&(e.n.indexOf(d.n)>-1||d.n.indexOf(e.n)>-1))s+=2;if(s&&e.o===d.o)s+=.5;if(s)R.push([s,e])});
+  R.sort(function(a,b){return b[0]-a[0]});
+  return {a:A,j:T.slice(0,2),jn:T.length,r:R.slice(0,5).map(function(r){return r[1]})}}
+}
 function letter(t){var c=norm(t).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'0–9'}
 function editing(){return document.body.classList.contains('sqs-edit-mode-active')||!!document.querySelector('#page .ProseMirror, #page [contenteditable="true"]')}
 var W=null,bron=null,D=[],L=[],cur=0,filter='alle',q='',tabs,list,zoek;
 function lees(){D=[];bron=null;
  document.querySelectorAll('#page .sqs-html-content h3').forEach(function(h){var p=h.nextElementSibling;while(p&&p.tagName!=='P'&&p.tagName!=='H3')p=p.nextElementSibling;var t=h.textContent.trim();if(!t||!p||p.tagName!=='P')return;
-  if(!bron)bron=h.closest('section.page-section')||h.closest('section');D.push({t:t,id:t.toLowerCase(),h:p.innerHTML,l:letter(t),o:OP[t.toLowerCase()]||'',s:norm(t+' '+p.textContent)})});
+  if(!bron)bron=h.closest('section.page-section')||h.closest('section');var m=/<a [^>]*href="([^"]+)"[^>]*>Lees meer[^<]*<\/a>\s*$/i.exec(p.innerHTML);D.push({t:t,id:t.toLowerCase(),h:p.innerHTML,p:p.textContent,l1:m?m[1].replace(/^https?:\/\/(www\.)?moza\.nu/,''):'',by:BY[t.toLowerCase()]||'',l:letter(t),o:OP[t.toLowerCase()]||'',s:norm(t+' '+p.textContent)})});
  D.sort(function(a,b){return a.t.localeCompare(b.t,'nl',{numeric:true})});
  L=[];D.forEach(function(d){if(L.indexOf(d.l)<0)L.push(d.l)});if(L[0]==='0–9')L.push(L.shift())}
 function match(d){return(filter==='alle'||d.o===filter)&&(!q||d.s.indexOf(q)>-1)}
@@ -88,7 +170,7 @@ function toon(){var alles=cur<0||!!q,h='',S=D.filter(match);
   h+='<p class="tl-letter">'+l+'</p>'+(g.length?'<ol class="tl-list">'+g.map(rij).join('')+'</ol>':'<p class="jt-empty">Geen begrippen bij deze letter met dit filter.</p>')});
  if(alles&&!S.length)h='<p class="jt-empty">Niets gevonden. Probeer een ander woord.</p>';
  if(!alles&&L[cur+1])h+='<div class="jt-next"><button type="button"><small>Volgende letter</small>'+L[cur+1]+' →</button></div>';
- list.innerHTML=h;
+ list.innerHTML=h;if(REL&&!alles)vulAlles();
  [].forEach.call(tabs.children,function(b,i){var last=i===tabs.children.length-1,aan=alles?last:i===cur;b.setAttribute('aria-pressed',aan?'true':'false');
   if(!last)b.firstChild.textContent=D.filter(function(d){return d.l===L[i]&&(filter==='alle'||d.o===filter)}).length;
   if(aan&&!last&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=b.offsetLeft-tabs.offsetLeft-60})}
@@ -98,7 +180,7 @@ var beurt=0;function spring(kies){var b=++beurt,stop=function(){if(b===beurt)beu
  [0,120,450,1000,1800,2800].forEach(function(t){setTimeout(function(){if(b!==beurt)return;var e=kies();if(!e)return;var m=e.getBoundingClientRect().top-kop()-12;if(Math.abs(m)>4)window.scrollTo({top:Math.max(0,scrollY+m),behavior:'instant'})},t)})}
 function naarTabs(){window.scrollTo({top:Math.max(0,tabs.getBoundingClientRect().top+scrollY-kop()-8),behavior:'smooth'})}
 function kies(i){cur=i;q='';zoek.value='';toon();try{history.replaceState(null,'',i<0?location.pathname:'#letter-'+L[i].toLowerCase())}catch(e){}}
-function open(li,aan){li.classList.toggle('open',aan);li.querySelector('.tl-row').setAttribute('aria-expanded',li.classList.contains('open')?'true':'false')}
+function open(li,aan){if(aan)vul(li);li.classList.toggle('open',aan);li.querySelector('.tl-row').setAttribute('aria-expanded',li.classList.contains('open')?'true':'false')}
 function hash(){var id='';try{id=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}if(!id)return;
  var m=/^(?:letter|gl)-(.+)$/.exec(id),i=m?L.findIndex(function(l){return l.toLowerCase()===(m[1]==='0'?'0–9':m[1])}):-1;
  if(i>-1){cur=i;q='';zoek.value='';toon();spring(function(){return tabs});return}
@@ -121,8 +203,20 @@ function bouw(){if(W||editing())return;lees();if(!D.length)return;
   if(t.closest('.jt-next')){kies(cur+1);naarTabs();return}
   var li=t.closest('.tl-ev');if(t.classList.contains('tl-row')){open(li,!li.classList.contains('open'));return}
   if(t.classList.contains('tl-copy')){var u=location.origin+location.pathname.replace(/\/$/,'')+'#'+encodeURIComponent(li.id),ok=function(){t.textContent='Link gekopieerd';setTimeout(function(){t.textContent='Kopieer link'},1800)};try{navigator.clipboard.writeText(u).then(ok,function(){t.textContent=u})}catch(x){t.textContent=u}}});
- toon();hash();H.classList.remove('mzbg-wacht')}
-function weg(){if(!W)return;W.remove();W=null;bron.style.display='';H.classList.remove('mzbg-wacht')}
+ toon();hash();index();H.classList.remove('mzbg-wacht')}
+/* 'Lees op MOZA.nu', 'Op de tijdlijn' en verwante begrippen: gekozen uit de zoeklijst van de kennisbank en de jaartallen, dus nieuwe artikelen komen vanzelf mee */
+var REL=null;
+function index(){if(REL)return;var J=[],K=null;function af(){if(K){REL=relMaak(D,K,J);vulAlles()}}
+ if(window.MZNS)MZNS.jaren(function(l){J=l;af()});
+ fetch('https://live.moza.nu/kbzoek.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(k){K=k;af()}).catch(function(){K=[];af()})}
+function vulAlles(){[].forEach.call(list.querySelectorAll('.tl-ev'),function(li){var v=li.querySelector('.tl-rel');if(v)v.remove();if(W.classList.contains('een')||li.classList.contains('open'))vul(li)})}
+function vul(li){if(!REL||li.querySelector('.tl-rel'))return;var d=D.filter(function(x){return x.id===li.id})[0];if(!d)return;var x=REL(d),h='';
+ if(x.a.length)h+='<div class="tl-lees"><b>Lees op MOZA.nu</b>'+x.a.map(function(k){return '<a href="'+esc(k.u)+'">'+esc(k.t)+'</a>'}).join('')+'</div>';
+ if(x.j.length)h+='<div class="tl-lees"><b>Op de tijdlijn</b>'+x.j.map(function(k){return '<a href="'+esc(k.u)+'">'+esc(k.t)+'</a>'}).join('')+'</div>';
+ if(x.r.length)h+='<div class="tl-verw"><b>Verwante begrippen</b>'+x.r.map(function(e){return '<a href="#'+encodeURIComponent(e.id)+'">'+esc(e.t)+'</a>'}).join('')+'</div>';
+ var a=li.querySelector('.tl-more>p a:last-child');if(a&&d.l1&&/^lees meer/i.test(a.textContent)&&x.a.some(function(k){return k.u===d.l1}))a.remove();
+ var v=document.createElement('div');v.className='tl-rel';v.innerHTML=h;li.querySelector('.tl-more').insertBefore(v,li.querySelector('.tl-copy'))}
+function weg(){if(!W)return;W.remove();W=null;REL=null;bron.style.display='';H.classList.remove('mzbg-wacht')}
 function start(){bouw();if(window.__mzbg)return;window.__mzbg=1;window.addEventListener('hashchange',function(){if(W)hash()});
  /* in de editor de gewone tekst tonen, zodat je kunt bewerken */
  new MutationObserver(function(){if(editing())weg();else bouw()}).observe(document.body,{attributes:true,attributeFilter:['class']})}
