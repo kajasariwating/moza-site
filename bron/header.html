@@ -4609,11 +4609,11 @@ html.mzc-lz #moza-lz .lz-tools>input.lz-search{order:5;flex:1 1 220px!important;
 </style>
 <script id="mz-compact-js">
 (function(){
-var T={"/lezen":["MOZA.nu · lezen","Nieuws en <em>achtergrond</em>"],"/weten":["MOZA.nu · kennis","Molukse <em>kennisbank</em>"]};
+var T={"/lezen":["MOZA.nu · lezen","Nieuws en <em>achtergrond</em>"],"/weten":["MOZA.nu · kennis","Molukse <em>kennisbank</em>"],"/nieuws/maluku":["MOZA.nu · lezen","Nieuws uit <em>Maluku</em>"],"/evenementen":["MOZA.nu · agenda","Molukse <em>agenda</em>"],"/events":["MOZA.nu · agenda","Molukse <em>agenda</em>"],"/oral-history-scholenproject":["MOZA.nu · verhalen","Verhalen van <em>ouderen</em>"],"/onderzoek":["MOZA.nu · kennis","Onderzoek over <em>Molukkers</em>"],"/kaarten":["MOZA.nu · kaarten","Live <em>kaarten</em>"],"/organisaties":["MOZA.nu · kennis","Molukse <em>organisaties</em>"]};
 var D=document.documentElement;
 function pad(){return location.pathname.toLowerCase().replace(/\/+$/,"")}
 function run(){
- var p=pad(),t=T[p];D.classList.toggle("mzc-kb",p==="/weten");D.classList.toggle("mzc-lz",p==="/lezen");if(!t)return;
+ var p=pad(),t=T[p];D.classList.toggle("mzc-kb",p==="/weten");D.classList.toggle("mzc-lz",p==="/lezen");D.classList.toggle("mzc-on",!!t);if(!t)return;
  var k=document.getElementById("mzkop");
  if(k&&!k.classList.contains("mzkop-licht")){var h=k.querySelector(".kk h1");if(h){k.classList.add("mzkop-licht");h.innerHTML=t[1];if(!k.querySelector(".kc-l")){var l=document.createElement("span");l.className="kc-l";l.textContent=t[0];h.parentNode.insertBefore(l,h)}}}
  if(p==="/weten"){var tl=document.querySelector("#moza-kb .kb-tools");if(tl&&!tl.dataset.mzc){tl.dataset.mzc="1";[].forEach.call(tl.querySelectorAll("details"),function(d){d.removeAttribute("open");var sm=d.querySelector("summary");if(sm)sm.addEventListener("click",function(e){e.preventDefault();if(d.open)d.removeAttribute("open");else d.setAttribute("open","")});d.addEventListener("toggle",function(){if(d.open)[].forEach.call(tl.querySelectorAll("details[open]"),function(o){if(o!==d)o.removeAttribute("open")})})});
