@@ -52,8 +52,8 @@ if(KB&&window.MZleestijd)try{window.MZleestijd()}catch(e){}
 var plek=WK?function(s,hoog){var v=q('#sections > section'),k=q('#header');if(v&&k)v.style.paddingTop=(hoog||Math.round(k.getBoundingClientRect().bottom))+'px'}:PP?function(s,hoog){/* nooit terug naar lager: de kop groeit nog */window.mzKopHoog=Math.max(hoog||0,window.mzKopHoog||0);if(window.mzKruimel)window.mzKruimel()}:window.MZfixOverlap;
 var tel=(KB||WK||PP)&&window.innerWidth<980&&window.ResizeObserver&&window.MZfixOverlap;
 if(tel)try{
- var tw=H.classList.contains('mz-tw')?1:0,KH='mzKopH'+tw+'-'+window.innerWidth,bek=0;try{bek=+localStorage.getItem(KH)||0}catch(e){}
- var klaarKop=0,reserveer=function(){if(!klaarKop&&q(KLAAR))plek(2,bek||(window.innerWidth<768?(tw?225:173):0))};
+ var th=window.mzToenH||0,KH='mzKopH'+th+'-'+window.innerWidth,bek=0;try{bek=+localStorage.getItem(KH)||0}catch(e){}
+ var klaarKop=0,reserveer=function(){if(!klaarKop&&q(KLAAR))plek(2,bek||(window.innerWidth<768?173+th:0))};
  var onder=function(){var h=q('#header'),z=q('#mz-kop .zv-mw');if(!h||!z||!z.offsetHeight||(window.scrollY||0)>4)return;var hb=Math.round(h.getBoundingClientRect().bottom);
   if(hb<z.getBoundingClientRect().bottom-8)return;klaarKop=1;plek(2);try{localStorage.setItem(KH,hb)}catch(e){}};
  var hd=q('#header');if(hd){var ro=new ResizeObserver(onder);ro.observe(hd);setTimeout(function(){ro.disconnect()},12000)}
@@ -2899,7 +2899,7 @@ html.moza-dark .ow-sheet{background:#1A1E45;color:#FBF6EE}
     /* Alle pagina's rekenen de ruimte bovenaan uit met de onderkant van #header. Maak #header dus even hoog als de kop met zoekveld (alleen bovenaan de pagina). */
     var hdr=(!mob&&kop)?document.getElementById('header'):null;
     var hb0=0;function hh(top){if(!hdr)return;if(top){var b=Math.ceil(Math.max(kop.getBoundingClientRect().bottom,w.getBoundingClientRect().bottom));hb0=Math.max(hb0,b);b=hb0; /* terug bovenaan: veld klapt nog uit, dus de eerder gemeten hoogte gebruiken */hdr.style.setProperty('height',b+'px','important');hdr.style.setProperty('min-height',b+'px','important');}else{hdr.style.removeProperty('height');hdr.style.removeProperty('min-height');}}
-    window.mzZvHH=function(){if((window.scrollY||0)<40)hh(true)}; /* voor Op deze dag: kop opnieuw meten na invoegen */
+    var vers=0;window.mzZvHH=function(){if((window.scrollY||0)<40){if(!vers){vers=1;hb0=0} /* de strook staat er echt: niet op de geschatte hoogte blijven hangen */hh(true)}}; /* voor Op deze dag: kop opnieuw meten na invoegen */
     /* Bij scrollen klapt het veld in (vaste kop) en komt het vergrootglas in de gele balk terug */
     var tk=false,wasTop=null;function onS(){tk=false;var y=window.scrollY||0,t=y<40;document.documentElement.classList.toggle('zv-top',t);
       /* Bovenaan maar een stukje gescrold: de vaste kop staat nog open, maar de pagina is al omhoog geschoven. Knip het veld (en Op deze dag) van onderen af, zodat het niet over de pagina valt. */

@@ -13,10 +13,15 @@ function zet(){
  if(T)return true;var pg=d.getElementById('page');if(!pg)return false;
  T=d.createElement('div');T.id='mzth';T.innerHTML=D.html;pg.insertBefore(T,pg.firstChild);boven();leef();return true}
 /* De kop van de site staat vast bovenin en wordt met script opgebouwd. Daar wachten we niet meer op: de pagina is meteen te zien, met de goede ruimte erboven, en de kop komt erbij zodra hij klaar is. */
-function boven(){var K='mzthp',b=window.innerWidth,oud=0,gelijk=0,n=0,kop=false,on=null;
+function boven(){var th=window.mzToenH||0,K='mzthp'+th,b=window.innerWidth,oud=0,gelijk=0,n=0,kop=false,on=null;
  try{var o=JSON.parse(localStorage.getItem(K));if(o&&Math.abs(o[0]-b)<40)on=o[1]}catch(x){}
- oud=on||(b<980?192:208);T.style.paddingTop=oud+'px';
- function toon(){if(kop)return;kop=true;H.classList.remove('mzth-kop')}
+ oud=on||(b<980?139+th:208);T.style.paddingTop=oud+'px';
+ /* telefoon: meteen een stilstaande kop in precies dezelfde maten; de echte schuift er zonder sprong overheen */
+ var nep=null;if(b<980)try{nep=d.createElement('div');nep.id='mzth-nep';
+  var S=function(p,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2.2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'},ct=d.querySelector('#header .icon-cart-quantity'),fe=window.mzFeest;
+  nep.innerHTML='<div class="r1"><a class="logo" href="/" aria-label="MOZA voorpagina"><span class="moza-logo"></span></a><span class="sp"></span><span class="ib">'+S('<path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M15 19l3.5-9 3.5 9M16 16.5h5"/>')+'</span><span class="ib">'+S('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')+'</span><a class="cart" href="/cart" aria-label="Winkelmandje">'+S('<path d="M6 8h12l-1 13H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')+'<b>'+((ct&&parseInt(ct.textContent,10))||0)+'</b></a><a class="don" href="/doneer">Doneer</a></div><div class="r2"></div><div class="zw"><a class="zm" href="/search">'+S('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',2.8)+'<span>Zoek op MOZA</span></a>'+(th?'<div class="vd" style="height:'+th+'px">'+(fe&&fe.t?'<i>Vandaag</i><b></b>':'')+'</div>':'')+'</div>';
+  if(fe&&fe.t&&th)nep.querySelector('.vd b').textContent=fe.t;d.body.appendChild(nep)}catch(x){}
+ function toon(){if(kop)return;kop=true;H.classList.remove('mzth-kop');if(nep)setTimeout(function(){nep.remove()},300)}
  H.classList.add('mzth-kop');setTimeout(toon,3000);if(window.mzKlaar)window.mzKlaar();
  function meet(){if(window.pageYOffset>4){toon();return}
   var h=parseFloat(H.style.getPropertyValue('--moza-hb'))||0;if(h<150)return;
