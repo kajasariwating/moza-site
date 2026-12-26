@@ -4054,7 +4054,7 @@ function mzHdr(){var m=0;[].forEach.call(document.querySelectorAll("header,#head
   if(dir){var r=b.getBoundingClientRect(),h=mzHdr();if(r.top<h+10||r.top>window.innerHeight*.6)mzNaar(b,1)}}
  function mailTip(){var v=mailIn?mailIn.value.trim():"";if(!v)return akk&&akk.checked?"Vul je e-mailadres in, of haal het vinkje weg.":"";if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return "Vul een volledig e-mailadres in, of maak het veld leeg.";return akk&&!akk.checked?"Vink ook de toestemming aan, of maak het e-mailadres leeg.":""}
  /* toestemming hoort bij een e-mailadres: zonder adres geen toestemmingsblok en geen vinkje */
- function toest(){if(!akk)return;var leeg=!(mailIn&&mailIn.value.trim());if(leeg&&akk.checked)akk.click();mailStap[1].classList.toggle("mzstap-uit",leeg||stappen[i]!==mailStap)}
+ function toest(){if(!akk)return;var leeg=!(mailIn&&mailIn.value.trim());if(leeg&&akk.checked)setTimeout(function(){if(!mailIn.value.trim()&&akk.checked)akk.click()},30);/* even wachten: anders zet het formulier van Squarespace het gewiste adres terug */mailStap[1].classList.toggle("mzstap-uit",leeg||stappen[i]!==mailStap)}
  function check(){toest();var goed=ok(i);verder.disabled=!goed;if(stappen[i]===mailStap){var mt=mailTip();if(tip.textContent!==mt)tip.textContent=mt;tip.hidden=!mt}if(knop){var bt=knop.querySelector("button,input[type=submit]");if(bt)bt.disabled=!stappen.every(function(s,k){return ok(k)})}}
  terug.onclick=function(){if(i>0)zet(i-1,-1)};
  verder.onclick=function(){check();if(!verder.disabled&&i<stappen.length-1)zet(i+1,1)};
