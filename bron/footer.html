@@ -334,7 +334,9 @@ var n=0,ok=0,stil=0,was='';
         if ([].some.call(root.querySelectorAll('.moza-org'), function (o) { return o.textContent.trim().toLowerCase() === String(g.term).trim().toLowerCase(); })) return; /* al gelinkt als organisatie: niet ook als begrip */
         if (/^\/kennisbank\//.test(location.pathname) && mzTitle.indexOf(String(g.term).toLowerCase()) !== -1) return; /* alleen in de kennisbank: begrip uit de titel niet onderstrepen */
         var pat = esc(g.term), fl = 'iu'; if (/^belang$/i.test(g.term)) { pat = 'belang(?=-bo)|Belang'; fl = 'u'; } /* belang is ook een gewoon Nederlands woord: alleen Belang met hoofdletter of belang-boot(en) */
-        var re = new RegExp('(^|[^\\p{L}\\p{N}])(' + pat + ')(?![\\p{L}\\p{N}])', fl);
+        /* een korter begrip (Kain) niet laten zien als het deel is van een langer begrip (Kain berang) */
+        var lt = String(g.term).toLowerCase() + ' ', sx = glossary.filter(function (o) { return String(o.term).toLowerCase().indexOf(lt) === 0; }).map(function (o) { return esc(String(o.term).slice(lt.length)); }).join('|');
+        var re = new RegExp('(^|[^\\p{L}\\p{N}])(' + pat + ')(?![\\p{L}\\p{N}])' + (sx ? '(?!\\s+(?:' + sx + ')(?![\\p{L}\\p{N}]))' : ''), fl);
         linkFirst(root, re, function (w) {
           var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'moza-term';
           btn.textContent = w; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'moza-pop');
