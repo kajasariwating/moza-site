@@ -3751,7 +3751,7 @@ html.moza-dark .mz-toen .wn{color:#F9C6DC}
 </style>
 <script id="mz-vandaag-js">
 /* Wat er vandaag nieuw is op MOZA.nu, voor de strook Vandaag (mz-toen-js). Per soort hooguit een item. De gele balk (mz-tip-js) laat weg wat hier al staat.
-   Soorten: doneer, familie, agenda, kennis, lezen, vlucht, live. Altijd binnen 2,5 seconde klaar, ook als een bron niet antwoordt. */
+   Soorten: doneer, familie, agenda, lezen, vlucht, live (kennisbank niet, vraag Kaja 26-12-2026). Altijd binnen 2,5 seconde klaar, ook als een bron niet antwoordt. */
 (function(){
 if(window.mzVandaagP)return;
 function dag(d){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
@@ -3765,7 +3765,6 @@ var bronnen=[
  haal('https://raw.githubusercontent.com/kajasariwating/moza-site/main/data/donaties.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(function(j){var l=j&&j.laatste;if(l&&vd(l.datum)){var r=String(l.regio||'').replace(/[<>&"]/g,'').trim();UIT.doneer={l:'Donatie',t:'Er is vandaag gedoneerd'+(r?' vanuit '+r:'')+'. Dank je wel!',u:'/doneer'}}}),
  haal('https://live.moza.nu/aanvul.json',{cache:'no-cache'}).then(function(j){var t=(j&&j.t)||{};for(var k in t)if(t[k]&&t[k][1]===VD&&/^[a-z0-9-]+$/.test(k)){UIT.familie={l:'Familienamen',t:'Nieuwe familienaam aangevuld voor '+naamVan(k),u:'https://live.moza.nu/'+k+'/?utm_source=moza&utm_medium=vandaag'};break}}),
  haal('/evenementen?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.addedOn)&&x.fullUrl!==P});if(i)UIT.agenda={l:'Nieuw in de agenda',t:i.title,u:i.fullUrl}}),
- haal('/kennisbank?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.publishOn)&&x.fullUrl!==P});if(i)UIT.kennis={l:'Nieuw in de kennisbank',t:i.title,u:i.fullUrl}}),
  haal('/lezen?format=json').then(function(j){var i=eerste(j,function(x){return vd(x.publishOn)&&x.fullUrl!==P});if(i)UIT.lezen={l:'Nieuw op MOZA.nu',t:i.title,u:i.fullUrl}}),
  haal('https://moza-vluchten.frosty-darkness-0a9d.workers.dev/dag').then(function(g){var n=g&&g.vandaag&&g.vandaag.uit;if(n>0&&Date.now()-g.t<8*36e5&&P!=='/kaarten/vluchten')UIT.vlucht={l:'Vluchten Ambon',t:'Vandaag '+(n===1?'is 1 vlucht':'zijn '+n+' vluchten')+' van of naar Ambon uitgevallen',u:'/kaarten/vluchten'}}),
  haal('https://live.moza.nu/balk.json').then(function(j){var x=j&&j.live&&j.live[0];if(x&&/^[a-z0-9-]+$/.test(x.s||'')&&vd(x.t))UIT.live={l:'Live',t:x.kop+': '+x.x,u:'https://live.moza.nu/'+x.s+'/?utm_source=moza&utm_medium=vandaag'}})
