@@ -8,7 +8,7 @@ var DATA=null;
 var SEL={w7:[0,7],g:[6,7],v:[8,11]},LBL={w7:'afgelopen 7 dagen',g:'gisteren',v:'komende 3 dagen'};
 var KL=[[191,212,255],[127,163,255],[42,51,156],[238,106,164]],NLA=17,NLO=15;
 function trap(d){return d<1?-1:d<5?0:d<15?1:d<30?2:3}
-function cr(a,b,c,d,t){return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))}
+function cr(a,b,c,d,t){var u=1-t;return (u*u*u*a+(3*t*t*t-6*t*t+4)*b+(3*u*u*u-6*u*u+4)*c+t*t*t*d)/6}
 /* Maakt van de rasterpunten een plaatje met vloeiende grenzen. Droog blijft doorzichtig, de rand loopt zacht weg. */
 function vlak(w){var W=420,H=480,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),im=x.createImageData(W,H),q=im.data;
  var v=function(r,k){r=Math.max(0,Math.min(NLA-1,r));k=Math.max(0,Math.min(NLO-1,k));return w[r*NLO+k]||0};
