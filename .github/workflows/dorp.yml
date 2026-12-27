@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dorp/**', 'data/vluchten-melding.json', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', '.github/workflows/dorp.yml']
+    paths: ['dorp/**', 'data/vluchten-melding.json', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', 'vraag/vraag.js', '.github/workflows/dorp.yml']
 
 permissions:
   contents: read
@@ -39,6 +39,8 @@ jobs:
         run: mkdir -p _site/preacher-man && cp -r preacher-man/. _site/preacher-man/
       - name: Nieuwe voorpagina (testversie) meenemen
         run: python3 thuis/bouw.py --uit _site || echo "thuis overgeslagen"
+      - name: Vraag het MOZA meenemen
+        run: cp vraag/vraag.js _site/vraag.js
       - name: Klein productlijstje voor de winkel
         run: python3 thuis/winkel.py --uit _site || echo "winkel overgeslagen"
       - name: Nieuwe beeldbank (testversie) meenemen

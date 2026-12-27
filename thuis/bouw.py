@@ -348,6 +348,8 @@ def proef_meer(gel, tn):
              '<li><span><b>Mijn MOZA</b>Bewaar verhalen voor later</span><a href="/mijn-moza">Log in</a></li></ul></section>')
     return ''.join(o) + '</div>'
 
+VRAAG = '<section class="{} mz-vraagvak" data-b="vraag" aria-label="Vraag het MOZA"><div data-mz-vraag></div></section>'
+
 def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'
     nu = NU.timestamp() * 1000
@@ -364,6 +366,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
     o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + '</ul></section>')
+    o.append(VRAAG.format('pb-vraag'))
     o.append((desk or {}).get('gel', ''))
     pz = (desk or {}).get('puz')
     o.append('<section class="pb-puz" data-b="dagpuzzel" aria-label="De dagpuzzel"' + (f" data-puz='{e(json.dumps(pz, ensure_ascii=False))}'" if pz else '') + '><div class="bo">' + ky('De dagpuzzel') + '<span class="pb-reeks" data-pz-reeks hidden></span><h2>Drie vragen, één minuut</h2><span class="pb-pbar" aria-hidden="true"><i></i><i></i><i></i></span><span class="st" data-pz-st>Raad het dorp, weet wat een woord betekent en raad het jaar.</span></div>'
@@ -420,6 +423,7 @@ def bouw():
       + '</ul><div class="onder"><a class="btn wi" href="/lezen">Alle verhalen →</a><a class="btn wi" href="/nieuws/maluku">Uit Maluku →</a></div></section>')
     rond = n(fn_ // 100 * 100) if fn_ > 200 else None
     fsub = f"Ruim {rond} foto's en live kaarten" if rond else "Beeldbank en live kaarten"
+    o.append(VRAAG.format('vak'))   # gevuld door vraag/vraag.js
     o.append('<section class="vak" data-b="koers"><div class="koers"><p><b>MOZA.nu is een levend archief en een digitaal huis voor Molukkers.</b> We leggen vast wat er nu gebeurt, voor later.</p><a class="lnk" href="#archief">Zo doe je mee →</a></div></section>')
     o.append('<section class="ingang" data-b="ingangen" id="ingangen" aria-labelledby="th-in"><div class="vak"><h2 id="th-in">Waar ben je naar op zoek?</h2><p class="in">Kies een ingang. Alles is gratis te lezen.</p><div class="zes">'
       + ''.join(f'<a class="ing" href="{u}"><svg viewBox="0 0 40 40" aria-hidden="true">{s}</svg><h3>{t}</h3><span class="st">{x or fsub}</span></a>' for u, t, x, s in ING)

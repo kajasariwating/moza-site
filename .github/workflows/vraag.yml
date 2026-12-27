@@ -1,0 +1,35 @@
+name: Vraag het MOZA, index bijwerken
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'   # vier keer per dag; alleen wat veranderd is gaat naar Cloudflare
+  workflow_dispatch:
+    inputs:
+      dwing:
+        description: Ook doorgaan als er veel pagina's weg zijn
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vraag-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    if: vars.VRAAG_AAN == 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4
+      - run: python3 vraag/index.py ${{ inputs.dwing && '--dwing' || '' }}
+        env:
+          CF_ACCOUNT_ID: 111bf1c8c3e85f5eddef047c769eec01
+          CF_D1_ID: ${{ secrets.CF_D1_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}

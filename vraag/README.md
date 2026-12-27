@@ -1,0 +1,36 @@
+# Vraag het MOZA
+
+Vraag en antwoord op de voorpagina en de zoekpagina. AI antwoordt alleen uit stukken van MOZA.nu, met bronnen erbij.
+**Stand 27-12-2026: gebouwd en getest met een nagemaakte AI. Nog niet live.** Het vak is verborgen tot `AAN=true` in `vraag.js`.
+
+## Onderdelen
+- `index.py`: haalt kennisbank, begrippen, jaartallen, nieuws, Podium, MENA-verhalen, organisaties en komende evenementen op en zet alleen wijzigingen in Cloudflare D1. Advertorials gaan niet mee. De longreads van Sejarah Maluku ook niet: die staan niet als gewone tekst op de pagina.
+- `worker.js`: de Worker `moza-vraag`. Stap 1: AI maakt zoekwoorden. Stap 2: zoeken in D1. Stap 3: AI schrijft het antwoord. Een alinea zonder geldige bron wordt weggegooid.
+- `vraag.js`: het vak op de site. Komt via `dorp.yml` op live.moza.nu/vraag.js. De plek op de voorpagina staat in `thuis/bouw.py` (`VRAAG`). Op de zoekpagina laadt `mz-vraag-laad` (`bron/header.html`) hem.
+- `test.mjs`: `python3 vraag/index.py --naar /tmp/proef.db` en daarna `node vraag/test.mjs /tmp/proef.db`.
+
+## Kosten
+Model: `claude-haiku-5-5` (0,10 dollar per miljoen tokens in, 0,50 uit, gecontroleerd december 2026). Dat is ongeveer 0,1 cent per vraag.
+Grens: `MAAND_DOLLAR` is 4, met btw onder de 5 euro. De Worker zet per vraag eerst een bedrag apart en stopt bij de grens. Zet daarnaast in de Claude Console automatisch bijladen uit: dan kan er nooit meer af dan het tegoed.
+Per bezoeker 15 vragen per dag, voor de hele site 400. Cloudflare is gratis; over de grens volgt een fout, geen rekening. Een zoekopdracht leest ongeveer 6.400 rijen, gratis is 5 miljoen per dag.
+
+## Privacy
+Geen IP-adres opgeslagen, alleen een code die elke dag anders is (2 dagen). Vragen met antwoord: 7 dagen. Vragen zonder goed antwoord: 90 dagen, zonder mailadressen en telefoonnummers. Opruimen gebeurt elke nacht met de Cron Trigger.
+Redactielijst: `https://moza-vraag.frosty-darkness-0a9d.workers.dev/redactie` (naam moza, wachtwoord `REDACTIE_KEY`).
+
+## Aanzetten
+1. Claude Console (platform.claude.com): account, 5 dollar tegoed, automatisch bijladen uit, sleutel maken.
+2. Cloudflare > D1: database `moza-vraag` maken.
+3. Cloudflare > Workers: Worker `moza-vraag` maken, `worker.js` plakken. Koppeling `DB` naar de database. Geheimen `ANTHROPIC_KEY`, `ZOUT` (lange willekeurige tekst), `REDACTIE_KEY`. Cron Trigger `0 3 * * *`.
+4. Cloudflare > API-token met alleen D1: Edit. In GitHub als geheimen: `CF_D1_TOKEN` en `CF_D1_ID`.
+5. Branch samenvoegen met `main`, variabele `VRAAG_AAN` op `ja`, de actie "Vraag het MOZA, index bijwerken" een keer starten.
+6. Twintig echte vragen testen, ook gevoelige, en de antwoorden naast de artikelen leggen.
+7. Voor de zoekpagina: `python3 bouw.py`, `dist-live` en de pin in de header-injectie bijwerken (zie CLAUDE.md).
+
+`AAN=false` in `vraag.js` betekent: het vak is alleen te zien met `?vraag=1` achter het adres. Zo staat het nu. Zet hem pas op `true` na stap 6.
+
+Uitzetten: variabele `AAN` op `nee` in de Worker (lezers zien een nette melding) of `AAN=false` in `vraag.js` (het vak is weg).
+
+## Eerst regelen
+- Redactiestatuut punt 10 zegt dat een redacteur elk feit controleert. Bij deze antwoorden kan dat niet vooraf. Het bestuur stelt het statuut vast.
+- Privacyverklaring: een stukje over de vragen en de AI-dienst.
