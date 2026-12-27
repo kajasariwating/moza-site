@@ -256,6 +256,21 @@ def dorpbalk(dv):
             '<span class="pb-kies"><span data-pb-dvd>Dorp van vandaag</span><button type="button" data-pb-kies>Kies jouw dorp</button></span>'
             '<div class="pb-zoekd" hidden><label for="pb-dz">Zoek je dorp</label><input id="pb-dz" type="search" autocomplete="off" placeholder="Bijvoorbeeld Hila of Porto"><ul data-pb-dl></ul></div></div>')
 
+def vrienden():
+    """Stand Vrienden van MOZA.nu, zelfde som als de teller op /doneer (mz-donstand-js): verkochte Vriend-producten + vriend_extra."""
+    d = js('https://raw.githubusercontent.com/kajasariwating/moza-site/main/data/donaties.json')
+    st = d.get('start', 100000); b = n = 0
+    for v in js(W + '/store/p/vriend-van-mozanu?format=json')['item'].get('variants') or []:
+        if v.get('unlimited') or not isinstance(v.get('qtyInStock'), int): continue
+        k = st - v['qtyInStock']
+        if k > 0: b += k * (v.get('price') or 0) / 100; n += k
+    vx = d.get('vriend_extra') or {}; b += vx.get('bedrag') or 0; n += vx.get('aantal') or 0
+    l = d.get('laatste_vriend') or {}; t = ''
+    if l.get('datum'):
+        dd = datetime.datetime.fromisoformat(l['datum'].replace('Z', '+00:00')).astimezone(TZ).date(); dv = (NU.date() - dd).days
+        t = 'Nieuwste vriend ' + ('vandaag' if dv == 0 else 'gisteren' if dv == 1 else f'op {dd.day} {"januari februari maart april mei juni juli augustus september oktober november december".split()[dd.month - 1]}') + (f' van iemand uit {l["regio"]}' if l.get('regio') else '')
+    return {'b': round(b), 'n': n, 'l': t}
+
 def proef_meer(gel, tn):
     """Compacte versies van de vaste blokken van de huidige voorpagina, onder de dagelijkse blokken."""
     ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = ['<div class="pb-meer">']
@@ -264,12 +279,12 @@ def proef_meer(gel, tn):
                  + ''.join(f'<li><a href="{e(u)}"><i>{k + 1}</i><span>{e(t)}</span></a></li>' for k, (u, t) in enumerate(gel[:3])) + '</ol></section>')
     o.append(f'<section class="pb-m pb-reis" data-b="reizen" aria-label="Reizen"><div class="pb-mk">{ky("Reizen")}<a class="pb-a" href="/reizen">Alles voor je reis →</a></div><h2>Ga je naar de <em>Molukken?</em></h2><ul>'
              + ''.join(f'<li><a href="{u}">{t}<i aria-hidden="true">→</i></a></li>' for u, t, _ in REIS) + '</ul></section>')
-    if tn:
-        i, j, t, x, *_ = tn
-        o.append(f'<a class="pb-m pb-toen" data-b="toen" href="/jaartallen#{e(i)}"><span class="pb-ky">Toen</span><b>{e(j)}</b><span class="tt">{e(t)}</span><span class="pb-a">Lees over {e(j)} →</span></a>')
-    u, img, alt, rt = REPORTAGES[NU.toordinal() % len(REPORTAGES)]
-    o.append(f'<section class="pb-m pb-steun" data-b="steun" aria-label="Steun MOZA.nu"><a class="ft" href="{u}"><img src="{img}?format=300w" alt="{e(alt)}" loading="lazy" decoding="async"></a><div><h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. <a href="{u}">{e(rt)} →</a></p>'
-             '<span class="kn"><a class="pb-knop ge" href="/maandelijks-doneren">Word vaste donateur</a><a class="pb-a" href="/doneer">Of geef één keer</a></span></div></section>')
+    v = of('vrienden', vrienden, None)
+    if v:
+        lv = v.get('l') or ''
+        o.append(f'<section class="pb-m pb-vriend" data-b="vriend" aria-label="Vrienden van MOZA.nu"><span class="pb-ky" style="color:inherit">Vrienden van MOZA.nu</span><b class="bd" data-mz-stand="vriend">€ {v["b"]:,}</b>'.replace(',', '.')
+                 + f'<span class="n" data-mz-stand-n>{v["n"]} vrienden</span><a class="go" href="/store/p/vriend-van-mozanu">Word ook vriend →</a>'
+                 + f'<span class="ld" data-mz-stand-l="vriend">{e(lv)}</span><span class="pb-a2"><a href="/doneer">Of geef één keer</a></span></section>')
     o.append(f'<section class="pb-m pb-blijf" data-b="volgen" aria-label="Blijf op de hoogte">{ky("Blijf op de hoogte")}<ul>'
              '<li><span><b>Nieuwsbrief</b>Elke donderdag in je mailbox</span><a href="/lezen#mzf-nb">Schrijf je in</a></li>'
              '<li><span><b>WhatsApp-kanaal</b>Het laatste nieuws op je telefoon</span><a href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg</a></li>'

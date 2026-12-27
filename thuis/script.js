@@ -60,6 +60,8 @@ function proef(){
   dw.querySelector('[data-pb-kies]').addEventListener('click',function(){zd.hidden=!zd.hidden;if(!zd.hidden){inp.focus();if(!Z)fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(j){Z=j;toon()})}});
   inp.addEventListener('input',toon);
   ul2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};try{localStorage.setItem('mz-dorp',JSON.stringify(x))}catch(y){}zd.hidden=true;inp.value='';ul2.innerHTML='';zet(x,1);ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
+ /* stand Vrienden van MOZA.nu live bijwerken met de teller uit de header */
+ var vr=q('.pb-vriend');if(vr&&window.MZ&&MZ.donStand)try{MZ.donStand(vr)}catch(x){}
  /* weet jij het */
  qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
  /* weekbalk */
