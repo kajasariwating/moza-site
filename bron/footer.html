@@ -3489,3 +3489,39 @@ var n=0;(function kijk(){
 /* Geen opmerkingenveld onder de spellen. */
 if(/^\/spellen\/./.test(location.pathname)){var s=document.createElement('style');s.textContent='.blog-item-comments,.squarespace-comments,#comments{display:none!important}';document.head.appendChild(s)}
 </script>
+<script id="mz-kbvd-js">
+/* Onder het korte antwoord van een kennisbankartikel: blok "Vandaag op MOZA.nu" met de dagpuzzel en nieuws van vandaag (bron: live.moza.nu/vandaag.json, gebouwd door thuis/bouw.py). Alles klaar vandaag: een smalle strook. */
+(function(){
+if(!/^\/kennisbank\/[^/]+\/?$/.test(location.pathname))return;
+function ga(){
+ var k=document.querySelector('.moza-kort');if(!k){return false}
+ if(document.getElementById('mz-kbvd'))return true;
+ var plek=k.closest('.sqs-block')||k;
+ var ls=function(x){try{return JSON.parse(localStorage.getItem(x)||'null')}catch(e){return null}};
+ var dag=function(t){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam'}).format(t||new Date())};
+ var VD=dag(),GIS=dag(new Date(Date.now()-864e5));
+ var S=ls('mz-dagpuzzel');if(!S||S.d!==VD)S={w:null,j:null};
+ var x=ls('mozaDorp.dag.v1'),n6=new Date(Date.now()-6*36e5),dn=Math.floor((Date.UTC(n6.getFullYear(),n6.getMonth(),n6.getDate())-Date.UTC(2026,11,22))/864e5);
+ var st={w:S.w==null?null:S.w,j:S.j==null?null:S.j,dorp:x&&x.dag===dn&&x.klaar?(x.gewonnen?1:0):null};
+ var af=(st.w!==null)+(st.j!==null)+(st.dorp!==null);
+ var R=ls('mz-dagpuzzel-reeks'),rk=R&&(R.laatst===VD||R.laatst===GIS)?R.n:0;
+ var DL='/spellen/raad-het-dorp?van=dagpuzzel&terug='+encodeURIComponent('/#dagpuzzel');
+ var c=function(k,nr,lab,vraag,bg,href){var v=st[k];return '<a href="'+href+'" data-kbvd="'+k+'" style="flex:1;min-width:0;padding:10px 8px;background:'+bg+';color:#1A1E45;display:flex;flex-direction:column;gap:2px;min-height:44px;text-decoration:none'+(nr>1?';border-left:2px solid #1A1E45':'')+'"><span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em">'+nr+' · '+lab+'</span><span style="font-size:13px;font-weight:900;line-height:1.2">'+(v===null?vraag:(v?'Goed ✓':'Gedaan'))+'</span></a>'};
+ var d=document.createElement('div');d.id='mz-kbvd';d.setAttribute('data-nodk','');
+ d.style.cssText='margin:22px 0 6px;max-width:560px;font-family:inherit';
+ if(af===3){
+  d.innerHTML='<a href="/#dagpuzzel" data-kbvd="strook" style="border:2px solid #1A1E45;background:#FFDD57;box-shadow:4px 4px 0 #2A339C;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:44px;color:#1A1E45;text-decoration:none"><span style="flex:1;display:flex;flex-direction:column;gap:1px"><b style="font-size:14px;font-weight:900">Dagpuzzel klaar'+(rk>1?' · '+rk+' dagen op rij':'')+'</b><span style="font-size:12px;font-weight:700">Morgen om 06:00 nieuwe puzzels. Kijk wat er vandaag is →</span></span></a>';
+ }else{
+  var kop=af?'Nog '+(3-af)+' puzzel'+(3-af>1?'s':'')+' voor vandaag':'Speel de dagpuzzel',sub=af?(rk>1?'Je reeks: '+rk+' dagen op rij. Houd hem vast!':'Maak hem af, dan begin je een reeks.'):'Drie korte vragen. Elke dag om 06:00 nieuw.';
+  d.innerHTML='<div style="border:2px solid #1A1E45;background:#2A339C;color:#FBF6EE;display:flex;flex-direction:column">'
+  +'<div style="padding:14px 14px 10px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFDD57">Vandaag op MOZA.nu</span><b style="font-size:20px;line-height:1.15;font-weight:900;color:#FBF6EE">'+kop+'</b><span style="font-size:13px;font-weight:600;color:#DDE0F7">'+sub+'</span></div>'
+  +'<div style="display:flex;border-top:2px solid #1A1E45">'+c('w',1,'Woord','Wat betekent het?','#EE6AA4','/#dagpuzzel-w')+c('j',2,'Jaar','Welk jaar?','#FBF6EE','/#dagpuzzel-j')+c('dorp',3,'Dorp','Raad het dorp','#FFDD57',DL)+'</div>'
+  +'<a href="/" data-kbvd="nieuws" style="display:flex;gap:10px;align-items:baseline;padding:11px 14px;background:#FBF6EE;color:#1A1E45;border-top:2px solid #1A1E45;text-decoration:none;min-height:44px;box-sizing:border-box"><span style="font-size:10px;font-weight:900;text-transform:uppercase;background:#1A1E45;color:#FFDD57;padding:3px 6px;flex:none">Vandaag</span><span data-kbvd-t style="font-size:14px;font-weight:800;line-height:1.3">Nieuws, agenda en wat er speelt in de Molukse gemeenschap</span></a>'
+  +'<a href="/" data-kbvd="voorpagina" style="display:flex;align-items:center;justify-content:center;min-height:46px;background:#1A1E45;color:#FFDD57;font-size:15px;font-weight:900;border-top:2px solid #1A1E45;text-decoration:none">'+(af?'Verder spelen op de voorpagina →':'Naar de voorpagina →')+'</a></div>';
+  fetch('https://live.moza.nu/vandaag.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.vd)return;var here=location.pathname.replace(/\/$/,'');var it=j.vd.filter(function(v){return v[1].replace(/\/$/,'')!==here})[0];if(!it)return;var a=d.querySelector('[data-kbvd="nieuws"]');a.href=it[1];a.querySelector('[data-kbvd-t]').textContent=it[0].replace(/^Nieuw:\s*/,'')}).catch(function(){});
+ }
+ d.addEventListener('click',function(e){var a=e.target.closest('[data-kbvd]');if(a&&window.plausible)try{plausible('Kennisbank naar voorpagina',{props:{wat:a.getAttribute('data-kbvd'),gespeeld:String(af)}})}catch(x){}});
+ plek.parentNode.insertBefore(d,plek.nextSibling);return true}
+if(!ga()){var n=0;(function w(){if(!ga()&&++n<40)setTimeout(w,100)})()}
+})();
+</script>

@@ -150,6 +150,7 @@ def op_deze_dag():
         if int(m) == NU.month and int(d) == NU.day: return (f'Op deze dag in {j}: {t}', f'/jaartallen#{i}')
     return None
 GEZIEN = {}
+VANDAAG = {}   # klein uittreksel voor het blok onder kennisbankartikelen (live.moza.nu/vandaag.json)
 def huis_nieuw():
     """Nieuwe organisaties (lijst in bron/footer.html) en nieuw onderzoek (/onderzoek) hebben geen datum.
     Daarom houden we bij wanneer we ze voor het eerst zagen, in live.moza.nu/huis-gezien.json."""
@@ -365,6 +366,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     if kb: vd = [x for x in vd if x[1] != kb['fullUrl']]; av = [x for x in av if x[1] != kb['fullUrl']]
     gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:5 if kb else 6]
     if kb: vd.append((f'Nieuw: {kb["title"]}', kb['fullUrl'], 1))
+    VANDAAG.update({'d': NU.strftime('%Y-%m-%d'), 'vd': [[x[0], x[1]] for x in vd if not (len(x) > 2 and x[2])][:3], 'kb': [kb['title'], kb['fullUrl']] if kb else None})
     o = ['<div class="pb" data-proef>']
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
@@ -463,4 +465,5 @@ if __name__ == '__main__':
         if not c.exists(): raise
         s = c.read_text()
     (uit / 'thuis.js').write_text(s); print('thuis.js', len(s))
+    if VANDAAG: (uit / 'vandaag.json').write_text(json.dumps(VANDAAG, ensure_ascii=False, separators=(',', ':')))
     if GEZIEN: (uit / 'huis-gezien.json').write_text(json.dumps(GEZIEN, ensure_ascii=False, separators=(',', ':')))

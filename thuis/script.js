@@ -108,7 +108,7 @@ function proef(){
    if(st.dorp===null){go.href=DL;return}
    e2.preventDefault();var d=new Date(VD+'T12:00:00'),txt='MOZA.nu dagpuzzel '+d.getDate()+' '+['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][d.getMonth()]+'\n'+['w','j','dorp'].map(function(z){return NM[z]+' '+(st[z]?'🟩':'🟥')}).join(' ')+'\nSpeel mee op https://www.moza.nu';
    if(navigator.share)navigator.share({text:txt}).catch(function(){});else location.href='https://wa.me/?text='+encodeURIComponent(txt)});
-  teken();window.addEventListener('focus',teken);window.addEventListener('pageshow',teken);if(location.hash==='#dagpuzzel')setTimeout(function(){pzE.scrollIntoView({block:'start'});scrollBy(0,-120)},300)})()}catch(x){}
+  teken();window.addEventListener('focus',teken);window.addEventListener('pageshow',teken);var hz=/^#dagpuzzel(?:-(w|j))?$/.exec(location.hash);if(hz)setTimeout(function(){pzE.scrollIntoView({block:'start'});scrollBy(0,-120);if(hz[1]&&S[hz[1]]===null)try{vraag(hz[1])}catch(x){}},300)})()}catch(x){}
  /* donkere stand: de gekleurde kaarten regelen hun eigen kleuren; de automatische omzetting van de site (dkfix) slaat ze over */
  qa('.pb-vriend,.pb-boek,.pb-reis,.pb-weet,.pb-puz,.pb-dorp,.pb-strook,.pb-peil,.pb-gel').forEach(function(x){x.setAttribute('data-nodk','')});
  var ontdk=function(){[].forEach.call(T.querySelectorAll('[data-nodk]'),function(r){[r].concat([].slice.call(r.querySelectorAll('[data-dkfix]'))).forEach(function(e){if(!e.hasAttribute('data-dkfix'))return;['background-color','color','border-top-color','border-color','stroke','fill'].forEach(function(p){e.style.removeProperty(p)});e.removeAttribute('data-dkfix')})})};
