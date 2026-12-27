@@ -128,7 +128,7 @@ export async function zoek(env, termen, soort) {
   const top = uniek(uit).slice(0, 3);
   if (top.length) {
     const d = await env.DB.prepare(`SELECT u,van,tot FROM doc WHERE u IN (${top.map(() => '?').join()})`).bind(...top.map((r) => r.u)).all();
-    const extra = await env.DB.batch(d.results.map((x) => env.DB.prepare('SELECT rowid AS i,titel,kop,tekst,u,soort,datum,auteur FROM stuk WHERE rowid BETWEEN ? AND ?')
+    const extra = !d.results.length ? [] : await env.DB.batch(d.results.map((x) => env.DB.prepare('SELECT rowid AS i,titel,kop,tekst,u,soort,datum,auteur FROM stuk WHERE rowid BETWEEN ? AND ?')
       .bind(x.van, Math.min(x.tot, x.van + (x.u === top[0].u || x.u === (top[1] || {}).u ? 7 : 1)))));
     const heb = new Set(uit.map((r) => r.i));
     for (const e of extra) for (const r of e.results) if (!heb.has(r.i)) uit.push(r);
