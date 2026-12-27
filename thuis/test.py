@@ -18,7 +18,7 @@ with sync_playwright() as p:
     if 'traag' in opt:
         c = cx.new_cdp_session(pg); c.send('Network.enable'); c.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 150, 'downloadThroughput': 1.6e6/8, 'uploadThroughput': 750e3/8}); c.send('Emulation.setCPUThrottlingRate', {'rate': 4})
         sz = []; c.on('Network.loadingFinished', lambda e: sz.append(e['encodedDataLength']))
-    pg.add_init_script("%swindow.__l=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__l.push([Math.round(e.startTime),(e.element&&(e.element.tagName+'.'+e.element.className)||'').slice(0,50)]))).observe({type:'largest-contentful-paint',buffered:true});window.__s=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)__s+=e.value})).observe({type:'layout-shift',buffered:true})" % (''))
+    pg.add_init_script("%swindow.__l=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__l.push([Math.round(e.startTime),(e.element&&(e.element.tagName+'.'+e.element.className+'|'+(e.element.textContent||'').slice(0,40)+'|'+(e.element.parentNode&&e.element.parentNode.className))||'').slice(0,120)]))).observe({type:'largest-contentful-paint',buffered:true});window.__s=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)__s+=e.value})).observe({type:'layout-shift',buffered:true})" % (''))
     pg.goto('https://www.moza.nu/' + ('' if 'oud' in opt else 'nieuwe-voorpagina' + ('?proef=1' if 'proef' in opt else '')), wait_until='load', timeout=120000); pg.wait_for_timeout(8000)
     if 'kies' in opt:
         pg.click('[data-pb-kies]'); pg.fill('#pb-dz', 'hila'); pg.wait_for_timeout(3000); pg.click('[data-pb-dl] button'); pg.wait_for_timeout(3000)
