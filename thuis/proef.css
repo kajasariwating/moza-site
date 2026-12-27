@@ -1,4 +1,4 @@
-#mzth .pb{--b:#2A339C;--y:#FFDD57;--r:#EE6AA4;--m:#8EE6C4;--z:#1A1E45;--c:#FBF6EE;--s:#4A4E75;background:var(--c);color:var(--z);padding:22px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"groet" "dorp" "vandaag" "puzzel" "weet" "peiling" "foto" "week" "boek" "meer" "verder"}
+#mzth .pb{--b:#2A339C;--y:#FFDD57;--r:#EE6AA4;--m:#8EE6C4;--z:#1A1E45;--c:#FBF6EE;--s:#4A4E75;background:var(--c);color:var(--z);padding:22px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"groet" "dorp" "vandaag" "gel" "puzzel" "weet" "peiling" "foto" "week" "boek" "meer" "verder"}
 #mzth .pb-desk{display:none}
 #mzth .pb-ky{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
 #mzth .pb-groet{grid-area:groet;display:flex;flex-direction:column;gap:6px}
@@ -90,7 +90,7 @@
 #mzth .pb-chips a:hover{background:var(--y)}
 #mzth .pb-chips a.al{background:var(--z);color:var(--y)}
 @media (min-width:980px){
-#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel weet" "week week peiling" "dnt dnt dnt" "dar dar dar" "meer meer boek" "dbl dbl dbl" "verder verder verder"}
+#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel gel" "weet peiling peiling" "week week boek" "dnt dnt dnt" "dar dar dar" "meer meer meer" "dbl dbl dbl" "verder verder verder"}
 #mzth .pb-groet h1{font-size:52px;line-height:1}
 #mzth .pb-groet p{font-size:18px}
 #mzth .pb-dorpw{align-self:end}
@@ -175,8 +175,11 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 #mzth .pb-desk{display:block;min-width:0}
 #mzth .pb-dnt{grid-area:dnt}#mzth .pb-dar{grid-area:dar}#mzth .pb-dbl{grid-area:dbl}
 #mzth .pb-desk>.vak{padding:0;max-width:none;margin:0}
-#mzth .pb-foto,#mzth .pb-gel,#mzth .pb-blijf{display:none}
+#mzth .pb-foto,#mzth .pb-blijf{display:none}
 #mzth .pb-meer{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:980px){#mzth .pb-vandaag{align-self:start}#mzth .pb-week{align-self:start}#mzth .pb-peil{align-self:start}#mzth .pb-boek{align-self:start}#mzth .pb-weet{align-self:start}}
 #mzth .pb-peilk{grid-area:peiling;margin:0!important;align-self:start;max-width:none!important}
+#mzth .pb-gel{grid-area:gel}
+@media (min-width:980px){#mzth .pb-puz,#mzth .pb-gel,#mzth .pb-weet,#mzth .pb-peil,#mzth .pb-peilk{align-self:stretch}#mzth .pb-gel{padding:16px 18px}#mzth .pb-gel .pb-mk{border-bottom:4px solid var(--b);padding-bottom:8px}#mzth .pb-gel a{font-size:15px}}
+@media (min-width:980px){#mzth .pb-puz .bo{flex:1;justify-content:center}}

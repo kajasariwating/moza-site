@@ -271,12 +271,16 @@ def vrienden():
         t = 'Nieuwste vriend ' + ('vandaag' if dv == 0 else 'gisteren' if dv == 1 else f'op {dd.day} {"januari februari maart april mei juni juli augustus september oktober november december".split()[dd.month - 1]}') + (f' van iemand uit {l["regio"]}' if l.get('regio') else '')
     return {'b': round(b), 'n': n, 'l': t}
 
+def proef_gel(gel):
+    ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = []
+    if gel:
+        o.append(f'<section class="pb-m pb-gel" data-b="gelezen" aria-label="Meest gelezen"><div class="pb-mk">{ky("Meest gelezen")}<span class="st">deze week</span></div><ol>'
+                 + ''.join(f'<li><a href="{e(u)}"><i>{k + 1}</i><span>{e(t)}</span></a></li>' for k, (u, t) in enumerate(gel[:4])) + '</ol></section>')
+    return ''.join(o)
+
 def proef_meer(gel, tn):
     """Compacte versies van de vaste blokken van de huidige voorpagina, onder de dagelijkse blokken."""
     ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = ['<div class="pb-meer">']
-    if gel:
-        o.append(f'<section class="pb-m pb-gel" data-b="gelezen" aria-label="Meest gelezen"><div class="pb-mk">{ky("Meest gelezen")}<span class="st">deze week</span></div><ol>'
-                 + ''.join(f'<li><a href="{e(u)}"><i>{k + 1}</i><span>{e(t)}</span></a></li>' for k, (u, t) in enumerate(gel[:3])) + '</ol></section>')
     o.append(f'<section class="pb-m pb-reis" data-b="reizen" aria-label="Reizen"><div class="pb-mk">{ky("Reizen")}<a class="pb-a" href="/reizen">Alles voor je reis →</a></div><h2>Ga je naar de <em>Molukken?</em></h2><ul>'
              + ''.join(f'<li><a href="{u}">{t}<i aria-hidden="true">→</i></a></li>' for u, t, _ in REIS) + '</ul></section>')
     v = of('vrienden', vrienden, None)
@@ -307,6 +311,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
     o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + '</ul></section>')
+    o.append((desk or {}).get('gel', ''))
     o.append('<section class="pb-puz" data-b="dagpuzzel" aria-label="De dagpuzzel"><div class="bo">' + ky('De dagpuzzel') + '<h2>Drie vragen, één minuut</h2><span class="st">Proef: de puzzel zelf komt in stap 3. Nu gaan de vakjes naar de spellen die er al zijn.</span></div>'
       '<div class="pb-cel"><a class="c1" href="/spellen/raad-het-dorp"><small>Dorp</small>Raad het dorp</a><a class="c2" href="#pb-weet"><small>Woord</small>Woord van de dag</a><a class="c3" href="/jaartallen"><small>Jaar</small>Jaartallen</a></div><a class="pb-go" href="/spellen/raad-het-dorp">Speel mee</a></section>')
     if wd:
@@ -405,8 +410,7 @@ def bouw():
         x = next((x for x in o if f'data-b="{k}"' in x), '')
         return kleur(x[:-6] if x.endswith('</section></div>') else x)
     ar = oud('archief')
-    if gel: ar = re.sub(r'<div class="krt nb"><h3>Net vastgelegd</h3><ul class="rij">.*?</ul>', '<div class="krt nb"><h3>Meest gelezen</h3><ul class="rij">' + ''.join(f'<li><a href="{e(u)}"><span class="st">{k + 1}</span><b>{e(t)}</b></a></li>' for k, (u, t) in enumerate(gel[:4])) + '</ul>', ar, flags=re.S)
-    desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen')}
+    desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen'), 'gel': proef_gel(gel)}
     pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
     data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
