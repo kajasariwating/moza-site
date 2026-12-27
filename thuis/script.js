@@ -8,7 +8,7 @@ function start(){if(gestart)return;gestart=1;
 if(d.getElementById('mzth-css'))return;
 var D=__DATA__;
 /* proefversie van de nieuwe opzet: alleen met ?proef=1 achter het adres */
-var PB=/[?&]proef=1/.test(location.search)&&D.proef;if(PB){D.css+=D.proef.css;D.html=D.proef.html;D.img=''}
+var PB=!!D.proef;if(PB){D.css+=D.proef.css;D.html=D.proef.html;D.img=''}
 H.classList.add('mzth');
 var s=d.createElement('style');s.id='mzth-css';s.textContent=D.css;d.head.appendChild(s);
 if(D.img){var l=d.createElement('link');l.rel='preload';l.as='image';l.href=D.img;l.setAttribute('imagesrcset',D.set);l.setAttribute('imagesizes',D.siz);l.setAttribute('fetchpriority','high');d.head.appendChild(l)}
@@ -152,8 +152,5 @@ function leef(){
  var na=function(){setTimeout(vers,4000)};if(d.readyState==='complete')na();else window.addEventListener('load',na)}
 if(!zet()){var mo=new MutationObserver(function(){if(zet())mo.disconnect()});mo.observe(H,{childList:true,subtree:true})}
 }
-/* Snelle proef: met ?proef=1 de nieuwste proefbouw van de tak proef-thuis laden (geen wachten op de bouw van live.moza.nu). Lukt dat niet binnen 2,5 s, dan deze versie. */
-if(/[?&]proef=1/.test(location.search)&&!window.__mzPbS){window.__mzPbS=1;var t0=setTimeout(start,4000);
- fetch('https://api.github.com/repos/kajasariwating/moza-site/commits/proef-thuis',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return fetch('https://raw.githubusercontent.com/kajasariwating/moza-site/'+j.sha+'/thuis.js')}).catch(function(){return fetch('https://raw.githubusercontent.com/kajasariwating/moza-site/proef-thuis/thuis.js?t='+Date.now(),{cache:'no-store'})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(t0);if(gestart)return;gestart=1;(0,eval)(t)}).catch(function(){clearTimeout(t0);start()})}
-else start();
+start();
 })();
