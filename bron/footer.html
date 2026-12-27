@@ -3452,15 +3452,14 @@ var n=0;(function t(){n++;var art=document.querySelector('.blog-item-content');i
 if(!/^\/foto-insturen\/?$/.test(location.pathname))return;
 var V=[
  [/^Wat zie je op de foto/i,'Wat zie je op de foto? Bij welk evenement of welke gelegenheid?','Bijvoorbeeld: pasar malam in de Molukse wijk van Culemborg. Of: mijn opa en oma bij hun huis in negeri Hila.','Noem het evenement en wat er gebeurt. Namen van mensen alleen als zij dat goed vinden.'],
- [/^Wanneer is de foto gemaakt/i,'In welk jaar is de foto gemaakt? (ongeveer mag)','Bijvoorbeeld: 2025, of rond 1985',''],
- [/^Waar is de foto gemaakt/i,'Waar is de foto gemaakt?','Bijvoorbeeld: Molukse wijk Moordrecht, of negeri Hila op Ambon','Welk dorp op de Molukken, welke Molukse wijk of welke plaats? Hoe preciezer, hoe beter we de foto terugvinden.']];
-function zet(){var n=0;[].forEach.call(document.querySelectorAll('form label, form legend'),function(l){
-  var tn=null;for(var i=0;i<l.childNodes.length;i++){var c=l.childNodes[i];if(c.nodeType===3&&c.textContent.trim()){tn=c;break}}
-  if(!tn){var f=l.querySelector('.title');if(f)tn=f.firstChild}
-  if(!tn||l.getAttribute('data-mzfv'))return;
-  V.forEach(function(v){if(!v[0].test(tn.textContent.trim()))return;tn.textContent=v[1]+' ';l.setAttribute('data-mzfv','1');n++;
-   var box=l.closest('.form-item,.field')||l.parentNode,inp=box.querySelector('input:not([type=checkbox]):not([type=radio]),textarea');if(inp&&v[2])inp.setAttribute('placeholder',v[2]);
-   if(v[3]&&!box.querySelector('.mzfv-uitleg')){var p=document.createElement('p');p.className='mzfv-uitleg';p.textContent=v[3];p.style.cssText='margin:4px 0 6px;font-size:14px;line-height:1.4;opacity:.8';l.parentNode.insertBefore(p,l.nextSibling)}})});return n}
+ [/^Wanneer is de foto gemaakt/i,null,'','Weet je alleen het jaar? Kies dan 1 januari van dat jaar en zet het jaar ook bij "Wat zie je op de foto?".'],
+ [/^Waar is de foto gemaakt/i,null,'Bijvoorbeeld: Molukse wijk Moordrecht, of negeri Hila op Ambon','Welk dorp op de Molukken, welke Molukse wijk of welke plaats? Hoe preciezer, hoe beter we de foto terugvinden.']];
+function zet(){var n=0;[].forEach.call(document.querySelectorAll('.form-item'),function(box){
+  var l=box.querySelector('label.title, legend');if(!l)return;var sp=l.querySelector('span:not(.description)')||l;var t=sp.textContent.trim();
+  V.forEach(function(v){if(!v[0].test(t))return;n++;if(box.getAttribute('data-mzfv'))return;box.setAttribute('data-mzfv','1');
+   if(v[1])sp.textContent=v[1];
+   var inp=box.querySelector('input:not([type=checkbox]):not([type=radio]):not([type=date]),textarea');if(inp&&v[2])inp.setAttribute('placeholder',v[2]);
+   if(v[3]){var p=document.createElement('p');p.className='mzfv-uitleg';p.textContent=v[3];p.style.cssText='margin:2px 0 8px;font-size:14px;line-height:1.4;opacity:.85';l.parentNode.insertBefore(p,l.nextSibling)}})});return n}
 var k=0;(function t(){if(zet()<3&&++k<40)setTimeout(t,250)})();
 })();
 </script>
