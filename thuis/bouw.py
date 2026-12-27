@@ -255,10 +255,10 @@ def dorp_vd():
 def dorpbalk(dv):
     k = dv['k'] or {}; t = f'{k["t"]}°' if k.get('t') is not None else ''
     b = ((k.get('b') or {}).get('s') != 'nieuws' and (k.get('b') or {}).get('x')) or (k.get('wt') or '').capitalize() or 'Brand, weer, zee en bevingen'
-    return (f'<div class="pb-dorpw" data-pb-dorp="{e(json.dumps({"s": dv["s"], "n": dv["n"]}))}"><a class="pb-dorp" data-b="dorp" href="https://live.moza.nu/{e(dv["s"])}/?utm_source=moza&amp;utm_medium=voorpagina">'
-            f'<i data-pb-temp>{e(t)}</i><span><small>In <span data-pb-dn>{e(dv["n"])}</span> is het <span data-tijd>&nbsp;</span></small><b data-pb-db>{e(b)}</b></span></a>'
+    return (f'<div class="pb-dorpw" data-pb-dorp="{e(json.dumps({"s": dv["s"], "n": dv["n"]}))}"><div class="pb-dsl" data-pb-dsl><a class="pb-dorp" data-b="dorp" href="https://live.moza.nu/{e(dv["s"])}/?utm_source=moza&amp;utm_medium=voorpagina">'
+            f'<i data-pb-temp>{e(t)}</i><span><small>In <span data-pb-dn>{e(dv["n"])}</span> is het <span data-tijd>&nbsp;</span></small><b data-pb-db>{e(b)}</b></span></a></div><span class="pb-dstip" data-pb-dstip hidden></span>'
             '<span class="pb-kies"><span data-pb-dvd>Dorp van vandaag</span><button type="button" data-pb-kies>Kies jouw dorp</button></span>'
-            '<div class="pb-zoekd" hidden><label for="pb-dz">Zoek je dorp</label><input id="pb-dz" type="search" autocomplete="off" placeholder="Bijvoorbeeld Hila of Porto"><ul data-pb-dl></ul></div></div>')
+            '<div class="pb-zoekd" hidden><ul class="pb-dmijn" data-pb-dmijn></ul><label for="pb-dz">Zoek een dorp om toe te voegen</label><input id="pb-dz" type="search" autocomplete="off" placeholder="Bijvoorbeeld Hila of Porto"><ul data-pb-dl></ul></div></div>')
 
 def vrienden():
     """Stand Vrienden van MOZA.nu, zelfde som als de teller op /doneer (mz-donstand-js): verkochte Vriend-producten + vriend_extra."""
