@@ -185,3 +185,4 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 @media (min-width:980px){#mzth .pb-puz .bo{flex:1;justify-content:center}}
 #mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:none}
 @media (min-width:980px){#mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:list-item}}
+@media (min-width:980px){#mzth .pb-meer{align-items:stretch}#mzth .pb-vriend .pb-a2{margin-top:auto}}
