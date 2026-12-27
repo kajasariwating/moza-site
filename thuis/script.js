@@ -146,7 +146,7 @@ function leef(){
 if(!zet()){var mo=new MutationObserver(function(){if(zet())mo.disconnect()});mo.observe(H,{childList:true,subtree:true})}
 }
 /* Snelle proef: met ?proef=1 de nieuwste proefbouw van de tak proef-thuis laden (geen wachten op de bouw van live.moza.nu). Lukt dat niet binnen 2,5 s, dan deze versie. */
-if(/[?&]proef=1/.test(location.search)&&!window.__mzPbS){window.__mzPbS=1;var t0=setTimeout(start,2500);
- fetch('https://api.github.com/repos/kajasariwating/moza-site/commits/proef-thuis',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return fetch('https://raw.githubusercontent.com/kajasariwating/moza-site/'+j.sha+'/thuis.js')}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(t0);if(gestart)return;gestart=1;(0,eval)(t)}).catch(function(){clearTimeout(t0);start()})}
+if(/[?&]proef=1/.test(location.search)&&!window.__mzPbS){window.__mzPbS=1;var t0=setTimeout(start,4000);
+ fetch('https://raw.githubusercontent.com/kajasariwating/moza-site/proef-thuis/thuis.js?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(t0);if(gestart)return;gestart=1;(0,eval)(t)}).catch(function(){clearTimeout(t0);start()})}
 else start();
 })();
