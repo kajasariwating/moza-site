@@ -274,14 +274,20 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
     h.appendChild(bar); setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 50); setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 1500);
     var data=null, i=0, pos=0, rot=bar.querySelector('.am-rot');
     function icon(k){return ICON[k]?'<svg class="am-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg> ':'';}
-    /* zelf een dorp gekozen op de voorpagina (mz-dorp)? Dan alleen dat dorp, met weer van Kabar Maluku Live */
+    /* zelf een dorp gekozen op de voorpagina (mz-dorp)? Dan om en om dat dorp en een Molukse wijk in Nederland, in plaats van de Molukse steden */
     var mijn=null;try{mijn=JSON.parse(localStorage.getItem('mz-dorp')||'null')}catch(e){}
     if(mijn&&/^[a-z0-9-]+$/.test(mijn.s||'')){
-      bar.querySelector('.am-place').textContent=mijn.n;bar.setAttribute('aria-label','Lokale tijd en weer in '+mijn.n);
-      var tik=function(){bar.querySelector('.am-time').textContent=ambonTime()+' uur'};setInterval(tik,20000);
+      var DW=null,NW=null,beurt=0,wk=nl.slice(),wi=0;
+      var teken=function(){var dorp=beurt%2===0||!NW,p=dorp?null:NL[wk[wi%wk.length]];
+        bar.querySelector('.am-place').textContent=dorp?mijn.n:p[0];bar.querySelector('.am-time').textContent=ambonTime(dorp?'Asia/Jayapura':'Europe/Amsterdam')+' uur';
+        var w=dorp?DW:(NW&&NW[wk[wi%wk.length]]),d=!dorp&&w?(WMO[w.code]||['','']):null;
+        bar.querySelector('.am-w').innerHTML=!w?'':dorp?'<span class="am-sep">·</span> '+icon(w.ic)+w.t+'°C'+(w.wt?' · '+w.wt:''):'<span class="am-sep">·</span> '+icon(d[1])+Math.round(w.temp)+'°C'+(d[0]?' · '+d[0]:'')};
+      teken();
+      setInterval(function(){if(document.hidden)return;rot.style.opacity='0';setTimeout(function(){beurt++;if(beurt%2===0)wi++;teken();requestAnimationFrame(function(){requestAnimationFrame(function(){rot.style.opacity='1'})})},320)},5000);
       fetch('https://live.moza.nu/'+mijn.s+'/kort.json').then(function(r){return r.ok?r.json():null}).then(function(k){if(!k||k.t==null)return;var w=(k.wt||'').toLowerCase();
-        var ic=/onweer/.test(w)?'storm':/regen|bui/.test(w)?'rain':/mist|nevel/.test(w)?'fog':/half|deels|vrijwel/.test(w)?'part':/bewolkt/.test(w)?'cloud':'sun';
-        bar.querySelector('.am-w').innerHTML='<span class="am-sep">·</span> '+icon(ic)+k.t+'°C'+(w?' · '+w.charAt(0).toUpperCase()+w.slice(1):'')}).catch(function(){});
+        DW={t:k.t,wt:w?w.charAt(0).toUpperCase()+w.slice(1):'',ic:/onweer/.test(w)?'storm':/regen|bui/.test(w)?'rain':/mist|nevel/.test(w)?'fog':/wolk|half|deels|vrijwel/.test(w)&&!/^bewolkt/.test(w)?'part':/bewolkt/.test(w)?'cloud':'sun'};teken()}).catch(function(){});
+      fetch('https://api.open-meteo.com/v1/forecast?latitude='+NL.map(function(p){return p[1]}).join(',')+'&longitude='+NL.map(function(p){return p[2]}).join(',')+'&current=temperature_2m,weather_code&timezone=Europe%2FAmsterdam').then(function(r){return r.json()}).then(function(j){
+        NW=(Array.isArray(j)?j:[j]).map(function(x){return {temp:x.current.temperature_2m,code:x.current.weather_code}})}).catch(function(){});
       return;
     }
     function paint(){
