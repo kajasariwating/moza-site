@@ -10,7 +10,7 @@ Vraag en antwoord op de voorpagina en de zoekpagina. AI antwoordt alleen uit stu
 - `test.mjs`: `python3 vraag/index.py --naar /tmp/proef.db` en daarna `node vraag/test.mjs /tmp/proef.db`.
 
 ## Kosten
-Model: `claude-haiku-5-5` (0,10 dollar per miljoen tokens in, 0,50 uit, gecontroleerd december 2026). Dat is ongeveer 0,1 cent per vraag.
+Model: `claude-haiku-5-5`, met kort nadenken voor het antwoord (0,10 dollar per miljoen tokens in, 0,50 uit, gecontroleerd december 2026). Dat is ongeveer 0,1 cent per vraag.
 Grens: `MAAND_DOLLAR` is 4, met btw onder de 5 euro. De Worker zet per vraag eerst een bedrag apart en stopt bij de grens. Zet daarnaast in de Claude Console automatisch bijladen uit: dan kan er nooit meer af dan het tegoed.
 Per bezoeker 15 vragen per dag, voor de hele site 400. Cloudflare is gratis; over de grens volgt een fout, geen rekening. Een zoekopdracht leest ongeveer 6.400 rijen, gratis is 5 miljoen per dag.
 

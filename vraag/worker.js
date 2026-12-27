@@ -34,6 +34,8 @@ Feiten
 - Geven de bronnen geen antwoord op de vraag, zet dan gevonden op false en laat alineas leeg. Beantwoorden ze een deel, geef dat deel en zeg wat MOZA.nu nog niet heeft.
 - Spreken bronnen elkaar tegen, zeg dat dan.
 - Nieuws kan verouderd zijn. Noem de datum als dat ertoe doet en schrijf niet over oud nieuws alsof het nu speelt.
+- Noem je een beschuldiging, een claim of een rechtszaak, noem dan in dezelfde alinea ook hoe het afliep: wat onderzoek, het Openbaar Ministerie, de rechter of de andere kant zei. Weet je de uitkomst niet uit de bronnen, laat de beschuldiging dan weg.
+- Een tekst die een boek, film of product aankondigt of verkoopt, is geen bewijs. Wat zo'n boek beweert, is de mening van de schrijver.
 - Een bron van de soort podium is een mening. Schrijf dan "Volgens [naam] in een ingezonden stuk" en breng het nooit als feit.
 - Een bron van de soort verhaal is het verhaal van een persoon. Noem die persoon erbij.
 
@@ -75,12 +77,12 @@ async function tel(env, k, dag, erbij, grens) {
   return r ? r.n : null;
 }
 
-async function claude(env, systeem, tekst, schema, max, gebruik) {
+async function claude(env, systeem, tekst, schema, max, gebruik, denk) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST', signal: AbortSignal.timeout(25000),
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: max, thinking: { type: 'disabled' }, system: systeem,
-      messages: [{ role: 'user', content: tekst }], output_config: { format: { type: 'json_schema', schema } } }),
+    body: JSON.stringify({ model: MODEL, max_tokens: max, thinking: { type: denk ? 'adaptive' : 'disabled' }, system: systeem,
+      messages: [{ role: 'user', content: tekst }], output_config: { ...(denk ? { effort: 'medium' } : {}), format: { type: 'json_schema', schema } } }),
   });
   if (!r.ok) { console.log('AI-fout', r.status, (await r.text()).slice(0, 300)); throw new Fout(502, 'storing'); }
   const j = await r.json(), u = j.usage || {};
@@ -127,7 +129,7 @@ export async function zoek(env, termen, soort) {
   if (top.length) {
     const d = await env.DB.prepare(`SELECT u,van,tot FROM doc WHERE u IN (${top.map(() => '?').join()})`).bind(...top.map((r) => r.u)).all();
     const extra = await env.DB.batch(d.results.map((x) => env.DB.prepare('SELECT rowid AS i,titel,kop,tekst,u,soort,datum,auteur FROM stuk WHERE rowid BETWEEN ? AND ?')
-      .bind(x.van, Math.min(x.tot, x.van + (x.u === top[0].u ? 7 : 1)))));
+      .bind(x.van, Math.min(x.tot, x.van + (x.u === top[0].u || x.u === (top[1] || {}).u ? 7 : 1)))));
     const heb = new Set(uit.map((r) => r.i));
     for (const e of extra) for (const r of e.results) if (!heb.has(r.i)) uit.push(r);
     // per artikel bij elkaar en in leesvolgorde
@@ -151,7 +153,7 @@ const veilig = (s) => String(s).replace(/[<>]/g, ' ');
 const bronTekst = (B) => B.map((b, i) => `<bron nummer="${i + 1}" soort="${b.soort}"${b.datum ? ` datum="${b.datum}"` : ''}${b.auteur ? ` schrijver="${veilig(b.auteur)}"` : ''}>\n${veilig(b.titel)}${b.kop ? ' - ' + veilig(b.kop) : ''}\n${veilig(b.tekst)}\n</bron>`).join('\n');
 const kaart = (b) => ({ u: b.u, t: b.titel, s: SOORT[b.soort] || '', d: b.soort === 'nieuws' || b.soort === 'podium' ? b.datum : '' });
 /* Huisregel: geen komma voor 'en'. */
-const netjes = (s) => String(s).trim().replace(/, (en) /g, ' $1 ');
+const netjes = (s) => String(s).trim().replace(/, en /g, ' en ');
 const uniek = (L) => L.filter((b, i) => L.findIndex((x) => x.u === b.u) === i);
 
 /* Mailadressen en lange nummers gaan eruit voor we een vraag bewaren. */
@@ -160,7 +162,7 @@ const mis = (env, v, reden) => env.DB.prepare('INSERT INTO gemist(vraag,reden,da
   .bind(zonderGegevens(v), reden, vandaag()).run();
 
 async function beantwoord(env, ctx, req, vraag) {
-  const dag = vandaag(), sleutel = await hash('v2', dag + norm(vraag));
+  const dag = vandaag(), sleutel = await hash('v3', dag + norm(vraag));
   const oud = await env.DB.prepare('SELECT json FROM antwoord WHERE k=?').bind(sleutel).first();
   if (oud) return JSON.parse(oud.json);
 
@@ -181,7 +183,7 @@ async function beantwoord(env, ctx, req, vraag) {
     const termen = plan && plan.termen.length ? plan.termen.slice(0, 8) : norm(vraag).split(' ').filter((w) => !STOP.has(w));
     const soort = plan ? plan.soort : 'uitleg';
     const bronnen = soort === 'agenda' ? [...await agenda(env), ...(await zoek(env, termen, soort)).slice(0, 4)] : await zoek(env, termen, soort);
-    const a = bronnen.length ? await claude(env, ANTWOORD, `Vandaag is het ${nu}.\n\n${bronTekst(bronnen)}\n\n<vraag>${veilig(vraag)}</vraag>`, SCHEMA_ANTWOORD, 900, gebruik) : null;
+    const a = bronnen.length ? await claude(env, ANTWOORD, `Vandaag is het ${nu}.\n\n${bronTekst(bronnen)}\n\n<vraag>${veilig(vraag)}</vraag>`, SCHEMA_ANTWOORD, 3500, gebruik, true) : null;
 
     // Een alinea zonder geldige bron tonen we niet.
     const alineas = a && a.gevonden ? a.alineas.map((x) => ({ tekst: netjes(x.tekst), n: x.bronnen.filter((n) => bronnen[n - 1]) })).filter((x) => x.tekst && x.n.length) : [];
