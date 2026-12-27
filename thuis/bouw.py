@@ -173,15 +173,27 @@ def huis_nieuw():
     org = {m[0]: (m[1], m[2]) for m in re.findall(r'\["([a-z0-9-]+)","((?:[^"\\]|\\.)*)","[a-z]+","[^"]*",\[[^\]]*\],"((?:[^"\\]|\\.)*)"', f[a:a + 400000])}
     t = haal(W + '/onderzoek'); b = t.find('var D=[', t.find('id="mzo-js"')); c = re.search(r'\]\s*;\s*var TH\s*=', t[b:]).start()
     oz = {(x.get('u') or x['ti'])[:200]: x for x in json.loads(t[b + 6:b + c + 1])}
-    for soort, alles in (('org', org), ('oz', oz)):
+    # het festivaloverzicht (/lezen/jaaroverzicht-...) toont agenda-items met tag 'jaaroverzicht' of categorie Festival & pasar / Pasar malam
+    fest = {}
+    for x in js(W + '/evenementen?format=json').get('upcoming') or []:
+        t = x.get('tags') or []; sl = x['fullUrl'].split('/')[-1]
+        if 'niet in jaaroverzicht' in t or 'Molukken' in t or (x.get('location') or {}).get('addressCountry') == 'Indonesia': continue
+        if 'jaaroverzicht' in t or sl in ('sama-sama-maluku-concert-tilburg-2027',) or set(x.get('categories') or []) & {'Festival & pasar', 'Pasar malam'}:
+            fest[sl] = (kaal(x['title']).split(':')[0], ((x.get('location') or {}).get('addressLine2') or '').split(',')[0].strip())
+    for soort, alles in (('org', org), ('oz', oz), ('fest', fest)):
+        nieuw_soort = soort not in oud; oud.setdefault(soort, {})
         for k in alles:
-            if k not in oud[soort]: oud[soort][k] = '2000-01-01' if eerste else vd
+            if k not in oud[soort]: oud[soort][k] = '2000-01-01' if eerste or nieuw_soort else vd
     GEZIEN.update(oud)
     gis = (NU - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
     no = [k for k in org if oud['org'][k] >= gis]
     if no:
         n, plaats = org[no[-1]]
         r.append((f'Nieuw bij de organisaties: {n}' + (f' in {plaats}' if plaats and plaats not in n else ''), f'/organisaties#org-{no[-1]}'))
+    nf = [k for k in fest if oud['fest'][k] >= gis]
+    if nf:
+        n, plaats = fest[nf[-1]]
+        r.append((f'Toegevoegd aan het festivaloverzicht: {n}' + (f' in {plaats}' if plaats and plaats.lower() not in n.lower() else ''), '/lezen/jaaroverzicht-molukse-festivals-en-pasar-malams'))
     nz = [k for k in oz if oud['oz'][k] >= gis]
     if nz:
         x = oz[nz[-1]]; r.append((f'Nieuw onderzoek: {x["ti"]}' + (f' ({x["au"]})' if x.get('au') else ''), '/onderzoek'))
@@ -225,14 +237,7 @@ def aanvullers(titels):
                 m = re.match(r'molukse-wijk-(.+)-geschiedenis$', k) or re.match(r'molukse-wijken-in-(.+)$', k)
                 waar = ('de Molukse wijk in ' if k.startswith('molukse-wijk-') else 'de Molukse wijken in ') + m[1].replace('-', ' ').title() if m else 'de Molukse wijken'
                 return (f'Lezer vulde info aan over {waar}', f'/kennisbank/{k}')
-    def fs():
-        # een pasar malam of festival in de agenda staat ook in het festivaloverzicht: dat telt wel mee
-        a = [x for x in js(W + '/evenementen?format=json').get('upcoming') or [] if 'Festival & pasar' in (x.get('categories') or [])
-             and nu - x.get('addedOn', 0) < 48 * 36e5 and (x.get('location') or {}).get('addressCountry') in ('Netherlands', 'Nederland')]
-        if a:
-            x = max(a, key=lambda x: x['addedOn']); plek = ((x.get('location') or {}).get('addressLine2') or '').split(',')[0].strip()
-            return (f'Nieuw in het festivaloverzicht: {x["title"].split(":")[0]}' + (f' in {plek}' if plek and plek.lower() not in x['title'].lower() else ''), '/lezen/jaaroverzicht-molukse-festivals-en-pasar-malams')
-    for f in (wk, fs, bb, ml, jb, mg): p(f)  # gewone agenda telt niet mee: die heeft een eigen blok
+    for f in (wk, bb, ml, jb, mg): p(f)  # gewone agenda telt niet mee: die heeft een eigen blok
     try: r[1 if r and 'wijk' in r[0][0] else 0:1 if r and 'wijk' in r[0][0] else 0] = huis_nieuw()
     except Exception as x: print('huis nieuw', x)
     return r
