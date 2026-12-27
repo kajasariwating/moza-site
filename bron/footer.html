@@ -3471,6 +3471,7 @@ if(!/^\/spellen\/raad-het-dorp/.test(location.pathname))return;
 var m=location.search.match(/[?&]terug=([^&]+)/);if(!m)return;
 var t;try{t=decodeURIComponent(m[1])}catch(e){return}
 if(!/^\/(?!\/)/.test(t))return;
+var g=0;(function open(){var b=document.querySelector('.mzsp-speel');if(b){var l=document.createElement('a');l.href=t;l.textContent='← Terug naar de dagpuzzel';l.style.cssText='display:inline-block;margin:0 0 12px;font-weight:800';b.parentNode.insertBefore(l,b);if(/[?&]van=dagpuzzel/.test(location.search))b.click()}else if(++g<60)setTimeout(open,200)})();
 var n=0;(function kijk(){
  var f=document.querySelector('iframe[srcdoc]'),d=null;try{d=f&&f.contentDocument}catch(e){}
  var v=d&&d.getElementById('vensterEinde');
