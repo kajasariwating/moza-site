@@ -237,7 +237,15 @@ def aanvullers(titels):
                 m = re.match(r'molukse-wijk-(.+)-geschiedenis$', k) or re.match(r'molukse-wijken-in-(.+)$', k)
                 waar = ('de Molukse wijk in ' if k.startswith('molukse-wijk-') else 'de Molukse wijken in ') + m[1].replace('-', ' ').title() if m else 'de Molukse wijken'
                 return (f'Lezer vulde info aan over {waar}', f'/kennisbank/{k}')
-    for f in (wk, bb, ml, jb, mg): p(f)  # gewone agenda telt niet mee: die heeft een eigen blok
+    def fam():
+        t = js('https://live.moza.nu/aanvul.json').get('t') or {}
+        gis = (NU - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+        a = sorted([(v[1], k) for k, v in t.items() if v[1] in (NU.strftime('%Y-%m-%d'), gis) and not re.search(r'wijk|loosdrecht|zuidoost-molukse', k)], reverse=True)
+        if not a: return
+        nm = {d.get('s'): d.get('n') for d in js('https://live.moza.nu/zoek.json')}
+        ns = [nm.get(k) or k.replace('-', ' ').title() for _, k in a[:1]]
+        return (f'Lezer vulde een familienaam aan bij {" en ".join(ns)}', f'https://live.moza.nu/{a[0][1]}/?utm_source=moza&utm_medium=voorpagina#h-fam')
+    for f in (wk, fam, bb, ml, jb, mg): p(f)  # gewone agenda telt niet mee: die heeft een eigen blok
     try: r[1 if r and 'wijk' in r[0][0] else 0:1 if r and 'wijk' in r[0][0] else 0] = huis_nieuw()
     except Exception as x: print('huis nieuw', x)
     return r
