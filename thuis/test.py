@@ -27,6 +27,8 @@ with sync_playwright() as p:
             for d in ('tual', 'saparua'):
                 pg.click('[data-pb-kies]'); pg.fill('#pb-dz', d); pg.wait_for_timeout(2500); pg.click('[data-pb-dl] button'); pg.wait_for_timeout(2500)
             print('dorpen', pg.evaluate("[[...document.querySelectorAll('.pb-dsl .pb-dorp')].map(a=>a.innerText.replace(/\\n/g,' ')), document.querySelector('.pb-kies').innerText, document.querySelector('[data-pb-dstip]').outerHTML, localStorage.getItem('mz-dorpen')]"))
+            pg.click('[data-pb-dstip] button:nth-child(2)'); pg.wait_for_timeout(1500)
+            print('stip2', pg.evaluate("[...document.querySelectorAll('[data-pb-dstip] button')].map(b=>b.className)"))
             pg.click('[data-pb-kies]'); pg.wait_for_timeout(500)
             print('vol', pg.evaluate("[document.querySelector('.pb-zoekd label').innerText, document.querySelector('#pb-dz').hidden, document.querySelector('[data-pb-dmijn]').innerText]"))
             pg.click('[data-weg="1"]'); pg.wait_for_timeout(1500)

@@ -48,29 +48,29 @@ function proef(){
   if(!ul.children.length)ul.parentNode.hidden=true});
  else if(ul&&!ul.children.length)ul.parentNode.hidden=true;
  /* dorpsbalk: jouw dorpen (tot 3, bewaard op dit apparaat, veeg om te wisselen) of het dorp van vandaag */
- var dw=q('[data-pb-dorp]');if(dw){var sl=dw.querySelector('[data-pb-dsl]'),dst=dw.querySelector('[data-pb-dstip]'),tpl=sl.querySelector('.pb-dorp').cloneNode(true),MAX=3;
-  var naam=function(s){return s.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})};
-  var lees=function(){var l=null;try{l=JSON.parse(localStorage.getItem('mz-dorpen')||'null')}catch(x){}if(!Array.isArray(l)){l=[];try{var o=JSON.parse(localStorage.getItem('mz-dorp')||'null');if(o&&o.s)l=[o]}catch(x){}}return l.filter(function(x){return x&&x.s}).slice(0,MAX)};
-  var bewaar=function(l){try{localStorage.setItem('mz-dorpen',JSON.stringify(l));if(l.length)localStorage.setItem('mz-dorp',JSON.stringify(l[0]));else localStorage.removeItem('mz-dorp')}catch(x){}};
-  var vul=function(a,x){a.href='https://live.moza.nu/'+x.s+'/?utm_source=moza&utm_medium=voorpagina';a.querySelector('[data-pb-dn]').textContent=x.n;a.querySelector('[data-pb-temp]').textContent='';a.querySelector('[data-pb-db]').textContent='Brand, weer, zee en bevingen';
+ var dw=q('[data-pb-dorp]');if(dw){var dSl=dw.querySelector('[data-pb-dsl]'),dst=dw.querySelector('[data-pb-dstip]'),dTpl=dSl.querySelector('.pb-dorp').cloneNode(true),dMax=3;
+  var dNaam=function(s){return s.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})};
+  var dLees=function(){var l=null;try{l=JSON.parse(localStorage.getItem('mz-dorpen')||'null')}catch(x){}if(!Array.isArray(l)){l=[];try{var o=JSON.parse(localStorage.getItem('mz-dorp')||'null');if(o&&o.s)l=[o]}catch(x){}}return l.filter(function(x){return x&&x.s}).slice(0,dMax)};
+  var dBewaar=function(l){try{localStorage.setItem('mz-dorpen',JSON.stringify(l));if(l.length)localStorage.setItem('mz-dorp',JSON.stringify(l[0]));else localStorage.removeItem('mz-dorp')}catch(x){}};
+  var dVul=function(a,x){a.href='https://live.moza.nu/'+x.s+'/?utm_source=moza&utm_medium=voorpagina';a.querySelector('[data-pb-dn]').textContent=x.n;a.querySelector('[data-pb-temp]').textContent='';a.querySelector('[data-pb-db]').textContent='Brand, weer, zee en bevingen';
    fetch('https://live.moza.nu/'+x.s+'/kort.json').then(function(r){return r.ok?r.json():null}).then(function(k){if(!k)return;a.querySelector('[data-pb-temp]').textContent=k.t!=null?k.t+'°':'';a.querySelector('[data-pb-db]').textContent=(k.b&&k.b.s!=='nieuws'&&k.b.x)||(k.wt?k.wt.charAt(0).toUpperCase()+k.wt.slice(1):'')||'Brand, weer, zee en bevingen'}).catch(function(){})};
-  var L=lees();try{var m=/[?&]dorp=([a-z0-9-]+)/.exec(location.search);if(m&&!L.some(function(x){return x.s===m[1]}))L=[{s:m[1],n:naam(m[1])}].concat(L).slice(0,MAX)}catch(x){}
-  var zd=dw.querySelector('.pb-zoekd'),inp=zd.querySelector('input'),ul2=zd.querySelector('[data-pb-dl]'),mj=zd.querySelector('[data-pb-dmijn]'),lab=zd.querySelector('label'),Z=null;
-  var stip=function(){if(dst.hidden)return;var w=sl.firstChild?sl.firstChild.offsetWidth+8:1,n=Math.round(sl.scrollLeft/w);[].forEach.call(dst.children,function(b,k){b.classList.toggle('aan',k===n)})};
-  var teken=function(){var eigen=L.length>0;dw.querySelector('[data-pb-dvd]').textContent=eigen?(L.length>1?'Jouw dorpen · veeg':'Jouw dorp'):'Dorp van vandaag';dw.querySelector('[data-pb-kies]').textContent=eigen?'Dorpen kiezen':'Kies jouw dorp';
-   if(eigen){sl.innerHTML='';L.forEach(function(x){var a=tpl.cloneNode(true);vul(a,x);sl.appendChild(a)});try{tijd()}catch(x){}}
-   sl.classList.toggle('meer',L.length>1);dst.hidden=L.length<2;dst.innerHTML=L.length>1?L.map(function(x,k){return '<button type="button" aria-label="'+esc(x.n)+'"'+(k?'':' class="aan"')+'></button>'}).join(''):'';sl.scrollLeft=0;
-   mj.innerHTML=L.map(function(x,k){return '<li>'+esc(x.n)+'<button type="button" data-weg="'+k+'" aria-label="'+esc(x.n)+' weghalen">×</button></li>'}).join('');
-   var vol=L.length>=MAX;inp.hidden=vol;lab.textContent=vol?'Je hebt al 3 dorpen. Haal er eerst een weg met ×.':(L.length?'Zoek een dorp om toe te voegen':'Zoek je dorp');lab.className=vol?'pb-dvol':''};
-  sl.addEventListener('scroll',function(){clearTimeout(sl._t);sl._t=setTimeout(stip,60)},{passive:true});
-  dst.addEventListener('click',function(e2){var b=e2.target.closest('button');if(!b)return;var k=[].indexOf.call(dst.children,b);sl.scrollTo({left:k*(sl.firstChild.offsetWidth+8),behavior:'smooth'})});
-  teken();
-  var toon=function(){var v=inp.value.trim().toLowerCase();if(!Z||v.length<2){ul2.innerHTML='';return}var r=Z.filter(function(x){return (x.n+' '+(x.o||'')).toLowerCase().indexOf(v)>-1}).sort(function(a,b){return (a.n.toLowerCase().indexOf(v)!==0)-(b.n.toLowerCase().indexOf(v)!==0)}).slice(0,6);
-   ul2.innerHTML=r.map(function(x){return '<li><button type="button" data-s="'+esc(x.s)+'" data-n="'+esc(x.n)+'">'+esc(x.n)+'<small>'+esc(x.c+(x.g?' · '+x.g:''))+'</small></button></li>'}).join('')||'<li style="padding:8px 0;font-size:14px">Geen dorp gevonden</li>'};
-  dw.querySelector('[data-pb-kies]').addEventListener('click',function(){zd.hidden=!zd.hidden;if(!zd.hidden){if(!inp.hidden)inp.focus();if(!Z)fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(j){Z=j;toon()})}});
-  inp.addEventListener('input',toon);
-  mj.addEventListener('click',function(e2){var b=e2.target.closest('[data-weg]');if(!b)return;L.splice(+b.getAttribute('data-weg'),1);bewaar(L);if(!L.length){location.reload();return}teken();ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'weg'})});
-  ul2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};L=L.filter(function(y){return y.s!==x.s});L.push(x);L=L.slice(-MAX);bewaar(L);inp.value='';ul2.innerHTML='';zd.hidden=true;teken();sl.scrollTo({left:sl.scrollWidth,behavior:'smooth'});ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
+  var dLx=dLees();try{var m=/[?&]dorp=([a-z0-9-]+)/.exec(location.search);if(m&&!dLx.some(function(x){return x.s===m[1]}))dLx=[{s:m[1],n:dNaam(m[1])}].concat(dLx).slice(0,dMax)}catch(x){}
+  var dZd=dw.querySelector('.pb-zoekd'),dInp=dZd.querySelector('input'),dUl2=dZd.querySelector('[data-pb-dl]'),dMj=dZd.querySelector('[data-pb-dmijn]'),dLab=dZd.querySelector('label'),dZx=null;
+  var dStip=function(){if(dst.hidden)return;var w=dSl.firstChild?dSl.firstChild.offsetWidth+8:1,n=Math.round(dSl.scrollLeft/w);[].forEach.call(dst.children,function(b,k){b.classList.toggle('aan',k===n)})};
+  var dTeken=function(){var eigen=dLx.length>0;dw.querySelector('[data-pb-dvd]').textContent=eigen?(dLx.length>1?'Jouw dorpen · veeg':'Jouw dorp'):'Dorp van vandaag';dw.querySelector('[data-pb-kies]').textContent=eigen?'Dorpen kiezen':'Kies jouw dorp';
+   if(eigen){dSl.innerHTML='';dLx.forEach(function(x){var a=dTpl.cloneNode(true);dVul(a,x);dSl.appendChild(a)});try{tijd()}catch(x){}}
+   dSl.classList.toggle('meer',dLx.length>1);dst.hidden=dLx.length<2;dst.innerHTML=dLx.length>1?dLx.map(function(x,k){return '<button type="button" aria-label="'+esc(x.n)+'"'+(k?'':' class="aan"')+'></button>'}).join(''):'';dSl.scrollLeft=0;
+   dMj.innerHTML=dLx.map(function(x,k){return '<li>'+esc(x.n)+'<button type="button" data-weg="'+k+'" aria-label="'+esc(x.n)+' weghalen">×</button></li>'}).join('');
+   var vol=dLx.length>=dMax;dInp.hidden=vol;dLab.textContent=vol?'Je hebt al 3 dorpen. Haal er eerst een weg met ×.':(dLx.length?'Zoek een dorp om toe te voegen':'Zoek je dorp');dLab.className=vol?'pb-dvol':''};
+  dSl.addEventListener('scroll',function(){clearTimeout(dSl._t);dSl._t=setTimeout(dStip,60)},{passive:true});
+  dst.addEventListener('click',function(e2){var b=e2.target.closest('button');if(!b)return;var k=[].indexOf.call(dst.children,b);dSl.scrollTo({left:k*(dSl.firstChild.offsetWidth+8),behavior:'smooth'})});
+  dTeken();
+  var dToon=function(){var v=dInp.value.trim().toLowerCase();if(!dZx||v.length<2){dUl2.innerHTML='';return}var r=dZx.filter(function(x){return (x.n+' '+(x.o||'')).toLowerCase().indexOf(v)>-1}).sort(function(a,b){return (a.n.toLowerCase().indexOf(v)!==0)-(b.n.toLowerCase().indexOf(v)!==0)}).slice(0,6);
+   dUl2.innerHTML=r.map(function(x){return '<li><button type="button" data-s="'+esc(x.s)+'" data-n="'+esc(x.n)+'">'+esc(x.n)+'<small>'+esc(x.c+(x.g?' · '+x.g:''))+'</small></button></li>'}).join('')||'<li style="padding:8px 0;font-size:14px">Geen dorp gevonden</li>'};
+  dw.querySelector('[data-pb-kies]').addEventListener('click',function(){dZd.hidden=!dZd.hidden;if(!dZd.hidden){if(!dInp.hidden)dInp.focus();if(!dZx)fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(j){dZx=j;dToon()})}});
+  dInp.addEventListener('input',dToon);
+  dMj.addEventListener('click',function(e2){var b=e2.target.closest('[data-weg]');if(!b)return;dLx.splice(+b.getAttribute('data-weg'),1);dBewaar(dLx);if(!dLx.length){location.reload();return}dTeken();ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'weg'})});
+  dUl2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};dLx=dLx.filter(function(y){return y.s!==x.s});dLx.push(x);dLx=dLx.slice(-dMax);dBewaar(dLx);dInp.value='';dUl2.innerHTML='';dZd.hidden=true;dTeken();dSl.scrollTo({left:dSl.scrollWidth,behavior:'smooth'});ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
  /* stand Vrienden van MOZA.nu live bijwerken met de teller uit de header */
  var vr=q('.pb-vriend');if(vr&&window.MZ&&MZ.donStand)try{MZ.donStand(vr)}catch(x){}
  /* peiling: het MOZA-panel zoals onder artikelen (meteen een antwoord kiezen), anders de peiling die het eerst sluit */
