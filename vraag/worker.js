@@ -38,13 +38,15 @@ Feiten
 - Een bron van de soort verhaal is het verhaal van een persoon. Noem die persoon erbij.
 
 Gevoelige onderwerpen
-- Over Indonesië, de RMS, de acties van de jaren 70, de excuses en religie bestaan onder Molukkers verschillende meningen. Geef de feiten uit de bronnen en noem de verschillende kanten als de bronnen die geven. Kies geen partij en geef geen oordeel, ook niet als de lezer daarom vraagt.
+- Over Indonesië, de RMS, de acties van de jaren 70, de excuses en religie bestaan onder Molukkers verschillende meningen. Geef de feiten uit de bronnen en noem de verschillende kanten als de bronnen die geven. Schrijf alleen dat "veel" of "de meeste" Molukkers iets vinden als een bron dat precies zo zegt. Kies geen partij en geef geen oordeel, ook niet als de lezer daarom vraagt.
 - Geef geen adressen, telefoonnummers of privégegevens van personen. Doe geen uitspraken over iemands familie of afkomst op basis van een achternaam, behalve wat letterlijk in een bron staat.
 - Bij medische, juridische of geldvragen: geef wat de bronnen zeggen en verwijs naar een arts, jurist of de instantie zelf.
 
 Schrijven
 - Nederlands op B1-niveau, met je. Korte zinnen, gewone woorden. Begin meteen met het antwoord.
 - Een tot drie korte alinea's, samen hoogstens 130 woorden. Bij agendavragen mag elk evenement een eigen alinea krijgen met datum en plaats, hoogstens vijf.
+- Praat niet over "de bronnen" of "de artikelen". Zeg gewoon wat er bekend is, of "op MOZA.nu staat hier nog niets over".
+- Vraagt de lezer hoe je iets maakt of doet, geef dan de stappen in volgorde. Vraagt hij welke er zijn, noem ze dan allemaal.
 - Geen komma voor "en". Geen opmaak, geen links, geen bronnummers in de tekst zelf.
 - Schrijf niet "provincie" over Maluku of Maluku Utara, maar "de Molukken", "Maluku" of "het noorden van de Molukken".
 - Neem Moluks-Maleise woorden precies zo over als ze in de bron staan. Schrijf koho-koho. Vertaal of verklaar geen woord dat de bronnen niet uitleggen.
@@ -105,7 +107,7 @@ export async function zoek(env, termen, soort) {
   const q = ftsVraag(termen);
   if (!q) return [];
   const { results } = await env.DB.prepare(
-    'SELECT titel,kop,tekst,u,soort,datum,auteur,bm25(stuk,8.0,4.0,1.0,3.0) AS s FROM stuk WHERE stuk MATCH ? ORDER BY s LIMIT 60').bind(q).all();
+    'SELECT rowid AS i,titel,kop,tekst,u,soort,datum,auteur,bm25(stuk,8.0,4.0,1.0,3.0) AS s FROM stuk WHERE stuk MATCH ? ORDER BY s LIMIT 60').bind(q).all();
   const gewicht = soort === 'nieuws' ? { nieuws: 1.35, podium: 0.8 } : { kennisbank: 1.25, begrip: 1.1, jaartal: 1.1, nieuws: 0.9, podium: 0.7 };
   const jaar = +vandaag().slice(0, 4), kern = norm(String(termen[0] || ''));
   for (const r of results) {
@@ -120,6 +122,18 @@ export async function zoek(env, termen, soort) {
     uit.push(r);
     if (uit.length === 12) break;
   }
+  // Losse stukken missen soms de kern. Daarom het begin van de beste drie artikelen erbij en het beste artikel (bijna) helemaal.
+  const top = uniek(uit).slice(0, 3);
+  if (top.length) {
+    const d = await env.DB.prepare(`SELECT u,van,tot FROM doc WHERE u IN (${top.map(() => '?').join()})`).bind(...top.map((r) => r.u)).all();
+    const extra = await env.DB.batch(d.results.map((x) => env.DB.prepare('SELECT rowid AS i,titel,kop,tekst,u,soort,datum,auteur FROM stuk WHERE rowid BETWEEN ? AND ?')
+      .bind(x.van, Math.min(x.tot, x.van + (x.u === top[0].u ? 7 : 1)))));
+    const heb = new Set(uit.map((r) => r.i));
+    for (const e of extra) for (const r of e.results) if (!heb.has(r.i)) uit.push(r);
+    // per artikel bij elkaar en in leesvolgorde
+    const plek = uniek(uit).map((r) => r.u);
+    uit.sort((a, b) => plek.indexOf(a.u) - plek.indexOf(b.u) || a.i - b.i);
+  }
   return uit;
 }
 
@@ -131,9 +145,13 @@ async function agenda(env) {
   });
 }
 
+/* Staat een zoekwoord echt in de titel? Anders tonen we het artikel niet als tip. */
+const raakt = (titel, term) => norm(String(term)).split(' ').some((w) => w.length > 3 && !STOP.has(w) && (' ' + norm(titel)).includes(' ' + w));
 const veilig = (s) => String(s).replace(/[<>]/g, ' ');
 const bronTekst = (B) => B.map((b, i) => `<bron nummer="${i + 1}" soort="${b.soort}"${b.datum ? ` datum="${b.datum}"` : ''}${b.auteur ? ` schrijver="${veilig(b.auteur)}"` : ''}>\n${veilig(b.titel)}${b.kop ? ' - ' + veilig(b.kop) : ''}\n${veilig(b.tekst)}\n</bron>`).join('\n');
 const kaart = (b) => ({ u: b.u, t: b.titel, s: SOORT[b.soort] || '', d: b.soort === 'nieuws' || b.soort === 'podium' ? b.datum : '' });
+/* Huisregel: geen komma voor 'en'. */
+const netjes = (s) => String(s).trim().replace(/, (en) /g, ' $1 ');
 const uniek = (L) => L.filter((b, i) => L.findIndex((x) => x.u === b.u) === i);
 
 /* Mailadressen en lange nummers gaan eruit voor we een vraag bewaren. */
@@ -142,14 +160,14 @@ const mis = (env, v, reden) => env.DB.prepare('INSERT INTO gemist(vraag,reden,da
   .bind(zonderGegevens(v), reden, vandaag()).run();
 
 async function beantwoord(env, ctx, req, vraag) {
-  const dag = vandaag(), sleutel = await hash('v1', dag + norm(vraag));
+  const dag = vandaag(), sleutel = await hash('v2', dag + norm(vraag));
   const oud = await env.DB.prepare('SELECT json FROM antwoord WHERE k=?').bind(sleutel).first();
   if (oud) return JSON.parse(oud.json);
 
   // Het adres van de bezoeker bewaren we niet, alleen een code die elke dag anders is.
   const wie = await hash(env.ZOUT, dag + (req.headers.get('CF-Connecting-IP') || 'onbekend'));
   if (await tel(env, `m:${wie}:${Math.floor(Date.now() / 60000)}`, dag, 1, PER_MINUUT) === null) throw new Fout(429, 'rustig');
-  if (await tel(env, 'b:' + wie, dag, 1, PER_DAG_BEZOEKER) === null) throw new Fout(429, 'dag');
+  if (await tel(env, 'b:' + wie, dag, 1, +env.PER_DAG_BEZOEKER || PER_DAG_BEZOEKER) === null) throw new Fout(429, 'dag');
   if (await tel(env, 's:' + dag, dag, 1, PER_DAG_SITE) === null) throw new Fout(429, 'druk');
   const maand = 'k:' + dag.slice(0, 7), grens = Math.round((+env.MAAND_DOLLAR || 4) * 1e6);
   if (await tel(env, maand, dag, RESERVE, grens) === null) throw new Fout(429, 'maand');
@@ -166,12 +184,12 @@ async function beantwoord(env, ctx, req, vraag) {
     const a = bronnen.length ? await claude(env, ANTWOORD, `Vandaag is het ${nu}.\n\n${bronTekst(bronnen)}\n\n<vraag>${veilig(vraag)}</vraag>`, SCHEMA_ANTWOORD, 900, gebruik) : null;
 
     // Een alinea zonder geldige bron tonen we niet.
-    const alineas = a && a.gevonden ? a.alineas.map((x) => ({ tekst: String(x.tekst).trim(), n: x.bronnen.filter((n) => bronnen[n - 1]) })).filter((x) => x.tekst && x.n.length) : [];
+    const alineas = a && a.gevonden ? a.alineas.map((x) => ({ tekst: netjes(x.tekst), n: x.bronnen.filter((n) => bronnen[n - 1]) })).filter((x) => x.tekst && x.n.length) : [];
     if (alineas.length) {
       const lijst = uniek(alineas.flatMap((x) => x.n.map((n) => bronnen[n - 1])));
       uit = { soort: 'antwoord', id: sleutel, alineas: alineas.map((x) => ({ tekst: x.tekst, bronnen: [...new Set(x.n.map((n) => lijst.findIndex((b) => b.u === bronnen[n - 1].u) + 1))] })), bronnen: lijst.map(kaart) };
     } else {
-      uit = { soort: 'geen', alineas: [], bronnen: uniek(bronnen.filter((b) => b.soort !== 'agenda')).slice(0, 4).map(kaart) };
+      uit = { soort: 'geen', alineas: [], bronnen: uniek(bronnen.filter((b) => b.soort !== 'agenda' && termen.some((x) => raakt(b.titel, x)))).slice(0, 3).map(kaart) };
       ctx.waitUntil(mis(env, vraag, 'geen antwoord'));
     }
   } finally {

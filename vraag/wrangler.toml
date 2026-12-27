@@ -6,6 +6,9 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 keep_vars = true
 
+[vars]
+PER_DAG_BEZOEKER = "60"   # tijdens het testen; terug naar 15 voor het vak voor iedereen aangaat
+
 [[d1_databases]]
 binding = "DB"
 database_name = "moza-vraag"
