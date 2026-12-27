@@ -117,3 +117,5 @@ html.moza-dark #mzth .pb-weet button.ant{background:#FBF6EE;color:#1A1E45;border
 html.moza-dark #mzth .pb-weet,html.moza-dark #mzth .pb-peil,html.moza-dark #mzth .pb-boek{--z:#1A1E45}
 html.moza-dark #mzth .pb-go,html.moza-dark #mzth .pb-chips a.al,html.moza-dark #mzth .pb-dagen button[aria-pressed=true]{background:#FFDD57;color:#1A1E45}
 html.moza-dark #mzth .pb-cel .c2{background:#2A339C;color:#FBF6EE}
+#mzth .pb-kt{display:flex;flex-direction:column;gap:2px}
+#mzth .pb-sub{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:16px;line-height:1.2;color:var(--z)}

@@ -274,6 +274,16 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
     h.appendChild(bar); setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 50); setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 1500);
     var data=null, i=0, pos=0, rot=bar.querySelector('.am-rot');
     function icon(k){return ICON[k]?'<svg class="am-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg> ':'';}
+    /* zelf een dorp gekozen op de voorpagina (mz-dorp)? Dan alleen dat dorp, met weer van Kabar Maluku Live */
+    var mijn=null;try{mijn=JSON.parse(localStorage.getItem('mz-dorp')||'null')}catch(e){}
+    if(mijn&&/^[a-z0-9-]+$/.test(mijn.s||'')){
+      bar.querySelector('.am-place').textContent=mijn.n;bar.setAttribute('aria-label','Lokale tijd en weer in '+mijn.n);
+      var tik=function(){bar.querySelector('.am-time').textContent=ambonTime()+' uur'};setInterval(tik,20000);
+      fetch('https://live.moza.nu/'+mijn.s+'/kort.json').then(function(r){return r.ok?r.json():null}).then(function(k){if(!k||k.t==null)return;var w=(k.wt||'').toLowerCase();
+        var ic=/onweer/.test(w)?'storm':/regen|bui/.test(w)?'rain':/mist|nevel/.test(w)?'fog':/half|deels|vrijwel/.test(w)?'part':/bewolkt/.test(w)?'cloud':'sun';
+        bar.querySelector('.am-w').innerHTML='<span class="am-sep">·</span> '+icon(ic)+k.t+'°C'+(w?' · '+w.charAt(0).toUpperCase()+w.slice(1):'')}).catch(function(){});
+      return;
+    }
     function paint(){
       bar.querySelector('.am-time').textContent=ambonTime(PLACES[i][3])+' uur';
       bar.querySelector('.am-place').textContent=PLACES[i][0];
