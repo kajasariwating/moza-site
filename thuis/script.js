@@ -12,9 +12,7 @@ var s=d.createElement('style');s.id='mzth-css';s.textContent=D.css;d.head.append
 var T=null,KL=true; /* KL: was wachten op de omgezette kleuren, nu niet meer nodig */
 function zet(){
  if(T)return true;var pg=d.getElementById('page');if(!pg)return false;
- T=d.createElement('div');T.id='mzth';T.innerHTML=D.html;pg.insertBefore(T,pg.firstChild);boven();leef();vraag();return true}
-/* Vraag het MOZA (vraag/vraag.js) */
-function vraag(){var s=d.createElement('script');s.src='https://live.moza.nu/vraag.js';s.async=true;d.head.appendChild(s)}
+ T=d.createElement('div');T.id='mzth';T.innerHTML=D.html;pg.insertBefore(T,pg.firstChild);boven();leef();return true}
 /* De kop van de site staat vast bovenin en wordt met script opgebouwd. Daar wachten we niet meer op: de pagina is meteen te zien, met de goede ruimte erboven, en de kop komt erbij zodra hij klaar is. */
 function boven(){var th=window.mzToenH||0,K='mzthp'+th,b=window.innerWidth,oud=0,gelijk=0,n=0,kop=false,on=null;
  try{var o=JSON.parse(localStorage.getItem(K));if(o&&Math.abs(o[0]-b)<40)on=o[1]}catch(x){}

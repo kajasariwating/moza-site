@@ -184,4 +184,3 @@ html.mz-feest body #mzth-nep .moza-logo::before{content:"";position:absolute;ins
 #mzth-nep .vd b{font-size:15px;font-weight:700}
 html.moza-dark #mzth-nep,html.moza-dark #mzth-nep .vd{background:#16183A;color:#ECECF1}
 html.moza-dark #mzth-nep .vd i{background:#FFDD57;color:#1A1E45}
-#mzth .mz-vraagvak:not(:has(.mzv)){display:none}

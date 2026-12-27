@@ -352,7 +352,6 @@ def proef_meer(gel, tn):
              '<li><span><b>Mijn MOZA</b>Bewaar verhalen voor later</span><a href="/mijn-moza">Log in</a></li></ul></section>')
     return ''.join(o) + '</div>'
 
-VRAAG = '<section class="{} mz-vraagvak" data-b="vraag" aria-label="Vraag het MOZA"><div data-mz-vraag></div></section>'
 
 def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'
@@ -370,7 +369,6 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
     o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + '</ul></section>')
-    o.append(VRAAG.format('pb-vraag'))
     o.append((desk or {}).get('gel', ''))
     pz = (desk or {}).get('puz')
     o.append('<section class="pb-puz" id="dagpuzzel" data-b="dagpuzzel" aria-label="De dagpuzzel"' + (f" data-puz='{e(json.dumps(pz, ensure_ascii=False))}'" if pz else '') + '><div class="bo">' + ky('De dagpuzzel') + '<span class="pb-reeks" data-pz-reeks hidden></span><h2>Drie vragen, één minuut</h2><span class="pb-pbar" aria-hidden="true"><i></i><i></i><i></i></span><span class="st" data-pz-st>Eerst een woord, dan een jaartal, en als laatste raad je het dorp.</span></div>'

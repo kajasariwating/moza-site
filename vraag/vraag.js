@@ -1,28 +1,25 @@
-/* Vraag het MOZA: vraag en antwoord op de voorpagina (plek: [data-mz-vraag] uit thuis/bouw.py) en op de zoekpagina.
-   Het antwoord verschijnt ter plekke. De antwoorden komen van vraag/worker.js. */
+/* Vraag het MOZA: een zoekbalk voor alles. Typ je een woord, dan krijg je artikelen. Typ je een vraag, dan staat op de
+   zoekpagina het antwoord bovenaan en de artikelen eronder. De antwoorden komen van vraag/worker.js.
+   Geladen op elke pagina door het blokje mz-vraag-laad in de header-injectie. */
 (function () {
-  var AAN = false;   // false: alleen te zien met ?vraag=1 achter het adres
-  if (window.__mzVraag || !(AAN || /[?&]vraag=1/.test(location.search))) return; window.__mzVraag = 1;
+  var AAN = false;   // false: alleen te zien met ?vraag=1 achter het adres (blijft aan tot je het tabblad sluit)
+  var proef = /[?&]vraag=1/.test(location.search);
+  try { if (proef) sessionStorage.setItem('mz-vraag-proef', '1'); else proef = sessionStorage.getItem('mz-vraag-proef') === '1'; } catch (e) {}
+  if (window.__mzVraag || !(AAN || proef)) return; window.__mzVraag = 1;
   var API = window.MZ_VRAAG_API || 'https://moza-vraag.frosty-darkness-0a9d.workers.dev';
+  var BALK = 'Zoek of stel een vraag';
   var VOORBEELD = ['Wat is pela?', 'Waarom kwamen Molukkers in 1951 naar Nederland?', 'Wat is er binnenkort te doen?'];
   var FOUT = {
-    rustig: 'Dat gaat even te snel. Wacht een minuut en probeer het opnieuw.',
+    rustig: 'Dat gaat even te snel. Wacht een minuut en stel je vraag opnieuw.',
     dag: 'Je hebt vandaag al veel vragen gesteld. Morgen kun je weer verder.',
-    druk: 'Er zijn vandaag heel veel vragen gesteld. Probeer het morgen opnieuw.',
-    maand: 'Het budget voor AI-antwoorden is voor deze maand op. Zoeken op MOZA.nu werkt gewoon.',
-    lang: 'Je vraag is te lang. Houd het onder de 300 tekens.', leeg: 'Typ eerst een vraag.',
-    uit: 'Vraag het MOZA staat nu even uit. Zoeken op MOZA.nu werkt gewoon.',
-    storing: 'Het lukt nu niet om een antwoord te maken. Probeer het later opnieuw.'
+    lang: 'Je vraag is te lang. Houd het onder de 300 tekens.',
+    storing: 'Het lukt nu niet om een antwoord te maken. Hieronder staan wel artikelen.'
   };
   var CSS = '.mzv,.mzv-zoek{--i:#1A1E45;--v:#fff;--r:#1A1E45;--s:#FFDD57;--l:#2A339C;--z:#4A4E74;--f:#FBF6EE;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--i);box-sizing:border-box}' +
     'html.moza-dark .mzv,html.moza-dark .mzv-zoek{--i:#ECECF1;--v:#23265A;--r:#8F95C9;--s:#8F95C9;--l:#FFDD57;--z:#C5C8E2;--f:#16183A}' +
     '.mzv *{box-sizing:border-box}.mzv{padding:24px;border:2px solid var(--r);background:var(--v);text-align:left}' +
     '.mzv h2.v-h{font:900 clamp(26px,5vw,36px)/1.1 "Hanken Grotesk",system-ui,sans-serif!important;color:var(--i)!important;margin:0 0 8px!important;letter-spacing:-.02em}' +
     '.mzv p{max-width:720px;font-size:18px!important;line-height:1.55!important;color:var(--i)!important;margin:0 0 14px!important}' +
-    '.mzv form{display:flex;margin:16px 0 0;border:2px solid var(--r);background:var(--f)}' +
-    '.mzv input{flex:1 1 auto;width:100%;min-width:0;height:54px;padding:0 14px;border:0!important;margin:0;background:transparent!important;color:var(--i)!important;font:500 18px/1.3 "Hanken Grotesk",system-ui,sans-serif;outline:0;border-radius:0;-webkit-appearance:none}' +
-    '.mzv input::placeholder{color:var(--z);opacity:1}.mzv form:focus-within{outline:3px solid #EE6AA4;outline-offset:2px}' +
-    '.mzv .v-go{flex:none;min-height:54px;padding:0 22px;border:0;border-left:2px solid var(--r);background:#FFDD57;color:#1A1E45;font:900 17px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}.mzv .v-go[disabled]{opacity:.55;cursor:default}' +
     '.mzv .v-vb{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.mzv .v-vb button,.mzv .v-oo button{min-height:44px;padding:8px 14px;border:2px solid var(--r);background:var(--v);color:var(--i);font:700 16px/1.25 "Hanken Grotesk",system-ui,sans-serif;text-align:left;cursor:pointer}' +
     '.mzv button:focus-visible,.mzv a:focus-visible,.mzv-zoek:focus-visible{outline:3px solid #EE6AA4;outline-offset:2px}' +
     '.mzv .v-uit{margin-top:24px}.mzv .v-uit:empty{display:none}.mzv .v-vr{font:900 24px/1.2 "Hanken Grotesk",system-ui,sans-serif!important;color:var(--i)!important;margin:0 0 14px!important;overflow-wrap:anywhere}' +
@@ -34,7 +31,9 @@
     '.mzv .v-kl{margin:18px 0 0!important;font-size:15px!important;color:var(--z)!important}.mzv .v-kl a,.mzv .v-ln{color:var(--l)!important;text-decoration:underline}' +
     '.mzv .v-la{font-weight:800}.mzv .v-la i{display:inline-block;width:10px;height:10px;margin-right:8px;background:#EE6AA4;animation:mzv 1s infinite alternate}@keyframes mzv{to{opacity:.2}}@media(prefers-reduced-motion:reduce){.mzv .v-la i{animation:none}}' +
     '.mzv-zoek{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:16px 0 4px;padding:13px 16px;border:2px solid #1A1E45;background:#FFDD57;color:#1A1E45;cursor:pointer;text-align:left;font:500 16px/1.35 "Hanken Grotesk",system-ui,sans-serif}.mzv-zoek b{display:block;font-weight:900;font-size:18px}.mzv-zoek span{overflow-wrap:anywhere}' +
-    '.mzv h2::before,.mzv h2::after,.mzv h3::before,.mzv h3::after{content:none!important}.mzv h2,.mzv h3{border:0!important;padding:0!important}.mzv input,.mzv input:focus{outline:0!important;box-shadow:none!important}.mzv-in-zoek{margin:16px 0 4px}.mzv-in-zoek>.v-in{display:none}@media(max-width:480px){.mzv{padding:18px 16px}.mzv p{font-size:17px!important}.mzv .v-go{padding:0 16px}}';
+    '.mzv h2::before,.mzv h2::after,.mzv h3::before,.mzv h3::after{content:none!important}.mzv h2,.mzv h3{border:0!important;padding:0!important}.mzv input,.mzv input:focus{outline:0!important;box-shadow:none!important}.mzv{margin:0 0 28px}.mz-search .mzv-zoek{margin:12px 0 4px}@media(max-width:480px){.mzv{padding:18px 16px}.mzv p{font-size:17px!important}.mzv .v-go{padding:0 16px}}' +
+    '.mz-search a.mzv-zoek{box-sizing:border-box;text-decoration:none!important;color:#1A1E45!important}.mzv-kop{display:block;margin:14px 0 8px;font:900 16px/1.3 "Hanken Grotesk",system-ui,sans-serif}' +
+    '.mz-search a.mzv-vb{display:inline-block;margin:0 8px 8px 0;padding:10px 14px;border:2px solid #1A1E45;background:#FFDD57;color:#1A1E45!important;text-decoration:none!important;font:700 16px/1.25 "Hanken Grotesk",system-ui,sans-serif}.mzv-chips{margin-top:10px!important}';
 
   function maak(tag, klas, tekst) { var e = document.createElement(tag); if (klas) e.className = klas; if (tekst != null) e.textContent = tekst; return e; }
   function stijl() { if (!document.getElementById('mz-vraag-css')) { var s = maak('style'); s.id = 'mz-vraag-css'; s.textContent = CSS; document.head.appendChild(s); } }
@@ -46,31 +45,37 @@
   function datum(d) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ''); return m ? +m[3] + ' ' + ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'][m[2] - 1] + ' ' + m[1] : ''; }
   function veiligPad(u) { return /^\/(?!\/)/.test(u || '') ? u : '/'; }
 
-  function module(doel, eerste) {
-    if (doel.dataset.klaar) return; doel.dataset.klaar = 1; stijl(); doel.classList.add('mzv');
-    doel.innerHTML = '<h2 class="v-h">Vraag het MOZA</h2>' +
-      '<p class="v-in">Stel een vraag over Molukkers, de Molukken of wat er te doen is. AI schrijft een kort antwoord uit de artikelen van MOZA.nu, met de bronnen erbij.</p>' +
-      '<form><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send" aria-label="Je vraag" placeholder="Typ je vraag"><button class="v-go" type="submit">Vraag</button></form>' +
-      '<div class="v-vb"></div><div class="v-uit" aria-live="polite"></div>' +
-      '<p class="v-kl">Zet geen privégegevens in je vraag. <a href="/privacyverklaring">Zo gaan we met je vraag om</a></p>';
-    var f = doel.querySelector('form'), t = f.querySelector('input'), go = f.querySelector('.v-go'), uit = doel.querySelector('.v-uit'), vb = doel.querySelector('.v-vb'), bezig = false;
-    function vraag(v) {
-      v = String(v || '').replace(/\s+/g, ' ').trim(); if (bezig) return;
-      if (v.length < 3) { t.focus(); return; }
-      bezig = true; go.disabled = true; t.value = v; vb.style.display = 'none'; uit.textContent = '';
-      uit.appendChild(maak('h3', 'v-vr', v)); var l = maak('p', 'v-la'); l.appendChild(maak('i')); l.appendChild(document.createTextNode('MOZA zoekt het op…')); uit.appendChild(l);
-      stuur('/vraag', { vraag: v }).then(function (d) { bezig = false; go.disabled = false; l.remove(); toon(d, v); });
-    }
+  /* Is dit een vraag? Een vraagteken, of een vraagwoord met nog minstens twee woorden erachter. */
+  function isVraag(q) {
+    q = String(q || '').trim().toLowerCase(); var w = q.split(/\s+/);
+    if (q.length < 8 || w.length < 2) return false;
+    if (/\?\s*$/.test(q)) return true;
+    return w.length > 2 && /^(wat|wie|waar|waarom|waarvoor|waarvan|waardoor|waarmee|wanneer|hoe|hoeveel|hoelang|welke?|kun|kan|mag|moet|is|zijn|was|waren|heeft|hebben|had|bestaat|klopt|komt|kwamen|leg|vertel|apa|siapa|kenapa|bagaimana)$/.test(w[0]);
+  }
+
+  var laatst = '';
+  function antwoord(v) {
+    v = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    var body = document.querySelector('.mzs-body'), hero = document.querySelector('.mzs-hero'); if (!hero || v === laatst) return; laatst = v; stijl();
+    var oud = document.querySelector('.mzv'); if (oud) oud.remove();
+    var uit = maak('section', 'mzv'); uit.setAttribute('aria-label', 'Antwoord van Vraag het MOZA'); uit.setAttribute('aria-live', 'polite');
+    if (body) body.insertBefore(uit, body.firstChild); else hero.parentNode.insertBefore(uit, hero.nextSibling);
+    uit.appendChild(maak('h2', 'v-h', 'Vraag het MOZA'));
+    var l = maak('p', 'v-la'); l.appendChild(maak('i')); l.appendChild(document.createTextNode('MOZA zoekt het antwoord op. Dat duurt ongeveer tien seconden.')); uit.appendChild(l);
+    stuur('/vraag', { vraag: v }).then(function (d) { if (v !== laatst) return; l.remove(); toon(d); });
+
     function lijst(kop, B, nummer) {
       if (!B || !B.length) return; uit.appendChild(maak('h3', '', kop)); var o = maak('ol');
       B.forEach(function (b, i) { var li = maak('li'), a = maak('a'), s = maak('span'); a.href = veiligPad(b.u);
         if (nummer) a.appendChild(maak('span', 'v-n', i + 1)); s.appendChild(maak('b', '', b.t)); s.appendChild(maak('small', '', [b.s, datum(b.d)].filter(Boolean).join(' · '))); a.appendChild(s); li.appendChild(a); o.appendChild(li); });
       uit.appendChild(o);
     }
-    function toon(d, v) {
+    function toon(d) {
       if (d.fout || !d.soort) {
-        uit.appendChild(maak('p', '', FOUT[d.fout] || FOUT.storing));
-        var z = maak('a', 'v-ln', 'Zoek op MOZA.nu'); z.href = '/search?q=' + encodeURIComponent(v); uit.appendChild(z); meet('fout'); return;
+        meet('fout');
+        // Budget op, uit of te druk: dan is het gewoon de zoekpagina
+        if (/^(maand|druk|uit|leeg)$/.test(d.fout)) { uit.remove(); return; }
+        uit.appendChild(maak('p', '', FOUT[d.fout] || FOUT.storing)); laatst = ''; return;
       }
       if (d.soort === 'nood') { uit.appendChild(maak('p', '', d.alineas[0].tekst)); return; }
       if (d.soort === 'geen') {
@@ -82,26 +87,48 @@
       uit.appendChild(maak('p', 'v-ai', 'Dit antwoord is geschreven door AI, met artikelen van MOZA.nu als bron. Er kan een fout in zitten. Lees het artikel als je zeker wilt zijn.'));
       var o = maak('div', 'v-oo'); o.appendChild(maak('span', '', 'Klopt dit?'));
       [['Ja', true], ['Nee', false]].forEach(function (k) { var b = maak('button', '', k[0]); b.type = 'button'; b.addEventListener('click', function () { stuur('/oordeel', { id: d.id, goed: k[1] }); meet(k[1] ? 'goed' : 'klopt niet'); o.textContent = k[1] ? 'Fijn, dank je wel.' : 'Dank je. De redactie kijkt ernaar.'; }); o.appendChild(b); });
-      uit.appendChild(o); meet('antwoord');
+      uit.appendChild(o);
+      var kl = maak('p', 'v-kl', 'Zet geen privégegevens in je vraag. '), pl = maak('a', '', 'Zo gaan we met je vraag om'); pl.href = '/privacyverklaring'; kl.appendChild(pl); uit.appendChild(kl); meet('antwoord');
     }
-    VOORBEELD.forEach(function (x) { var b = maak('button', '', x); b.type = 'button'; b.addEventListener('click', function () { vraag(x); }); vb.appendChild(b); });
-    f.addEventListener('submit', function (e) { e.preventDefault(); vraag(t.value); });
-    if (eerste) vraag(eerste);
   }
 
-  function opZoeken() {
-    var h = document.querySelector('.mzs-hero .mzs-slot'); if (!h) return false; if (document.querySelector('.mzv-zoek,.mzv')) return true; stijl();
-    var b = maak('button', 'mzv-zoek'), s = maak('span'), r = maak('span'); b.type = 'button'; s.appendChild(maak('b', '', 'Liever meteen een antwoord?')); s.appendChild(r); b.appendChild(s); b.appendChild(maak('b', '', '→'));
-    function term() { var i = document.querySelector('.mzs-hero .mzs-slot input'); return ((i && i.value) || '').trim().slice(0, 300); }
-    function tekst() { var q = term(); r.textContent = q ? 'Vraag het MOZA: ' + (q.length > 60 ? q.slice(0, 60) + '…' : q) : 'Vraag het MOZA.'; }
-    // Pas na een klik gaat er een vraag naar de AI. Gewoon zoeken kost dus niets.
-    b.addEventListener('click', function () { document.removeEventListener('input', tekst); var d = maak('div', 'mzv-in-zoek'), q = term(); b.replaceWith(d); module(d, q.length > 2 ? q : ''); d.querySelector('input').focus({ preventScroll: true }); });
-    document.addEventListener('input', tekst); tekst(); setTimeout(tekst, 1500); h.parentNode.insertBefore(b, h.nextSibling); return true;
+  /* De tekst in elke zoekbalk. De site zet hem soms zelf terug, dus kijken we een paar keer. */
+  function balk() {
+    [].forEach.call(document.querySelectorAll('.moza-toko input[name="q"],.mz-search input[name="q"],.mzs-hero .mzs-slot input'), function (i) {
+      var k = /\s{2}(⌘K|Ctrl K)$/.exec(i.placeholder), n = BALK + (k ? k[0] : ''); if (i.placeholder !== n) i.placeholder = n; });
+  }
+  function link(x) { return '/search?q=' + encodeURIComponent(x); }
+
+  /* Zoekvak dat over de pagina opent: typ je een vraag, dan staat bovenaan een knop naar het antwoord. Zonder tekst: voorbeeldvragen. */
+  function vak(i) {
+    var out = document.querySelector('.mz-search .ms-out'); if (!out) return; stijl();
+    var q = i.value.trim(), r = document.querySelector('.mz-search .mzv-vak'); if (!r) { r = maak('div', 'mzv-vak'); out.parentNode.insertBefore(r, out); }
+    r.textContent = '';
+    if (isVraag(q)) { var a = maak('a', 'mzv-zoek'), s = maak('span'); a.href = link(q); s.appendChild(maak('b', '', 'Geef me een antwoord')); s.appendChild(maak('span', '', q.length > 80 ? q.slice(0, 80) + '…' : q)); a.appendChild(s); a.appendChild(maak('b', '', '→')); r.appendChild(a); }
+    else if (!q) { r.appendChild(maak('b', 'mzv-kop', 'Stel een vraag')); VOORBEELD.forEach(function (x) { var a = maak('a', 'mzv-vb', x); a.href = link(x); r.appendChild(a); }); }
+  }
+
+  function zoekpagina() {
+    var n = 0;
+    (function kijk() {
+      var i = document.querySelector('.mzs-hero .mzs-slot input'); if (!i) { if (++n < 60) setTimeout(kijk, 200); return; }
+      stijl();
+      var q = ''; try { q = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+      q = i.value.trim() || q.trim();
+      var c = document.querySelector('.mzs-hero .mzs-chips');
+      if (c && !isVraag(q)) { var d = maak('div', 'mzs-chips mzv-chips'); d.appendChild(maak('span', '', 'Of stel een vraag')); VOORBEELD.forEach(function (x) { var a = maak('a', '', x); a.href = link(x); d.appendChild(a); }); c.parentNode.insertBefore(d, c.nextSibling); }
+      if (isVraag(q)) antwoord(q);
+      // Verder typen op de zoekpagina: pas bij Enter gaat er een nieuwe vraag naar de AI
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && isVraag(i.value)) antwoord(i.value); });
+      i.addEventListener('input', function (e) { if (!e.isTrusted || i.value.replace(/\s+/g, ' ').trim() === laatst) return; var o = document.querySelector('.mzv'); if (o) { o.remove(); laatst = ''; } });
+    })();
   }
 
   function start() {
-    var n = 0, zoeken = /^\/search\/?$/.test(location.pathname);
-    (function kijk() { var d = document.querySelector('[data-mz-vraag]'); if (d) return module(d); if (zoeken && opZoeken()) return; if (++n < 40) setTimeout(kijk, 250); })();
+    balk(); [500, 1700, 4000].forEach(function (ms) { setTimeout(balk, ms); });
+    document.addEventListener('focusin', function (e) { balk(); if (e.target.matches && e.target.matches('.mz-search input[name="q"]')) vak(e.target); });
+    document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('.mz-search input[name="q"]')) vak(e.target); });
+    if (/^\/search\/?$/.test(location.pathname)) zoekpagina();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

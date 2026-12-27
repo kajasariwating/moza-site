@@ -1,4 +1,4 @@
-#mzth .pb{--b:#2A339C;--y:#FFDD57;--r:#EE6AA4;--m:#8EE6C4;--z:#1A1E45;--c:#FBF6EE;--s:#4A4E75;background:var(--c);color:var(--z);padding:22px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"groet" "dorp" "vandaag" "vraag" "gel" "puzzel" "weet" "peiling" "foto" "week" "boek" "meer" "verder"}
+#mzth .pb{--b:#2A339C;--y:#FFDD57;--r:#EE6AA4;--m:#8EE6C4;--z:#1A1E45;--c:#FBF6EE;--s:#4A4E75;background:var(--c);color:var(--z);padding:22px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"groet" "dorp" "vandaag" "gel" "puzzel" "weet" "peiling" "foto" "week" "boek" "meer" "verder"}
 #mzth .pb-desk{display:none}
 #mzth .pb-ky{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
 #mzth .pb-groet{grid-area:groet;display:flex;flex-direction:column;gap:6px}
@@ -90,7 +90,7 @@
 #mzth .pb-chips a:hover{background:var(--y)}
 #mzth .pb-chips a.al{background:var(--z);color:var(--y)}
 @media (min-width:980px){
-#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel gel" "vraag vraag vraag" "weet peiling peiling" "week week boek" "dnt dnt dnt" "dar dar dar" "meer meer meer" "dbl dbl dbl" "verder verder verder"}
+#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel gel" "weet peiling peiling" "week week boek" "dnt dnt dnt" "dar dar dar" "meer meer meer" "dbl dbl dbl" "verder verder verder"}
 #mzth .pb-groet h1{font-size:52px;line-height:1}
 #mzth .pb-groet p{font-size:18px}
 #mzth .pb-dorpw{align-self:end}
@@ -225,4 +225,3 @@ html.moza-dark #mzth .pb-pbar i.vol{background:#FFDD57}
 #mzth .pb-pex{align-items:start}
 #mzth .pb-pex a{height:auto}
 html.moza-dark #mzth .pb-go{background:#0F1130;color:#FFDD57;border-top:2px solid #FBF6EE}html.moza-dark #mzth .pb-cel{border-top-color:#FBF6EE}html.moza-dark #mzth .pb-cel a+a{border-left-color:#FBF6EE}
-#mzth .pb-vraag{grid-area:vraag;min-width:0}

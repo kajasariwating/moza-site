@@ -6145,5 +6145,3 @@ kijk(document.documentElement);
 new MutationObserver(function(M){for(var a=0;a<M.length;a++){var q=M[a];if(q.type==='attributes'){if(q.target.tagName==='IMG')zet(q.target)}else for(var b=0;b<q.addedNodes.length;b++)kijk(q.addedNodes[b])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:A});
 })();
 </script>
-<script id="mz-vraag-laad">/* Vraag het MOZA op de zoekpagina (vraag/vraag.js). Op de voorpagina laadt thuis/script.js hem. */
-if(/^\/search\/?$/.test(location.pathname)){(function(){var s=document.createElement('script');s.src='https://live.moza.nu/vraag.js';s.async=true;document.head.appendChild(s)})()}</script>
