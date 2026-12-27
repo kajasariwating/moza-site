@@ -269,12 +269,16 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer=''):
     vers = sorted((i for i in [h] + lijst + nb if nu - i['publishOn'] < 36 * 36e5), key=lambda i: -i['publishOn'])[:1]
     vd = [(f'Nieuw: {i["title"]}', i['fullUrl']) for i in vers] + ([odd] if odd else [])
     week = sorted((i for i in [h] + lijst + nb if 36 * 36e5 <= nu - i['publishOn'] < 5 * 24 * 36e5), key=lambda i: -i['publishOn'])[:1]
-    av = [(f'Nieuw deze week: {i["title"]}', i['fullUrl']) for i in week] + list(av)
-    gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:4]
+    av = [(i['title'], i['fullUrl']) for i in week] + list(av)
+    # altijd het nieuwste kennisbankartikel erbij, met 'Nieuw'
+    kb = of('kennisbank nieuw', lambda: max(js(W + '/kennisbank?format=json')['items'], key=lambda i: i['publishOn']), None)
+    if kb: vd = [x for x in vd if x[1] != kb['fullUrl']]; av = [x for x in av if x[1] != kb['fullUrl']]
+    gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:3 if kb else 4]
+    if kb: vd.append((f'Nieuw: {kb["title"]}', kb['fullUrl'], 1))
     o = ['<div class="pb" data-proef>']
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
-    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in vd) + '</ul></section>')
+    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + '</ul></section>')
     o.append('<section class="pb-puz" data-b="dagpuzzel" aria-label="De dagpuzzel"><div class="bo">' + ky('De dagpuzzel') + '<h2>Drie vragen, één minuut</h2><span class="st">Proef: de puzzel zelf komt in stap 3. Nu gaan de vakjes naar de spellen die er al zijn.</span></div>'
       '<div class="pb-cel"><a class="c1" href="/spellen/raad-het-dorp"><small>Dorp</small>Raad het dorp</a><a class="c2" href="#pb-weet"><small>Woord</small>Woord van de dag</a><a class="c3" href="/jaartallen"><small>Jaar</small>Jaartallen</a></div><a class="pb-go" href="/spellen/raad-het-dorp">Speel mee</a></section>')
     if wd:
@@ -289,7 +293,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer=''):
       + (''.join(f'<a href="{e(u)}">{f"<small>{t}</small>" if t else ""}<span>{e(w)}</span></a>' for t, w, u in wk[k]) or '<span class="niets">Niets in de agenda op deze dag.</span>') + '</div>' for k in range(7))
     o.append(f'<section class="pb-week" data-b="week" aria-label="Deze week te doen">{ky("Deze week te doen")}<div class="pb-dagen">{dg}</div><div class="pb-lijst">{lst}</div><a class="pb-a" href="/evenementen">Hele agenda</a></section>')
     lw = {i['fullUrl'] for i in [h] + lijst + nb if rub(i) == 'Leeswijzer'}
-    if any(u in lw or 'leeswijzer' in u for _, u in vd):
+    if any(x[1] in lw or 'leeswijzer' in x[1] for x in vd):
         # staat de Leeswijzer al bovenaan, dan geen tweede boekentip maar iets uit eigen huis
         hs = [x for x in HUIS if x[0] not in ('Kennisbank', 'Peilingen', 'Boekenplank')]; a_, b_, u_, _ = hs[NU.toordinal() % len(hs)]
         o.append(f'<a class="pb-boek pb-huis" data-b="uit eigen huis" href="{u_}"><span class="tx"><span class="pb-ky" style="color:inherit">Uit eigen huis</span><h2>{e(a_)}</h2><span class="ds">{e(b_)}</span><span class="pb-knop">Bekijk {e(a_)}</span></span></a>')
