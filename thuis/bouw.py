@@ -271,6 +271,38 @@ def vrienden():
         t = 'Nieuwste vriend ' + ('vandaag' if dv == 0 else 'gisteren' if dv == 1 else f'op {dd.day} {"januari februari maart april mei juni juli augustus september oktober november december".split()[dd.month - 1]}') + (f' van iemand uit {l["regio"]}' if l.get('regio') else '')
     return {'b': round(b), 'n': n, 'l': t}
 
+FEEST_TAG = {(12, 24): 'kerst', (12, 25): 'kerst', (12, 26): 'kerst', (12, 31): 'nieuwjaar', (1, 1): 'nieuwjaar', (4, 25): 'rms', (5, 15): 'pattimura'}  # Pasen en de islamitische feesten wisselen van datum: zie MAAN in bron/header.html
+def beeldbank_dag(ag_plekken):
+    """Foto's die vandaag passen: nieuw in de beeldbank, de feestdag, of de plaats van een activiteit van vandaag. Daarna de vaste keuze."""
+    c = HIER.parent / 'dorp/.cache/thuis-beeldbank.json'; items = None
+    try:
+        x = json.loads(c.read_text())
+        if NU.timestamp() - x['t'] < 12 * 3600: items = x['i']
+    except Exception: pass
+    if items is None:
+        u, items = W + '/beeldbank?format=json', []
+        for _ in range(20):
+            j = js(u); pg = j.get('pagination') or {}
+            for i in j.get('items') or []:
+                a_ = i['assetUrl'] if heeft_beeld(i) else ((i.get('items') or [{}])[0].get('assetUrl') or '')
+                if a_: items.append({'title': i.get('title', ''), 'tags': i.get('tags') or [], 'fullUrl': i['fullUrl'], 'assetUrl': a_, 'addedOn': i.get('addedOn', 0)})
+            if not pg.get('nextPage'): break
+            u = W + pg['nextPageUrl'] + '&format=json'
+        if c.parent.exists(): c.write_text(json.dumps({'t': NU.timestamp(), 'i': items}))
+    nu = NU.timestamp() * 1000; weg = re.compile(r'tahuri|tanda mata|mena', re.I)
+    items = [i for i in items if not weg.search(' '.join(i.get('tags') or []) + ' ' + i.get('title', ''))]
+    tg = lambda i: {t.lower() for t in i.get('tags') or []}
+    kies, gez = [], set()
+    def voeg(l, n):
+        for i in l[:n]:
+            if i['fullUrl'] not in gez: gez.add(i['fullUrl']); kies.append(i)
+    voeg(sorted([i for i in items if nu - i.get('addedOn', 0) < 48 * 36e5], key=lambda i: -i['addedOn']), 2)
+    f = FEEST_TAG.get((NU.month, NU.day))
+    if f: voeg([i for i in items if any(f in t for t in tg(i))][NU.toordinal() % 3:], 2)
+    for pl in ag_plekken: voeg([i for i in items if pl.lower() in tg(i)][NU.toordinal() % 3:] or [i for i in items if pl.lower() in tg(i)], 1)
+    kort = lambda t: (t if len(t) <= 48 else t[:46].rsplit(' ', 1)[0] + '…')
+    return [(kort(i['title']), (i.get('tags') or [''])[0], i['fullUrl'], i['assetUrl']) for i in kies[:3]]
+
 def proef_gel(gel):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = []
     if gel:
@@ -411,7 +443,7 @@ def bouw():
         return kleur(x[:-6] if x.endswith('</section></div>') else x)
     ar = oud('archief')
     desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen'), 'gel': proef_gel(gel)}
-    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
+    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, of('beeldbank dag', lambda: beeldbank_dag([w.split(', ')[-1] for _, w, _ in (agenda_week() or [[]])[0] if ', ' in w]), []) + ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
     data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
     reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)
