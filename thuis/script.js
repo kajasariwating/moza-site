@@ -66,7 +66,7 @@ function proef(){
  var vr=q('.pb-vriend');if(vr&&window.MZ&&MZ.donStand)try{MZ.donStand(vr)}catch(x){}
  /* peiling: het MOZA-panel zoals onder artikelen (meteen een antwoord kiezen), anders de peiling die het eerst sluit */
  var pl=q('.pb-peil');if(pl){var zp=function(){var M=window.MZPOLL;if(!M)return false;var k=M.panelCard&&M.panelCard('erkenning');
-   if(k){k.classList.add('pb-peilk');k.insertAdjacentHTML('beforeend','<span class="pb-pex"><a href="/erkenning"><small>Meer weten</small><b>Dossier: van excuses naar erkenning →</b><span class="ds">Wat is er beloofd, wat gebeurt er en wat is nog open? Met tijdlijn en al het nieuws.</span></a><a href="/lezen/uitkomst-peiling-onderzoek-75-jaar-molukkers"><small>Uitslag vorige peiling · 176 reacties</small><b>Waren de excuses voldoende?</b><span class="br"><i style="width:70%"></i></span><span class="bt">70% zegt nee →</span></a></span>');pl.parentNode.replaceChild(k,pl);return true}
+   if(k){k.classList.add('pb-peilk');k.setAttribute('data-nodk','');k.insertAdjacentHTML('beforeend','<span class="pb-pex"><a href="/erkenning"><small>Meer weten</small><b>Dossier: van excuses naar erkenning →</b><span class="ds">Wat is er beloofd, wat gebeurt er en wat is nog open? Met tijdlijn en al het nieuws.</span></a><a href="/lezen/uitkomst-peiling-onderzoek-75-jaar-molukkers"><small>Uitslag vorige peiling · 176 reacties</small><b>Waren de excuses voldoende?</b><span class="br"><i style="width:70%"></i></span><span class="bt">70% zegt nee →</span></a></span>');pl.parentNode.replaceChild(k,pl);return true}
    var p=M.pick&&M.pick('',false);if(p){pl.querySelector('h2').textContent=p.q;pl.querySelector('p').textContent=(p.d?p.d+' · ':'')+(p.m||'').toLowerCase();var b=pl.querySelector('.pb-knop');b.href=p.u;b.addEventListener('click',function(){try{M.mark(p.u)}catch(x){}})}return true};
   if(!zp()){var nz=0;(function w(){if(!zp()&&++nz<20)setTimeout(w,250)})()}}
  /* dagpuzzel: Dorp = Raad het dorp (leest de uitslag van dat spel), Woord en Jaar hier op de pagina */
@@ -99,6 +99,8 @@ function proef(){
    e2.preventDefault();var d=new Date(VD+'T12:00:00'),txt='MOZA.nu dagpuzzel '+d.getDate()+' '+['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][d.getMonth()]+'\n'+['dorp','w','j'].map(function(z){return NM[z]+' '+(st[z]?'🟩':'🟥')}).join(' ')+'\nSpeel mee op https://www.moza.nu';
    if(navigator.share)navigator.share({text:txt}).catch(function(){});else location.href='https://wa.me/?text='+encodeURIComponent(txt)});
   teken();window.addEventListener('focus',teken)})()}catch(x){}
+ /* donkere stand: de gekleurde kaarten regelen hun eigen kleuren; de automatische omzetting van de site (dkfix) slaat ze over */
+ qa('.pb-vriend,.pb-boek,.pb-reis,.pb-weet,.pb-puz,.pb-dorp,.pb-strook,.pb-peil,.pb-gel').forEach(function(x){x.setAttribute('data-nodk','')});
  /* weet jij het */
  qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
  /* weekbalk */
