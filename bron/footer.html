@@ -3451,15 +3451,16 @@ var n=0;(function t(){n++;var art=document.querySelector('.blog-item-content');i
 (function(){
 if(!/^\/foto-insturen\/?$/.test(location.pathname))return;
 var V=[
- [/^Wat zie je op de foto/i,'Wat zie je op de foto? Bij welk evenement of welke gelegenheid?','Bijvoorbeeld: pasar malam in de Molukse wijk van Culemborg. Of: mijn opa en oma bij hun huis in negeri Hila.',''],
- [/^Wanneer is de foto gemaakt/i,null,'','Weet je alleen het jaar? Kies dan 1 januari van dat jaar en zet het jaar ook bij "Wat zie je op de foto?".'],
- [/^Waar is de foto gemaakt/i,null,'Bijvoorbeeld: Molukse wijk Moordrecht, of negeri Hila op Ambon','Welk dorp op de Molukken, welke Molukse wijk of welke plaats? Hoe preciezer, hoe beter we de foto terugvinden.']];
+ [/^Wat zie je op de foto/i,null,'Bijvoorbeeld: mijn opa en oma bij hun huis in negeri Hila.',''],
+ [/^Wanneer is de foto gemaakt/i,null,'Bijvoorbeeld: 12 juli 2025, of rond 1985',''],
+ [/^Waar is de foto gemaakt/i,null,'Bijvoorbeeld: Molukse wijk Moordrecht, of negeri Hila op Ambon','Welk dorp op de Molukken, welke Molukse wijk of welke plaats? Hoe preciezer, hoe beter we de foto terugvinden.'],
+ [/^Evenement/i,null,'Bijvoorbeeld: Pasar Malam Leerdam, Sama Sama Maluku Festival of 25 april','Niet bij een evenement gemaakt? Laat dit dan leeg.']];
 function zet(){var n=0;[].forEach.call(document.querySelectorAll('.form-item'),function(box){
   var l=box.querySelector('label.title, legend');if(!l)return;var sp=l.querySelector('span:not(.description)')||l;var t=sp.textContent.trim();
   V.forEach(function(v){if(!v[0].test(t))return;n++;if(box.getAttribute('data-mzfv'))return;box.setAttribute('data-mzfv','1');
    if(v[1])sp.textContent=v[1];
    var inp=box.querySelector('input:not([type=checkbox]):not([type=radio]):not([type=date]),textarea');if(inp&&v[2])inp.setAttribute('placeholder',v[2]);
    if(v[3]){var p=document.createElement('p');p.className='mzfv-uitleg';p.textContent=v[3];p.style.cssText='margin:2px 0 8px;font-size:14px;line-height:1.4;opacity:.85';l.parentNode.insertBefore(p,l.nextSibling)}})});return n}
-var k=0;(function t(){if(zet()<3&&++k<40)setTimeout(t,250)})();
+var k=0;(function t(){if(zet()<4&&++k<40)setTimeout(t,250)})();
 })();
 </script>
