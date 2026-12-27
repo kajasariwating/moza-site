@@ -1,8 +1,11 @@
-name: Vraag het MOZA, index bijwerken
+name: Vraag het MOZA
 
 on:
   schedule:
-    - cron: '23 */6 * * *'   # vier keer per dag; alleen wat veranderd is gaat naar Cloudflare
+    - cron: '23 */6 * * *'   # index vier keer per dag; alleen wat veranderd is gaat naar Cloudflare
+  push:
+    branches: [main, vraag-het-moza]
+    paths: ['vraag/worker.js', 'vraag/index.py', 'vraag/schema.sql', 'vraag/wrangler.toml', '.github/workflows/vraag.yml']
   workflow_dispatch:
     inputs:
       dwing:
@@ -14,22 +17,38 @@ permissions:
   contents: read
 
 concurrency:
-  group: vraag-index
+  group: vraag-het-moza
   cancel-in-progress: false
 
+env:
+  CLOUDFLARE_ACCOUNT_ID: 111bf1c8c3e85f5eddef047c769eec01
+
 jobs:
-  index:
-    if: vars.VRAAG_AAN == 'ja'
+  bijwerken:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Is de sleutel er?
+        env:
+          T: ${{ secrets.CF_VRAAG_TOKEN }}
+        run: '[ -n "$T" ] || { echo "::error::Het geheim CF_VRAAG_TOKEN ontbreekt in GitHub (Settings > Secrets and variables > Actions)."; exit 1; }'
+      - name: Worker naar Cloudflare
+        if: github.event_name != 'schedule'
+        working-directory: vraag
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_VRAAG_TOKEN }}
+        run: |
+          npx --yes wrangler@4 deploy
+          # ZOUT (voor de dagcode van bezoekers) maken we een keer zelf; niemand hoeft hem te kennen
+          npx --yes wrangler@4 secret list | grep -q '"ZOUT"' || openssl rand -hex 32 | npx --yes wrangler@4 secret put ZOUT
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4
-      - run: python3 vraag/index.py ${{ inputs.dwing && '--dwing' || '' }}
+      - name: Index bijwerken
+        run: python3 vraag/index.py ${{ inputs.dwing && '--dwing' || '' }}
         env:
           CF_ACCOUNT_ID: 111bf1c8c3e85f5eddef047c769eec01
-          CF_D1_ID: ${{ secrets.CF_D1_ID }}
-          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+          CF_D1_ID: d5a5495e-9bf9-489d-87ac-c9e194ecd077
+          CF_D1_TOKEN: ${{ secrets.CF_VRAAG_TOKEN }}

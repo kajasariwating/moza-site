@@ -19,13 +19,13 @@ Geen IP-adres opgeslagen, alleen een code die elke dag anders is (2 dagen). Vrag
 Redactielijst: `https://moza-vraag.frosty-darkness-0a9d.workers.dev/redactie` (naam moza, wachtwoord `REDACTIE_KEY`).
 
 ## Aanzetten
-1. Claude Console (platform.claude.com): account, 5 dollar tegoed, automatisch bijladen uit, sleutel maken.
-2. Cloudflare > D1: database `moza-vraag` maken.
-3. Cloudflare > Workers: Worker `moza-vraag` maken, `worker.js` plakken. Koppeling `DB` naar de database. Geheimen `ANTHROPIC_KEY`, `ZOUT` (lange willekeurige tekst), `REDACTIE_KEY`. Cron Trigger `0 3 * * *`.
-4. Cloudflare > API-token met alleen D1: Edit. In GitHub als geheimen: `CF_D1_TOKEN` en `CF_D1_ID`.
-5. Branch samenvoegen met `main`, variabele `VRAAG_AAN` op `ja`, de actie "Vraag het MOZA, index bijwerken" een keer starten.
+Gedaan op 27-12-2026: Claude Console (info@moza.nu), D1-database `moza-vraag` (opslag in de EU, id in `wrangler.toml`), Worker `moza-vraag`.
+1. Cloudflare > API-token met Workers Scripts: Edit en D1: Edit. In GitHub als geheim `CF_VRAAG_TOKEN`.
+2. De workflow "Vraag het MOZA" zet de Worker (`wrangler.toml`) en de index in Cloudflare: bij elke wijziging in `vraag/` en vier keer per dag. `ZOUT` maakt hij zelf.
+3. In Cloudflare bij de Worker de geheimen `ANTHROPIC_KEY` en `REDACTIE_KEY` invullen.
+4. Branch samenvoegen met `main`. Het vak blijft verborgen.
+5. Voor de zoekpagina: `python3 bouw.py`, `dist-live` en de pin in de header-injectie bijwerken (zie CLAUDE.md).
 6. Twintig echte vragen testen, ook gevoelige, en de antwoorden naast de artikelen leggen.
-7. Voor de zoekpagina: `python3 bouw.py`, `dist-live` en de pin in de header-injectie bijwerken (zie CLAUDE.md).
 
 `AAN=false` in `vraag.js` betekent: het vak is alleen te zien met `?vraag=1` achter het adres. Zo staat het nu. Zet hem pas op `true` na stap 6.
 

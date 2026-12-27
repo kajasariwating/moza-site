@@ -1,0 +1,22 @@
+# Instellingen van de Worker "moza-vraag". Geheimen staan hier nooit in: ANTHROPIC_KEY en REDACTIE_KEY zet je in Cloudflare zelf.
+name = "moza-vraag"
+main = "worker.js"
+account_id = "111bf1c8c3e85f5eddef047c769eec01"
+compatibility_date = "2026-12-01"
+workers_dev = true
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "moza-vraag"
+database_id = "d5a5495e-9bf9-489d-87ac-c9e194ecd077"
+
+[triggers]
+crons = ["0 3 * * *"]
+
+# Geen log per bezoek: daar staat het IP-adres in. Alleen foutmeldingen.
+[observability]
+enabled = true
+[observability.logs]
+enabled = true
+invocation_logs = false
