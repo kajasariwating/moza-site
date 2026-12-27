@@ -3,6 +3,8 @@
 var PADEN=['/','/nieuwe-voorpagina'];
 var d=document,H=d.documentElement,P=location.pathname.replace(/\/+$/,'')||'/';
 if(PADEN.indexOf(P)<0||/squarespace\.com$/.test(location.hostname))return;
+var gestart=0;
+function start(){if(gestart)return;gestart=1;
 if(d.getElementById('mzth-css'))return;
 var D=__DATA__;
 /* proefversie van de nieuwe opzet: alleen met ?proef=1 achter het adres */
@@ -112,4 +114,9 @@ function leef(){
     ul.insertBefore(li,ul.firstElementChild);if(ul.children.length>5)ul.lastElementChild.remove()})}).catch(function(){})}
  var na=function(){setTimeout(vers,4000)};if(d.readyState==='complete')na();else window.addEventListener('load',na)}
 if(!zet()){var mo=new MutationObserver(function(){if(zet())mo.disconnect()});mo.observe(H,{childList:true,subtree:true})}
+}
+/* Snelle proef: met ?proef=1 de nieuwste proefbouw van de tak proef-thuis laden (geen wachten op de bouw van live.moza.nu). Lukt dat niet binnen 2,5 s, dan deze versie. */
+if(/[?&]proef=1/.test(location.search)&&!window.__mzPbS){window.__mzPbS=1;var t0=setTimeout(start,2500);
+ fetch('https://api.github.com/repos/kajasariwating/moza-site/commits/proef-thuis',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return fetch('https://raw.githubusercontent.com/kajasariwating/moza-site/'+j.sha+'/thuis.js')}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(t0);if(gestart)return;gestart=1;(0,eval)(t)}).catch(function(){clearTimeout(t0);start()})}
+else start();
 })();
