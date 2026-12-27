@@ -101,6 +101,8 @@ function proef(){
   teken();window.addEventListener('focus',teken)})()}catch(x){}
  /* donkere stand: de gekleurde kaarten regelen hun eigen kleuren; de automatische omzetting van de site (dkfix) slaat ze over */
  qa('.pb-vriend,.pb-boek,.pb-reis,.pb-weet,.pb-puz,.pb-dorp,.pb-strook,.pb-peil,.pb-gel').forEach(function(x){x.setAttribute('data-nodk','')});
+ var ontdk=function(){[].forEach.call(T.querySelectorAll('[data-nodk]'),function(r){[r].concat([].slice.call(r.querySelectorAll('[data-dkfix]'))).forEach(function(e){if(!e.hasAttribute('data-dkfix'))return;['background-color','color','border-top-color','border-color','stroke','fill'].forEach(function(p){e.style.removeProperty(p)});e.removeAttribute('data-dkfix')})})};
+ [300,1500,4000].forEach(function(t){setTimeout(ontdk,t)});
  /* weet jij het */
  qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
  /* weekbalk */
