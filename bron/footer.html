@@ -3444,3 +3444,48 @@ function bouw(){
 var n=0;(function t(){n++;var art=document.querySelector('.blog-item-content');if(n>6&&art&&(art.querySelector('.moza-term:not(.moza-org)')||n>24)&&bouw())return;if(n<60)setTimeout(t,500)})();
 })();
 </script>
+
+<script id="mz-foto-velden-js">
+/* /foto-insturen: duidelijk vragen naar evenement, dorp of Molukse wijk en jaar, zodat de foto in de beeldbank goede labels krijgt (27-12-2026).
+   Alleen teksten en voorbeelden; de velden van het formulier zelf blijven gelijk. */
+(function(){
+if(!/^\/foto-insturen\/?$/.test(location.pathname))return;
+var V=[
+ [/^Wat zie je op de foto/i,null,'Bijvoorbeeld: mijn opa en oma bij hun huis in negeri Hila.',''],
+ [/^Wanneer is de foto gemaakt/i,null,'Bijvoorbeeld: 12 juli 2025, of rond 1985',''],
+ [/^Waar is de foto gemaakt/i,null,'Bijvoorbeeld: Molukse wijk Moordrecht, of negeri Hila op Ambon','Welk dorp op de Molukken, welke Molukse wijk of welke plaats? Hoe preciezer, hoe beter we de foto terugvinden.'],
+ [/^Evenement/i,null,'Bijvoorbeeld: Pasar Malam Leerdam, Sama Sama Maluku Festival of 25 april','Niet bij een evenement gemaakt? Laat dit dan leeg.']];
+function zet(){var n=0;[].forEach.call(document.querySelectorAll('.form-item'),function(box){
+  var l=box.querySelector('label.title, legend');if(!l)return;var sp=l.querySelector('span:not(.description)')||l;var t=sp.textContent.trim();
+  V.forEach(function(v){if(!v[0].test(t))return;n++;if(box.getAttribute('data-mzfv'))return;box.setAttribute('data-mzfv','1');
+   if(v[1])sp.textContent=v[1];
+   var inp=box.querySelector('input:not([type=checkbox]):not([type=radio]):not([type=date]),textarea');if(inp&&v[2])inp.setAttribute('placeholder',v[2]);
+   if(v[3]){var p=document.createElement('p');p.className='mzfv-uitleg';p.textContent=v[3];p.style.cssText='margin:2px 0 8px;font-size:14px;line-height:1.4;opacity:.85';l.parentNode.insertBefore(p,l.nextSibling)}})});return n}
+var k=0;(function t(){if(zet()<4&&++k<40)setTimeout(t,250)})();
+})();
+</script>
+<script id="mz-dorp-terug-js">
+/* Raad het dorp vanuit de dagpuzzel op de voorpagina: knop terug in het eindscherm. */
+(function(){
+if(!/^\/spellen\/raad-het-dorp/.test(location.pathname))return;
+var m=location.search.match(/[?&]terug=([^&]+)/);if(!m)return;
+var t;try{t=decodeURIComponent(m[1])}catch(e){return}
+if(!/^\/(?!\/)/.test(t))return;
+var g=0;(function open(){var b=document.querySelector('.mzsp-speel');if(b){var l=document.createElement('a');l.href=t;l.textContent='← Terug naar de dagpuzzel';l.style.cssText='display:inline-block;margin:0 0 12px;font-weight:800';b.parentNode.insertBefore(l,b);if(/[?&]van=dagpuzzel/.test(location.search))b.click()}else if(++g<60)setTimeout(open,200)})();
+var n=0;(function kijk(){
+ var f=document.querySelector('iframe[srcdoc]'),d=null;try{d=f&&f.contentDocument}catch(e){}
+ var v=d&&d.getElementById('vensterEinde');
+ if(v&&!d.getElementById('mzTerug')){
+  var w=d.createElement('div');w.className='knoppen';w.style.marginTop='0';
+  var a=d.createElement('a');a.id='mzTerug';a.className='knop hoofd';a.href=t;a.target='_top';
+  a.textContent='← Terug naar de dagpuzzel';a.style.cssText='background:#FFDD57;color:#1A1E45;width:100%;justify-content:center';
+  w.appendChild(a);var h=v.querySelector('#eTitel');(h&&h.parentNode||v).insertBefore(w,h?h.nextSibling:v.firstChild);
+ }
+ if(++n<1800)setTimeout(kijk,v?2000:400);
+})();
+})();
+</script>
+<script id="mz-spel-geen-opm-js">
+/* Geen opmerkingenveld onder de spellen. */
+if(/^\/spellen\/./.test(location.pathname)){var s=document.createElement('style');s.textContent='.blog-item-comments,.squarespace-comments,#comments{display:none!important}';document.head.appendChild(s)}
+</script>
