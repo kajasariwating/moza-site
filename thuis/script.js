@@ -65,12 +65,14 @@ function proef(){
   dSl.addEventListener('scroll',function(){clearTimeout(dSl._t);dSl._t=setTimeout(dStip,60)},{passive:true});
   dst.addEventListener('click',function(e2){var b=e2.target.closest('button');if(!b)return;var k=[].indexOf.call(dst.children,b);dSl.scrollTo({left:k*(dSl.firstChild.offsetWidth+8),behavior:'smooth'})});
   dTeken();
+  /* tellen zonder namen: één keer per bezoek of deze lezer eigen dorpen heeft ingesteld */
+  try{if(!sessionStorage.getItem('mz-dorpstel')){sessionStorage.setItem('mz-dorpstel','1');var tl=function(){ev('Voorpagina met dorp',{dorp:dLx.length?'ja':'nee',aantal:String(dLx.length)})};if(window.plausible)tl();else setTimeout(tl,3000)}}catch(x){}
   var dToon=function(){var v=dInp.value.trim().toLowerCase();if(!dZx||v.length<2){dUl2.innerHTML='';return}var r=dZx.filter(function(x){return (x.n+' '+(x.o||'')).toLowerCase().indexOf(v)>-1}).sort(function(a,b){return (a.n.toLowerCase().indexOf(v)!==0)-(b.n.toLowerCase().indexOf(v)!==0)}).slice(0,6);
    dUl2.innerHTML=r.map(function(x){return '<li><button type="button" data-s="'+esc(x.s)+'" data-n="'+esc(x.n)+'">'+esc(x.n)+'<small>'+esc(x.c+(x.g?' · '+x.g:''))+'</small></button></li>'}).join('')||'<li style="padding:8px 0;font-size:14px">Geen dorp gevonden</li>'};
   dw.querySelector('[data-pb-kies]').addEventListener('click',function(){dZd.hidden=!dZd.hidden;if(!dZd.hidden){if(!dInp.hidden)dInp.focus();if(!dZx)fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(j){dZx=j;dToon()})}});
   dInp.addEventListener('input',dToon);
   dMj.addEventListener('click',function(e2){var b=e2.target.closest('[data-weg]');if(!b)return;dLx.splice(+b.getAttribute('data-weg'),1);dBewaar(dLx);if(!dLx.length){location.reload();return}dTeken();ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'weg'})});
-  dUl2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};dLx=dLx.filter(function(y){return y.s!==x.s});dLx.push(x);dLx=dLx.slice(-dMax);dBewaar(dLx);dInp.value='';dUl2.innerHTML='';dZd.hidden=true;dTeken();dSl.scrollTo({left:dSl.scrollWidth,behavior:'smooth'});ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
+  dUl2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};dLx=dLx.filter(function(y){return y.s!==x.s});dLx.push(x);dLx=dLx.slice(-dMax);dBewaar(dLx);ev('Dorp gekozen',{aantal:String(dLx.length)});dInp.value='';dUl2.innerHTML='';dZd.hidden=true;dTeken();dSl.scrollTo({left:dSl.scrollWidth,behavior:'smooth'});ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
  /* stand Vrienden van MOZA.nu live bijwerken met de teller uit de header */
  var vr=q('.pb-vriend');if(vr&&window.MZ&&MZ.donStand)try{MZ.donStand(vr)}catch(x){}
  /* peiling: het MOZA-panel zoals onder artikelen (meteen een antwoord kiezen), anders de peiling die het eerst sluit */
