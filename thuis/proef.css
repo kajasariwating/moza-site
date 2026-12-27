@@ -183,3 +183,5 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 #mzth .pb-gel{grid-area:gel}
 @media (min-width:980px){#mzth .pb-puz,#mzth .pb-gel,#mzth .pb-weet,#mzth .pb-peil,#mzth .pb-peilk{align-self:stretch}#mzth .pb-gel{padding:16px 18px}#mzth .pb-gel .pb-mk{border-bottom:4px solid var(--b);padding-bottom:8px}#mzth .pb-gel a{font-size:15px}}
 @media (min-width:980px){#mzth .pb-puz .bo{flex:1;justify-content:center}}
+#mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:none}
+@media (min-width:980px){#mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:list-item}}

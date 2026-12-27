@@ -337,7 +337,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     # altijd het nieuwste kennisbankartikel erbij, met 'Nieuw'
     kb = of('kennisbank nieuw', lambda: max(js(W + '/kennisbank?format=json')['items'], key=lambda i: i['publishOn']), None)
     if kb: vd = [x for x in vd if x[1] != kb['fullUrl']]; av = [x for x in av if x[1] != kb['fullUrl']]
-    gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:3 if kb else 4]
+    gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:5 if kb else 6]
     if kb: vd.append((f'Nieuw: {kb["title"]}', kb['fullUrl'], 1))
     o = ['<div class="pb" data-proef>']
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
