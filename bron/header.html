@@ -780,28 +780,35 @@ if(P==='/maandelijks-doneren'){location.replace('/doneer#mdn-doneer');return}
 var D={jaar:2026,basis:277,handmatig:0,start:100000};
 var PRODS=['/store/p/doneer-aan-moza','/store/p/vriend-van-mozanu'];
 var RAW='https://raw.githubusercontent.com/kajasariwating/moza-site/main/data/donaties.json';
-var job=null;
+var job=null,KEY='mz-donstand-v1';
 function eur(n){return '€ '+Math.round(n).toLocaleString('nl-NL')}
+function wacht(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* Een product ophalen; lukt het niet, nog twee keer proberen (ook zonder cookies). */
+function prod(u,i){i=i||0;return fetch(u+'?format=json&t='+Date.now(),{credentials:i%2?'omit':'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(function(j){var v=(j.item||{}).variants;if(!v||!v.length)throw new Error(u+' geen varianten');return v})
+ .catch(function(e){if(i<2)return wacht(800*(i+1)).then(function(){return prod(u,i+1)});try{console.warn('mz-donstand',e)}catch(x){}return []})}
+function bewaar(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function bewaard(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&typeof s.los==='number'?s:null}catch(e){return null}}
 function bereken(){if(job)return job;
  var a=fetch(RAW+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
- function prod(u){return fetch(u+'?format=json&t='+Date.now(),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return (j.item||{}).variants||[]}).catch(function(){return []})}
- var b=Promise.all(PRODS.map(prod)).then(function(l){(l[1]||[]).forEach(function(v){v._v=1});var all=[].concat.apply([],l);if(!all.length)throw 0;return all});
+ var b=Promise.all(PRODS.map(function(u){return prod(u)})).then(function(l){(l[1]||[]).forEach(function(v){v._v=1});if(!l[0].length||!l[1].length)throw new Error('mz-donstand: producten niet geladen');return [].concat(l[0],l[1])});
  job=Promise.all([a,b]).then(function(x){var d={};for(var k in D)d[k]=D[k];for(var k2 in x[0])d[k2]=x[0][k2];
   var los=(+d.basis||0)+(+d.handmatig||0),vr=0,nv=0;x[1].forEach(function(v){if(v.unlimited||typeof v.qtyInStock!=='number')return;var n=d.start-v.qtyInStock;if(n<=0)return;var e=n*(+v.price||0)/100;if(v._v){vr+=e;nv+=n}else los+=e});
   var vx=d.vriend_extra||{},xb=+vx.bedrag||0,xn=+vx.aantal||0;if(xb>0&&xb<=los){los-=xb;vr+=xb;nv+=xn}
-  return {jaar:d.jaar,totaal:los+vr,los:los,vriend:vr,vrienden:nv,laatste:d.laatste||null,laatste_los:d.laatste_los||null,laatste_vriend:d.laatste_vriend||null}});
+  var s={jaar:d.jaar,totaal:los+vr,los:los,vriend:vr,vrienden:nv,laatste:d.laatste||null,laatste_los:d.laatste_los||null,laatste_vriend:d.laatste_vriend||null};bewaar(s);return s})
+  .catch(function(e){job=null;try{console.warn(e)}catch(x){}var s=bewaard();if(s)return s;throw e});
  return job}
 function wanneer(){var d=new Date(),o={timeZone:'Europe/Amsterdam'};try{var dt=d.toLocaleDateString('nl-NL',{timeZone:o.timeZone,day:'numeric',month:'long',year:'numeric'}),tm=d.toLocaleTimeString('nl-NL',{timeZone:o.timeZone,hour:'2-digit',minute:'2-digit'}).replace(':','.');return 'Bijgewerkt op '+dt+' om '+tm+' uur'}catch(e){return ''}}
 function dag(iso){var tz='Europe/Amsterdam',f=function(x){return x.toLocaleDateString('en-CA',{timeZone:tz})};var d=new Date(iso);if(isNaN(d))return '';var n=new Date(),g=new Date(n.getTime()-864e5);if(f(d)===f(n))return 'vandaag';if(f(d)===f(g))return 'gisteren';return 'op '+d.toLocaleDateString('nl-NL',{timeZone:tz,day:'numeric',month:'long'})}
 function laatste(l){if(!l||!l.datum)return '';var w=dag(l.datum);if(!w)return '';var p=String(l.regio||'').replace(/[<>&"]/g,'').trim();return 'Laatste donatie '+w+(p?' van iemand uit '+p:'')}
-function zet(R,q,f){[].forEach.call(R.querySelectorAll(q),function(el){var t=f(el);el.textContent=t||'';el.hidden=!t})}
-MZ.donStand=function(root){bereken().then(function(s){var R=root||document,w=wanneer();
+function zet(R,q,f){[].forEach.call(R.querySelectorAll(q),function(el){try{var t=f(el);el.textContent=t||'';el.hidden=!t}catch(e){try{console.warn('mz-donstand',e)}catch(x){}}})}
+MZ.donStand=function(root){var oud=bewaard();if(oud)toon(root,oud,'');bereken().then(function(s){toon(root,s,wanneer())}).catch(function(){})};
+function toon(root,s,w){var R=root||document;
  zet(R,'[data-mz-stand]',function(el){var k=el.getAttribute('data-mz-stand');return eur(k==='los'?s.los:k==='vriend'?s.vriend:s.totaal)});
  zet(R,'[data-mz-stand-n]',function(){return s.vrienden===1?'1 vriend':s.vrienden+' vrienden'});
  zet(R,'[data-mz-stand-som]',function(){return 'Losse donaties '+eur(s.los)+' + vrienden '+eur(s.vriend)});
  zet(R,'[data-mz-stand-d]',function(){return w});
  zet(R,'[data-mz-stand-l]',function(el){var k=el.getAttribute('data-mz-stand-l');return laatste(k==='los'?s.laatste_los:k==='vriend'?s.laatste_vriend:s.laatste).replace(/^Laatste donatie/,k==='vriend'?'Nieuwste vriend':'Laatste donatie')})
-}).catch(function(){})};
+}
 })();
 </script>
 <!-- ===== /mz-donstand ===== -->
@@ -897,7 +904,7 @@ MZ.donStand=function(root){bereken().then(function(s){var R=root||document,w=wan
     sec.innerHTML='<div id="moza-doneer">'+
     '<header class="mdn-hero"><div class="mdn-in"><span class="mdn-lbl">Steun MOZA</span><h1>Houd Molukse verhalen gratis en onafhankelijk</h1><span class="mdn-serif">voor en door Molukkers</span>'+
       '<p>MOZA is gratis te lezen, voor iedereen. Dat kan alleen dankzij lezers die ons steunen. Met jouw bijdrage betalen we correspondenten op Maluku, schrijven we nieuwe kennisartikelen en houden we de website in de lucht.</p>'+
-      '<div class="mdn-ctas"><a class="mdn-btn" href="#mdn-doneer">Doneer nu</a><a class="mdn-btn ghost" href="/store">Naar de Toko Buku</a></div><div class="mdk-standen"><div class="mdk-stand"><span class="mdk-stand-l">Losse donaties 2026</span><b data-mz-stand="los">€ 277</b><span class="mdk-stand-ld" data-mz-stand-l="los" hidden></span><span class="mdk-stand-d" data-mz-stand-d hidden></span></div><div class="mdk-stand mdk-stand-v"><span class="mdk-stand-l">Vrienden van MOZA.nu</span><b data-mz-stand="vriend">€ 0</b><span class="mdk-stand-t" data-mz-stand-n hidden></span><a class="mdk-stand-go" href="/store/p/vriend-van-mozanu">Word ook vriend →</a><span class="mdk-stand-ld" data-mz-stand-l="vriend" hidden></span><span class="mdk-stand-d" data-mz-stand-d hidden></span></div></div><span class="mdk-stand-x">Dat is weinig. MOZA is een kleine stichting, geen rijke organisatie. Elke euro telt.</span></div></header>'+
+      '<div class="mdn-ctas"><a class="mdn-btn" href="#mdn-doneer">Doneer nu</a><a class="mdn-btn ghost" href="/store">Naar de Toko Buku</a></div><div class="mdk-standen"><div class="mdk-stand"><span class="mdk-stand-l">Losse donaties 2026</span><b data-mz-stand="los">€ …</b><span class="mdk-stand-ld" data-mz-stand-l="los" hidden></span><span class="mdk-stand-d" data-mz-stand-d hidden></span></div><div class="mdk-stand mdk-stand-v"><span class="mdk-stand-l">Vrienden van MOZA.nu</span><b data-mz-stand="vriend">€ …</b><span class="mdk-stand-t" data-mz-stand-n hidden></span><a class="mdk-stand-go" href="/store/p/vriend-van-mozanu">Word ook vriend →</a><span class="mdk-stand-ld" data-mz-stand-l="vriend" hidden></span><span class="mdk-stand-d" data-mz-stand-d hidden></span></div></div><span class="mdk-stand-x">Dat is weinig. MOZA is een kleine stichting, geen rijke organisatie. Elke euro telt.</span></div></header>'+
     '<div class="mdn-in">'+
       '<section class="mdn-sec" id="mdn-doneer" aria-labelledby="mdn-h1"><div class="mdn-head"><div><span class="mdn-lbl">Doneren</span><h2 id="mdn-h1">Elke euro telt</h2></div><p>Eerlijk is eerlijk: een gratis website is niet gratis om te maken. MOZA.nu en Kabar Maluku Live kosten elke maand geld: webhosting, licenties, plugins en alles wat nodig is om de live informatie elk uur bij te werken. <b>Niemand bij MOZA.nu krijgt een salaris.</b> Elke euro gaat naar de website, Kabar Maluku Live, reportages en projecten. Geven veel lezers een klein bedrag, dan kan MOZA.nu blijven bestaan.</p></div>'+
         '<div class="mdn-once"><div>'+
@@ -924,7 +931,7 @@ MZ.donStand=function(root){bereken().then(function(s){var R=root||document,w=wan
           '<div class="mdn-stat"><strong>€ 40.000</strong><span>subsidie voor Tanda Mata, volledig besteed aan het project</span></div>'+
           '<div class="mdn-stat"><strong>1 boek</strong><span>uitgegeven: Tanda Mata, over traditionele lichaamsversiering</span></div>'+
         '</div>'+
-        '<div class="mdn-split"><div class="mdn-box"><span class="mdn-year">2026 tot nu toe</span><h3><span data-mz-stand>€ 277</span> aan donaties</h3><p class="mdk-som" data-mz-stand-som hidden></p><p>Die donaties houden de website in de lucht en maken het mogelijk om alles gratis aan te bieden. De teller loopt vanzelf mee met elke gift via de site.</p></div>'+
+        '<div class="mdn-split"><div class="mdn-box"><span class="mdn-year">2026 tot nu toe</span><h3><span data-mz-stand>€ …</span> aan donaties</h3><p class="mdk-som" data-mz-stand-som hidden></p><p>Die donaties houden de website in de lucht en maken het mogelijk om alles gratis aan te bieden. De teller loopt vanzelf mee met elke gift via de site.</p></div>'+
           '<div class="mdn-box"><span class="mdn-year">Liever een boek?</span><h3>Elke aankoop steunt MOZA</h3><p>In de <a href="/store">Toko Buku</a> vind je boeken over Molukse geschiedenis, verhalen en keuken. De opbrengst gaat naar MOZA.</p></div></div>'+
       '</section>'+
       '<section class="mdn-sec mdn-faq" aria-labelledby="mdn-h4"><div class="mdn-head"><div><span class="mdn-lbl">Vragen</span><h2 id="mdn-h4">Goed om te weten</h2></div></div>'+
@@ -2839,7 +2846,7 @@ if(!m||/^(tag|category)$/.test(m[2]))return;
 var kb=m[1]==='kennisbank';
 function gc(x){MZ.gc(x)}
 var T=kb?{l:'Steun de Kennisbank',h:'Deze antwoorden zijn gratis, voor iedereen',p:'We zoeken het uit, schrijven het op en houden het actueel. Help mee met een klein bedrag. Elke euro helpt, ook € 3.'}:{l:'Steun MOZA',h:'Een reportage uit Maluku kost ons ongeveer € 25',p:'MOZA is gratis te lezen. Geven vijf lezers € 5, dan kan er een nieuwe reportage komen.'};
-function html(){return '<div class="tx"><span class="l">'+T.l+'</span><h3>'+T.h+'</h3><p>'+T.p+'</p></div><div class="bt"><a class="go" href="/store/p/vriend-van-mozanu">Word vriend: € 20 per jaar →</a><a class="alt" href="/doneer#mdn-doneer">Of geef € 3, € 5 of € 10</a><small>Binnen in 2026: <b data-mz-stand>€ 277</b></small></div>'}
+function html(){return '<div class="tx"><span class="l">'+T.l+'</span><h3>'+T.h+'</h3><p>'+T.p+'</p></div><div class="bt"><a class="go" href="/store/p/vriend-van-mozanu">Word vriend: € 20 per jaar →</a><a class="alt" href="/doneer#mdn-doneer">Of geef € 3, € 5 of € 10</a><small>Binnen in 2026: <b data-mz-stand>€ …</b></small></div>'}
 function mk(cls){var a=document.createElement('aside');a.className='mzda '+cls;a.setAttribute('aria-label',T.l);a.innerHTML=html();if(MZ.donStand)MZ.donStand(a);a.addEventListener('click',function(e){var x=e.target.closest('a');if(x)gc((kb?'doneer-kb-':'doneer-lezen-')+(x.classList.contains('go')?'kawan':'klein')+(cls==='mzda-side'?'-zij':'-tekst'))});return a}
 var side=null,inl=null,ready=false;
 function place(){if(!ready)return;var left=document.querySelector(kb?'.mkb-left':'.moza-left');if(left&&!side){side=mk('mzda-side');side.hidden=true;left.appendChild(side)}var bcx=document.querySelector('.blog-item-content');var desk=!!(left&&left.offsetWidth>0&&bcx&&left.getBoundingClientRect().right<=bcx.getBoundingClientRect().left+5);
