@@ -7,7 +7,7 @@ workers_dev = true
 keep_vars = true
 
 [vars]
-PER_DAG_BEZOEKER = "60"   # tijdens het testen; terug naar 15 voor het vak voor iedereen aangaat
+PER_DAG_BEZOEKER = "15"
 
 [[d1_databases]]
 binding = "DB"

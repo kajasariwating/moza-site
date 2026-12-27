@@ -2,7 +2,7 @@
    zoekpagina het antwoord bovenaan en de artikelen eronder. De antwoorden komen van vraag/worker.js.
    Geladen op elke pagina door het blokje mz-vraag-laad in de header-injectie. */
 (function () {
-  var AAN = false;   // false: alleen te zien met ?vraag=1 achter het adres (blijft aan tot je het tabblad sluit)
+  var AAN = true;    // false: alleen te zien met ?vraag=1 achter het adres (blijft aan tot je het tabblad sluit)
   var proef = /[?&]vraag=1/.test(location.search);
   try { if (proef) sessionStorage.setItem('mz-vraag-proef', '1'); else proef = sessionStorage.getItem('mz-vraag-proef') === '1'; } catch (e) {}
   if (window.__mzVraag || !(AAN || proef)) return; window.__mzVraag = 1;

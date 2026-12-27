@@ -1,7 +1,7 @@
 # Vraag het MOZA
 
 Een zoekbalk voor alles: typ je een woord, dan krijg je artikelen; typ je een vraag, dan staat op de zoekpagina het antwoord bovenaan. In elke zoekbalk staat 'Zoek of stel een vraag'. AI antwoordt alleen uit stukken van MOZA.nu, met bronnen erbij.
-**Stand 27-12-2026: gebouwd en getest met een nagemaakte AI. Nog niet live.** Het vak is verborgen tot `AAN=true` in `vraag.js`.
+**Stand 27-12-2026: live voor iedereen.** Bestuur akkoord met de tekst in de privacyverklaring en de zin bij punt 10 van het redactiestatuut.
 
 ## Onderdelen
 - `index.py`: haalt kennisbank, begrippen, jaartallen, nieuws, Podium, MENA-verhalen, organisaties en komende evenementen op en zet alleen wijzigingen in Cloudflare D1. Advertorials gaan niet mee. De longreads van Sejarah Maluku ook niet: die staan niet als gewone tekst op de pagina.
@@ -26,11 +26,6 @@ Gedaan op 27-12-2026: Claude Console (info@moza.nu), D1-database `moza-vraag` (o
 4. Header-injectie: het losse blokje `mz-vraag-laad` (geen nieuwe pin nodig).
 5. Twintig echte vragen testen, ook gevoelige, en de antwoorden naast de artikelen leggen.
 
-`AAN=false` in `vraag.js` betekent: het vak is alleen te zien met `?vraag=1` achter het adres. Zo staat het nu. Zet hem pas op `true` na stap 5.
+`AAN=false` in `vraag.js` betekent: het vak is alleen te zien met `?vraag=1` achter het adres. Sinds 27-12-2026 staat hij op `true`.
 
 Uitzetten: variabele `AAN` op `nee` in de Worker (lezers zien een nette melding) of `AAN=false` in `vraag.js` (alles is weg).
-
-## Eerst regelen
-- Redactiestatuut punt 10 zegt dat een redacteur elk feit controleert. Bij deze antwoorden kan dat niet vooraf. Het bestuur stelt het statuut vast.
-- Privacyverklaring: een stukje over de vragen en de AI-dienst.
-- `PER_DAG_BEZOEKER` in `wrangler.toml` terug van 60 naar 15.
