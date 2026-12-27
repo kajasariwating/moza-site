@@ -162,11 +162,47 @@ def op_deze_dag():
     for i, m, d, j, t, _ in re.findall(r"\['([\w-]+)',(\d+),(\d+),(\d+),'((?:[^'\\]|\\.)*)',(\d)\]", s[a:a + 30000]):
         if int(m) == NU.month and int(d) == NU.day: return (f'Op deze dag in {j}: {t}', f'/jaartallen#{i}')
     return None
-def proef(h, lijst, nb, ft, wd, bk, wk, odd):
+def aanvullers(titels):
+    """Echte regels voor 'Vandaag en sinds gisteren' als er weinig gebeurt. Volgorde = voorrang."""
+    nu = NU.timestamp() * 1000; r = []
+    def p(fn):
+        try:
+            x = fn()
+            if x: r.append(x)
+        except Exception as x: print('aanvuller', x)
+    def ag():
+        a = [x for x in js(W + '/evenementen?format=json').get('upcoming') or [] if nu - x.get('addedOn', 0) < 48 * 36e5]
+        if a:
+            x = max(a, key=lambda x: x['addedOn']); l = x.get('location') or {}
+            plek = (l.get('addressLine2') or '').split(',')[0].strip()
+            return (f'Nieuw in de agenda: {x["title"]}' + (f' in {plek}' if plek and plek.lower() not in x['title'].lower() else ''), x['fullUrl'])
+    def bb():
+        a = [x for x in js(W + '/beeldbank?format=json').get('items') or [] if nu - x.get('addedOn', 0) < 48 * 36e5]
+        if a: x = max(a, key=lambda x: x['addedOn']); return (f'Nieuw in de beeldbank: {x["title"]}', x['fullUrl'])
+    def ml():
+        for x in js('https://live.moza.nu/balk.json').get('live') or []:
+            t = datetime.datetime.fromisoformat(x['t'].replace('Z', '+00:00'))
+            if (NU - t).total_seconds() < 36 * 3600:
+                return (f'Uit Maluku: {x["kop"]}, {x["x"][0].lower() + x["x"][1:]}', 'https://live.moza.nu/' + (x.get('s') or '') + '?utm_source=moza&utm_medium=voorpagina')
+    def jb():
+        a = [i for i in js('https://live.moza.nu/lijst-lezen.json')['items'] if i.get('publishOn') and (d := dt(i['publishOn'])).month == NU.month and d.day == NU.day and d.year < NU.year]
+        if a:
+            i = min(a, key=lambda i: i['publishOn']); n = NU.year - dt(i['publishOn']).year
+            return (f'Vandaag {n} jaar geleden op MOZA.nu: {i["title"]}', i['fullUrl'])
+    def mg():
+        for x in js('https://moza-stats.frosty-darkness-0a9d.workers.dev/top?d=1'):
+            if titels.get(x['u']): return (f'Gisteren het meest gelezen: {titels[x["u"]]}', x['u'])
+    for f in (ag, bb, ml, jb, mg): p(f)
+    return r
+
+def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=()):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'
     nu = NU.timestamp() * 1000
     vers = sorted((i for i in [h] + lijst + nb if nu - i['publishOn'] < 36 * 36e5), key=lambda i: -i['publishOn'])[:1]
     vd = [(f'Nieuw: {i["title"]}', i['fullUrl']) for i in vers] + ([odd] if odd else [])
+    week = sorted((i for i in [h] + lijst + nb if 36 * 36e5 <= nu - i['publishOn'] < 5 * 24 * 36e5), key=lambda i: -i['publishOn'])[:1]
+    av = [(f'Nieuw deze week: {i["title"]}', i['fullUrl']) for i in week] + list(av)
+    gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:4]
     o = ['<div class="pb" data-proef>']
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append('<a class="pb-dorp" data-b="dorp" href="https://live.moza.nu/?utm_source=moza&amp;utm_medium=voorpagina"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small>In Ambon is het <span data-tijd>&nbsp;</span></small><b>Brand, weer, zee en bevingen in jouw dorp →</b></span></a>')
@@ -255,7 +291,7 @@ def bouw():
       + '<div class="geef zw">' + reportage() + '<h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. Verhalen maken we ook als er geen geld voor is. Met jouw steun kunnen we vaker op pad, hier en op de Molukken.</p><div class="gk"><a class="btn ge" href="/maandelijks-doneren">Word vaste donateur →</a><a class="lnk" href="/doneer">Of geef één keer →</a></div></div></div></section>')
     o.append('<section class="vak lui" data-b="volgen" aria-labelledby="th-bl"><h2 id="th-bl" style="margin-bottom:14px">Blijf op de hoogte</h2><div class="blijf"><div class="krt blk"><h3>Nieuwsbrief</h3><p>Elke donderdag het belangrijkste over Molukkers in je mailbox.</p><a class="btn bl" href="/lezen#mzf-nb">Schrijf je in →</a></div><div class="krt blk"><h3>WhatsApp-kanaal</h3><p>Het laatste Molukse nieuws op je telefoon.</p><a class="btn ge" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg MOZA →</a></div><div class="krt blk"><h3>Mijn MOZA</h3><p>Bewaar verhalen en lees ze later terug.</p><a class="btn wi" href="/mijn-moza">Log in →</a></div></div></section></div>')
     css = re.sub(r'\s*\n\s*', '', kleur((HIER / 'stijl.css').read_text()))
-    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None))}, None)
+    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []))}, None)
     data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
     reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)
