@@ -4,11 +4,22 @@
 #mzth .pb-groet h1{font-size:32px;line-height:1.02;font-weight:900;letter-spacing:-.03em}
 #mzth .pb-groet h1 em{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--b)}
 #mzth .pb-groet p{font-size:15px;font-weight:700}
-#mzth .pb-dorp{grid-area:dorp;display:flex;align-items:center;gap:12px;border:2px solid var(--z);background:var(--z);color:var(--c);padding:10px 12px}
-#mzth .pb-dorp i{flex:none;width:40px;height:40px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;color:var(--m)}
-#mzth .pb-dorp span{display:flex;flex-direction:column;gap:2px;min-width:0}
+#mzth .pb-dorpw{grid-area:dorp;display:flex;flex-direction:column;gap:6px;min-width:0}
+#mzth .pb-dorp{min-height:64px;box-sizing:border-box;display:flex;align-items:center;gap:12px;border:2px solid var(--z);background:var(--z);color:var(--c);padding:10px 12px}
+#mzth .pb-dorp i{flex:none;width:44px;height:44px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;color:var(--m)}
+#mzth .pb-dorp>span{display:flex;flex-direction:column;gap:2px;min-width:0}
 #mzth .pb-dorp small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
 #mzth .pb-dorp b{font-size:14px;line-height:1.3}
+#mzth .pb-kies{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--s)}
+#mzth .pb-kies button{font:inherit;font-weight:800;font-size:12px;color:var(--z);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+#mzth .pb-zoekd{display:flex;flex-direction:column;gap:6px}
+#mzth .pb-zoekd[hidden]{display:none}
+#mzth .pb-zoekd label{font-size:12px;font-weight:800}
+#mzth .pb-zoekd input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--z);background:#fff;color:#1A1E45;box-shadow:4px 4px 0 var(--y)}
+#mzth .pb-zoekd ul{display:flex;flex-direction:column}
+#mzth .pb-zoekd li button{width:100%;text-align:left;font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:6px 10px;border:0;border-bottom:1px solid var(--z);background:none;color:var(--z);cursor:pointer}
+#mzth .pb-zoekd li button small{font-weight:600;color:var(--s);margin-left:6px}
+#mzth .pb-zoekd li button:hover{background:var(--y);color:#1A1E45}
 #mzth .pb-vandaag{grid-area:vandaag;display:flex;flex-direction:column}
 #mzth .pb-vandaag ul{margin-top:8px;border-top:2px solid var(--z);border-bottom:2px solid var(--z)}
 #mzth .pb-vandaag li+li{border-top:1px solid var(--z)}
@@ -81,7 +92,7 @@
 #mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel weet" "vandaag puzzel peiling" "foto foto foto" "week week boek" "verder verder verder"}
 #mzth .pb-groet h1{font-size:52px;line-height:1}
 #mzth .pb-groet p{font-size:18px}
-#mzth .pb-dorp{align-self:end}
+#mzth .pb-dorpw{align-self:end}
 #mzth .pb-puz,#mzth .pb-vandaag{align-self:start}
 #mzth .pb-puz h2{font-size:28px}
 #mzth .pb-weet h2{font-size:22px}

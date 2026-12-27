@@ -48,6 +48,18 @@ function proef(){
   if(h){ul.insertAdjacentHTML('afterbegin',h);while(ul.children.length>4)ul.removeChild(ul.lastChild)}
   if(!ul.children.length)ul.parentNode.hidden=true});
  else if(ul&&!ul.children.length)ul.parentNode.hidden=true;
+ /* dorpsbalk: jouw dorp (bewaard op dit apparaat) of het dorp van vandaag */
+ var dw=q('[data-pb-dorp]');if(dw){var zet=function(x,eigen){var a=dw.querySelector('.pb-dorp');a.href='https://live.moza.nu/'+x.s+'/?utm_source=moza&utm_medium=voorpagina';dw.querySelector('[data-pb-dn]').textContent=x.n;
+   var dv=dw.querySelector('[data-pb-dvd]');dv.textContent=eigen?'Jouw dorp':'Dorp van vandaag';dw.querySelector('[data-pb-kies]').textContent=eigen?'Ander dorp':'Kies jouw dorp';
+   if(!eigen)return;fetch('https://live.moza.nu/'+x.s+'/kort.json').then(function(r){return r.ok?r.json():null}).then(function(k){if(!k)return;dw.querySelector('[data-pb-temp]').textContent=k.t!=null?k.t+'°':'';var b=(k.b&&k.b.s!=='nieuws'&&k.b.x)||(k.wt?k.wt.charAt(0).toUpperCase()+k.wt.slice(1):'')||'Brand, weer, zee en bevingen';dw.querySelector('[data-pb-db]').textContent=b}).catch(function(){})};
+  var mijn=null;try{var m=/[?&]dorp=([a-z0-9-]+)/.exec(location.search);mijn=JSON.parse(localStorage.getItem('mz-dorp')||'null');if(m&&(!mijn||mijn.s!==m[1]))mijn={s:m[1],n:m[1].replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}}catch(x){}
+  if(mijn&&mijn.s)zet(mijn,1);
+  var zd=dw.querySelector('.pb-zoekd'),inp=zd.querySelector('input'),ul2=zd.querySelector('ul'),Z=null;
+  var toon=function(){var v=inp.value.trim().toLowerCase();if(!Z||v.length<2){ul2.innerHTML='';return}var r=Z.filter(function(x){return (x.n+' '+(x.o||'')).toLowerCase().indexOf(v)>-1}).sort(function(a,b){return (a.n.toLowerCase().indexOf(v)!==0)-(b.n.toLowerCase().indexOf(v)!==0)}).slice(0,6);
+   ul2.innerHTML=r.map(function(x){return '<li><button type="button" data-s="'+esc(x.s)+'" data-n="'+esc(x.n)+'">'+esc(x.n)+'<small>'+esc(x.c+(x.g?' · '+x.g:''))+'</small></button></li>'}).join('')||'<li style="padding:8px 0;font-size:14px">Geen dorp gevonden</li>'};
+  dw.querySelector('[data-pb-kies]').addEventListener('click',function(){zd.hidden=!zd.hidden;if(!zd.hidden){inp.focus();if(!Z)fetch('https://live.moza.nu/zoek.json').then(function(r){return r.json()}).then(function(j){Z=j;toon()})}});
+  inp.addEventListener('input',toon);
+  ul2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};try{localStorage.setItem('mz-dorp',JSON.stringify(x))}catch(y){}zd.hidden=true;inp.value='';ul2.innerHTML='';zet(x,1);ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
  /* weet jij het */
  qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
  /* weekbalk */

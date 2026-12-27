@@ -20,6 +20,9 @@ with sync_playwright() as p:
         sz = []; c.on('Network.loadingFinished', lambda e: sz.append(e['encodedDataLength']))
     pg.add_init_script("%swindow.__l=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__l.push([Math.round(e.startTime),(e.element&&(e.element.tagName+'.'+e.element.className)||'').slice(0,50)]))).observe({type:'largest-contentful-paint',buffered:true});window.__s=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)__s+=e.value})).observe({type:'layout-shift',buffered:true})" % (''))
     pg.goto('https://www.moza.nu/' + ('' if 'oud' in opt else 'nieuwe-voorpagina' + ('?proef=1' if 'proef' in opt else '')), wait_until='load', timeout=120000); pg.wait_for_timeout(8000)
+    if 'kies' in opt:
+        pg.click('[data-pb-kies]'); pg.fill('#pb-dz', 'hila'); pg.wait_for_timeout(3000); pg.click('[data-pb-dl] button'); pg.wait_for_timeout(3000)
+        print('dorp', pg.evaluate("[document.querySelector('.pb-dorp').innerText, document.querySelector('.pb-kies').innerText, localStorage.getItem('mz-dorp')]"))
     if 'dark' in opt: pg.evaluate("document.documentElement.classList.add('moza-dark')")
     print(pg.evaluate("({fcp:Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime),lcp:__l,cls:+__s.toFixed(3),load:Math.round(performance.timing.loadEventEnd-performance.timing.navigationStart),wacht:window.__mzWacht,breed:document.documentElement.scrollWidth,hoog:document.documentElement.scrollHeight,er:!!document.getElementById('mzth')})"))
     if 'traag' in opt: print('verzoeken', len(sz), 'kB', round(sum(sz)/1024))
