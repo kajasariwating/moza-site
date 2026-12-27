@@ -221,3 +221,6 @@ html.moza-dark #mzth .pb-pbar i.vol{background:#FFDD57}
 @media (max-width:420px){#mzth .pb-pex{grid-template-columns:1fr}}
 #mzth .pb-pzv .vn,html.moza-dark #mzth .pb-pzv .vn{background:#1A1E45;color:#FFDD57;border-color:#1A1E45}html.moza-dark #mzth .pb-pzv .vn{background:#FFDD57;color:#1A1E45}
 @media (min-width:980px){#mzth .pb-meer{grid-template-columns:repeat(3,minmax(0,1fr))!important}#mzth .pb-meer>.mzvl{grid-column:auto!important;min-width:0}#mzth .pb-meer>.mzvl .mzvl-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#mzth .pb-pex .ds{font-size:13px;line-height:1.35;color:#4A4E75}
+#mzth .pb-pex{align-items:start}
+#mzth .pb-pex a{height:auto}
