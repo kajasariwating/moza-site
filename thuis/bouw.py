@@ -262,7 +262,12 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer=''):
     lst = ''.join(f'<div data-pb-lijst="{k}"{"" if k == 0 else " hidden"}><span class="pb-dh">{"Vandaag" if k == 0 else "Morgen" if k == 1 else DAGL[(NU.weekday() + k) % 7].capitalize()}</span>'
       + (''.join(f'<a href="{e(u)}">{f"<small>{t}</small>" if t else ""}<span>{e(w)}</span></a>' for t, w, u in wk[k]) or '<span class="niets">Niets in de agenda op deze dag.</span>') + '</div>' for k in range(7))
     o.append(f'<section class="pb-week" data-b="week" aria-label="Deze week te doen">{ky("Deze week te doen")}<div class="pb-dagen">{dg}</div><div class="pb-lijst">{lst}</div><a class="pb-a" href="/evenementen">Hele agenda</a></section>')
-    if bk:
+    lw = {i['fullUrl'] for i in [h] + lijst + nb if rub(i) == 'Leeswijzer'}
+    if any(u in lw or 'leeswijzer' in u for _, u in vd):
+        # staat de Leeswijzer al bovenaan, dan geen tweede boekentip maar iets uit eigen huis
+        hs = [x for x in HUIS if x[0] not in ('Kennisbank', 'Peilingen', 'Boekenplank')]; a_, b_, u_, _ = hs[NU.toordinal() % len(hs)]
+        o.append(f'<a class="pb-boek pb-huis" data-b="uit eigen huis" href="{u_}"><span class="tx"><span class="pb-ky" style="color:inherit">Uit eigen huis</span><h2>{e(a_)}</h2><span class="ds">{e(b_)}</span><span class="pb-knop">Bekijk {e(a_)}</span></span></a>')
+    elif bk:
         t, pr, u, i = bk[0]
         o.append(f'<a class="pb-boek" data-b="boek" href="{e(u)}"><span class="im"><img src="{e(beeld(i, 300))}" alt="Omslag van {e(t)}" loading="lazy" decoding="async"></span><span class="tx"><span class="pb-ky" style="color:inherit">Boek van de dag</span><h2>{e(t)}</h2><span class="pr">{pr}</span><span class="pb-knop">Bekijk in de Toko Buku</span></span></a>')
     ch = [('Kennisbank', '/weten'), ('Begrippen', '/begrippen'), ('Jaartallen', '/jaartallen'), ('Kaarten', '/kaarten'), ('Dorpen', 'https://live.moza.nu/'), ('Beeldbank', '/beeldbank')]

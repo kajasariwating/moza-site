@@ -156,3 +156,8 @@ html:not(.moza-dark) #mzth .pb-steun{background:#1A1E45;color:#FBF6EE}
 @media (min-width:980px){#mzth .pb-meer{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}#mzth .pb-steun{grid-column:span 2}}
 html.moza-dark #mzth .pb-m:not(.pb-reis):not(.pb-steun){background:#23265A}
 html.moza-dark #mzth .pb-steun{background:#0F1130;color:#FBF6EE}
+#mzth .pb-huis{background:var(--m);box-shadow:6px 6px 0 var(--b);min-height:140px}
+#mzth .pb-huis .tx{gap:8px}
+#mzth .pb-huis h2{font-size:26px}
+#mzth .pb-huis .ds{font-size:15px;font-weight:600}
+#mzth .pb-huis .pb-knop{margin-top:auto}
