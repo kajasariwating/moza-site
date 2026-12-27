@@ -95,10 +95,16 @@
     }
   }
 
-  /* De tekst in elke zoekbalk. De site zet hem soms zelf terug, dus kijken we een paar keer. */
+  /* De tekst in elke zoekbalk: "Zoek of stel een vraag". De kop wisselt zelf steeds tussen zoekwoorden (footer.html, "Zoek bijvoorbeeld"),
+     dus zetten we de tekst terug zodra die verandert. Op telefoon is de balk een knop met een span (.zv-m). */
+  function houd(el, zet) {
+    zet(); if (el.__mzv) return; el.__mzv = 1;
+    new MutationObserver(zet).observe(el, { attributes: true, attributeFilter: ['placeholder'], childList: true, characterData: true, subtree: true });
+  }
   function balk() {
     [].forEach.call(document.querySelectorAll('.moza-toko input[name="q"],.mz-search input[name="q"],.mzs-hero .mzs-slot input'), function (i) {
-      var k = /\s{2}(⌘K|Ctrl K)$/.exec(i.placeholder), n = BALK + (k ? k[0] : ''); if (i.placeholder !== n) i.placeholder = n; });
+      houd(i, function () { var k = /\s{2}(⌘K|Ctrl K)$/.exec(i.placeholder), n = BALK + (k ? k[0] : ''); if (i.placeholder !== n) i.placeholder = n; }); });
+    [].forEach.call(document.querySelectorAll('.zv-m span'), function (s) { houd(s, function () { if (s.textContent !== BALK) s.textContent = BALK; }); });
   }
   function link(x) { return '/search?q=' + encodeURIComponent(x); }
 
@@ -128,7 +134,7 @@
   }
 
   function start() {
-    balk(); [500, 1700, 4000].forEach(function (ms) { setTimeout(balk, ms); });
+    balk(); [500, 1700, 4000, 8000].forEach(function (ms) { setTimeout(balk, ms); });
     document.addEventListener('focusin', function (e) { balk(); if (e.target.matches && e.target.matches('.mz-search input[name="q"]')) vak(e.target); });
     document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('.mz-search input[name="q"]')) vak(e.target); });
     if (/^\/search\/?$/.test(location.pathname)) zoekpagina();
