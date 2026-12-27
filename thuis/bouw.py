@@ -162,6 +162,30 @@ def op_deze_dag():
     for i, m, d, j, t, _ in re.findall(r"\['([\w-]+)',(\d+),(\d+),(\d+),'((?:[^'\\]|\\.)*)',(\d)\]", s[a:a + 30000]):
         if int(m) == NU.month and int(d) == NU.day: return (f'Op deze dag in {j}: {t}', f'/jaartallen#{i}')
     return None
+GEZIEN = {}
+def huis_nieuw():
+    """Nieuwe organisaties (lijst in bron/footer.html) en nieuw onderzoek (/onderzoek) hebben geen datum.
+    Daarom houden we bij wanneer we ze voor het eerst zagen, in live.moza.nu/huis-gezien.json."""
+    oud = of('huis-gezien', lambda: js('https://live.moza.nu/huis-gezien.json'), None)
+    eerste = not oud; oud = oud or {'org': {}, 'oz': {}}; vd = NU.strftime('%Y-%m-%d'); r = []
+    f = (HIER.parent / 'bron' / 'footer.html').read_text(); a = f.index('var ORGS=[')
+    org = {m[0]: (m[1], m[2]) for m in re.findall(r'\["([a-z0-9-]+)","((?:[^"\\]|\\.)*)","[a-z]+","[^"]*",\[[^\]]*\],"((?:[^"\\]|\\.)*)"', f[a:a + 400000])}
+    t = haal(W + '/onderzoek'); b = t.find('var D=[', t.find('id="mzo-js"')); c = re.search(r'\]\s*;\s*var TH\s*=', t[b:]).start()
+    oz = {(x.get('u') or x['ti'])[:200]: x for x in json.loads(t[b + 6:b + c + 1])}
+    for soort, alles in (('org', org), ('oz', oz)):
+        for k in alles:
+            if k not in oud[soort]: oud[soort][k] = '2000-01-01' if eerste else vd
+    GEZIEN.update(oud)
+    gis = (NU - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+    no = [k for k in org if oud['org'][k] >= gis]
+    if no:
+        n, plaats = org[no[-1]]
+        r.append((f'Nieuw bij de organisaties: {n}' + (f' in {plaats}' if plaats and plaats not in n else ''), f'/organisaties#org-{no[-1]}'))
+    nz = [k for k in oz if oud['oz'][k] >= gis]
+    if nz:
+        x = oz[nz[-1]]; r.append((f'Nieuw onderzoek: {x["ti"]}' + (f' ({x["au"]})' if x.get('au') else ''), '/onderzoek'))
+    return r
+
 def aanvullers(titels):
     """Echte regels voor 'Vandaag en sinds gisteren' als er weinig gebeurt. Volgorde = voorrang."""
     nu = NU.timestamp() * 1000; r = []
@@ -201,6 +225,8 @@ def aanvullers(titels):
                 waar = ('de Molukse wijk in ' if k.startswith('molukse-wijk-') else 'de Molukse wijken in ') + m[1].replace('-', ' ').title() if m else 'de Molukse wijken'
                 return (f'Lezer vulde info aan over {waar}', f'/kennisbank/{k}')
     for f in (wk, ag, bb, ml, jb, mg): p(f)
+    try: r[1:1] = huis_nieuw()
+    except Exception as x: print('huis nieuw', x)
     return r
 
 KEC_BEKEND = ('Leihitu', 'Leihitu Barat', 'Salahutu', 'Pulau Haruku', 'Saparua', 'Saparua Timur', 'Nusalaut', 'Teluk Ambon', 'Leitimur Selatan', 'Kairatu', 'Kairatu Barat', 'Amahai', 'Teon Nila Serua')
@@ -357,3 +383,4 @@ if __name__ == '__main__':
         if not c.exists(): raise
         s = c.read_text()
     (uit / 'thuis.js').write_text(s); print('thuis.js', len(s))
+    if GEZIEN: (uit / 'huis-gezien.json').write_text(json.dumps(GEZIEN, ensure_ascii=False, separators=(',', ':')))
