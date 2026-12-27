@@ -13,7 +13,7 @@
     rustig: 'Dat gaat even te snel. Wacht een minuut en stel je vraag opnieuw.',
     dag: 'Je hebt vandaag al veel vragen gesteld. Morgen kun je weer verder.',
     lang: 'Je vraag is te lang. Houd het onder de 300 tekens.',
-    storing: 'Het lukt nu niet om een antwoord te maken. Hieronder staan wel artikelen.'
+    storing: 'Het lukt nu niet om een antwoord te maken. Probeer het straks opnieuw of zoek op één woord.'
   };
   var CSS = '.mzv,.mzv-zoek{--i:#1A1E45;--v:#fff;--r:#1A1E45;--s:#FFDD57;--l:#2A339C;--z:#4A4E74;--f:#FBF6EE;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--i);box-sizing:border-box}' +
     'html.moza-dark .mzv,html.moza-dark .mzv-zoek{--i:#ECECF1;--v:#23265A;--r:#8F95C9;--s:#8F95C9;--l:#FFDD57;--z:#C5C8E2;--f:#16183A}' +
@@ -33,7 +33,9 @@
     '.mzv-zoek{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:16px 0 4px;padding:13px 16px;border:2px solid #1A1E45;background:#FFDD57;color:#1A1E45;cursor:pointer;text-align:left;font:500 16px/1.35 "Hanken Grotesk",system-ui,sans-serif}.mzv-zoek b{display:block;font-weight:900;font-size:18px}.mzv-zoek span{overflow-wrap:anywhere}' +
     '.mzv h2::before,.mzv h2::after,.mzv h3::before,.mzv h3::after{content:none!important}.mzv h2,.mzv h3{border:0!important;padding:0!important}.mzv input,.mzv input:focus{outline:0!important;box-shadow:none!important}.mzv{margin:0 0 28px}.mz-search .mzv-zoek{margin:12px 0 4px}@media(max-width:480px){.mzv{padding:18px 16px}.mzv p{font-size:17px!important}.mzv .v-go{padding:0 16px}}' +
     '.mz-search a.mzv-zoek{box-sizing:border-box;text-decoration:none!important;color:#1A1E45!important}.mzv-kop{display:block;margin:14px 0 8px;font:900 16px/1.3 "Hanken Grotesk",system-ui,sans-serif}' +
-    '.mz-search a.mzv-vb{display:inline-block;margin:0 8px 8px 0;padding:10px 14px;border:2px solid #1A1E45;background:#FFDD57;color:#1A1E45!important;text-decoration:none!important;font:700 16px/1.25 "Hanken Grotesk",system-ui,sans-serif}.mzv-chips{margin-top:10px!important}';
+    '.mz-search a.mzv-vb{display:inline-block;margin:0 8px 8px 0;padding:10px 14px;border:2px solid #1A1E45;background:#FFDD57;color:#1A1E45!important;text-decoration:none!important;font:700 16px/1.25 "Hanken Grotesk",system-ui,sans-serif}.mzv-chips{margin-top:10px!important}' +
+    /* de gewone zoekfunctie vindt bij een hele vraag vaak niets; die melding hoort niet onder een antwoord */
+    '.mzs-body:has(>.mzv)>.mzs-empty,.mzs-body:has(>.mzv)>.mzs-explore,.mzs-body:has(>.mzv):has(>.mzs-empty:not([hidden]))>.mzs-head{display:none!important}';
 
   function maak(tag, klas, tekst) { var e = document.createElement(tag); if (klas) e.className = klas; if (tekst != null) e.textContent = tekst; return e; }
   function stijl() { if (!document.getElementById('mz-vraag-css')) { var s = maak('style'); s.id = 'mz-vraag-css'; s.textContent = CSS; document.head.appendChild(s); } }
@@ -84,6 +86,7 @@
       }
       d.alineas.forEach(function (a) { var p = maak('p', '', a.tekst); a.bronnen.forEach(function (n) { var b = d.bronnen[n - 1]; if (!b) return; var x = maak('a', 'v-n', n); x.href = veiligPad(b.u); x.setAttribute('aria-label', 'Bron ' + n + ': ' + b.t); p.appendChild(document.createTextNode(' ')); p.appendChild(x); }); uit.appendChild(p); });
       lijst('Hier komt het vandaan', d.bronnen, true);
+      lijst('Meer hierover', d.meer);
       uit.appendChild(maak('p', 'v-ai', 'Dit antwoord is geschreven door AI, met artikelen van MOZA.nu als bron. Er kan een fout in zitten. Lees het artikel als je zeker wilt zijn.'));
       var o = maak('div', 'v-oo'); o.appendChild(maak('span', '', 'Klopt dit?'));
       [['Ja', true], ['Nee', false]].forEach(function (k) { var b = maak('button', '', k[0]); b.type = 'button'; b.addEventListener('click', function () { stuur('/oordeel', { id: d.id, goed: k[1] }); meet(k[1] ? 'goed' : 'klopt niet'); o.textContent = k[1] ? 'Fijn, dank je wel.' : 'Dank je. De redactie kijkt ernaar.'; }); o.appendChild(b); });

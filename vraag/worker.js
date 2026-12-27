@@ -162,7 +162,7 @@ const mis = (env, v, reden) => env.DB.prepare('INSERT INTO gemist(vraag,reden,da
   .bind(zonderGegevens(v), reden, vandaag()).run();
 
 async function beantwoord(env, ctx, req, vraag) {
-  const dag = vandaag(), sleutel = await hash('v3', dag + norm(vraag));
+  const dag = vandaag(), sleutel = await hash('v4', dag + norm(vraag));
   const oud = await env.DB.prepare('SELECT json FROM antwoord WHERE k=?').bind(sleutel).first();
   if (oud) return JSON.parse(oud.json);
 
@@ -189,7 +189,8 @@ async function beantwoord(env, ctx, req, vraag) {
     const alineas = a && a.gevonden ? a.alineas.map((x) => ({ tekst: netjes(x.tekst), n: x.bronnen.filter((n) => bronnen[n - 1]) })).filter((x) => x.tekst && x.n.length) : [];
     if (alineas.length) {
       const lijst = uniek(alineas.flatMap((x) => x.n.map((n) => bronnen[n - 1])));
-      uit = { soort: 'antwoord', id: sleutel, alineas: alineas.map((x) => ({ tekst: x.tekst, bronnen: [...new Set(x.n.map((n) => lijst.findIndex((b) => b.u === bronnen[n - 1].u) + 1))] })), bronnen: lijst.map(kaart) };
+      uit = { soort: 'antwoord', id: sleutel, alineas: alineas.map((x) => ({ tekst: x.tekst, bronnen: [...new Set(x.n.map((n) => lijst.findIndex((b) => b.u === bronnen[n - 1].u) + 1))] })), bronnen: lijst.map(kaart),
+        meer: uniek(bronnen.filter((b) => b.soort !== 'agenda' && !lijst.some((x) => x.u === b.u) && termen.some((x) => raakt(b.titel, x)))).slice(0, 5).map(kaart) };
     } else {
       uit = { soort: 'geen', alineas: [], bronnen: uniek(bronnen.filter((b) => b.soort !== 'agenda' && termen.some((x) => raakt(b.titel, x)))).slice(0, 3).map(kaart) };
       ctx.waitUntil(mis(env, vraag, 'geen antwoord'));
