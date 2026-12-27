@@ -291,7 +291,7 @@ def proef_meer(gel, tn):
              '<li><span><b>Mijn MOZA</b>Bewaar verhalen voor later</span><a href="/mijn-moza">Log in</a></li></ul></section>')
     return ''.join(o) + '</div>'
 
-def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer=''):
+def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'
     nu = NU.timestamp() * 1000
     vers = sorted((i for i in [h] + lijst + nb if nu - i['publishOn'] < 36 * 36e5), key=lambda i: -i['publishOn'])[:1]
@@ -329,7 +329,11 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer=''):
         t, pr, u, i = bk[0]
         o.append(f'<a class="pb-boek" data-b="boek" href="{e(u)}"><span class="im"><img src="{e(beeld(i, 300))}" alt="Omslag van {e(t)}" loading="lazy" decoding="async"></span><span class="tx"><span class="pb-ky" style="color:inherit">Boek van de dag</span><h2>{e(t)}</h2><span class="pr">{pr}</span><span class="pb-knop">Bekijk in de Toko Buku</span></span></a>')
     ch = [('Kennisbank', '/weten'), ('Begrippen', '/begrippen'), ('Jaartallen', '/jaartallen'), ('Kaarten', '/kaarten'), ('Dorpen', 'https://live.moza.nu/'), ('Beeldbank', '/beeldbank')]
+    desk = desk or {}
+    if desk.get('nt'): o.append(f'<div class="pb-desk pb-dnt">{desk["nt"]}</div>')
+    if desk.get('ar'): o.append(f'<div class="pb-desk pb-dar">{desk["ar"]}</div>')
     o.append(meer)
+    if desk.get('bl'): o.append(f'<div class="pb-desk pb-dbl">{desk["bl"]}</div>')
     o.append(f'<nav class="pb-verder" data-b="verder" aria-label="Verder op MOZA.nu">{ky("Verder op MOZA.nu")}<div class="pb-chips">' + ''.join(f'<a href="{u}">{t}</a>' for t, u in ch) + '<a class="al" href="/lezen">Alle verhalen →</a></div></nav></div>')
     return ''.join(o)
 
@@ -397,7 +401,13 @@ def bouw():
       + '<div class="geef zw">' + reportage() + '<h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. Verhalen maken we ook als er geen geld voor is. Met jouw steun kunnen we vaker op pad, hier en op de Molukken.</p><div class="gk"><a class="btn ge" href="/maandelijks-doneren">Word vaste donateur →</a><a class="lnk" href="/doneer">Of geef één keer →</a></div></div></div></section>')
     o.append('<section class="vak lui" data-b="volgen" aria-labelledby="th-bl"><h2 id="th-bl" style="margin-bottom:14px">Blijf op de hoogte</h2><div class="blijf"><div class="krt blk"><h3>Nieuwsbrief</h3><p>Elke donderdag het belangrijkste over Molukkers in je mailbox.</p><a class="btn bl" href="/lezen#mzf-nb">Schrijf je in →</a></div><div class="krt blk"><h3>WhatsApp-kanaal</h3><p>Het laatste Molukse nieuws op je telefoon.</p><a class="btn ge" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg MOZA →</a></div><div class="krt blk"><h3>Mijn MOZA</h3><p>Bewaar verhalen en lees ze later terug.</p><a class="btn wi" href="/mijn-moza">Log in →</a></div></div></section></div>')
     css = re.sub(r'\s*\n\s*', '', kleur((HIER / 'stijl.css').read_text()))
-    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn))}, None)
+    def oud(k):
+        x = next((x for x in o if f'data-b="{k}"' in x), '')
+        return kleur(x[:-6] if x.endswith('</section></div>') else x)
+    ar = oud('archief')
+    if gel: ar = re.sub(r'<div class="krt nb"><h3>Net vastgelegd</h3><ul class="rij">.*?</ul>', '<div class="krt nb"><h3>Meest gelezen</h3><ul class="rij">' + ''.join(f'<li><a href="{e(u)}"><span class="st">{k + 1}</span><b>{e(t)}</b></a></li>' for k, (u, t) in enumerate(gel[:4])) + '</ul>', ar, flags=re.S)
+    desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen')}
+    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
     data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
     reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)

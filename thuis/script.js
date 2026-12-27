@@ -74,7 +74,7 @@ function proef(){
   stip();st.addEventListener('scroll',function(){clearTimeout(st.__t);st.__t=setTimeout(stip,80)},{passive:true});
   qa('[data-pb-pijl]').forEach(function(b){b.addEventListener('click',function(){st.__aan=1;st.scrollBy({left:(+b.getAttribute('data-pb-pijl'))*(K[1]?K[1].offsetWidth+14:240),behavior:'smooth'})})})}
 }
-function tijd(){var e=T.querySelector('[data-tijd]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(x){}}
+function tijd(){var L=T.querySelectorAll('[data-tijd]');if(!L.length)return;try{var t=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date());[].forEach.call(L,function(e){e.textContent=t})}catch(x){}}
 function ev(n,p){try{if(window.plausible)window.plausible(n,{props:p})}catch(e){}}
 function leef(){
  /* reisblok links op brede schermen: zelfde blok als op de huidige voorpagina, bouw.py haalt het uit bron/footer.html */

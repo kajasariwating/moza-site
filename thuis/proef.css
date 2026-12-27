@@ -1,4 +1,5 @@
 #mzth .pb{--b:#2A339C;--y:#FFDD57;--r:#EE6AA4;--m:#8EE6C4;--z:#1A1E45;--c:#FBF6EE;--s:#4A4E75;background:var(--c);color:var(--z);padding:22px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"groet" "dorp" "vandaag" "puzzel" "weet" "peiling" "foto" "week" "boek" "meer" "verder"}
+#mzth .pb-desk{display:none}
 #mzth .pb-ky{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
 #mzth .pb-groet{grid-area:groet;display:flex;flex-direction:column;gap:6px}
 #mzth .pb-groet h1{font-size:32px;line-height:1.02;font-weight:900;letter-spacing:-.03em}
@@ -89,7 +90,7 @@
 #mzth .pb-chips a:hover{background:var(--y)}
 #mzth .pb-chips a.al{background:var(--z);color:var(--y)}
 @media (min-width:980px){
-#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel weet" "vandaag puzzel peiling" "foto foto foto" "week week boek" "meer meer meer" "verder verder verder"}
+#mzth .pb{max-width:1248px;margin:0 auto;padding:36px 24px 56px;column-gap:24px;row-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"groet groet dorp" "vandaag puzzel weet" "vandaag puzzel peiling" "dnt dnt dnt" "week week boek" "dar dar dar" "meer meer meer" "dbl dbl dbl" "verder verder verder"}
 #mzth .pb-groet h1{font-size:52px;line-height:1}
 #mzth .pb-groet p{font-size:18px}
 #mzth .pb-dorpw{align-self:end}
@@ -170,3 +171,10 @@ html.moza-dark #mzth .pb-steun{background:#0F1130;color:#FBF6EE}
 #mzth .pb-vriend .pb-a2 a{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 #mzth .pb-reis .pb-ky{color:#2A339C}
+@media (min-width:980px){
+#mzth .pb-desk{display:block;min-width:0}
+#mzth .pb-dnt{grid-area:dnt}#mzth .pb-dar{grid-area:dar}#mzth .pb-dbl{grid-area:dbl}
+#mzth .pb-desk>.vak{padding:0;max-width:none;margin:0}
+#mzth .pb-foto,#mzth .pb-gel,#mzth .pb-blijf{display:none}
+#mzth .pb-meer{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
