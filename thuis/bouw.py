@@ -225,7 +225,14 @@ def aanvullers(titels):
                 m = re.match(r'molukse-wijk-(.+)-geschiedenis$', k) or re.match(r'molukse-wijken-in-(.+)$', k)
                 waar = ('de Molukse wijk in ' if k.startswith('molukse-wijk-') else 'de Molukse wijken in ') + m[1].replace('-', ' ').title() if m else 'de Molukse wijken'
                 return (f'Lezer vulde info aan over {waar}', f'/kennisbank/{k}')
-    for f in (wk, bb, ml, jb, mg): p(f)  # agenda telt niet mee: die heeft een eigen blok
+    def fs():
+        # een pasar malam of festival in de agenda staat ook in het festivaloverzicht: dat telt wel mee
+        a = [x for x in js(W + '/evenementen?format=json').get('upcoming') or [] if 'Festival & pasar' in (x.get('categories') or [])
+             and nu - x.get('addedOn', 0) < 48 * 36e5 and (x.get('location') or {}).get('addressCountry') in ('Netherlands', 'Nederland')]
+        if a:
+            x = max(a, key=lambda x: x['addedOn']); plek = ((x.get('location') or {}).get('addressLine2') or '').split(',')[0].strip()
+            return (f'Nieuw in het festivaloverzicht: {x["title"].split(":")[0]}' + (f' in {plek}' if plek and plek.lower() not in x['title'].lower() else ''), '/lezen/jaaroverzicht-molukse-festivals-en-pasar-malams')
+    for f in (wk, fs, bb, ml, jb, mg): p(f)  # gewone agenda telt niet mee: die heeft een eigen blok
     try: r[1 if r and 'wijk' in r[0][0] else 0:1 if r and 'wijk' in r[0][0] else 0] = huis_nieuw()
     except Exception as x: print('huis nieuw', x)
     return r
