@@ -3464,3 +3464,23 @@ function zet(){var n=0;[].forEach.call(document.querySelectorAll('.form-item'),f
 var k=0;(function t(){if(zet()<4&&++k<40)setTimeout(t,250)})();
 })();
 </script>
+<script id="mz-dorp-terug-js">
+/* Raad het dorp vanuit de dagpuzzel op de voorpagina: knop terug in het eindscherm. */
+(function(){
+if(!/^\/spellen\/raad-het-dorp/.test(location.pathname))return;
+var m=location.search.match(/[?&]terug=([^&]+)/);if(!m)return;
+var t;try{t=decodeURIComponent(m[1])}catch(e){return}
+if(!/^\/(?!\/)/.test(t))return;
+var n=0;(function kijk(){
+ var f=document.querySelector('iframe[srcdoc]'),d=null;try{d=f&&f.contentDocument}catch(e){}
+ var v=d&&d.getElementById('vensterEinde');
+ if(v&&!d.getElementById('mzTerug')){
+  var w=d.createElement('div');w.className='knoppen';w.style.marginTop='0';
+  var a=d.createElement('a');a.id='mzTerug';a.className='knop hoofd';a.href=t;a.target='_top';
+  a.textContent='← Terug naar de dagpuzzel';a.style.cssText='background:#FFDD57;color:#1A1E45;width:100%;justify-content:center';
+  w.appendChild(a);var h=v.querySelector('#eTitel');(h&&h.parentNode||v).insertBefore(w,h?h.nextSibling:v.firstChild);
+ }
+ if(++n<1800)setTimeout(kijk,v?2000:400);
+})();
+})();
+</script>
