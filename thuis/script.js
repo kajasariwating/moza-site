@@ -66,9 +66,39 @@ function proef(){
  var vr=q('.pb-vriend');if(vr&&window.MZ&&MZ.donStand)try{MZ.donStand(vr)}catch(x){}
  /* peiling: het MOZA-panel zoals onder artikelen (meteen een antwoord kiezen), anders de peiling die het eerst sluit */
  var pl=q('.pb-peil');if(pl){var zp=function(){var M=window.MZPOLL;if(!M)return false;var k=M.panelCard&&M.panelCard('erkenning');
-   if(k){k.classList.add('pb-peilk');pl.parentNode.replaceChild(k,pl);return true}
+   if(k){k.classList.add('pb-peilk');k.insertAdjacentHTML('beforeend','<span class="pb-pex"><a href="/erkenning"><small>Meer weten</small><b>Dossier: van excuses naar erkenning →</b></a><a href="/lezen/uitkomst-peiling-onderzoek-75-jaar-molukkers"><small>Uitslag vorige peiling · 176 reacties</small><b>Waren de excuses voldoende?</b><span class="br"><i style="width:70%"></i></span><span class="bt">70% zegt nee →</span></a></span>');pl.parentNode.replaceChild(k,pl);return true}
    var p=M.pick&&M.pick('',false);if(p){pl.querySelector('h2').textContent=p.q;pl.querySelector('p').textContent=(p.d?p.d+' · ':'')+(p.m||'').toLowerCase();var b=pl.querySelector('.pb-knop');b.href=p.u;b.addEventListener('click',function(){try{M.mark(p.u)}catch(x){}})}return true};
   if(!zp()){var nz=0;(function w(){if(!zp()&&++nz<20)setTimeout(w,250)})()}}
+ /* dagpuzzel: Dorp = Raad het dorp (leest de uitslag van dat spel), Woord en Jaar hier op de pagina */
+ var pzE=q('[data-puz]');if(pzE)try{(function(){
+  var PZ=JSON.parse(pzE.getAttribute('data-puz')),K='mz-dagpuzzel',KR='mz-dagpuzzel-reeks';
+  var dagStr=function(t){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam'}).format(t||new Date())};
+  var VD=dagStr(),GIS=dagStr(new Date(Date.now()-864e5));
+  var ls=function(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(x){return null}};
+  var S=ls(K);if(!S||S.d!==VD)S={d:VD,w:null,j:null};
+  var dorp=function(){var x=ls('mozaDorp.dag.v1'),n=new Date(Date.now()-6*36e5),dn=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,11,22))/864e5);return x&&x.dag===dn&&x.klaar?(x.gewonnen?1:0):null};
+  var NM={dorp:'Dorp',w:'Woord',j:'Jaar'},cel=function(k){return pzE.querySelector('[data-pz="'+k+'"]')},vr=pzE.querySelector('[data-pz-vraag]'),go=pzE.querySelector('[data-pz-go]');
+  var stand=function(){return {dorp:dorp(),w:S.w,j:S.j}};
+  var teken=function(){var st=stand(),n=0,nog=[];['dorp','w','j'].forEach(function(k,i){var c=cel(k),v=st[k];c.classList.toggle('af',v!==null);c.querySelector('span').textContent=v===null?(k==='dorp'?'Raad het dorp':k==='w'?'Wat betekent het?':'Welk jaar?'):(v?'Goed ✓':'Fout ✗');if(v!==null)n++;else nog.push(NM[k].toLowerCase());pzE.querySelectorAll('.pb-pbar i')[i].classList.toggle('vol',v!==null)});
+   var t=pzE.querySelector('[data-pz-st]');t.textContent=n===3?'Klaar voor vandaag. Morgen om 06:00 een nieuwe puzzel.':n?n+' van 3 gedaan · nog: '+nog.join(' en '):'Raad het dorp, weet wat een woord betekent en raad het jaar.';
+   go.textContent=n===3?'Deel je uitslag':n?'Ga verder met de puzzel':'Speel mee';
+   if(n===3){var R=ls(KR)||{};if(R.laatst!==VD){R.n=R.laatst===GIS?(R.n||0)+1:1;R.laatst=VD;ls(KR,R);ev('Dagpuzzel klaar',{reeks:String(R.n)})}}
+   var R2=ls(KR),re=pzE.querySelector('[data-pz-reeks]');if(R2&&(R2.laatst===VD||R2.laatst===GIS)&&R2.n){re.hidden=false;re.textContent='Reeks '+R2.n}};
+  var vraag=function(k){var x=PZ[k];if(!x)return;vr.hidden=false;var al=S[k]!==null;
+   vr.innerHTML='<p class="vq">'+(k==='w'?'Wat is <em>'+esc(x.q)+'</em>?':'In welk jaar? <b>'+esc(x.q)+'</b>')+'</p><div class="vo">'+x.a.map(function(a,i){return '<button type="button" data-i="'+i+'">'+esc(String(a))+'</button>'}).join('')+'</div><p class="vu" hidden></p>';
+   var B=[].slice.call(vr.querySelectorAll('.vo button')),U=vr.querySelector('.vu');
+   var klaar=function(gok){B.forEach(function(b,i){b.disabled=true;if(i===x.k)b.classList.add('goed');else if(i===gok)b.classList.add('fout')});
+    var nk=['w','j'].filter(function(z){return S[z]===null})[0];U.hidden=false;U.innerHTML=(gok===x.k?'<b>Goed!</b> ':'<b>Helaas.</b> ')+'<a href="'+x.u+'">Lees meer →</a>'+(nk?' <button type="button" class="vn">Volgende vraag</button>':dorp()===null?' <a class="vn" href="/spellen/raad-het-dorp">Nu het dorp →</a>':'');
+    var vn=U.querySelector('button.vn');if(vn)vn.addEventListener('click',function(){vraag(nk)})};
+   if(al)klaar(-1);else B.forEach(function(b){b.addEventListener('click',function(){var g=+b.getAttribute('data-i');S[k]=g===x.k?1:0;ls(K,S);ev('Dagpuzzel antwoord',{vraag:k,goed:String(S[k])});klaar(g);teken()})});
+   vr.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  ['w','j'].forEach(function(k){cel(k).addEventListener('click',function(e2){e2.preventDefault();vraag(k)})});
+  go.addEventListener('click',function(e2){var st=stand();var nk=['w','j'].filter(function(z){return st[z]===null})[0];
+   if(nk){e2.preventDefault();vraag(nk);return}
+   if(st.dorp===null){go.href='/spellen/raad-het-dorp';return}
+   e2.preventDefault();var d=new Date(VD+'T12:00:00'),txt='MOZA.nu dagpuzzel '+d.getDate()+' '+['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'][d.getMonth()]+'\n'+['dorp','w','j'].map(function(z){return NM[z]+' '+(st[z]?'🟩':'🟥')}).join(' ')+'\nSpeel mee op https://www.moza.nu';
+   if(navigator.share)navigator.share({text:txt}).catch(function(){});else location.href='https://wa.me/?text='+encodeURIComponent(txt)});
+  teken();window.addEventListener('focus',teken)})()}catch(x){}
  /* weet jij het */
  qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
  /* weekbalk */

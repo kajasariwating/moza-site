@@ -186,3 +186,37 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 #mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:none}
 @media (min-width:980px){#mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:list-item}}
 @media (min-width:980px){#mzth .pb-meer{align-items:stretch}#mzth .pb-vriend .pb-a2{margin-top:auto}}
+#mzth .pb-reeks{align-self:flex-start;font-size:12px;font-weight:900;background:var(--y);color:#1A1E45;border:2px solid #1A1E45;padding:2px 8px}
+#mzth .pb-pbar{display:flex;gap:6px}
+#mzth .pb-pbar i{flex:1;height:8px;background:#E8E1D3}
+#mzth .pb-pbar i.vol{background:#1A1E45}
+#mzth .pb-cel a.af span{text-decoration:none}
+#mzth .pb-cel a span{display:block}
+#mzth .pb-pzv{border-top:2px solid var(--z);padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--c)}
+#mzth .pb-pzv[hidden]{display:none}
+#mzth .pb-pzv .vq{font-size:17px;font-weight:700;line-height:1.3}
+#mzth .pb-pzv .vq em{font-family:Fraunces,Georgia,serif;font-weight:600}
+#mzth .pb-pzv .vo{display:flex;flex-direction:column;gap:6px}
+#mzth .pb-pzv .vo button{font:inherit;font-size:15px;font-weight:700;text-align:left;min-height:44px;padding:8px 12px;border:2px solid var(--z);background:#fff;color:#1A1E45;cursor:pointer}
+#mzth .pb-pzv .vo button:hover:not(:disabled){background:var(--y)}
+#mzth .pb-pzv .vo button.goed{background:var(--m)}
+#mzth .pb-pzv .vo button.fout{background:var(--r)}
+#mzth .pb-pzv .vo button:disabled{cursor:default}
+#mzth .pb-pzv .vu{font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#mzth .pb-pzv .vu a{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+#mzth .pb-pzv .vn{font:inherit;font-size:14px;font-weight:900;border:2px solid var(--z);background:var(--z);color:var(--y);padding:6px 12px;cursor:pointer;text-decoration:none!important}
+html.moza-dark #mzth .pb-pzv .vo button{background:#23265A;color:#FBF6EE}
+html.moza-dark #mzth .pb-pzv .vo button.goed{background:#8EE6C4;color:#1A1E45}
+html.moza-dark #mzth .pb-pzv .vo button.fout{background:#EE6AA4;color:#1A1E45}
+html.moza-dark #mzth .pb-pbar i{background:#3a3d70}
+html.moza-dark #mzth .pb-pbar i.vol{background:#FFDD57}
+#mzth .pb-pex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+#mzth .pb-pex a{display:flex;flex-direction:column;gap:3px;border:2px solid #1A1E45;background:#fff;color:#1A1E45;padding:8px 10px;text-decoration:none}
+#mzth .pb-pex a:hover{background:#FBF6EE}
+#mzth .pb-pex small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2A339C}
+#mzth .pb-pex b{font-size:14px;line-height:1.25}
+#mzth .pb-pex .br{display:block;height:8px;background:#E8E1D3;margin-top:4px}
+#mzth .pb-pex .br i{display:block;height:100%;background:#EE6AA4}
+#mzth .pb-pex .bt{font-size:13px;font-weight:800}
+@media (max-width:420px){#mzth .pb-pex{grid-template-columns:1fr}}
+#mzth .pb-pzv .vn,html.moza-dark #mzth .pb-pzv .vn{background:#1A1E45;color:#FFDD57;border-color:#1A1E45}html.moza-dark #mzth .pb-pzv .vn{background:#FFDD57;color:#1A1E45}

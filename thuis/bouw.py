@@ -303,6 +303,27 @@ def beeldbank_dag(ag_plekken):
     kort = lambda t: (t if len(t) <= 48 else t[:46].rsplit(' ', 1)[0] + '…')
     return [(kort(i['title']), (i.get('tags') or [''])[0], i['fullUrl'], i['assetUrl']) for i in kies[:3]]
 
+def dagpuzzel():
+    """Dagpuzzel: Dorp = Raad het dorp (eigen spel), Woord = wat betekent dit begrip, Jaar = in welk jaar gebeurde dit. Iedereen dezelfde vragen."""
+    import random
+    rnd = random.Random(NU.strftime('%Y%m%d'))
+    t = haal(W + '/begrippen'); B = []
+    for m in re.finditer(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', t, re.S):
+        w, d = kaal(m[1]), kaal(m[2])
+        if 2 < len(w) < 40 and len(d) > 25 and w.lower() not in d.lower()[:60]:
+            d = re.split(r'(?<=[.!?])\s', d)[0]
+            B.append((w, d if len(d) <= 110 else d[:107].rsplit(' ', 1)[0] + '…'))
+    w = rnd.choice(B); fout = rnd.sample([x for x in B if x[0] != w[0]], 2)
+    opt = [w[1]] + [x[1] for x in fout]; rnd.shuffle(opt)
+    h = (HIER.parent / 'bron' / 'header.html').read_text(); a = h.index('<script id="mz-toen-js">')
+    E = [x for x in re.findall(r"\['([\w-]+)',(\d+),(\d+),(\d+),'((?:[^'\\]|\\.)*)',(\d)\]", h[a:a + 30000]) if x[5] == '0']
+    j = rnd.choice(E); jr = int(j[3])
+    jaren = sorted({int(x[3]) for x in E if int(x[3]) != jr}, key=lambda y: abs(y - jr))[:6]
+    jopt = [jr] + rnd.sample(jaren, 2); rnd.shuffle(jopt)
+    return {'d': NU.strftime('%Y-%m-%d'),
+            'w': {'q': w[0], 'a': opt, 'k': opt.index(w[1]), 'u': '/begrippen#' + re.sub(r'[^a-z0-9]+', '-', w[0].lower()).strip('-')},
+            'j': {'q': j[4].replace("\\'", "'"), 'a': jopt, 'k': jopt.index(jr), 'u': '/jaartallen#' + j[0]}}
+
 def proef_gel(gel):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = []
     if gel:
@@ -344,8 +365,10 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     o.append(dorpbalk(dv) if dv else '')
     o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + '</ul></section>')
     o.append((desk or {}).get('gel', ''))
-    o.append('<section class="pb-puz" data-b="dagpuzzel" aria-label="De dagpuzzel"><div class="bo">' + ky('De dagpuzzel') + '<h2>Drie vragen, één minuut</h2><span class="st">Proef: de puzzel zelf komt in stap 3. Nu gaan de vakjes naar de spellen die er al zijn.</span></div>'
-      '<div class="pb-cel"><a class="c1" href="/spellen/raad-het-dorp"><small>Dorp</small>Raad het dorp</a><a class="c2" href="#pb-weet"><small>Woord</small>Woord van de dag</a><a class="c3" href="/jaartallen"><small>Jaar</small>Jaartallen</a></div><a class="pb-go" href="/spellen/raad-het-dorp">Speel mee</a></section>')
+    pz = (desk or {}).get('puz')
+    o.append('<section class="pb-puz" data-b="dagpuzzel" aria-label="De dagpuzzel"' + (f" data-puz='{e(json.dumps(pz, ensure_ascii=False))}'" if pz else '') + '><div class="bo">' + ky('De dagpuzzel') + '<span class="pb-reeks" data-pz-reeks hidden></span><h2>Drie vragen, één minuut</h2><span class="pb-pbar" aria-hidden="true"><i></i><i></i><i></i></span><span class="st" data-pz-st>Raad het dorp, weet wat een woord betekent en raad het jaar.</span></div>'
+      '<div class="pb-pzv" data-pz-vraag hidden></div>'
+      '<div class="pb-cel"><a class="c1" href="/spellen/raad-het-dorp" data-pz="dorp"><small>Dorp</small><span>Raad het dorp</span></a><a class="c2" href="#" data-pz="w"><small>Woord</small><span>Wat betekent het?</span></a><a class="c3" href="#" data-pz="j"><small>Jaar</small><span>Welk jaar?</span></a></div><a class="pb-go" href="#" data-pz-go>Speel mee</a></section>')
     if wd:
         o.append(f'<section class="pb-weet" id="pb-weet" data-b="weet jij het" aria-label="Weet jij het?"><span class="pb-ky" style="color:inherit">Weet jij het?</span><h2>Wat betekent <em lang="ms">{e(wd[0])}</em>?</h2><button type="button" class="ant" aria-expanded="false" data-ant="{e(wd[1])}">Tik om het antwoord te zien</button>'
           f'<span class="rij"><button type="button" data-wd="https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@main/woord/audio/{e(wd[2])}.mp3" aria-label="Luister hoe je {e(wd[0])} zegt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg></button><a class="pb-a" href="/begrippen">Alle begrippen</a></span></section>')
@@ -442,7 +465,7 @@ def bouw():
         x = next((x for x in o if f'data-b="{k}"' in x), '')
         return kleur(x[:-6] if x.endswith('</section></div>') else x)
     ar = oud('archief')
-    desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen'), 'gel': proef_gel(gel)}
+    desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen'), 'gel': proef_gel(gel), 'puz': of('dagpuzzel', dagpuzzel, None)}
     pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, of('beeldbank dag', lambda: beeldbank_dag([w.split(', ')[-1] for _, w, _ in (agenda_week() or [[]])[0] if ', ' in w]), []) + ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
     data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
