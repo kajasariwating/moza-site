@@ -122,20 +122,8 @@ def woord():
     return w
 
 DORPEN = [('Rutong', 'Ambon', 93.4, 138.1), ('Tamilouw', 'Seram', 113.8, 128.8), ('Ohoiwait', 'Kei Besar', 187.2, 179.1), ('Gamsungi', 'Halmahera', 88.1, 29.4), ('Aboru', 'Haruku', 98.2, 136.1), ('Welora', 'Dawelor', 127.9, 218.3), ('Namlea', 'Buru', 70.0, 129.4), ('Lonthoir', 'Banda', 125.6, 155.0)]
-ING = [('https://live.moza.nu/', 'Mijn familie en dorp', 'Zoek een dorp, eiland of familienaam', '<path fill="#FF7AB6" d="M20 36S7 24 7 15a13 13 0 0 1 26 0c0 9-13 21-13 21Z"/><circle cx="20" cy="15" r="5" fill="#fff"/>'),
- ('/reizen', 'Op reis', 'Visum, beste reistijd en vervoer', '<path fill="#E9F25A" d="M4 22 36 6 26 35l-8-9-5 6v-9z"/><path fill="none" d="M13 23 36 6 18 26"/>'),
- ('/begrippen', 'Taal en begrippen', 'Molukse woorden, met uitleg', '<path fill="#B9C3F5" d="M4 6h32v22H19l-8 8v-8H4z"/><path fill="none" d="M11 13h18M11 20h11"/>'),
- ('/jaartallen', 'Geschiedenis en jaartallen', 'Van 1512 tot nu', '<path fill="none" d="M2 20h36"/><path fill="#E9F25A" d="M5 13h8v14H5z"/><path fill="#FF7AB6" d="M17 8h7v24h-7z"/><path fill="#B9C3F5" d="M28 13h7v14h-7z"/>'),
- ('/kennisbank/waar-staan-alle-molukse-wijken-in-nederland', 'Molukse wijken', 'Waar ze liggen en hoe ze ontstonden', '<path fill="#FF7AB6" d="M3 35V20l8-7 8 7v15z"/><path fill="#E9F25A" d="M19 35V15l9-9 9 9v20z"/><path fill="#fff" d="M8 35v-8h6v8M25 35v-9h6v9"/>'),
- ('/beeldbank', "Foto's en kaarten", None, '<path fill="#fff" d="M10 4h26v24H10z"/><path fill="#B9C3F5" d="M4 11h26v24H4z"/><path fill="#1F3BD1" d="m4 35 9-12 6 7 4-4 7 9z"/>')]
 PER = [('1512', 'Koloniale tijd'), ('1942', 'Oorlog en dekolonisatie'), ('1951', 'Aankomst en eerste jaren'), ('1970', 'De jaren zeventig'), ('1980', 'Werk en herinnering'), ('2010', 'Overleg en excuses')]
 KB = '/kennisbank/'
-# Foto in het steunblok: reportages van onze eigen mensen op Ambon, geen gastredacteuren. Elke dag een andere.
-REPORTAGES = [('/lezen/jazirah-2026-ambon-in-eigen-woorden', SQ + '1794603025921-CU1UIOQ37CO41ARUGK7R/jazirah-2026-pesta-puisi-ambon.jpg', 'Publiek zit in de schemer onder de bomen bij een open poëzieavond op Ambon', 'Reportage van Elnino Fofid op Ambon'),
- ('/lezen/de-weg-omhoog', SQ + '1685373715321-Y5807G3FJ5RJOWWDPKB2/IMG_20230501_172604.jpg', 'Muurschildering langs een weg op Ambon met twee mannen die hun handen vouwen', 'Fotoreportage van Ian Irman op Ambon')]
-def reportage():
-    u, i, alt, t = REPORTAGES[NU.toordinal() % len(REPORTAGES)]
-    return f'<a class="gf" href="{u}"><img src="{i}?format=750w" alt="{alt}" loading="lazy" decoding="async"><span>{t} →</span></a>'
 REIS = [(KB + 'waar-ligt-de-eilandengroep-molukken-precies', 'Waar liggen de Molukken?', 'Kaart en ligging van de eilanden'), (KB + 'hoelang-is-het-vliegen-naar-de-molukken', 'Hoelang is het vliegen naar Ambon?', '20 tot 26 uur met overstap'), (KB + 'wat-is-de-beste-reistijd-voor-ambon-en-de-molukken', 'Wat is de beste reistijd?', 'Voor Ambon en de Molukken'), (KB + 'hoe-kom-je-van-ambon-naar-saparua-seram-of-banda', 'Hoe kom je van eiland naar eiland?', 'Van Ambon naar Saparua, Seram of Banda')]
 HUIS = [('Kennisbank', 'Antwoorden in gewone taal', '/weten', '#1F3BD1'), ('Sejarah Maluku', 'Gratis lespakket over geschiedenis en cultuur', '/sejarah-maluku', '#E9F25A'), ('Oral history', 'Scholenproject', '/oral-history-scholenproject', '#FF7AB6'), ('Onderzoek', 'Scripties en proefschriften', '/onderzoek', '#B9C3F5'), ('Tanda Mata', 'Expositie en boek over lichaamsversiering', '/tanda-mata', '#1F3BD1'), ('MENA', 'Loop online door de expositie', '/mena', '#E9F25A'), ('Podium', 'Jouw mening, goed onderbouwd', '/podium', '#FF7AB6'), ('Boekenplank', 'Elke maand boeken over Molukkers', '/boekenplank', '#B9C3F5'), ('Organisaties', 'Kumpulans, stichtingen en kerken', '/organisaties', '#1F3BD1'), ('Peilingen', 'Doe mee en zie de uitslag', '/peilingen', '#E9F25A')]
 PALET = {'1F3BD1': '2A339C', 'E9F25A': 'FFDD57', 'FF7AB6': 'EE6AA4', 'F4F2EC': 'FBF6EE', '111': '1A1E45'}
@@ -143,7 +131,6 @@ def kleur(s):
     """Kleurpaletten projectkennis, palet 2 (Sticker met geel). Mint blijft, voor live en dorpen."""
     for a, b in PALET.items(): s = re.sub('#' + a + r'(?![0-9a-fA-F])', '#' + b, s)
     return s
-SIZ = '(min-width:900px) 766px, 88vw'
 
 # ---- Proefversie van de nieuwe opzet (Combinatie B), alleen te zien met ?proef=1 ----
 DAGL = 'maandag dinsdag woensdag donderdag vrijdag zaterdag zondag'.split()
@@ -428,23 +415,8 @@ def bouw():
     lz = {i['fullUrl']: i['title'] for i in of('lijst', lambda: js('https://live.moza.nu/lijst-lezen.json')['items'], [])}
     gel = [(x['u'], kbj.get(x['u']) or lz.get(x['u'])) for x in gel]; gel = [x for x in gel if x[1]][:5]
     n = lambda x: f'{x:,}'.replace(',', '.')
-    fmt = [500, 750, 1000, 1500]; img = h['assetUrl'] if heeft_beeld(h) else ''
-    sset = ', '.join(f'{beeld(img, w)} {w}w' for w in fmt) if img else ''
-    def lab(i):
-        r = rub(i)
-        if r: return f'<span class="lab {"ro" if r == "Dit weekend" else "lb" if r == "Leeswijzer" else "ge"}">{e(r)}</span>'
-        return f'<span class="lab bl">{e((i.get("categories") or ["nieuws"])[0])}</span>'
     o = []
-    o.append(f'''<div class="main"><section class="open" data-b="nieuws" aria-label="Nieuws"><a class="hero" href="{e(h['fullUrl'])}"><span class="im">{f'<img src="{e(beeld(img,750))}" srcset="{e(sset)}" sizes="{SIZ}" alt="" width="1500" height="1000" fetchpriority="high" decoding="async">' if img else ''}</span><span class="tx">{lab(h)}<h1>{e(h['title'])}</h1></span></a><ul class="lijst">'''
-      + ''.join(f'<li><a href="{e(i["fullUrl"])}">{lab(i)}<span class="st">{dag(i["publishOn"])}</span><h3>{e(i["title"])}</h3></a></li>' for i in lijst)
-      + '</ul><div class="onder"><a class="btn wi" href="/lezen">Alle verhalen →</a><a class="btn wi" href="/nieuws/maluku">Uit Maluku →</a></div></section>')
     rond = n(fn_ // 100 * 100) if fn_ > 200 else None
-    fsub = f"Ruim {rond} foto's en live kaarten" if rond else "Beeldbank en live kaarten"
-    o.append(VRAAG.format('vak'))   # gevuld door vraag/vraag.js
-    o.append('<section class="vak" data-b="koers"><div class="koers"><p><b>MOZA.nu is een levend archief en een digitaal huis voor Molukkers.</b> We leggen vast wat er nu gebeurt, voor later.</p><a class="lnk" href="#archief">Zo doe je mee →</a></div></section>')
-    o.append('<section class="ingang" data-b="ingangen" id="ingangen" aria-labelledby="th-in"><div class="vak"><h2 id="th-in">Waar ben je naar op zoek?</h2><p class="in">Kies een ingang. Alles is gratis te lezen.</p><div class="zes">'
-      + ''.join(f'<a class="ing" href="{u}"><svg viewBox="0 0 40 40" aria-hidden="true">{s}</svg><h3>{t}</h3><span class="st">{x or fsub}</span></a>' for u, t, x, s in ING)
-      + '</div><p class="veel"><span>Veel gezocht:</span><a href="/kennisbank/waar-staan-alle-molukse-wijken-in-nederland">Molukse wijken</a><a href="/kennisbank/woordenlijst-moluks-maleis">Woordenlijst</a><a href="/reizen">Reizen naar Ambon</a></p></div></section>')
     if tn:
         i, jr, tt, tx, x, y = tn
         o.append('<section class="vak" data-b="nu en toen" aria-labelledby="th-nt"><h2 id="th-nt">Maluku, nu en toen</h2><p class="in" style="margin:8px 0 16px;font-size:17px;max-width:620px">Elke dag een ander moment uit de geschiedenis. En wat er nu speelt op de eilanden.</p><div class="nt"><div class="tw">'
@@ -467,19 +439,6 @@ def bouw():
       + (f'<p class="nust"><span class="lab ro">Binnenkort</span> <span><b>{e(evt[3])}</b>, {evt[1]} {evt[2]}. Ben je erbij? Leg het vast.</span></p>' if evt else '')
       + '<div class="voeg"><a class="btn bl" href="/foto-insturen">Stuur een foto voor de beeldbank →</a><a class="btn ge" href="/uploaden">Vertel je verhaal →</a><a class="btn wi" href="/uploaden">Stel een vraag →</a></div></div>'
       '<div class="krt nb"><h3>Net vastgelegd</h3><ul class="rij">' + ''.join(f'<li><a href="{e(i["fullUrl"])}"><span class="st">{dag(i["publishOn"])}</span><b>{e(i["title"])}</b></a></li>' for i in nb) + '</ul>' + (f'<p class="tel2">Nu in huis: {", ".join(tel[:-1])} en {tel[-1]}.</p>' if len(tel) > 1 else '') + '</div></div></section>')
-    o.append('<section class="vak lui" data-b="reizen" aria-labelledby="th-re"><div class="reis"><div class="rl"><span class="lab wi">Reizen</span><h2 id="th-re">Ga je naar de <em>Molukken?</em></h2><p>Checklist, koers van de roepia, tijd en weer. En al onze artikelen over reizen op één plek.</p><a class="btn bl" href="/reizen">Alles voor je reis →</a></div><ul class="rr">'
-      + ''.join(f'<li><a href="{u}"><span><b>{t}</b><span class="st">{x}</span></span><i aria-hidden="true">→</i></a></li>' for u, t, x in REIS) + '</ul></div></section>')
-    o.append('<section class="vak zij lui" data-b="gelezen en agenda">'
-      + ('<div class="kop zk"><h2>Meest gelezen</h2><span class="st">deze week</span></div><ol class="gel">' + ''.join(f'<li><a href="{e(u)}"><i>{k+1}</i><b>{e(t)}</b></a></li>' for k, (u, t) in enumerate(gel)) + '</ol>' if gel else '')
-      + (f'<div class="kop" style="margin:34px 0 12px"><h2>Binnenkort</h2><a class="lnk" href="/evenementen">Alle {agn} →</a></div><ul class="ag">' + ''.join(f'<li><a class="krt" href="{e(u)}" style="display:grid"><span class="d">{a}<b>{b}</b>{c}</span><span class="t"><b>{e(t)}</b><span class="st">{e(p)}</span></span></a></li>' for a, b, c, t, p, u, _ in ag) + '</ul>' if ag else '')
-      + '<div class="tip zw"><h2>Weet jij iets wat wij niet weten?</h2><p>Tip de redactie. We lezen alles.</p><a class="btn ge" href="/tip-de-redactie">Stuur een tip →</a></div></section>')
-    o.append('<section class="vak lui" data-b="elke dag" aria-labelledby="th-ed"><h2 id="th-ed" style="margin-bottom:14px">Elke dag iets nieuws</h2><div class="dag">'
-      + (f'<div class="wi dg wd"><span class="lab wi">Woord van de dag</span><p><em lang="ms">{e(wd[0])}</em><button type="button" data-wd="https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@main/woord/audio/{e(wd[2])}.mp3" aria-label="Luister hoe je {e(wd[0])} zegt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.5 6.500a8 8 0 0 1 0 11"/></svg></button></p><span style="font-size:18px">{e(wd[1])}</span><a class="lnk" href="/begrippen" style="margin-top:auto">Alle begrippen →</a></div>' if wd else '')
-      + '<div class="ro dg"><span class="lab wi">Spel</span><h3>Raad het dorp op de foto</h3><p class="pc">Je ziet een foto uit een dorp op de Molukken. Weet jij in drie pogingen welk dorp het is?</p><a class="btn zw" href="/spellen/raad-het-dorp">Speel mee →</a></div><div class="lb dg"><span class="lab wi">Peiling</span><h3>Wat vind jij?</h3><p class="pc">Doe mee aan de peiling van nu en bekijk de uitslag van eerdere peilingen.</p><a class="btn zw" href="/peilingen">Doe mee →</a></div></div></section>')
-    o.append('<section class="vak lui" data-b="ook in huis" aria-labelledby="th-hu"><h2 id="th-hu" style="margin-bottom:14px">Ook in huis</h2><div class="huis">' + ''.join(f'<a class="krt" href="{u}" style="--c:{c}"><span class="tx"><b>{a}</b><span class="st">{b}</span></span></a>' for a, b, u, c in HUIS) + '</div></section>')
-    o.append('<section class="vak lui" data-b="toko en steun"><div class="steun">'
-      + ('<div class="toko ge"><div class="kop"><h2>Toko Buku</h2><a class="lnk" href="/store">Alle boeken →</a></div><div class="bk">' + ''.join(f'<a href="{e(u)}"><span class="im"><img src="{e(beeld(i,300))}" alt="" loading="lazy" decoding="async"></span><b>{e(t)}</b><span>{p}</span></a>' for t, p, u, i in bk) + '</div></div>' if bk else '')
-      + '<div class="geef zw">' + reportage() + '<h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. Verhalen maken we ook als er geen geld voor is. Met jouw steun kunnen we vaker op pad, hier en op de Molukken.</p><div class="gk"><a class="btn ge" href="/maandelijks-doneren">Word vaste donateur →</a><a class="lnk" href="/doneer">Of geef één keer →</a></div></div></div></section>')
     o.append('<section class="vak lui" data-b="volgen" aria-labelledby="th-bl"><h2 id="th-bl" style="margin-bottom:14px">Blijf op de hoogte</h2><div class="blijf"><div class="krt blk"><h3>Nieuwsbrief</h3><p>Elke donderdag het belangrijkste over Molukkers in je mailbox.</p><a class="btn bl" href="/lezen#mzf-nb">Schrijf je in →</a></div><div class="krt blk"><h3>WhatsApp-kanaal</h3><p>Het laatste Molukse nieuws op je telefoon.</p><a class="btn ge" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg MOZA →</a></div><div class="krt blk"><h3>Mijn MOZA</h3><p>Bewaar verhalen en lees ze later terug.</p><a class="btn wi" href="/mijn-moza">Log in →</a></div></div></section></div>')
     css = re.sub(r'\s*\n\s*', '', kleur((HIER / 'stijl.css').read_text()))
     def oud(k):
@@ -488,7 +447,8 @@ def bouw():
     ar = oud('archief')
     desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen'), 'gel': proef_gel(gel), 'puz': of('dagpuzzel', dagpuzzel, None)}
     pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, of('beeldbank dag', lambda: beeldbank_dag([w.split(', ')[-1] for _, w, _ in (agenda_week() or [[]])[0] if ', ' in w]), []) + ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
-    data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
+    if not pb: raise Exception('voorpagina niet gebouwd')
+    data = {'css': css + pb['css'], 'html': pb['html'], 'tot': tot, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
     reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)
     reis = "var U='?utm_source=moza&utm_medium=homepage&utm_campaign=reisblok';" + reis[0] + "var fo=d.querySelector('footer,#footer-sections');if(fo&&window.IntersectionObserver)new IntersectionObserver(function(es){rl.style.visibility=es[es.length-1].isIntersecting?'hidden':''}).observe(fo)" if reis else ''

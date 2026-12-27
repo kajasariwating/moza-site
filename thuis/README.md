@@ -1,18 +1,20 @@
-# Nieuwe voorpagina (testversie)
+# Voorpagina van moza.nu
 
-`bouw.py` maakt elk uur (workflow `dorp.yml`) het bestand `live.moza.nu/thuis.js`. Daarin zit de hele inhoud van de nieuwe voorpagina: tekst, opmaak en links, vooraf ingevuld met het nieuwste nieuws, de agenda, meest gelezen, boeken, een foto en het woord van de dag. De telefoon haalt dus één klein bestand op.
+`bouw.py` maakt elk uur (workflow `dorp.yml`) het bestand `live.moza.nu/thuis.js`. Daarin zit de hele voorpagina "Vandaag op MOZA.nu": tekst, opmaak en links, vooraf ingevuld (Vandaag en sinds gisteren, dagpuzzel, meest gelezen, agenda, beeldbank, boek, peiling). De telefoon haalt dus een klein bestand op. `script.js` maakt de pagina af in de browser (groet, dorp, puzzel, peiling, dubbele regels weg).
 
-De testpagina in Squarespace is verborgen (niet gelinkt, noindex). In de header-injectie van díe pagina staat alleen:
+Het script doet alleen iets op de paden in `PADEN` (`/` en `/nieuwe-voorpagina`). Opmaak: `stijl.css` (blokken Nu en toen, Levend archief en Blijf op de hoogte op brede schermen) en `proef.css` (de rest).
 
-    <meta name="robots" content="noindex,nofollow">
-    <script id="mz-thuis-js" src="https://live.moza.nu/thuis.js"></script>
+Lokaal testen: `python3 thuis/bouw.py --uit /tmp/t` en daarna `python3 thuis/test.py /tmp/t` (telefoon) of `python3 thuis/test.py /tmp/t w1360` (desktop).
 
-Het script doet alleen iets op de paden in `PADEN` (thuis.js in sjabloon.js). De echte voorpagina verandert dus niet.
+## Vandaag en sinds gisteren
+Volgorde: echt nieuw (artikel van de laatste 36 uur, Op deze dag), dan aanvullers in `aanvullers()`: nieuw bij organisaties, onderzoek of festivaloverzicht (`huis_nieuw`), artikelen met de tag `bijgewerkt` (met een tweede tag `bijgewerkt: wat er nieuw is` voor de tekst), aanvulling bij een Molukse wijk, familienaam bij een dorp, beeldbank, Uit Maluku, jaren geleden, meest gelezen. Het nieuwste kennisbankartikel staat er altijd onderaan bij. De agenda telt niet mee: die heeft een eigen blok.
 
-Lokaal: `python3 thuis/bouw.py --uit _site` en daarna `python3 thuis/test.py`.
+## Oude voorpagina terugzetten
+De vorige voorpagina heet **Klassiek** en is bewaard op 27-12-2026:
+- tak `voorpagina-klassiek`: het gebouwde `thuis.js` zoals het live stond, met een LEESMIJ;
+- tak `voorpagina-klassiek-bron`: de broncode (`thuis/`) van die dag.
 
-## Kleurproef
-De testpagina gebruikt het palet "Sticker met geel" (`PALET` in bouw.py). `script.js` kleurt kop, menu en footer van de site alleen op deze pagina mee om. Kiest MOZA het palet voor de hele site, zet het dan in de bron en in Ontwerp → Aangepaste CSS (daar staan ook .moza-toko en .moza-theme) en haal het omkleuren uit `script.js`.
+Terugzetten: `git checkout origin/voorpagina-klassiek-bron -- thuis/`, in `thuis/script.js` `var PB=...` laten staan zoals het daar is, commit en push. Zet ook in `bron/header.html` de Vandaag-strook op de voorpagina terug (zoek `p==='/'||` in mz-toen-js en `P!=='/'` in mz-cls-js).
 
 ## Winkel: lijst-winkel.json
 

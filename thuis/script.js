@@ -1,4 +1,4 @@
-/* MOZA nieuwe voorpagina (testversie), gebouwd door thuis/bouw.py. Niet hier bewerken. */
+/* MOZA voorpagina, gebouwd door thuis/bouw.py. Niet hier bewerken. De vorige voorpagina staat bewaard in de tak voorpagina-klassiek. */
 (function(){
 var PADEN=['/','/nieuwe-voorpagina'];
 var d=document,H=d.documentElement,P=location.pathname.replace(/\/+$/,'')||'/';
@@ -7,11 +7,8 @@ var gestart=0;
 function start(){if(gestart)return;gestart=1;
 if(d.getElementById('mzth-css'))return;
 var D=__DATA__;
-/* proefversie van de nieuwe opzet: alleen met ?proef=1 achter het adres */
-var PB=!!D.proef;if(PB){D.css+=D.proef.css;D.html=D.proef.html;D.img=''}
 H.classList.add('mzth');
 var s=d.createElement('style');s.id='mzth-css';s.textContent=D.css;d.head.appendChild(s);
-if(D.img){var l=d.createElement('link');l.rel='preload';l.as='image';l.href=D.img;l.setAttribute('imagesrcset',D.set);l.setAttribute('imagesizes',D.siz);l.setAttribute('fetchpriority','high');d.head.appendChild(l)}
 var T=null,KL=true; /* KL: was wachten op de omgezette kleuren, nu niet meer nodig */
 function zet(){
  if(T)return true;var pg=d.getElementById('page');if(!pg)return false;
@@ -126,7 +123,7 @@ function leef(){
  /* zolang dit de testpagina is: ook de nieuwe beeldbank laten zien */
  if(P!=='/')[].forEach.call(T.querySelectorAll('a[href="/beeldbank"]'),function(a){a.href='/beeldbank?nieuw'});
  tijd();setInterval(tijd,20000);
- if(PB)try{proef()}catch(x){}
+ try{proef()}catch(x){}
  /* de site kleurt in nachtstand zelf witte vlakken om (data-dkfix); dit blok heeft eigen nachtkleuren */
  new MutationObserver(function(ms){ms.forEach(function(m){var x=m.target;if(!x.hasAttribute('data-dkfix'))return;['background-color','color','border-top-color','border-color','stroke','fill'].forEach(function(q){x.style.removeProperty(q)});x.removeAttribute('data-dkfix')})}).observe(T,{attributes:true,subtree:true,attributeFilter:['data-dkfix']});
  T.addEventListener('click',function(e){
@@ -141,15 +138,7 @@ function leef(){
   n.addEventListener('pointerenter',function(e){muis=e.pointerType==='mouse'});n.addEventListener('pointerleave',function(){muis=false});
   setInterval(function(){if(!zie||muis||d.hidden||H.classList.contains('mz-still'))return;var o=i;i=(i+1)%N.length;
    [].forEach.call(N,function(x,k){x.classList.toggle('aan',k===i);x.classList.toggle('weg',k===o)});[].forEach.call(S,function(x,k){x.classList.toggle('aan',k===i)})},2600)})();
- /* nieuwer nieuws dan bij het bouwen: na het laden rustig bijwerken */
- function vers(){if(navigator.connection&&navigator.connection.saveData)return;
-  fetch('/lezen?format=json&vers=1').then(function(r){return r.json()}).then(function(j){
-   var nu=Date.now(),ul=T.querySelector('.lijst');if(!ul)return;
-   (j.items||[]).filter(function(i){return i.publishOn>D.tot&&i.publishOn<=nu&&i.fullUrl&&!T.querySelector('.open a[href="'+i.fullUrl+'"]')}).sort(function(a,b){return a.publishOn-b.publishOn}).slice(-5).forEach(function(i){
-    var li=ul.firstElementChild.cloneNode(true),x=d.createElement('textarea');x.innerHTML=i.title;
-    li.querySelector('a').href=i.fullUrl;li.querySelector('h3').textContent=x.value;var L=li.querySelector('.lab');L.textContent=(i.categories||[])[0]||'nieuws';L.className='lab bl';li.querySelector('.st').textContent='nieuw';
-    ul.insertBefore(li,ul.firstElementChild);if(ul.children.length>5)ul.lastElementChild.remove()})}).catch(function(){})}
- var na=function(){setTimeout(vers,4000)};if(d.readyState==='complete')na();else window.addEventListener('load',na)}
+}
 if(!zet()){var mo=new MutationObserver(function(){if(zet())mo.disconnect()});mo.observe(H,{childList:true,subtree:true})}
 }
 start();
