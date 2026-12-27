@@ -192,7 +192,15 @@ def aanvullers(titels):
     def mg():
         for x in js('https://moza-stats.frosty-darkness-0a9d.workers.dev/top?d=1'):
             if titels.get(x['u']): return (f'Gisteren het meest gelezen: {titels[x["u"]]}', x['u'])
-    for f in (ag, bb, ml, jb, mg): p(f)
+    def wk():
+        t = js('https://live.moza.nu/aanvul.json').get('t') or {}
+        gis = (NU - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+        for k, v in t.items():
+            if v[1] in (NU.strftime('%Y-%m-%d'), gis) and re.search(r'wijk|loosdrecht|zuidoost-molukse', k):
+                m = re.match(r'molukse-wijk-(.+)-geschiedenis$', k) or re.match(r'molukse-wijken-in-(.+)$', k)
+                waar = ('de Molukse wijk in ' if k.startswith('molukse-wijk-') else 'de Molukse wijken in ') + m[1].replace('-', ' ').title() if m else 'de Molukse wijken'
+                return (f'Lezer vulde info aan over {waar}', f'/kennisbank/{k}')
+    for f in (wk, ag, bb, ml, jb, mg): p(f)
     return r
 
 KEC_BEKEND = ('Leihitu', 'Leihitu Barat', 'Salahutu', 'Pulau Haruku', 'Saparua', 'Saparua Timur', 'Nusalaut', 'Teluk Ambon', 'Leitimur Selatan', 'Kairatu', 'Kairatu Barat', 'Amahai', 'Teon Nila Serua')
