@@ -217,7 +217,27 @@ def dorpbalk(dv):
             '<span class="pb-kies"><span data-pb-dvd>Dorp van vandaag</span><button type="button" data-pb-kies>Kies jouw dorp</button></span>'
             '<div class="pb-zoekd" hidden><label for="pb-dz">Zoek je dorp</label><input id="pb-dz" type="search" autocomplete="off" placeholder="Bijvoorbeeld Hila of Porto"><ul data-pb-dl></ul></div></div>')
 
-def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None):
+def proef_meer(gel, tn):
+    """Compacte versies van de vaste blokken van de huidige voorpagina, onder de dagelijkse blokken."""
+    ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = ['<div class="pb-meer">']
+    if gel:
+        o.append(f'<section class="pb-m pb-gel" data-b="gelezen" aria-label="Meest gelezen"><div class="pb-mk">{ky("Meest gelezen")}<span class="st">deze week</span></div><ol>'
+                 + ''.join(f'<li><a href="{e(u)}"><i>{k + 1}</i><span>{e(t)}</span></a></li>' for k, (u, t) in enumerate(gel[:3])) + '</ol></section>')
+    o.append(f'<section class="pb-m pb-reis" data-b="reizen" aria-label="Reizen"><div class="pb-mk">{ky("Reizen")}<a class="pb-a" href="/reizen">Alles voor je reis →</a></div><h2>Ga je naar de <em>Molukken?</em></h2><ul>'
+             + ''.join(f'<li><a href="{u}">{t}<i aria-hidden="true">→</i></a></li>' for u, t, _ in REIS) + '</ul></section>')
+    if tn:
+        i, j, t, x, *_ = tn
+        o.append(f'<a class="pb-m pb-toen" data-b="toen" href="/jaartallen#{e(i)}"><span class="pb-ky">Toen</span><b>{e(j)}</b><span class="tt">{e(t)}</span><span class="pb-a">Lees over {e(j)} →</span></a>')
+    u, img, alt, rt = REPORTAGES[NU.toordinal() % len(REPORTAGES)]
+    o.append(f'<section class="pb-m pb-steun" data-b="steun" aria-label="Steun MOZA.nu"><a class="ft" href="{u}"><img src="{img}?format=300w" alt="{e(alt)}" loading="lazy" decoding="async"></a><div><h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. <a href="{u}">{e(rt)} →</a></p>'
+             '<span class="kn"><a class="pb-knop ge" href="/maandelijks-doneren">Word vaste donateur</a><a class="pb-a" href="/doneer">Of geef één keer</a></span></div></section>')
+    o.append(f'<section class="pb-m pb-blijf" data-b="volgen" aria-label="Blijf op de hoogte">{ky("Blijf op de hoogte")}<ul>'
+             '<li><span><b>Nieuwsbrief</b>Elke donderdag in je mailbox</span><a href="/lezen#mzf-nb">Schrijf je in</a></li>'
+             '<li><span><b>WhatsApp-kanaal</b>Het laatste nieuws op je telefoon</span><a href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg</a></li>'
+             '<li><span><b>Mijn MOZA</b>Bewaar verhalen voor later</span><a href="/mijn-moza">Log in</a></li></ul></section>')
+    return ''.join(o) + '</div>'
+
+def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer=''):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'
     nu = NU.timestamp() * 1000
     vers = sorted((i for i in [h] + lijst + nb if nu - i['publishOn'] < 36 * 36e5), key=lambda i: -i['publishOn'])[:1]
@@ -246,6 +266,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None):
         t, pr, u, i = bk[0]
         o.append(f'<a class="pb-boek" data-b="boek" href="{e(u)}"><span class="im"><img src="{e(beeld(i, 300))}" alt="Omslag van {e(t)}" loading="lazy" decoding="async"></span><span class="tx"><span class="pb-ky" style="color:inherit">Boek van de dag</span><h2>{e(t)}</h2><span class="pr">{pr}</span><span class="pb-knop">Bekijk in de Toko Buku</span></span></a>')
     ch = [('Kennisbank', '/weten'), ('Begrippen', '/begrippen'), ('Jaartallen', '/jaartallen'), ('Kaarten', '/kaarten'), ('Dorpen', 'https://live.moza.nu/'), ('Beeldbank', '/beeldbank')]
+    o.append(meer)
     o.append(f'<nav class="pb-verder" data-b="verder" aria-label="Verder op MOZA.nu">{ky("Verder op MOZA.nu")}<div class="pb-chips">' + ''.join(f'<a href="{u}">{t}</a>' for t, u in ch) + '<a class="al" href="/lezen">Alle verhalen →</a></div></nav></div>')
     return ''.join(o)
 
@@ -313,7 +334,7 @@ def bouw():
       + '<div class="geef zw">' + reportage() + '<h2>Maak dit mede mogelijk</h2><p>Een reportage uit Maluku kost ons ongeveer <mark>€ 25</mark>. Verhalen maken we ook als er geen geld voor is. Met jouw steun kunnen we vaker op pad, hier en op de Molukken.</p><div class="gk"><a class="btn ge" href="/maandelijks-doneren">Word vaste donateur →</a><a class="lnk" href="/doneer">Of geef één keer →</a></div></div></div></section>')
     o.append('<section class="vak lui" data-b="volgen" aria-labelledby="th-bl"><h2 id="th-bl" style="margin-bottom:14px">Blijf op de hoogte</h2><div class="blijf"><div class="krt blk"><h3>Nieuwsbrief</h3><p>Elke donderdag het belangrijkste over Molukkers in je mailbox.</p><a class="btn bl" href="/lezen#mzf-nb">Schrijf je in →</a></div><div class="krt blk"><h3>WhatsApp-kanaal</h3><p>Het laatste Molukse nieuws op je telefoon.</p><a class="btn ge" href="https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d">Volg MOZA →</a></div><div class="krt blk"><h3>Mijn MOZA</h3><p>Bewaar verhalen en lees ze later terug.</p><a class="btn wi" href="/mijn-moza">Log in →</a></div></div></section></div>')
     css = re.sub(r'\s*\n\s*', '', kleur((HIER / 'stijl.css').read_text()))
-    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None))}, None)
+    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn))}, None)
     data = {'css': css, 'proef': pb, 'html': kleur(''.join(o)), 'tot': tot, 'img': beeld(img, 750) if img else '', 'set': sset, 'siz': SIZ, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()
     reis = re.search(r"var rl=document\.createElement\('aside'\).*?\n \}\)\(\);", foot, re.S)
