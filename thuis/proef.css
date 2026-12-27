@@ -179,3 +179,4 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 #mzth .pb-meer{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:980px){#mzth .pb-vandaag{align-self:start}#mzth .pb-week{align-self:start}#mzth .pb-peil{align-self:start}#mzth .pb-boek{align-self:start}#mzth .pb-weet{align-self:start}}
+#mzth .pb-peilk{grid-area:peiling;margin:0!important;align-self:start;max-width:none!important}

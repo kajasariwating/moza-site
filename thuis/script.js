@@ -62,6 +62,11 @@ function proef(){
   ul2.addEventListener('click',function(ev2){var b=ev2.target.closest('button[data-s]');if(!b)return;var x={s:b.getAttribute('data-s'),n:b.getAttribute('data-n')};try{localStorage.setItem('mz-dorp',JSON.stringify(x))}catch(y){}zd.hidden=true;inp.value='';ul2.innerHTML='';zet(x,1);ev('Nieuwe voorpagina klik',{blok:'dorp',naar:'kies'})})}
  /* stand Vrienden van MOZA.nu live bijwerken met de teller uit de header */
  var vr=q('.pb-vriend');if(vr&&window.MZ&&MZ.donStand)try{MZ.donStand(vr)}catch(x){}
+ /* peiling: het MOZA-panel zoals onder artikelen (meteen een antwoord kiezen), anders de peiling die het eerst sluit */
+ var pl=q('.pb-peil');if(pl){var zp=function(){var M=window.MZPOLL;if(!M)return false;var k=M.panelCard&&M.panelCard('erkenning');
+   if(k){k.classList.add('pb-peilk');pl.parentNode.replaceChild(k,pl);return true}
+   var p=M.pick&&M.pick('',false);if(p){pl.querySelector('h2').textContent=p.q;pl.querySelector('p').textContent=(p.d?p.d+' · ':'')+(p.m||'').toLowerCase();var b=pl.querySelector('.pb-knop');b.href=p.u;b.addEventListener('click',function(){try{M.mark(p.u)}catch(x){}})}return true};
+  if(!zp()){var nz=0;(function w(){if(!zp()&&++nz<20)setTimeout(w,250)})()}}
  /* weet jij het */
  qa('.pb-weet .ant').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'Tik om het antwoord te zien':b.getAttribute('data-ant');if(!o)ev('Nieuwe voorpagina klik',{blok:'weet jij het',naar:'antwoord'})})});
  /* weekbalk */
