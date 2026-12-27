@@ -23,6 +23,15 @@ with sync_playwright() as p:
     if 'kies' in opt:
         pg.click('[data-pb-kies]'); pg.fill('#pb-dz', 'hila'); pg.wait_for_timeout(3000); pg.click('[data-pb-dl] button'); pg.wait_for_timeout(3000)
         print('dorp', pg.evaluate("[document.querySelector('.pb-dorp').innerText, document.querySelector('.pb-kies').innerText, localStorage.getItem('mz-dorp')]"))
+        if 'kies2' in opt:
+            for d in ('tual', 'saparua'):
+                pg.click('[data-pb-kies]'); pg.fill('#pb-dz', d); pg.wait_for_timeout(2500); pg.click('[data-pb-dl] button'); pg.wait_for_timeout(2500)
+            print('dorpen', pg.evaluate("[[...document.querySelectorAll('.pb-dsl .pb-dorp')].map(a=>a.innerText.replace(/\\n/g,' ')), document.querySelector('.pb-kies').innerText, document.querySelector('[data-pb-dstip]').outerHTML, localStorage.getItem('mz-dorpen')]"))
+            pg.click('[data-pb-kies]'); pg.wait_for_timeout(500)
+            print('vol', pg.evaluate("[document.querySelector('.pb-zoekd label').innerText, document.querySelector('#pb-dz').hidden, document.querySelector('[data-pb-dmijn]').innerText]"))
+            pg.click('[data-weg="1"]'); pg.wait_for_timeout(1500)
+            print('na weg', pg.evaluate("localStorage.getItem('mz-dorpen')"))
+            pg.click('[data-pb-kies]'); pg.wait_for_timeout(300)
     if 'dark' in opt: pg.evaluate("document.documentElement.classList.add('moza-dark')")
     print(pg.evaluate("({fcp:Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime),lcp:__l,cls:+__s.toFixed(3),load:Math.round(performance.timing.loadEventEnd-performance.timing.navigationStart),wacht:window.__mzWacht,breed:document.documentElement.scrollWidth,hoog:document.documentElement.scrollHeight,er:!!document.getElementById('mzth')})"))
     if 'traag' in opt: print('verzoeken', len(sz), 'kB', round(sum(sz)/1024))
