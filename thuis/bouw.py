@@ -167,6 +167,7 @@ def huis_nieuw():
     """Nieuwe organisaties (lijst in bron/footer.html) en nieuw onderzoek (/onderzoek) hebben geen datum.
     Daarom houden we bij wanneer we ze voor het eerst zagen, in live.moza.nu/huis-gezien.json."""
     oud = of('huis-gezien', lambda: js('https://live.moza.nu/huis-gezien.json'), None)
+    if not oud: oud = json.loads((HIER / 'huis-basis.json').read_text())  # stand van 27-12-2026
     eerste = not oud; oud = oud or {'org': {}, 'oz': {}}; vd = NU.strftime('%Y-%m-%d'); r = []
     f = (HIER.parent / 'bron' / 'footer.html').read_text(); a = f.index('var ORGS=[')
     org = {m[0]: (m[1], m[2]) for m in re.findall(r'\["([a-z0-9-]+)","((?:[^"\\]|\\.)*)","[a-z]+","[^"]*",\[[^\]]*\],"((?:[^"\\]|\\.)*)"', f[a:a + 400000])}
@@ -224,8 +225,8 @@ def aanvullers(titels):
                 m = re.match(r'molukse-wijk-(.+)-geschiedenis$', k) or re.match(r'molukse-wijken-in-(.+)$', k)
                 waar = ('de Molukse wijk in ' if k.startswith('molukse-wijk-') else 'de Molukse wijken in ') + m[1].replace('-', ' ').title() if m else 'de Molukse wijken'
                 return (f'Lezer vulde info aan over {waar}', f'/kennisbank/{k}')
-    for f in (wk, ag, bb, ml, jb, mg): p(f)
-    try: r[1:1] = huis_nieuw()
+    for f in (wk, bb, ml, jb, mg): p(f)  # agenda telt niet mee: die heeft een eigen blok
+    try: r[1 if r and 'wijk' in r[0][0] else 0:1 if r and 'wijk' in r[0][0] else 0] = huis_nieuw()
     except Exception as x: print('huis nieuw', x)
     return r
 

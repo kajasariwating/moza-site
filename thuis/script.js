@@ -44,7 +44,7 @@ function proef(){
   else g.innerHTML='<em>Selamat '+(u<4||u>=18?'malam':u<11?'pagi':u<15?'siang':'sore')+'</em>'+(nm?', '+esc(nm):'')}
  /* vandaag: wat de site vandaag zelf meldt (donatie, familienaam, vlucht, live, agenda, nieuws) komt bovenaan, max 4 regels */
  var ul=q('[data-pb-vd]');if(ul&&window.mzVandaagP)window.mzVandaagP.then(function(L){var al={};qa('[data-pb-vd] a').forEach(function(a){al[a.getAttribute('href')]=1});
-  var h='';L.forEach(function(x){if(x.u&&(al[x.u]||/live\.moza\.nu\/[a-z-]*(wijk|loosdrecht|zuidoost-molukse)/.test(x.u)))return;h+='<li><a href="'+esc(x.u||'#')+'">'+esc(x.t)+'</a></li>'});
+  var h='';L.forEach(function(x){if(x.k==='agenda')return;if(x.u&&(al[x.u]||/live\.moza\.nu\/[a-z-]*(wijk|loosdrecht|zuidoost-molukse)/.test(x.u)))return;h+='<li><a href="'+esc(x.u||'#')+'">'+esc(x.t)+'</a></li>'});
   if(h){ul.insertAdjacentHTML('afterbegin',h);while(ul.children.length>4){var w=[].slice.call(ul.children).reverse().filter(function(li){return !li.hasAttribute('data-vast')})[0];if(!w)break;ul.removeChild(w)}}
   if(!ul.children.length)ul.parentNode.hidden=true});
  else if(ul&&!ul.children.length)ul.parentNode.hidden=true;
