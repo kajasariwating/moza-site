@@ -152,17 +152,27 @@ const later = (x, p, t, l) => {
   if (x.k === 'A' && l && x.a) { let a = Date.parse(new Date(p + 9 * 36e5).toISOString().slice(0, 10) + 'T' + x.a + ':00+09:00'); if (a < p) a += 864e5; return Math.max(0, Math.round((l - a) / 6e4) + 5); }
   return t ? Math.max(0, Math.round((t - p) / 6e4) - (x.k === 'A' && x.p === 'CGK' ? 20 : 10)) : null;
 };
+/* Ziet Flightradar24 Ambon zelf nog? Op 27 en 28-12-2026 viel de ontvangst daar weg: vluchten waren alleen elders te zien en leken dan uitgevallen.
+   Zien we van de vluchten van vandaag minder dan de helft in Ambon opstijgen of landen, dan zeggen we niets over uitval. */
+export function zichtweg(v, dag, nu) {
+  const b = Date.parse(dag + 'T00:00:00+09:00'); let hoort = 0, gezien = 0;
+  for (const [id, x] of Object.entries(v)) {
+    if ((x.t || x.l) < b - 5 * 36e5 || (x.t || x.l) > b + 30 * 36e5) continue;
+    if (id[0] === 'V') { hoort++; if (x.t) gezien++; } else if (x.l || nu - x.t > 5 * 36e5) { hoort++; if (x.l) gezien++; }
+  }
+  return hoort >= 3 && gezien / hoort < .5;
+}
 /* stand per vlucht: weg (vertrokken of geland), komt, wacht (nog geen vertrek gezien), uit (3 uur later nog niets), blind (kunnen we niet zien) */
 export function dagstand(ro, v, dag, nu) {
   const recs = Object.entries(v).map(([id, x]) => ({ k: id[0], nr: id.split(' ')[1], t: x.t, l: x.l }));
-  const weg = niet(dag), los = LOS(dag);
+  const weg = niet(dag), los = LOS(dag), slecht = zichtweg(v, dag, nu);
   return ro.filter(x => vliegt(x, dag) && !weg.includes(x.k + x.nr)).map(x => {
     const p = plan(x, dag), r = recs.find(r => r.k === x.k && r.nr === x.nr && (r.t || r.l) > p - 36e5 && (r.t || r.l) < p + (r.t ? 12 : 16) * 36e5);
     let s, m = null;
     if (r) { s = 'weg'; m = later(x, p, r.t, r.l); }
     else if (nu < p + 25 * 6e4) s = 'komt';
     else if (!ZEKER.includes(x.nr.slice(0, 2)) || x.los || los.includes(x.k + x.nr) || (x.d !== 'dagelijks' && x.nr !== 'GA647' && x.nr !== 'GA646' && dag < VAST)) s = 'blind';
-    else s = nu < p + 3 * 36e5 ? 'wacht' : 'uit';
+    else s = slecht ? 'blind' : nu < p + 3 * 36e5 ? 'wacht' : 'uit';
     return [x.k, x.nr, x.p, p, s, m];
   });
 }
@@ -173,6 +183,7 @@ export function som(l) {
 }
 const vl = n => n + (n === 1 ? ' vlucht' : ' vluchten');
 export function zinnen(dag, s, af) {   // af = dag is voorbij
+  if (s.slecht) return null;   // geen goede ontvangst: geen zin over uitval, en ook niet 'geen uitval gezien'
   const w = WEEK[new Date(dag + 'T00:00Z').getUTCDay()], W = w[0].toUpperCase() + w.slice(1);
   const uit = s.uit ? s.uit + ' waarschijnlijk uitgevallen' : 'geen uitval gezien';
   if (af) return { kort: W + ': ' + vl(s.weg) + ', ' + uit, dag: w };
@@ -183,6 +194,7 @@ async function tel(env, nu, v, wijd, credits) {
   const ro = await rooster(env, nu); if (!ro.length) return;
   const vd = witdag(+nu), gd = witdag(+nu - 864e5), oud = JSON.parse(await env.VLUCHTEN.get('dag') || '{}');
   const lijst = dagstand(ro, v, vd, +nu), uit = { t: +nu, bron: 'Flightradar24', dag: vd, vandaag: som(lijst), lijst, credits };
+  if (zichtweg(v, vd, +nu)) uit.vandaag.slecht = 1;
   if (oud.dag === vd) { uit.gisteren = oud.gisteren; uit.maand = oud.maand; }
   else if (oud.dag === gd) uit.gisteren = { dag: gd, ...oud.vandaag, ...zinnen(gd, oud.vandaag, true), zeker: oud.compleet === 1 };
   uit.compleet = wijd || oud.dag === vd && oud.compleet ? 1 : 0;
