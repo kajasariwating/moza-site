@@ -337,7 +337,7 @@ def proef_gel(gel):
     ky = lambda t: f'<span class="pb-ky">{t}</span>'; o = []
     if gel:
         o.append(f'<section class="pb-m pb-gel" data-b="gelezen" aria-label="Meest gelezen"><div class="pb-mk">{ky("Meest gelezen")}<span class="st">deze week</span></div><ol>'
-                 + ''.join(f'<li><a href="{e(u)}"><i>{k + 1}</i><span>{e(t)}</span></a></li>' for k, (u, t) in enumerate(gel[:4])) + '</ol></section>')
+                 + ''.join(f'<li><a href="{e(u)}"><i>{k + 1}</i><span>{e(t)}</span></a></li>' for k, (u, t) in enumerate(gel[:7])) + '</ol></section>')
     return ''.join(o)
 
 def proef_meer(gel, tn):

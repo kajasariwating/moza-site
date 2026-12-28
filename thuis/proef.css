@@ -40,12 +40,13 @@
 #mzth .pb-vandaag li+li{border-top:1px solid var(--z)}
 #mzth .pb-vandaag a{display:block;padding:10px 0;font-size:15px;font-weight:700;line-height:1.35}
 #mzth .pb-vandaag a:hover{color:var(--b)}
-#mzth .pb-vandaag li[data-l] a{display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding:11px 0}
-#mzth .pb-lb{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--z);padding:1px 6px;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;background:#fff;color:#1A1E45}
+#mzth .pb-vandaag li[data-l] a{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:8px 0}
+#mzth .pb-lr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#mzth .pb-lb{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--z);padding:0 5px;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;background:#fff;color:#1A1E45}
 #mzth .pb-lb-live{background:#8EE6C4}#mzth .pb-lb-nieuw{background:#FFDD57}#mzth .pb-lb-bij{background:#EE6AA4}
 #mzth .pb-lb-dag{background:#2A339C;color:#fff}#mzth .pb-lb-gel{background:#1A1E45;color:#FFDD57}
-#mzth .pb-lt{font-size:16px;font-weight:800;line-height:1.3}
-#mzth .pb-lw{font-size:12.5px;font-weight:600;color:#55587A}
+#mzth .pb-lt{font-size:15px;font-weight:800;line-height:1.3}
+#mzth .pb-lw{font-size:12px;font-weight:600;color:#55587A}
 html.moza-dark #mzth .pb-lw{color:#B9BCD8}html.moza-dark #mzth .pb-lb{border-color:#FBF6EE}html.moza-dark #mzth .pb-lb-gel{background:#0F1130}
 #mzth .pb-puz{grid-area:puzzel;border:2px solid var(--z);background:#fff;box-shadow:6px 6px 0 var(--b);display:flex;flex-direction:column}
 #mzth .pb-puz .bo{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
@@ -208,6 +209,7 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 @media (min-width:980px){#mzth .pb-vandaag{align-self:start}#mzth .pb-week{align-self:start}#mzth .pb-peil{align-self:start}#mzth .pb-boek{align-self:start}#mzth .pb-weet{align-self:start}}
 #mzth .pb-peilk{grid-area:peiling;margin:0!important;align-self:start;max-width:none!important}
 #mzth .pb-gel{grid-area:gel}
+@media (max-width:979px){#mzth .pb-gel li:nth-child(n+5){display:none}}
 @media (min-width:980px){#mzth .pb-puz,#mzth .pb-gel,#mzth .pb-weet,#mzth .pb-peil,#mzth .pb-peilk{align-self:stretch}#mzth .pb-gel{padding:16px 18px}#mzth .pb-gel .pb-mk{border-bottom:4px solid var(--b);padding-bottom:8px}#mzth .pb-gel a{font-size:15px}}
 @media (min-width:980px){#mzth .pb-puz .bo{flex:1;justify-content:center}}
 #mzth .pb-vandaag li:nth-child(n+4):not(:last-child){display:none}

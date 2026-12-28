@@ -58,7 +58,7 @@ function proef(){
   if(m=/^Lezer vulde een familienaam aan bij (.+)$/.exec(t))return ['lezer','Nieuwe familienaam bij '+m[1],'Dorpspagina '+m[1]];
   if(m=/^Lezer vulde info aan voor (.+)$/.exec(t))return ['lezer','Nieuwe informatie over '+m[1],'Dorpspagina '+m[1]];
   if(m=/^Lezer vulde info aan over (.+)$/.exec(t))return ['lezer','Nieuwe informatie over '+m[1],'Kennisbank · Molukse wijken'];
-  if(m=/^(Vandaag veel gelezen|Meest gelezen) in de kennisbank[^:]*: (.+)$/.exec(t))return ['gel',m[2],'Kennisbank · '+(m[1][0]==='V'?'vandaag':'deze week')];
+  if(m=/^(Vandaag veel gelezen|Meest gelezen) in de kennisbank[^:]*: (.+)$/.exec(t))return ['gel',m[2],(waarU(u)||'MOZA.nu')+' · '+(m[1][0]==='V'?'vandaag':'deze week')];
   if(m=/^Uit Maluku: (.+)$/.exec(t))return ['live',m[1].charAt(0).toUpperCase()+m[1].slice(1),'Kabar Maluku'];
   if(k==='doneer')return ['lezer',t,'Doneer'];
   if(k==='vlucht'||/vlucht/.test(t)&&/uitgevallen/.test(t))return ['live',t,'Vluchten Ambon'];
@@ -66,12 +66,14 @@ function proef(){
   if(/^\/lezen\//.test((u||'').replace(/^https?:\/\/(www\.)?moza\.nu/,'')))return ['nws',t,'Nieuws op MOZA.nu'];
   return null};
  var labels=function(){qa('[data-pb-vd] li').forEach(function(li){if(li.hasAttribute('data-l'))return;var a=li.querySelector('a');if(!a)return;var r=soort((a.textContent||'').trim(),a.getAttribute('href'),li.getAttribute('data-k'));li.setAttribute('data-l',r?r[0]:'');if(!r)return;
-  a.innerHTML='<span class="pb-lb pb-lb-'+r[0]+'"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[r[0]]+'</svg>'+LN[r[0]]+'</span><span class="pb-lt">'+esc(r[1])+'</span>'+(r[2]?'<small class="pb-lw">'+esc(r[2])+'</small>':'')})};
+  a.innerHTML='<span class="pb-lr"><span class="pb-lb pb-lb-'+r[0]+'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[r[0]]+'</svg>'+LN[r[0]]+'</span>'+(r[2]?'<small class="pb-lw">'+esc(r[2])+'</small>':'')+'</span><span class="pb-lt">'+esc(r[1])+'</span>'})};
  labels();
+ /* Veel gelezen niet dubbel: staat het al in het blok Meest gelezen, dan weg uit Vandaag */
+ var zonderDubbel=function(){var g={};qa('.pb-gel a').forEach(function(a){g[a.getAttribute('href')]=1});qa('[data-pb-vd] li[data-l="gel"]').forEach(function(li){var a=li.querySelector('a');if(a&&g[a.getAttribute('href')])li.parentNode.removeChild(li)})};zonderDubbel();
  /* vandaag: wat de site vandaag zelf meldt (donatie, familienaam, vlucht, live, agenda, nieuws) komt bovenaan, max 4 regels */
  var ul=q('[data-pb-vd]');if(ul&&window.mzVandaagP)window.mzVandaagP.then(function(L){var al={};qa('[data-pb-vd] a').forEach(function(a){al[a.getAttribute('href')]=1});
   var h='';L.forEach(function(x){if(x.k==='agenda')return;if(x.u&&(al[x.u]||/live\.moza\.nu\/[a-z-]*(wijk|loosdrecht|zuidoost-molukse)/.test(x.u)))return;h+='<li data-k="'+esc(x.k||'')+'"><a href="'+esc(x.u||'#')+'">'+esc(x.t)+'</a></li>'});
-  if(h){ul.insertAdjacentHTML('afterbegin',h);var nk=function(li){var a=li.querySelector('a');return [(a.textContent||'').toLowerCase().replace(/^(uit maluku|nieuw[^:]*):/,'').replace(/[^a-z0-9]/g,''),(a.getAttribute('href')||'').split('?')[0].replace(/^https?:\/\/[^/]+/,'').replace(/\/$/,'')]};var zien={};[].slice.call(ul.children).forEach(function(li){var k=nk(li);if(zien[k[0]]||(k[1]&&k[1].length>1&&zien['u'+k[1]]))ul.removeChild(li);else{zien[k[0]]=1;if(k[1])zien['u'+k[1]]=1}});while(ul.children.length>8){var w=[].slice.call(ul.children).reverse().filter(function(li){return !li.hasAttribute('data-vast')})[0];if(!w)break;ul.removeChild(w)}labels()}
+  if(h){ul.insertAdjacentHTML('afterbegin',h);var nk=function(li){var a=li.querySelector('a');return [(a.textContent||'').toLowerCase().replace(/^(uit maluku|nieuw[^:]*):/,'').replace(/[^a-z0-9]/g,''),(a.getAttribute('href')||'').split('?')[0].replace(/^https?:\/\/[^/]+/,'').replace(/\/$/,'')]};var zien={};[].slice.call(ul.children).forEach(function(li){var k=nk(li);if(zien[k[0]]||(k[1]&&k[1].length>1&&zien['u'+k[1]]))ul.removeChild(li);else{zien[k[0]]=1;if(k[1])zien['u'+k[1]]=1}});while(ul.children.length>8){var w=[].slice.call(ul.children).reverse().filter(function(li){return !li.hasAttribute('data-vast')})[0];if(!w)break;ul.removeChild(w)}labels();zonderDubbel()}
   if(!ul.children.length)ul.parentNode.hidden=true});
  else if(ul&&!ul.children.length)ul.parentNode.hidden=true;
  /* dorpsbalk: jouw dorpen (tot 3, bewaard op dit apparaat, veeg om te wisselen) of het dorp van vandaag */
