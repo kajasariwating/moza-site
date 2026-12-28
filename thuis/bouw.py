@@ -134,12 +134,13 @@ def kleur(s):
 
 # ---- Proefversie van de nieuwe opzet (Combinatie B), alleen te zien met ?proef=1 ----
 DAGL = 'maandag dinsdag woensdag donderdag vrijdag zaterdag zondag'.split()
+MAAND = 'januari februari maart april mei juni juli augustus september oktober november december'.split()
 def agenda_week():
-    """Activiteiten van vandaag tot en met zes dagen later, per dag."""
-    j = js(W + '/evenementen?format=json'); r = [[] for _ in range(7)]; d0 = NU.date()
+    """Activiteiten van vandaag tot en met dertien dagen later, per dag (deze week en volgende week)."""
+    j = js(W + '/evenementen?format=json'); r = [[] for _ in range(14)]; d0 = NU.date()
     for x in sorted(j.get('upcoming') or [], key=lambda x: x.get('startDate', 0)):
         d = dt(x['startDate']); k = (d.date() - d0).days
-        if not 0 <= k < 7: continue
+        if not 0 <= k < 14: continue
         l = x.get('location') or {}; nl = l.get('addressCountry') in ('Netherlands', 'Nederland')
         plek = (l.get('addressLine2') or '').split(',')[0].strip() or l.get('addressTitle') or ''
         r[k].append((f'{d:%H:%M}' if (d.hour or d.minute) and nl else '', x['title'] + (f', {plek}' if plek else ''), x['fullUrl']))
@@ -215,8 +216,11 @@ def aanvullers(titels):
             i = min(a, key=lambda i: i['publishOn']); n = NU.year - dt(i['publishOn']).year
             return (f'Vandaag {n} jaar geleden op MOZA.nu: {i["title"]}', i['fullUrl'])
     def mg():
-        for x in js('https://moza-stats.frosty-darkness-0a9d.workers.dev/top?d=1'):
-            if titels.get(x['u']): return (f'Gisteren het meest gelezen: {titels[x["u"]]}', x['u'])
+        # moza-stats kent geen 'gisteren': d=1 is vandaag tot nu. Pas bij genoeg lezers vandaag, anders de afgelopen 7 dagen.
+        S = 'https://moza-stats.frosty-darkness-0a9d.workers.dev/top?d='
+        for d, lab, minst in (('1', 'Vandaag veel gelezen in de kennisbank', 10), ('7', 'Meest gelezen in de kennisbank deze week', 0)):
+            for x in js(S + d):
+                if titels.get(x['u']) and x.get('n', 0) >= minst: return (f'{lab}: {titels[x["u"]]}', x['u'])
     def wk():
         t = js('https://live.moza.nu/aanvul.json').get('t') or {}
         gis = (NU - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
@@ -383,10 +387,16 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     fot = ''.join(f'<a href="{e(u)}"><span class="im"><img src="{e(beeld(i, 500))}" alt="{e(t)}" loading="lazy" decoding="async" width="500" height="500"></span><span class="tx"><b>{e(t)}</b><small>{y}</small></span></a>' for t, y, u, i in ft)
     o.append(f'<section class="pb-foto" data-b="beeldbank" aria-label="Levend archief"><div class="pb-kop"><span class="pb-kt">{ky("Levend archief")}<span class="pb-sub">We bewaren nu voor later</span></span><span class="st">Veeg</span><span class="pb-pijl"><button type="button" data-pb-pijl="-1" aria-label="Vorige foto">←</button><button type="button" data-pb-pijl="1" aria-label="Volgende foto">→</button></span></div>'
       f'<div class="pb-strook" data-pb-strook><a class="leeg" href="/foto-insturen"><i aria-hidden="true">+</i><b>Jouw<br>foto<br>{NU.year}</b><u>Stuur in</u></a>{fot}</div><div class="pb-stip" aria-hidden="true">' + '<span></span>' * min(7, len(ft) + 1) + '</div></section>')
-    dg = ''.join(f'<button type="button" data-pb-dag="{k}" aria-pressed="{"true" if k == 0 else "false"}"{" class=\"nu\"" if k == 0 else ""}>{DAG[(NU.weekday() + k) % 7]}<i>{"•" * min(3, len(wk[k]))}</i></button>' for k in range(7))
-    lst = ''.join(f'<div data-pb-lijst="{k}"{"" if k == 0 else " hidden"}><span class="pb-dh">{"Vandaag" if k == 0 else "Morgen" if k == 1 else DAGL[(NU.weekday() + k) % 7].capitalize()}</span>'
-      + (''.join(f'<a href="{e(u)}">{f"<small>{t}</small>" if t else ""}<span>{e(w)}</span></a>' for t, w, u in wk[k]) or '<span class="niets">Niets in de agenda op deze dag.</span>') + '</div>' for k in range(7))
-    o.append(f'<section class="pb-week" data-b="week" aria-label="Deze week te doen">{ky("Deze week te doen")}<div class="pb-dagen">{dg}</div><div class="pb-lijst">{lst}</div><a class="pb-a" href="/evenementen">Hele agenda</a></section>')
+    wk = list(wk) + [[]] * (14 - len(wk))
+    n0, n1 = sum(len(x) for x in wk[:7]), sum(len(x) for x in wk[7:14])
+    vw = 1 if n0 < 3 and n1 > n0 else 0   # deze week rustig, volgende week voller: begin bij volgende week
+    eerst = next((k for k in range(7 * vw, 7 * vw + 7) if wk[k]), 7 * vw)
+    dg = ''.join(f'<div class="pb-dagen" data-pb-wk="{w}"{"" if w == vw else " hidden"}>' + ''.join(f'<button type="button" data-pb-dag="{k}" aria-pressed="{"true" if k == eerst else "false"}"{" class=\"nu\"" if k == 0 else ""}>{DAG[(NU.weekday() + k) % 7]}<i>{"•" * min(3, len(wk[k]))}</i></button>' for k in range(7 * w, 7 * w + 7)) + '</div>' for w in (0, 1))
+    dh = lambda k: "Vandaag" if k == 0 else "Morgen" if k == 1 else (DAGL[(NU.weekday() + k) % 7] + ' ' + (NU + datetime.timedelta(days=k)).strftime('%-d ') + MAAND[(NU + datetime.timedelta(days=k)).month - 1]).capitalize() if k >= 7 else DAGL[(NU.weekday() + k) % 7].capitalize()
+    lst = ''.join(f'<div data-pb-lijst="{k}"{"" if k == eerst else " hidden"}><span class="pb-dh">{dh(k)}</span>'
+      + (''.join(f'<a href="{e(u)}">{f"<small>{t}</small>" if t else ""}<span>{e(w)}</span></a>' for t, w, u in wk[k]) or '<span class="niets">Niets in de agenda op deze dag.</span>') + '</div>' for k in range(14))
+    tg = ''.join(f'<button type="button" data-pb-wkn="{w}" aria-pressed="{"true" if w == vw else "false"}">{t} ({n})</button>' for w, t, n in ((0, 'Deze week', n0), (1, 'Volgende week', n1)))
+    o.append(f'<section class="pb-week" data-b="week" aria-label="Agenda"><div class="pb-wkop"><span class="pb-ky" data-pb-wkt>{"Volgende week te doen" if vw else "Deze week te doen"}</span><span class="pb-wkn">{tg}</span></div>{dg}<div class="pb-lijst">{lst}</div><a class="pb-a" href="/evenementen">Hele agenda</a></section>')
     lw = {i['fullUrl'] for i in [h] + lijst + nb if rub(i) == 'Leeswijzer'}
     if any(x[1] in lw or 'leeswijzer' in x[1] for x in vd):
         # staat de Leeswijzer al bovenaan, dan geen tweede boekentip maar iets uit eigen huis
@@ -446,7 +456,7 @@ def bouw():
         return kleur(x[:-6] if x.endswith('</section></div>') else x)
     ar = oud('archief')
     desk = {'nt': oud('nu en toen'), 'ar': ar, 'bl': oud('volgen'), 'gel': proef_gel(gel), 'puz': of('dagpuzzel', dagpuzzel, None)}
-    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, of('beeldbank dag', lambda: beeldbank_dag([w.split(', ')[-1] for _, w, _ in (agenda_week() or [[]])[0] if ', ' in w]), []) + ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 7), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
+    pb = of('proef', lambda: {'css': re.sub(r'\s*\n\s*', '', (HIER / 'proef.css').read_text()), 'html': proef(h, lijst, nb, of('beeldbank dag', lambda: beeldbank_dag([w.split(', ')[-1] for _, w, _ in (agenda_week() or [[]])[0] if ', ' in w]), []) + ft + [x for g in FOTOS for x in g if x not in ft], wd, bk, of('week', agenda_week, [[]] * 14), of('op deze dag', op_deze_dag, None), of('aanvullers', lambda: aanvullers({**lz, **kbj}), []), of('dorp', dorp_vd, None), proef_meer(gel, tn), desk)}, None)
     if not pb: raise Exception('voorpagina niet gebouwd')
     data = {'css': css + pb['css'], 'html': pb['html'], 'tot': tot, 'gebouwd': NU.isoformat(timespec='minutes')}
     foot = (HIER.parent / 'bron' / 'footer.html').read_text()

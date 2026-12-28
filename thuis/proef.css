@@ -84,6 +84,12 @@
 #mzth .pb-stip span.aan{background:var(--z)}
 #mzth .pb-week{grid-area:week;display:flex;flex-direction:column;gap:8px}
 #mzth .pb-dagen{display:flex;gap:4px}
+#mzth .pb-dagen[hidden]{display:none}
+#mzth .pb-wkop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+#mzth .pb-wkn{display:flex;gap:12px}
+#mzth .pb-wkn button{font:inherit;font-size:13px;font-weight:800;background:none;border:0;padding:6px 0;min-height:32px;color:var(--z);cursor:pointer;border-bottom:2px solid transparent}
+#mzth .pb-wkn button[aria-pressed=true]{border-bottom-color:var(--z)}
+html.moza-dark #mzth .pb-wkn button{color:#FBF6EE}html.moza-dark #mzth .pb-wkn button[aria-pressed=true]{border-bottom-color:#FFDD57}
 #mzth .pb-dagen button{flex:1;min-height:44px;border:2px solid var(--z);padding:6px 0;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:#fff;color:var(--z);line-height:1.1}
 #mzth .pb-dagen button i{display:block;font-style:normal;font-size:10px;line-height:1;min-height:10px}
 #mzth .pb-dagen button.nu{background:var(--y)}
