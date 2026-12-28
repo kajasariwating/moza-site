@@ -194,9 +194,9 @@ async function tel(env, nu, v, wijd, credits) {
   const ro = await rooster(env, nu); if (!ro.length) return;
   const vd = witdag(+nu), gd = witdag(+nu - 864e5), oud = JSON.parse(await env.VLUCHTEN.get('dag') || '{}');
   const lijst = dagstand(ro, v, vd, +nu), uit = { t: +nu, bron: 'Flightradar24', dag: vd, vandaag: som(lijst), lijst, credits };
-  if (zichtweg(v, vd, +nu)) uit.vandaag.slecht = 1;
+  if (zichtweg(v, vd, +nu)) oud.gisteren = null, uit.vandaag.slecht = 1;   // dan ook geen zin over gisteren
   if (oud.dag === vd) { uit.gisteren = oud.gisteren; uit.maand = oud.maand; }
-  else if (oud.dag === gd) uit.gisteren = { dag: gd, ...oud.vandaag, ...zinnen(gd, oud.vandaag, true), zeker: oud.compleet === 1 };
+  else if (oud.dag === gd) uit.gisteren = { dag: gd, ...oud.vandaag, ...zinnen(gd, oud.vandaag, true), zeker: !oud.vandaag.slecht && oud.compleet === 1 };
   uit.compleet = wijd || oud.dag === vd && oud.compleet ? 1 : 0;
   uit.zin = uit.compleet ? zinnen(vd, uit.vandaag, false) : null;
   if (oud.dag && oud.dag !== vd && oud.lijst) await env.VLUCHTEN.put('d:' + oud.dag, JSON.stringify(oud.lijst), { expirationTtl: 400 * 864e2 });   // dag voorbij: bewaren voor de maandcijfers
