@@ -332,12 +332,14 @@ def dagpuzzel():
     """Dagpuzzel: Dorp = Raad het dorp (eigen spel), Woord = wat betekent dit begrip, Jaar = in welk jaar gebeurde dit. Iedereen dezelfde vragen."""
     import random
     rnd = random.Random(NU.strftime('%Y%m%d'))
-    t = haal(W + '/begrippen'); B = []
-    for m in re.finditer(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', t, re.S):
-        w, d = kaal(m[1]), kaal(m[2])
-        if 2 < len(w) < 40 and len(d) > 25 and w.lower() not in d.lower()[:60]:
-            d = re.split(r'(?<=[.!?])\s', d)[0]
-            B.append((w, d if len(d) <= 110 else d[:107].rsplit(' ', 1)[0] + '…'))
+    # Woord: alleen Moluks-Maleise woorden uit woord/woord.js (niet het woord van vandaag uit "Weet jij het?")
+    ws = (HIER.parent / 'woord/woord.js').read_text()
+    L = re.findall(r"""\[\s*(?:'([^']*)')\s*,\s*(?:'([^']*)'|"([^"]*)")\s*,\s*'([^']*)'\s*\]""", ws[ws.index('var W='):ws.index('var START')])
+    vd = (woord() or ('',))[0]; B = []
+    for x in L:
+        d = (x[1] or x[2]).strip().strip("'")
+        d = re.split(r'(?<=[.!?])\s', d)[0]; d = d[0].upper() + d[1:]
+        if x[0] != vd: B.append((x[0], d if len(d) <= 110 else d[:107].rsplit(' ', 1)[0] + '…'))
     w = rnd.choice(B); fout = rnd.sample([x for x in B if x[0] != w[0]], 2)
     opt = [w[1]] + [x[1] for x in fout]; rnd.shuffle(opt)
     h = (HIER.parent / 'bron' / 'header.html').read_text(); a = h.index('<script id="mz-toen-js">')
@@ -346,7 +348,7 @@ def dagpuzzel():
     jaren = sorted({int(x[3]) for x in E if int(x[3]) != jr}, key=lambda y: abs(y - jr))[:6]
     jopt = [jr] + rnd.sample(jaren, 2); rnd.shuffle(jopt)
     return {'d': NU.strftime('%Y-%m-%d'),
-            'w': {'q': w[0], 'a': opt, 'k': opt.index(w[1]), 'u': '/begrippen#' + re.sub(r'[^a-z0-9]+', '-', w[0].lower()).strip('-')},
+            'w': {'q': w[0], 'a': opt, 'k': opt.index(w[1]), 'u': '/kennisbank/woordenlijst-moluks-maleis'},
             'j': {'q': j[4].replace("\\'", "'"), 'a': jopt, 'k': jopt.index(jr), 'u': '/jaartallen#' + j[0]}}
 
 def proef_gel(gel):

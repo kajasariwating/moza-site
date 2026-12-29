@@ -125,7 +125,7 @@ function proef(){
    if(n===3){var R=ls(KR)||{};if(R.laatst!==VD){R.n=R.laatst===GIS?(R.n||0)+1:1;R.laatst=VD;ls(KR,R);ev('Dagpuzzel klaar',{reeks:String(R.n)})}}
    var R2=ls(KR),re=pzE.querySelector('[data-pz-reeks]');if(R2&&(R2.laatst===VD||R2.laatst===GIS)&&R2.n){re.hidden=false;re.textContent='Reeks '+R2.n}};
   var vraag=function(k){var x=PZ[k];if(!x)return;vr.hidden=false;var al=S[k]!==null;
-   vr.innerHTML='<p class="vq">'+(k==='w'?'Wat is <em>'+esc(x.q)+'</em>?':'In welk jaar? <b>'+esc(x.q)+'</b>')+'</p><div class="vo">'+x.a.map(function(a,i){return '<button type="button" data-i="'+i+'">'+esc(String(a))+'</button>'}).join('')+'</div><p class="vu" hidden></p>';
+   vr.innerHTML='<p class="vq">'+(k==='w'?'Wat betekent <em lang="ms">'+esc(x.q)+'</em>?':'In welk jaar? <b>'+esc(x.q)+'</b>')+'</p><div class="vo">'+x.a.map(function(a,i){return '<button type="button" data-i="'+i+'">'+esc(String(a))+'</button>'}).join('')+'</div><p class="vu" hidden></p>';
    var B=[].slice.call(vr.querySelectorAll('.vo button')),U=vr.querySelector('.vu');
    var klaar=function(gok){B.forEach(function(b,i){b.disabled=true;if(i===x.k)b.classList.add('goed');else if(i===gok)b.classList.add('fout')});
     var nk=['w','j'].filter(function(z){return S[z]===null})[0];U.hidden=false;U.innerHTML=(gok===x.k?'<b>Goed!</b> ':'<b>Helaas.</b> ')+'<a href="'+x.u+'">Lees meer →</a>'+(nk?' <button type="button" class="vn">Volgende vraag</button>':dorp()===null?' <a class="vn" href="'+DL+'">Nu het dorp →</a>':'');
