@@ -1,0 +1,5 @@
+# Schrijfwijzen die een eigen familie(tak) zijn, geen andere spelling van dezelfde naam.
+# Op de dorpspagina staan ze in deze spelling, naast de gewone vorm (bv. Noija naast Noya).
+# De zoeker voegt ze nog wel samen. Eén naam per regel.
+Noija
+Rutumalessij

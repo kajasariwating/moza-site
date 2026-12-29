@@ -994,6 +994,11 @@ def familienamen_koppelen(dorpen_lijst):
     if not pad.exists():
         return {}, None
     per_slug, namen, bronnen = {}, {}, {}
+    # eigen tak: schrijfwijzen die de redactie als aparte familie ziet (bv. Noija naast Noya). Die staan op de
+    # dorpspagina in hun eigen spelling, ook als de zoeker ze samenvoegt.
+    ap = HIER / 'aparte_spelling.txt'
+    apart = {r.strip().lower() for r in ap.read_text(encoding='utf8').splitlines()
+             if r.strip() and not r.startswith('#')} if ap.exists() else set()
     rijen = list(csv.DictReader(open(pad, encoding='utf8')))
     rijen += bevestigd_redactie(rijen, dorpen_lijst)
     # een weergavenaam per familie: de meest voorkomende spelling (zelfde in zoeker en op de dorpspagina)
@@ -1053,8 +1058,10 @@ def familienamen_koppelen(dorpen_lijst):
             if r.get('twee_bronnen') == 'ja':
                 ps['twee'] = True
             lijst = ps['genoemd'] if gn else ps['namen']
-            if weergave[k] not in lijst:
-                lijst.append(weergave[k])
+            label = next((x.strip() for x in (r['familienaam'], r['schrijfwijze']) if x and x.strip().lower() in apart),
+                         weergave[k])
+            if label not in lijst:
+                lijst.append(label)
             bb = ps['b_gen'] if gn else ps['b_uit']
             if [r['bron'], r['bron_url']] not in bb:
                 bb.append([r['bron'], r['bron_url']])
