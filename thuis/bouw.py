@@ -328,6 +328,25 @@ def beeldbank_dag(ag_plekken):
     kort = lambda t: (t if len(t) <= 48 else t[:46].rsplit(' ', 1)[0] + '…')
     return [(kort(i['title']), (i.get('tags') or [''])[0], i['fullUrl'], i['assetUrl']) for i in kies[:3]]
 
+# Dagpuzzel Woord: kort goed antwoord en foute antwoorden die echt kunnen lijken (zelfde soort ding). Nieuw woord in woord.js? Zet het hier ook bij.
+PUZ_WOORD = {
+    'pulang': ('Naar huis gaan, terug naar de Molukken', ['Een feest na de oogst', 'Een reis naar een ander eiland', 'Afscheid nemen op het vliegveld']),
+    'jemput': ('Iemand ophalen', ['Iemand uitzwaaien', 'Iemand opbellen', 'Iemand een cadeau brengen']),
+    'papeda': ('Pap van sagomeel', ['Gebakken banaan', 'Soep van vis en kokos', 'Een zoete rijstkoek']),
+    'kewang': ('Groep dorpsbewakers in een negeri', ['Het dorpshoofd', 'De oudste kerk van het dorp', 'Een vissersboot met zeil']),
+    'ale': ('Jij, tegen leeftijdgenoten of jongeren', ['Wij', 'Hij of zij', 'U, tegen ouderen']),
+    'kapata': ('Oude gezongen verzen uit Centraal-Maluku', ['Een geweven doek', 'Een houten trommel', 'Een dans met schild']),
+    'selamat malam': ('Goedenavond', ['Goedemorgen', 'Goedemiddag', 'Fijne zondag']),
+    'sagu': ('Zetmeel uit de sagopalm', ['Gemalen kruidnagel', 'Gedroogde vis', 'Kokosmelk']),
+    'cakalele': ('Krijgsdans met parang en schild', ['Een liefdeslied', 'Een bamboefluit', 'Een mat van gevlochten palmblad']),
+    'bandara': ('Vliegveld', ['Zakdoek die je voor je gezicht knoopt', 'Treinstation', 'Haven']),
+    'gandong': ('Broederschap tussen dorpen', ['Ruzie tussen twee families', 'Een huwelijksfeest', 'Een dorpsraad']),
+    'capeu': ('Hoed of pet', ['Sandalen', 'Paraplu', 'Zonnebril']),
+    'rapat': ('Vergadering', ['Snel', 'Een feest', 'Een markt']),
+    'amato': ('Tot ziens', ['Dank je wel', 'Welkom', 'Proost']),
+    'totobuang': ('Rek met kleine koperen gongs', ['Een bamboe-xylofoon', 'Een grote trom', 'Een snaarinstrument']),
+}
+
 def dagpuzzel():
     """Dagpuzzel: Dorp = Raad het dorp (eigen spel), Woord = wat betekent dit begrip, Jaar = in welk jaar gebeurde dit. Iedereen dezelfde vragen."""
     import random
@@ -340,8 +359,13 @@ def dagpuzzel():
         d = (x[1] or x[2]).strip().strip("'")
         d = re.split(r'(?<=[.!?])\s', d)[0]; d = d[0].upper() + d[1:]
         if x[0] != vd: B.append((x[0], d if len(d) <= 110 else d[:107].rsplit(' ', 1)[0] + '…'))
-    w = rnd.choice(B); fout = rnd.sample([x for x in B if x[0] != w[0]], 2)
-    opt = [w[1]] + [x[1] for x in fout]; rnd.shuffle(opt)
+    B = [x for x in B if x[0] in PUZ_WOORD] or B
+    w = rnd.choice(B)
+    if w[0] in PUZ_WOORD:
+        goed, fo = PUZ_WOORD[w[0]]; w = (w[0], goed); opt = [goed] + rnd.sample(fo, 2)
+    else:
+        opt = [w[1]] + [x[1] for x in rnd.sample([x for x in B if x[0] != w[0]], 2)]
+    rnd.shuffle(opt)
     h = (HIER.parent / 'bron' / 'header.html').read_text(); a = h.index('<script id="mz-toen-js">')
     E = [x for x in re.findall(r"\['([\w-]+)',(\d+),(\d+),(\d+),'((?:[^'\\]|\\.)*)',(\d)\]", h[a:a + 30000]) if x[5] == '0']
     j = rnd.choice(E); jr = int(j[3])
