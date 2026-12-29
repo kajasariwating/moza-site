@@ -25,3 +25,6 @@ De winkelcode zelf (`moza-v3r-js`) staat niet in de algemene injectie, maar in S
 ## Omslag Tanda Mata
 
 `winkel/tanda-mata.webp` (500 px, overzicht) en `winkel/tanda-mata-groot.webp` (productpagina) zijn verkleinde versies van de omslag in Squarespace. Verander je de omslag daar, maak dan ook deze twee opnieuw.
+
+
+Op deze dag: heeft de kennisbank een artikel over het moment, dan linkt de regel daarheen in plaats van naar `/jaartallen`. Dat gaat vanzelf als de volledige naam uit de titel (zoals Johan Manusama) in de titel van het artikel staat. Anders kun je de koppeling vastzetten in `LEES_MOMENT` in `bouw.py`.

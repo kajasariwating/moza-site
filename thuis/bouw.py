@@ -145,10 +145,26 @@ def agenda_week():
         plek = (l.get('addressLine2') or '').split(',')[0].strip() or l.get('addressTitle') or ''
         r[k].append((f'{d:%H:%M}' if (d.hour or d.minute) and nl else '', x['title'] + (f', {plek}' if plek else ''), x['fullUrl']))
     return r
+# Op deze dag: heeft de kennisbank een artikel over dit moment, dan gaat de link daarheen in plaats van naar /jaartallen.
+# Vaste koppelingen gaan voor; anders zoekt kb_bij_moment() een artikel met dezelfde naam (zie daar).
+LEES_MOMENT = {'1818-tiahahu': '/kennisbank/martha-christina-tiahahu', '1975-wijster': '/kennisbank/wat-gebeurde-er-in-1975-bij-wijster-en-in-amsterdam',
+               '1817-pattimura': '/kennisbank/wie-is-pattimura',
+               '1652-hongi': '/kennisbank/wat-waren-de-hongitochten-van-de-voc-in-de-molukken'}
+def kb_bij_moment(i, t):
+    """Een kennisbankartikel dat zeker over dit moment gaat, of None.
+    Zeker = de volledige naam uit de titel (twee of meer woorden met een hoofdletter, zoals Johan Manusama)
+    staat in de titel van het artikel. Losse woorden (Ambon, Pattimura) zijn te los: die gaan via LEES_MOMENT."""
+    if i in LEES_MOMENT: return LEES_MOMENT[i]
+    kb = of('kb voor op deze dag', lambda: js('https://live.moza.nu/kb.json'), []) or []
+    namen = re.findall(r"[A-Z][\w'.-]+(?: (?:van |de |der )?[A-Z][\w'.-]+)+", t)
+    for n in namen:
+        for x in kb:
+            if n in x['t']: return x['u']
+    return None
 def op_deze_dag():
     s = (HIER.parent / 'bron' / 'header.html').read_text(); a = s.index('<script id="mz-toen-js">')
     for i, m, d, j, t, _ in re.findall(r"\['([\w-]+)',(\d+),(\d+),(\d+),'((?:[^'\\]|\\.)*)',(\d)\]", s[a:a + 30000]):
-        if int(m) == NU.month and int(d) == NU.day: return (f'Op deze dag in {j}: {t}', f'/jaartallen#{i}')
+        if int(m) == NU.month and int(d) == NU.day: return (f'Op deze dag in {j}: {t}', kb_bij_moment(i, t.replace("\\'", "'")) or f'/jaartallen#{i}')
     return None
 GEZIEN = {}
 VANDAAG = {}   # klein uittreksel voor het blok onder kennisbankartikelen (live.moza.nu/vandaag.json)
