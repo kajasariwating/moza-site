@@ -66,7 +66,7 @@ def bouw(uit):
         for f in [p.get('beeld'), p.get('video'), *p.get('stapel', [])]:
             if f and not (HIER / 'beeld' / f).exists(): raise Exception('beeld ontbreekt: ' + f)
     px, pc = T.of('panel', panel, ('', ''))
-    D = {'px': px, 'dag': f'{NU.day} {T.MAAND[NU.month-1]}', 'vd': vd, 'pz': pz, 'ag': ag, 'p': P, 'css': re.sub(r'\s*\n\s*', '', pc + (HIER / 'stijl.css').read_text())}
+    D = {'px': px, 'dv': T.of('dorp', T.dorp_vd, None) or {'s': 'haria', 'n': 'Haria', 'k': {}}, 'dag': f'{NU.day} {T.MAAND[NU.month-1]}', 'vd': vd, 'pz': pz, 'ag': ag, 'p': P, 'css': re.sub(r'\s*\n\s*', '', pc + (HIER / 'stijl.css').read_text())}
     return (HIER / 'script.js').read_text().replace('__DATA__', json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('\u2028', '').replace('\u2029', ''))
 
 if __name__ == '__main__':

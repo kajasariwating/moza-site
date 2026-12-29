@@ -4,7 +4,7 @@ if(!/^\/instagram\/?$/.test(location.pathname)||/squarespace\.com$/.test(locatio
 var D=__DATA__,B='https://live.moza.nu/linkpagina/',KL={geel:'#FFDD57',roze:'#EE6AA4',mint:'#8EE6C4',blauw:'#2A339C',wit:'#fff',creme:'#FBF6EE'};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
 var tel=function(d){try{window.MZ&&MZ.gc&&MZ.gc('linkpagina-'+d)}catch(e){}};
-var P=[{id:'vandaag',soort:'vandaag',kleur:'creme',schaduw:'geel',label:D.dag,titel:'Vandaag op <i>MOZA</i>',kop:'Vandaag en sinds gisteren',tekst:'Elke dag zie je hier wat er nieuw is, wat is bijgewerkt en wat er op deze dag gebeurde.',knop:'Bekijk alles',naar:'mzlp-vandaag',rij:D.vd.slice(0,3)}].concat(D.p.map(function(p){
+var P=[{id:'vandaag',soort:'vandaag',kleur:'creme',schaduw:'geel',label:D.dag,titel:'Vandaag op <i>MOZA.nu</i>',kop:'Vandaag en sinds gisteren',tekst:'Elke dag zie je hier wat er nieuw is, wat is bijgewerkt en wat er op deze dag gebeurde.',knop:'Bekijk alles',naar:'mzlp-vandaag',rij:D.vd.slice(0,3)}].concat(D.p.map(function(p){
  if(p.soort==='agenda')return{id:'agenda',kleur:'roze',schaduw:'geel',ag:D.ag,kop:'Molukse activiteiten in Nederland',tekst:'Dit staat de komende twee weken in de agenda. Weet jij nog iets? Laat het ons weten.',knop:'Naar de agenda',link:'/evenementen'};
  if(p.soort==='puzzel')return{id:'dagpuzzel',beeld:p.beeld,schaduw:'roze',label:'Elke dag nieuw',sticker:'Dag-<br>puzzel',titel:'Drie vragen, één <i>minuut</i>',tekstjes:['1. Wat betekent dit woord?','2. Welk jaar was het?','3. Raad het dorp'],kop:'Speel de dagpuzzel',tekst:'Eerst een woord, dan een jaartal en als laatste raad je het dorp. Elke dag zijn er nieuwe vragen.',knop:'Speel mee',naar:'mzlp-puzzel'};
  return p}));
@@ -27,7 +27,7 @@ function start(){
  if(window.scrollY>80)return true; /* iemand leest al: laat de pagina dan met rust */
  var st=document.createElement('style');st.id='mzlp-css';st.textContent=D.css;document.head.appendChild(st);
  var R=document.createElement('div');R.id='mzlp';R.setAttribute('data-nodk','');
- R.innerHTML='<div class="bv"><div class="kp"><div><h1>Nu op MOZA</h1><p>voor en door Molukkers</p></div><a class="kn g" data-t="word-vriend" href="/store/p/vriend-van-mozanu">Word vriend</a></div>'+
+ R.innerHTML='<div class="bv"><h1 class="vb">Vandaag op MOZA.nu</h1><div class="kp"><a class="wr" data-t="weer"><b class="gr"></b><span><small>In <span class="dn"></span> is het <span class="tj"></span></small><strong></strong></span></a></div>'+
   '<section class="rl" aria-label="Posts. Veeg of gebruik de pijltjestoetsen"><div class="sg">'+P.map(kaart).join('')+'</div>'+
   '<div class="nv"><button type="button" class="ar" aria-label="Vorige">'+pijl('M15 4l-8 8 8 8')+'</button>'+P.map(function(x,i){return'<button type="button" class="d" data-d="'+i+'" aria-label="'+esc(x.kop)+'"></button>'}).join('')+'<button type="button" class="ar" aria-label="Volgende">'+pijl('M9 4l8 8-8 8')+'</button></div></section>'+
   '<div class="in"></div><p class="tk"></p></div>'+
@@ -37,6 +37,13 @@ function start(){
  ig.classList.add('mzlp-kort');[].forEach.call(ig.querySelectorAll('.kick,h1,.sub'),function(x){x.remove()});var po=ig.querySelector('.post');if(po)po.closest('li').remove();
  var q=function(s){return R.querySelector(s)},qa=function(s){return[].slice.call(R.querySelectorAll(s))};
  var N=P.length,C=qa('.c'),DD=qa('.d'),rl=q('.rl'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* weerbericht: jouw eigen dorp (gekozen op de voorpagina), anders het dorp van vandaag */
+ (function(){var w=q('.wr'),dp=null;try{var l=JSON.parse(localStorage.getItem('mz-dorpen')||'null');dp=Array.isArray(l)&&l[0]||JSON.parse(localStorage.getItem('mz-dorp')||'null')}catch(e){}
+  if(!dp||!dp.s||!/^[\w-]+$/.test(dp.s))dp=D.dv;
+  var zet=function(k){k=k||{};var x=(k.b&&k.b.s!=='nieuws'&&k.b.x)||(k.wt?k.wt.charAt(0).toUpperCase()+k.wt.slice(1):'')||'Brand, weer, zee en bevingen';w.querySelector('.gr').textContent=k.t!=null?k.t+'°':'–';w.querySelector('strong').textContent=x};
+  w.href='https://live.moza.nu/'+dp.s+'/?utm_source=moza&utm_medium=linkpagina';w.querySelector('.dn').textContent=dp.n||dp.s;zet(dp.s===D.dv.s?D.dv.k:null);
+  var tk=function(){try{w.querySelector('.tj').textContent=new Intl.DateTimeFormat('nl-NL',{timeZone:'Asia/Jayapura',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}};tk();setInterval(tk,20000);
+  fetch('https://live.moza.nu/'+dp.s+'/kort.json').then(function(r){return r.ok?r.json():null}).then(function(k){if(k)zet(k)}).catch(function(){})})();
  var mod=function(a){return((a%N)+N)%N},pos=0,goal=0,cur=-1,drag=null,raf=0,step=220,clicked=false;
  R.addEventListener('click',function(e){var a=e.target.closest('[data-t]');if(a)tel(a.getAttribute('data-t'))});
  var naar=function(id,u){var el=document.getElementById(id);if(!el||el.hidden){if(u)location.href=u;return}var k=document.getElementById('mz-kop'),h=k&&k.getBoundingClientRect().height||0;scrollTo({top:el.getBoundingClientRect().top+scrollY-h-18,behavior:calm?'auto':'smooth'})};
@@ -56,7 +63,7 @@ function start(){
  var draw=function(){C.forEach(function(c,i){var d=mod(i-pos+N/2)-N/2,a=Math.abs(d);c.style.visibility=a>2.6?'hidden':'visible';c.style.zIndex=20-Math.round(a*4);
    c.style.transform='translateX('+d*step+'px) translateZ('+-Math.min(a,1)*70+'px) rotateY('+-Math.max(-1.6,Math.min(1.6,d))*24+'deg)';c.style.opacity=1-Math.min(.35,a*.25)});show(mod(Math.round(pos)))};
  var size=function(){var on=document.getElementById('mz-onder'),b=on&&getComputedStyle(on).display!=='none'?on.getBoundingClientRect().height:0,t=R.getBoundingClientRect().top+scrollY;
-  var v=innerHeight-t-b,kl=v<560;R.classList.toggle('kl',kl);var h=Math.min(Math.max(290,v-(kl?192:258)),580,innerWidth*1.14);R.style.setProperty('--h',Math.round(h)+'px');step=C[0].offsetWidth*1.13};
+  var v=innerHeight-t-b,kl=v<560;R.classList.toggle('kl',kl);var h=Math.min(Math.max(280,v-(kl?256:264)),580,innerWidth*1.14);R.style.setProperty('--h',Math.round(h)+'px');step=C[0].offsetWidth*1.13};
  var loop=function(){raf=0;if(!drag){var v=goal-pos;if(Math.abs(v)<.002){pos=goal;draw();return}pos+=calm?v:v*.16}draw();if(!drag)raf=requestAnimationFrame(loop)};
  var kick=function(){if(!raf)raf=requestAnimationFrame(loop)},go=function(n){goal=n;kick()};
  var bij=function(i){return Math.round(pos)+(mod(i-Math.round(pos)+Math.floor(N/2))-Math.floor(N/2))};
