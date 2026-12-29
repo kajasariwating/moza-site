@@ -519,7 +519,20 @@ Gebruik in elke tekst op de site:
            met daaronder een lijst of alinea's, of een alinea die begint met "Bronnen:". Losse "Bron: ..." bijschriften blijven staan.
   TIPS:    kop die begint met "Wat kun je doen", "Wat kun jij doen", "Tips" of "Dit kun je doen", met daaronder een lijst.
            Icoon per tip gaat automatisch op trefwoord (vlucht, mondkapje, familie, 112, brandweer, binnen, geld, ...).
+  Sinds 30-12-2026 is het bronnenblok standaard dichtgeklapt (mzb-dicht). Tik op de kop om alle bronnen te zien. Op papier staan ze er altijd.
 -->
+<style id="mz-bronnen-vouw-css">
+html .moza-bronnen .mb-head[role=button]{cursor:pointer;min-height:44px;margin:0 0 10px;-webkit-tap-highlight-color:transparent}
+html .moza-bronnen.mzb-dicht .mb-head[role=button]{margin:0}
+html .moza-bronnen .mb-pijl{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s}
+html .moza-bronnen.mzb-dicht .mb-pijl{transform:none}
+html .moza-bronnen .mb-head[role=button]:hover .mb-t{text-decoration:underline;text-underline-offset:4px}
+html .moza-bronnen .mb-head[role=button]:focus-visible{outline:3px solid #EE6AA4;outline-offset:4px}
+@media screen{html .moza-bronnen.mzb-dicht>*:not(.mb-head){display:none!important}}
+html:root .moza-bronnen{padding-top:12px}
+html:root .moza-bronnen.mzb-dicht{padding-bottom:12px}
+@media(prefers-reduced-motion:reduce){html .moza-bronnen .mb-pijl{transition:none}}
+</style>
 
 <script>
 (function(){
@@ -601,11 +614,18 @@ Gebruik in elke tekst op de site:
   }
   function build(anchor, items, note){
     var a=document.createElement('aside'); a.className='moza-bronnen'; a.setAttribute('aria-label','Bronnen');
-    var max=5, more=items.length>max+1;
-    a.innerHTML='<div class="mb-head"><span class="mb-ic">'+IC.book+'</span><p class="mb-t">Bronnen</p><span class="mb-n">'+items.length+(items.length===1?' bron':' bronnen')+'</span></div>'+(note?'<p class="mb-note">'+note+'</p>':'')+'<ol>'+items.map(function(h,i){return '<li'+(more&&i>=max?' class="mb-hide"':'')+'>'+h+'</li>';}).join('')+'</ol>'+(more?'<button type="button" class="mb-more">Toon alle '+items.length+' bronnen</button>':'');
+    a.innerHTML='<div class="mb-head"><span class="mb-ic">'+IC.book+'</span><p class="mb-t">Bronnen</p><span class="mb-n">'+items.length+(items.length===1?' bron':' bronnen')+'</span><svg class="mb-pijl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>'+(note?'<p class="mb-note">'+note+'</p>':'')+'<ol>'+items.map(function(h){return '<li>'+h+'</li>';}).join('')+'</ol>';
     anchor.parentNode.insertBefore(a, anchor); anchor.remove();
     [].forEach.call(a.querySelectorAll('a[href^="http"]'),function(l){l.target='_blank'; l.rel='noopener';});
-    var b=a.querySelector('.mb-more'); if(b) b.addEventListener('click',function(){[].forEach.call(a.querySelectorAll('.mb-hide'),function(li){li.classList.remove('mb-hide');}); b.remove();});
+    vouw(a);
+  }
+  /* Standaard dicht; de hele kop is de knop. data-mzb: nieuw/nieuw.js laat het blok dan met rust. */
+  function vouw(a){
+    var h=a.querySelector('.mb-head'); a.setAttribute('data-mzb','1'); a.classList.add('mzb-dicht');
+    h.setAttribute('role','button'); h.setAttribute('tabindex','0'); h.setAttribute('aria-expanded','false');
+    function om(){h.setAttribute('aria-expanded',a.classList.toggle('mzb-dicht')?'false':'true');}
+    h.addEventListener('click',om);
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();om();}});
   }
   function tips(root){
     [].filter.call(root.querySelectorAll('h2,h3,h4'),function(h){return /^(wat kun (je|jij) doen|dit kun (je|jij) doen|tips?\b)/i.test(txt(h)) && !h.closest('.moza-tips');}).forEach(function(h){
