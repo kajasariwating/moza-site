@@ -1,3 +1,5 @@
+/* Linkpagina: op /instagram de rij covers boven de knoppen (bron: thuis/linkpagina). Uit = dit blok weghalen */
+(function () { if (!/^\/instagram\/?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = 'https://live.moza.nu/linkpagina.js'; s.async = true; document.head.appendChild(s); })();
 /* Vraag het MOZA: een zoekbalk voor alles. Typ je een woord, dan krijg je artikelen. Typ je een vraag, dan staat op de
    zoekpagina het antwoord bovenaan en de artikelen eronder. De antwoorden komen van vraag/worker.js.
    Geladen op elke pagina door het blokje mz-vraag-laad in de header-injectie. */

@@ -39,6 +39,8 @@ jobs:
         run: mkdir -p _site/preacher-man && cp -r preacher-man/. _site/preacher-man/
       - name: Nieuwe voorpagina (testversie) meenemen
         run: python3 thuis/bouw.py --uit _site || echo "thuis overgeslagen"
+      - name: Linkpagina (moza.nu/instagram) meenemen
+        run: python3 thuis/linkpagina/bouw.py --uit _site || echo "linkpagina overgeslagen"
       - name: Vraag het MOZA meenemen
         run: cp vraag/vraag.js _site/vraag.js
       - name: Klein productlijstje voor de winkel
