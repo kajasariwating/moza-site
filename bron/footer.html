@@ -3297,7 +3297,9 @@ html.mz-hn-steun .mz-nbcta,html.mz-hn-nb .mzda-inline,html.mz-hn-am .mz-nbcta,ht
     s.innerHTML='<div class="hn-h" role="heading" aria-level="2">Lees hierna</div>'+
       '<a class="hn-1" href="'+esc(L[0][0])+'" data-hn="1"><span class="hn-l">'+esc(L[0][2])+'</span><span class="hn-t">'+esc(L[0][1])+'</span><span class="hn-go">Lees verder →</span></a>'+
       '<div class="hn-2">'+L.slice(1,3).map(function(x,k){return '<a href="'+esc(x[0])+'" data-hn="'+(k+2)+'"><span><span class="hn-l">'+esc(x[2])+'</span><span class="hn-t">'+esc(x[1])+'</span></span><i aria-hidden="true">→</i></a>'}).join('')+'</div>';
-    var voor=plek(c);if(voor)voor.parentNode.insertBefore(s,voor);else c.appendChild(s);
+    var voor=plek(c),ka=voor&&voor.closest('.mz-kader');
+    /* Eindigt het artikel met een kader ("Goed om te weten"), dan komt dit blok eronder en niet erin */
+    if(ka)ka.parentNode.insertBefore(s,ka.nextSibling);else if(voor)voor.parentNode.insertBefore(s,voor);else c.appendChild(s);
     H.classList.add('mz-hn-aan');
     /* Meten: hoe vaak in beeld en hoe vaak geklikt */
     gezien(s,function(){ev('Lees hierna getoond',{soort:soort,van:m[1]})});
