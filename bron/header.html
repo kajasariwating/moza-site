@@ -4650,7 +4650,15 @@ html.mzc-kb #moza-kb .kb-tools>details[open]>summary{background:#2A339C!importan
 html.mzc-kb #moza-kb .kb-tools>details>.kb-menu{position:absolute!important;z-index:30;top:calc(100% + 4px);left:0;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:2px!important;width:max-content!important;min-width:260px!important;max-width:min(360px,86vw)!important;max-height:60vh;overflow:auto;background:#fff!important;border:2px solid #1A1E45!important;box-shadow:4px 4px 0 #1A1E45;padding:8px!important}
 html.mzc-kb #moza-kb .kb-tools>details>.kb-menu label{display:flex!important;align-items:center;gap:8px;font:600 14px/1.25 "Hanken Grotesk",system-ui,sans-serif!important;padding:6px 4px!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;width:auto!important;color:#1A1E45!important}
 html.mzc-kb #moza-kb .kb-count{margin-top:4px!important}
-#moza-kb .kb-count{font-size:0!important;line-height:0}#moza-kb .kb-count .mzs{font-size:17px;line-height:normal}
+#moza-kb .kb-count{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font:800 13px/1.2 'Hanken Grotesk',system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#1A1E45!important;padding:14px 0!important}
+#moza-kb .kb-count .mzs{display:inline-flex;align-items:center;gap:8px;margin:0!important;text-transform:none;letter-spacing:0}
+#moza-kb .kb-count .mzs>span{font:800 13px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1A1E45;margin-right:4px}
+#moza-kb .kb-count .mzs button{border:0!important;border-radius:0!important;box-shadow:none!important;background:#E4E7FA!important;color:#2A339C!important;font:800 14px/1 'Hanken Grotesk',system-ui,sans-serif!important;padding:10px 16px!important;cursor:pointer}
+#moza-kb .kb-count .mzs button[aria-pressed="true"]{background:#2A339C!important;color:#fff!important}
+#moza-kb .kb-count .mzs button:focus-visible{outline:3px solid #EE6AA4;outline-offset:2px}
+html.moza-dark #moza-kb .kb-count,html.moza-dark #moza-kb .kb-count .mzs>span{color:#C9CEF5!important}
+html.moza-dark #moza-kb .kb-count .mzs button{background:#23265A!important;color:#C9CEF5!important}
+html.moza-dark #moza-kb .kb-count .mzs button[aria-pressed="true"]{background:#fff!important;color:#2A339C!important}
 html.mzc-kb #moza-kb .kb-tools>details>.kb-menu label:has(input:checked){background:#FFDD57!important;font-weight:800!important}
 html.mzc-kb #moza-kb .kb-tools>details>.kb-menu label:hover{background:#FBF6EE!important}
 html.moza-dark.mzc-kb #moza-kb .kb-tools>details>.kb-menu label:has(input:checked){color:#1A1E45!important}
