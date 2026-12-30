@@ -221,3 +221,7 @@ html.mz-roze.moza-dark:root body .moza-kort .moza-kort-i{background:#fff!importa
 /* links in de lopende tekst: blauw op licht, lichtblauw in de nachtmodus (nooit roze) */
 html.mz-roze:not(.moza-dark) body #siteWrapper .sqs-html-content :is(p,li) a:not([class]),html.mz-roze:not(.moza-dark) body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):visited{color:#2A339C!important;text-decoration-color:#2A339C!important;border-bottom-color:#2A339C!important}
 html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]),html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):visited{color:#C9CEF5!important;text-decoration-color:#C9CEF5!important;border-bottom-color:#C9CEF5!important}
+/* blokken zonder lijn moeten wel een vlak hebben: wit op crème, donkerblauw in de nacht, lichtblauw in de sobere weergave (daar is de pagina wit) */
+html.mz-roze:not(.moza-dark):root body .mz-ctx{background:#fff!important}
+html.mz-roze.moza-dark:root body :is(.mz-ctx,.mz-kbzoek,.mz-kbns){background:#23265A!important}
+html.mz-roze.mz-still:not(.moza-dark):root body :is(.mz-ctx,.mz-kbzoek,.mz-kbns,.mz-ask,.mzd-vr,.moza-tips,.moza-bronnen,.mzc-uit,.mzc-boek,.mz-am,#mzth .pb-gel,#mzth .pb-m,#mzth #pb-weet){background:rgb(217, 220, 245)!important}
