@@ -1,0 +1,320 @@
+{
+"rows": [
+{
+"k": "head",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/head.png",
+"name": "nb-2026-12-31-head.png",
+"w": 1200,
+"h": 276,
+"link": "/",
+"alt": "MOZA.nu nieuwsbrief"
+},
+{
+"k": "NAV"
+},
+{
+"k": "TEXT"
+},
+{
+"k": "s0",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/s0.png",
+"name": "nb-2026-12-31-s0.png",
+"w": 1200,
+"h": 802,
+"link": "/lezen/meest-gelezen-2026",
+"alt": "Het meest gelezen van 2026"
+},
+{
+"k": "r0",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/r0.png",
+"name": "nb-2026-12-31-r0.png",
+"w": 1200,
+"h": 302,
+"link": "/lezen/meest-gelezen-2026",
+"alt": "Het meest gelezen van 2026"
+},
+{
+"k": "rw",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/rw.png",
+"name": "nb-2026-12-31-rw.png",
+"w": 1200,
+"h": 302,
+"link": "/lezen/dit-weekend-1-3-januari-2027",
+"alt": "Dit weekend te doen"
+},
+{
+"k": "s1",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/s1.png",
+"name": "nb-2026-12-31-s1.png",
+"w": 1200,
+"h": 842,
+"link": "/lezen/column-levend-archief-2027",
+"alt": "Column: een column voor het nieuwe jaar"
+},
+{
+"k": "r1",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/r1.png",
+"name": "nb-2026-12-31-r1.png",
+"w": 1200,
+"h": 252,
+"link": "/lezen/column-levend-archief-2027",
+"alt": "In 2060 zoekt iemand op hoe Molukkers leefden in 2027"
+},
+{
+"k": "s2",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/s2.png",
+"name": "nb-2026-12-31-s2.png",
+"w": 1200,
+"h": 802,
+"link": "/lezen/leeswijzer-nieuw-jaar-2027",
+"alt": "Leeswijzer: vijf boeken om 2027 mee te beginnen"
+},
+{
+"k": "r2",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/r2.png",
+"name": "nb-2026-12-31-r2.png",
+"w": 1200,
+"h": 252,
+"link": "/lezen/leeswijzer-nieuw-jaar-2027",
+"alt": "Leeswijzer nieuw jaar"
+},
+{
+"k": "alle",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/alle.png",
+"name": "alle.png",
+"w": 1200,
+"h": 164,
+"link": "/lezen",
+"alt": "Alle verhalen"
+},
+{
+"k": "hpop",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/h-pop.png",
+"name": "h-pop.png",
+"w": 1200,
+"h": 160,
+"link": "/lezen",
+"alt": "Meest gelezen deze week"
+},
+{
+"k": "p1",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/p1.png",
+"name": "nb-2026-12-31-p1.png",
+"w": 1200,
+"h": 172,
+"link": "/lezen/kabinet-erkenningstraject-molukkers-kitlv",
+"alt": "Kabinet zet volgende stap na excuses"
+},
+{
+"k": "p2",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/p2.png",
+"name": "nb-2026-12-31-p2.png",
+"w": 1200,
+"h": 130,
+"link": "/kennisbank/bekende-molukse-sporters-van-tahamata-tot-van-bronckhorst",
+"alt": "Bekende Molukse sporters"
+},
+{
+"k": "p3",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/p3.png",
+"name": "nb-2026-12-31-p3.png",
+"w": 1200,
+"h": 130,
+"link": "/kennisbank/wat-is-het-verschil-tussen-molukkers-en-indos",
+"alt": "Wat is het verschil tussen Molukkers en Indo's?"
+},
+{
+"k": "st5",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/st5.png",
+"name": "st5.png",
+"w": 1200,
+"h": 922,
+"link": "/doneer",
+"alt": "Maak de volgende reportage mogelijk"
+},
+{
+"k": "stand",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/stand.png",
+"name": "nb-2026-12-31-stand.png",
+"w": 1200,
+"h": 902,
+"link": "/store/p/vriend-van-mozanu",
+"alt": "We zoeken 100 donateurs"
+},
+{
+"k": "BUNQ"
+},
+{
+"k": "m5",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/m5.png",
+"name": "nb-2026-12-31-m5.png",
+"w": 1200,
+"h": 922,
+"link": "/jaartallen#1799-einde-voc",
+"alt": "Op deze dag: einde van de VOC, 1799"
+},
+{
+"k": "hag",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/h-ag.png",
+"name": "h-ag.png",
+"w": 1200,
+"h": 162,
+"link": "/evenementen",
+"alt": "Binnenkort"
+},
+{
+"k": "e1",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/e1.png",
+"name": "nb-2026-12-31-e1.png",
+"w": 1200,
+"h": 336,
+"link": "/evenementen/maluku-queer-pride-leiden-2026",
+"alt": "Maluku Queer & Pride"
+},
+{
+"k": "e2",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/e2.png",
+"name": "nb-2026-12-31-e2.png",
+"w": 1200,
+"h": 336,
+"link": "/evenementen/toko-limburg-venlo-2026",
+"alt": "Toko Limburg"
+},
+{
+"k": "e3",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/e3.png",
+"name": "nb-2026-12-31-e3.png",
+"w": 1200,
+"h": 336,
+"link": "/evenementen/zuidoost-molukse-gemeenschap-nistelrode-2027",
+"alt": "Lezing Nistelrode"
+},
+{
+"k": "e4",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/e4.png",
+"name": "nb-2026-12-31-e4.png",
+"w": 1200,
+"h": 336,
+"link": "/evenementen/nieuwjaarsbal-typisch-moluks-apeldoorn-2027",
+"alt": "Nieuwjaarsbal Apeldoorn"
+},
+{
+"k": "fa",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/fa.png",
+"name": "nb-2026-12-31-fa.png",
+"w": 1200,
+"h": 1024,
+"link": "/foto-insturen",
+"alt": "Stuur een foto voor de beeldbank"
+},
+{
+"k": "hkb",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/h-kb.png",
+"name": "h-kb.png",
+"w": 1200,
+"h": 162,
+"link": "/weten",
+"alt": "Kennis bij MOZA"
+},
+{
+"k": "kn1",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/kn1.png",
+"name": "nb-2026-12-31-kn1.png",
+"w": 1200,
+"h": 602,
+"link": "/kennisbank/portugese-woorden-moluks-maleis",
+"alt": "Portugese woorden in het Moluks Maleis"
+},
+{
+"k": "kn2",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/kn2.png",
+"name": "nb-2026-12-31-kn2.png",
+"w": 1200,
+"h": 602,
+"link": "/kennisbank/wat-is-de-gim-molukse-evangelische-kerk",
+"alt": "Wat is de GIM?"
+},
+{
+"k": "kn3",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/kn3.png",
+"name": "nb-2026-12-31-kn3.png",
+"w": 1200,
+"h": 602,
+"link": "/kennisbank/molukse-vrouwen-na-1951",
+"alt": "Molukse vrouwen na 1951"
+},
+{
+"k": "kn4",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/2026-12-31/kn4.png",
+"name": "nb-2026-12-31-kn4.png",
+"w": 1200,
+"h": 602,
+"link": "/kennisbank/het-schip-kota-inten-molukkers-1951",
+"alt": "De schepen van 1951"
+},
+{
+"k": "v1b",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/v1b.png",
+"name": "v1b.png",
+"w": 1200,
+"h": 602,
+"link": "/vacatures",
+"alt": "Werk mee aan MOZA.nu"
+},
+{
+"k": "wa1",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/wa1.png",
+"name": "wa1.png",
+"w": 1200,
+"h": 590,
+"link": "https://whatsapp.com/channel/0029VaA4StPIt5rs5FadnH1d",
+"alt": "Volg MOZA op WhatsApp"
+},
+{
+"k": "foot",
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/foot.png",
+"name": "foot.png",
+"w": 1200,
+"h": 504,
+"link": "/",
+"alt": "MOZA.nu"
+}
+],
+"nav": [
+{
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/t1.png",
+"name": "t1.png",
+"w": 300,
+"h": 266,
+"link": "/weten",
+"alt": "Kennisbank"
+},
+{
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/t2.png",
+"name": "t2.png",
+"w": 300,
+"h": 266,
+"link": "/kaarten",
+"alt": "Live kaarten"
+},
+{
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/t3.png",
+"name": "t3.png",
+"w": 300,
+"h": 266,
+"link": "/store",
+"alt": "Toko Buku"
+},
+{
+"url": "https://cdn.jsdelivr.net/gh/kajasariwating/moza-site@04d76e905e5d5a1d3aebb781e4ccc2f99f972579/nieuwsbrief/vast-2027r/t4.png",
+"name": "t4.png",
+"w": 300,
+"h": 266,
+"link": "/evenementen",
+"alt": "Agenda"
+}
+],
+"intro": "<h3><strong>Het meest gelezen van 2026</strong></h3><p>Dit is de laatste nieuwsbrief van 2026. De kennisbank werd dit jaar het vaakst gelezen. Maar het nieuws liet zien wat Molukkers bezighield: wat er komt na de excuses, de rook boven Ambon waar familie woont en de graven van de eerste generatie. In <a href=\"https://www.moza.nu/lezen/meest-gelezen-2026?utm_source=nieuwsbrief&amp;utm_medium=email&amp;utm_campaign=nieuwsbrief-2026-12-31&amp;utm_content=intro-meest-gelezen\">het meest gelezen van 2026</a> zetten we de tien stukken op een rij. En we kijken eerlijk: welk stuk werd het snelst gelezen?</p><p>In de kennisbank staan sinds vorige week twintig nieuwe artikelen, onder meer over de schepen van 1951, de GIM en Portugese woorden in het Moluks Maleis. In de <a href=\"https://www.moza.nu/lezen/leeswijzer-nieuw-jaar-2027?utm_source=nieuwsbrief&amp;utm_medium=email&amp;utm_campaign=nieuwsbrief-2026-12-31&amp;utm_content=intro-leeswijzer\">Leeswijzer</a> vind je vijf boeken om 2027 mee te beginnen. En in <a href=\"https://www.moza.nu/lezen/dit-weekend-1-3-januari-2027?utm_source=nieuwsbrief&amp;utm_medium=email&amp;utm_campaign=nieuwsbrief-2026-12-31&amp;utm_content=intro-weekend\">Dit weekend te doen</a> staat de laatste dag van Toko Limburg in Venlo.</p><p>Fijne jaarwisseling en een goed 2027!</p><p><strong>MOZA.nu</strong></p>",
+"subject": "Het meest gelezen van 2026",
+"preview": "Ook: twintig nieuwe kennisbankartikelen, vijf boeken voor een nieuwe start en wat er te doen is."
+}
