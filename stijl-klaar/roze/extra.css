@@ -140,7 +140,7 @@ html.mz-roze body .product-detail .product-gallery-current-slide-indicator{top:a
 html.mz-roze body .product-detail .product-gallery-carousel-control{width:44px!important;height:44px!important;background:#fff!important;border-radius:50%!important}
 html.mz-roze body .product-detail .product-gallery-carousel-control:focus-visible{outline:3px solid #EE6AA4!important;outline-offset:2px}
 /* labels en rangnummers: geen lijntje eromheen (30-12-2026) */
-html.mz-roze body :is(.pb-lb,#mzth .lab,#mzth .pb-gel li i,.lz-cat,.mz-uitg-l,.mz-lft-b,.tk-badge,.mzf-kabar span,#mz-erk .label,#mz-erk .chip){border-color:transparent!important}
+html.mz-roze body :is(.mz-lft,.pb-lb,#mzth .lab,#mzth .pb-gel li i,.lz-cat,.mz-uitg-l,.mz-lft-b,.tk-badge,.mzf-kabar span,#mz-erk .label,#mz-erk .chip){border-color:transparent!important}
 html.mz-roze:not(.moza-dark) body #mz-erk .chip.loopt{background:#E4E7FA!important}
 /* rondjes in de tekst: elk soort een eigen kleur. Boek = abrikoos, dorp = zacht groen */
 html:root.mz-roze body a.moza-book::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.k{background-color:#F7B267!important}
