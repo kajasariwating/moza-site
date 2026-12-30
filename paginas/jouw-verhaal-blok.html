@@ -7,19 +7,21 @@ if(!/^\/lezen\/./.test(location.pathname))return;
 var B='https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/';
 var F=[B+'1797867134401-RBO42UVM1LLOYGQ5AZQ4/IMGL3991.jpg',B+'1797937836774-1GXSBET2IXTWF7SPFNZ2/DSCF9220.jpg',B+'1797938312300-JJAVFC6PBBVWRPPMGLFB/DSCF7656.jpg'];
 var CSS='.mzjv,.mzfg{box-sizing:border-box;margin:44px 0 0;font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.5}.mzjv *,.mzfg *{box-sizing:border-box}'
-+'.mzjv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#2A339C;color:#fff}'
++'.mzjv{display:flex;flex-direction:column;background:#2A339C;color:#fff}'
 +'.mzjv-t{padding:34px 30px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}'
 +'.mzjv-k,.mzfg-k{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.mzjv-k{background:#F9C6DC;color:#1A1E45;padding:4px 10px}'
 +'.mzjv-h{font-size:38px;line-height:1.02;font-weight:900;letter-spacing:-.02em;color:#fff}.mzjv-p{font-size:18px;color:#fff}'
 +'html body .mzjv a.mzjv-b{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:6px;padding:12px 22px;background:#fff!important;color:#2A339C!important;font-size:18px;font-weight:900;text-decoration:none!important;border:0!important}html body .mzjv a.mzjv-b:hover{background:#F9C6DC!important;color:#1A1E45!important}.mzjv a:focus-visible,.mzfg a:focus-visible{outline:3px solid #EE6AA4;outline-offset:3px}'
-+'.mzjv-f{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;min-height:270px}.mzjv-f i{display:flex;align-items:center;justify-content:center;background:#1A1E45 center/cover;font-style:normal;min-width:0}'
++'.mzjv-f{order:-1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:132px;gap:5px}.mzjv-f i{display:flex;align-items:center;justify-content:center;background:#1A1E45 center/cover;font-style:normal;min-width:0}'
 +'.mzjv-f i.jij{background:#EE6AA4;color:#1A1E45;font-size:34px;font-weight:900;letter-spacing:-.02em}'
 +'.mzfg{background:#E4E7FA;color:#1A1E45;padding:28px 30px 30px;margin-top:20px}.mzfg-k{color:#2A339C}.mzfg-h{margin:6px 0 8px;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.01em;color:#1A1E45}.mzfg-p{font-size:17px;color:#1A1E45}'
-+'.mzfg ul{list-style:none!important;margin:18px 0 20px!important;padding:0!important;display:flex;flex-wrap:wrap;gap:8px}.mzfg li{margin:0!important;padding:7px 13px!important;background:#fff;color:#1A1E45;font-size:16px;font-weight:800;line-height:1.3}.mzfg li:before{display:none!important}'
++'.mzfg ul{list-style:none!important;margin:18px 0 20px!important;padding:0!important;display:flex;flex-wrap:wrap;gap:7px}.mzfg li{margin:0!important;padding:5px 10px!important;background:#fff;color:#1A1E45;font-size:15px;font-weight:800;line-height:1.3}.mzfg li:before{display:none!important}'
 +'html body .mzfg a{color:#2A339C!important;font-size:17px;font-weight:900;text-decoration:underline!important;text-underline-offset:4px;background:none!important;border:0!important}'
 +'html.moza-dark .mzfg{background:#23265A;color:#fff}html.moza-dark .mzfg-h,html.moza-dark .mzfg-p{color:#fff}html.moza-dark .mzfg-k,html.moza-dark body .mzfg a{color:#C9CEF5!important}'
-+'@media(max-width:640px){.mzjv{grid-template-columns:minmax(0,1fr)}.mzjv-f{order:-1;min-height:0;grid-template-columns:repeat(4,1fr);grid-template-rows:86px}.mzjv-f i.jij{font-size:24px}.mzjv-t{padding:24px 20px 28px}.mzjv-h{font-size:32px}.mzfg{padding:24px 20px 26px}}';
++'@media(max-width:640px){.mzjv-f{grid-template-rows:86px}.mzjv-f i.jij{font-size:24px}.mzjv-t{padding:24px 20px 28px}.mzjv-h{font-size:32px}.mzfg{padding:24px 20px 26px}}';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+/* In het kort: lichtblauw, ook in de voorvertoning van Squarespace (daar draait roze.js niet) */
+(function(){var s=document.createElement('style');s.id='mz-kort-kleur-css';s.textContent='html:not(.moza-dark):root:root .moza-intro{background:#E4E7FA!important;border-top-color:#2A339C!important}';document.head.appendChild(s)})();
 function css(){if(document.getElementById('mz-jouwverhaal-css'))return;var s=document.createElement('style');s.id='mz-jouwverhaal-css';s.textContent=CSS;document.head.appendChild(s)}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function zet(){
