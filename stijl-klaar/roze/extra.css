@@ -55,7 +55,7 @@ html.mz-roze.mz-lz-art:not(.moza-dark) body #sections>.page-section .blog-item-w
 /* /jaartallen: periodebalk was wit op crème */
 html.mz-roze:not(.moza-dark) body #mz-tl .jt-tabs{background-color:#FBF6EE!important}
 /* /jaartallen nacht: blauwe stip In Nederland viel weg */
-html.mz-roze.moza-dark:root:root body #page #mz-tl .tl-row .pl .d.d{border-color:#ECECF1!important}
+html.mz-roze.moza-dark:root:root body #page #mz-tl .tl-row .pl .d.d{border-top-color:#ECECF1!important;border-right-color:#ECECF1!important;border-bottom-color:#ECECF1!important;border-left-color:#ECECF1!important}
 /* /podium nacht: groot licht vlak Weerwoord */
 html.mz-roze.moza-dark body #moza-pd .pd-ww{background:#23265A!important}
 html.mz-roze.moza-dark body #moza-pd .pd-ww,html.mz-roze.moza-dark body #moza-pd .pd-ww *{color:#FBF6EE!important}
