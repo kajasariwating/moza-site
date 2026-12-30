@@ -3563,7 +3563,6 @@ html body .product-detail .product-gallery.mz-car-aan{padding-left:0!important;p
 .mz-car .tel{background:#1A1E45;color:#fff;font-size:15px;font-weight:800;line-height:1.3;padding:6px 14px;border-radius:99px;font-variant-numeric:tabular-nums}
 .mz-car .pl{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#1A1E45;display:grid;place-items:center;cursor:pointer}
 .mz-car .pl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.mz-car .pl[disabled]{opacity:.35;cursor:default}
 .mz-car .pl:focus-visible{outline:3px solid #EE6AA4;outline-offset:2px}
 @media(max-width:799px){html body .product-detail .product-gallery.mz-car-aan>.product-gallery-scroll{display:none!important}}
 @media(min-width:800px){.mz-car li{height:520px}.mz-car .rij{padding-left:16%;padding-right:16%}}
@@ -3582,23 +3581,31 @@ html body .product-detail .product-gallery.mz-car-aan{padding-left:0!important;p
     var n=its.length,nu=0,c=document.createElement('div');c.className='mz-car';c.setAttribute('role','group');c.setAttribute('aria-label',"Foto's van dit product");
     c.innerHTML='<ul class="rij" tabindex="0" aria-label="Veeg om meer foto\'s te zien"></ul><div class="voet"><button type="button" class="pl" aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tel" aria-live="polite"></span><button type="button" class="pl" aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>';
     var rij=c.querySelector('.rij'),tel=c.querySelector('.tel'),pl=c.querySelectorAll('.pl');
-    im.forEach(function(x,k){var li=document.createElement('li'),i=document.createElement('img');i.decoding='async';if(k>1)i.loading='lazy';i.draggable=false;i.alt=x.alt||('Foto '+(k+1));i.src=bron(x);li.appendChild(i);rij.appendChild(li)});
+    /* rondje: de rij staat er een paar keer achter elkaar. Ligt hij stil, dan springen we onzichtbaar terug naar de middelste reeks */
+    var S=n<4?7:3,mid=(S-1)/2*n;
+    for(var z=0;z<S;z++)im.forEach(function(x,k){var li=document.createElement('li'),i=document.createElement('img'),q=z*n+k;i.decoding='async';if(Math.abs(q-mid)>2)i.loading='lazy';i.draggable=false;if(z*n===mid)i.alt=x.alt||('Foto '+(k+1));else{i.alt='';li.setAttribute('aria-hidden','true')}i.src=bron(x);li.appendChild(i);rij.appendChild(li)});
     g.insertBefore(c,g.firstChild);g.classList.add('mz-car-aan');
-    var L=[].slice.call(rij.children),bezig=0,geveegd=0;
-    function naar(k,direct){k=Math.max(0,Math.min(n-1,k));var l=L[k];rij.scrollTo({left:l.offsetLeft-(rij.clientWidth-l.offsetWidth)/2-(rij.offsetLeft&&l.offsetParent!==rij?rij.offsetLeft:0),behavior:stil||direct?'auto':'smooth'})}
+    var L=[].slice.call(rij.children),bezig=0,geveegd=0,pos=mid,raakt=0;
+    function plek(k){var l=L[k];return l.offsetLeft-L[0].offsetLeft}
+    function naar(q,direct){q=Math.max(0,Math.min(L.length-1,q));rij.scrollTo({left:plek(q),behavior:stil||direct?'auto':'smooth'})}
+    /* naar foto k via de kortste weg */
+    function foto(k){var d=((k-pos%n)%n+n)%n;if(d>n/2)d-=n;naar(pos+d)}
+    function terug(){if(raakt)return;var q=pos%n+mid;if(q===pos)return;var v=plek(q)-plek(pos);rij.style.scrollSnapType='none';rij.scrollLeft+=v;pos=q;teken();requestAnimationFrame(function(){rij.style.scrollSnapType=''})}
+    var rust=0;function wacht(){clearTimeout(rust);rust=setTimeout(function(){if(Math.abs(rij.scrollLeft-plek(pos))<2)terug();else if(!raakt)wacht()},140)}
     /* de middelste foto op volle grootte, de buren kleiner en zachter */
-    function teken(){bezig=0;var r=rij.getBoundingClientRect(),m=r.left+r.width/2,b=1e9;L.forEach(function(l,k){var q=(l.offsetLeft-rij.scrollLeft)+(l.offsetParent===rij?r.left:(l.offsetParent||rij).getBoundingClientRect().left)+l.offsetWidth/2,d=Math.abs(q-m)/l.offsetWidth;if(d<b){b=d;nu=k}var e=Math.min(d,1);if(!stil)l.style.transform='scale('+(1-.16*e).toFixed(3)+')';l.style.opacity=(1-.5*e).toFixed(2)});
-      tel.textContent=(nu+1)+' / '+n;pl[0].disabled=nu===0;pl[1].disabled=nu===n-1;
+    function teken(){bezig=0;var r=rij.getBoundingClientRect(),m=r.left+r.width/2,b=1e9;L.forEach(function(l,k){var q=(l.offsetLeft-rij.scrollLeft)+(l.offsetParent===rij?r.left:(l.offsetParent||rij).getBoundingClientRect().left)+l.offsetWidth/2,d=Math.abs(q-m)/l.offsetWidth;if(d<b){b=d;pos=k}var e=Math.min(d,1);if(!stil)l.style.transform='scale('+(1-.16*e).toFixed(3)+')';l.style.opacity=(1-.5*e).toFixed(2)});
+      nu=pos%n;var tt=(nu+1)+' / '+n;if(tel.textContent!==tt)tel.textContent=tt;
       [].forEach.call(g.querySelectorAll('.product-gallery-thumbnails-item'),function(t,k){t.setAttribute('aria-current',k===nu?'true':'false')})}
-    rij.addEventListener('scroll',function(){if(!bezig)bezig=requestAnimationFrame(teken);if(!geveegd&&rij.scrollLeft>40){geveegd=1;try{window.plausible&&plausible('Productfoto geveegd',{props:{product:location.pathname.split('/')[3]}})}catch(e){}}},{passive:true});
-    window.addEventListener('resize',function(){naar(nu,true);teken()});
-    pl[0].addEventListener('click',function(){naar(nu-1)});pl[1].addEventListener('click',function(){naar(nu+1)});
-    rij.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();naar(nu+(e.key==='ArrowRight'?1:-1))}});
-    L.forEach(function(l,k){l.addEventListener('click',function(){if(k!==nu)naar(k)})});
+    rij.addEventListener('scroll',function(){if(!bezig)bezig=requestAnimationFrame(teken);wacht();if(!geveegd&&raakt){geveegd=1;try{window.plausible&&plausible('Productfoto geveegd',{props:{product:location.pathname.split('/')[3]}})}catch(e){}}},{passive:true});
+    ['touchstart','touchend','touchcancel'].forEach(function(t){rij.addEventListener(t,function(){raakt=t==='touchstart'?1:0;wacht()},{passive:true})});
+    window.addEventListener('resize',function(){naar(pos,true);teken()});
+    pl[0].addEventListener('click',function(){naar(pos-1)});pl[1].addEventListener('click',function(){naar(pos+1)});
+    rij.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();naar(pos+(e.key==='ArrowRight'?1:-1))}});
+    L.forEach(function(l,k){l.addEventListener('click',function(){if(k!==pos)naar(k)})});
     /* kiest iemand een kleine foto of een andere uitvoering, dan schuift de carrousel mee */
-    g.addEventListener('click',function(e){var t=e.target.closest('.product-gallery-thumbnails-item');if(t)naar([].indexOf.call(g.querySelectorAll('.product-gallery-thumbnails-item'),t))});
-    if('MutationObserver' in window){var vorig=its.findIndex(function(x){return x.classList.contains('selected')});new MutationObserver(function(){var k=its.findIndex(function(x){return x.classList.contains('selected')});if(k>-1&&k!==vorig){vorig=k;naar(k)}}).observe(g.querySelector('.product-gallery-slides'),{subtree:true,attributes:true,attributeFilter:['class']})}
-    teken();return true;
+    g.addEventListener('click',function(e){var t=e.target.closest('.product-gallery-thumbnails-item');if(t)foto([].indexOf.call(g.querySelectorAll('.product-gallery-thumbnails-item'),t))});
+    if('MutationObserver' in window){var vorig=its.findIndex(function(x){return x.classList.contains('selected')});new MutationObserver(function(){var k=its.findIndex(function(x){return x.classList.contains('selected')});if(k>-1&&k!==vorig){vorig=k;foto(k)}}).observe(g.querySelector('.product-gallery-slides'),{subtree:true,attributes:true,attributeFilter:['class']})}
+    naar(mid,true);teken();return true;
   }
   var k=0;(function ga(){if(!bouw()&&++k<60)setTimeout(ga,150)})();
 })();
