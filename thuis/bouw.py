@@ -413,10 +413,20 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:5 if kb else 6]
     if kb: vd.append((f'Nieuw: {kb["title"]}', kb['fullUrl'], 1))
     VANDAAG.update({'d': NU.strftime('%Y-%m-%d'), 'vd': [[x[0], x[1]] for x in vd if not (len(x) > 2 and x[2])][:3], 'kb': [kb['title'], kb['fullUrl']] if kb else None})
+    # reserve: de browser vult hiermee aan tot minstens 5 regels (desktop) of 4 (telefoon), na het weghalen van dubbele
+    gez = {x[1] for x in vd}; res = []
+    for i in sorted((i for i in [h] + lijst + nb if nu - i['publishOn'] < 7 * 24 * 36e5), key=lambda i: -i['publishOn']):
+        if i['fullUrl'] not in gez: res.append((i['title'], i['fullUrl'])); gez.add(i['fullUrl'])
+    try:
+        for i in sorted(js(W + '/kennisbank?format=json')['items'], key=lambda i: -i['publishOn'])[:12]:
+            if i['fullUrl'] in gez: continue
+            res.append(((f'Nieuw: ' if nu - i['publishOn'] < 7 * 24 * 36e5 else 'Uit de kennisbank: ') + i['title'], i['fullUrl'])); gez.add(i['fullUrl'])
+    except Exception as x: print('reserve', x)
+    res = res[:10]
     o = ['<div class="pb" data-proef>']
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
-    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + '</ul></section>')
+    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + ''.join(f'<li data-reserve hidden><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in res) + '</ul></section>')
     o.append((desk or {}).get('gel', ''))
     pz = (desk or {}).get('puz')
     o.append('<section class="pb-puz" id="dagpuzzel" data-b="dagpuzzel" aria-label="De dagpuzzel"' + (f" data-puz='{e(json.dumps(pz, ensure_ascii=False))}'" if pz else '') + '><div class="bo">' + ky('De dagpuzzel') + '<span class="pb-reeks" data-pz-reeks hidden></span><h2>Drie vragen, één minuut</h2><span class="pb-pbar" aria-hidden="true"><i></i><i></i><i></i></span><span class="st" data-pz-st>Eerst een woord, dan een jaartal, en als laatste raad je het dorp.</span></div>'
