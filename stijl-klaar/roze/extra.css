@@ -195,3 +195,9 @@ html.moza-dark:root:root body #mz-festival .mzfest-month{color:#C9CEF5!important
 html.moza-dark:root:root body #mz-festival .mzfest-date{background:#fff!important}
 html.moza-dark:root:root body #mz-festival .mzfest-date *{color:#2A339C!important}
 html.moza-dark:root:root body #mz-festival :is(.mzfest-more,.mzfest-ev a,.mzfest-live>a){color:#C9CEF5!important}
+html:root:root body #mz-festival .mzfest-tw table{border:0!important;border-collapse:collapse!important;background:#fff!important;box-shadow:none!important}
+html:root:root body #mz-festival .mzfest-tw :is(th,td){border:0!important;border-bottom:1px solid #E4E7FA!important;background:transparent!important;padding:14px 16px!important;vertical-align:top}
+html:root:root body #mz-festival .mzfest-tw th{background:#E4E7FA!important;color:#2A339C!important;border-bottom:0!important}
+html.moza-dark:root:root body #mz-festival .mzfest-tw table{background:#23265A!important}
+html.moza-dark:root:root body #mz-festival .mzfest-tw :is(th,td){border-bottom-color:#33377A!important}
+html.moza-dark:root:root body #mz-festival .mzfest-tw th{background:#2A339C!important;color:#fff!important}
