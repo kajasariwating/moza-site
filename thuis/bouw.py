@@ -413,6 +413,9 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     if kb: vd = [x for x in vd if x[1] != kb['fullUrl']]; av = [x for x in av if x[1] != kb['fullUrl']]
     gez = {u for _, u in vd}; vd = (vd + [x for x in av if x[1] not in gez])[:5 if kb else 6]
     if kb: vd.append((f'Nieuw: {kb["title"]}', kb['fullUrl'], 1))
+    # eigen kop voor een artikel bij een nieuwsmoment (tot en met de datum), bijv. kennisbankartikel bij sportnieuws
+    KOPPEN = {'/kennisbank/jermaine-wattimena-darter-molukse-roots': ('Darter Jermaine Wattimena strandt in achtste finales WK', '2027-01-02')}
+    vd = [((KOPPEN[x[1]][0],) + tuple(x[1:])) if x[1] in KOPPEN and NU.strftime('%Y-%m-%d') <= KOPPEN[x[1]][1] else x for x in vd]
     VANDAAG.update({'d': NU.strftime('%Y-%m-%d'), 'vd': [[x[0], x[1]] for x in vd if not (len(x) > 2 and x[2])][:3], 'kb': [kb['title'], kb['fullUrl']] if kb else None})
     # reserve: de browser vult hiermee aan tot minstens 5 regels (desktop) of 4 (telefoon), na het weghalen van dubbele
     gez = {x[1] for x in vd}; res = []
