@@ -254,3 +254,4 @@ html.moza-dark #mzth .pb-pbar i.vol{background:#FFDD57}
 #mzth .pb-pex{align-items:start}
 #mzth .pb-pex a{height:auto}
 html.moza-dark #mzth .pb-go{background:#0F1130;color:#FFDD57;border-top:2px solid #FBF6EE}html.moza-dark #mzth .pb-cel{border-top-color:#FBF6EE}html.moza-dark #mzth .pb-cel a+a{border-left-color:#FBF6EE}
+#mzth .pb-vandaag li[data-reserve],#mzth .pb-vandaag li[hidden]{display:none!important}

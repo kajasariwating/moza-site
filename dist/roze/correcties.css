@@ -235,3 +235,6 @@ html.mz-roze:root:root body .mz-kbns :is(.c,.j) a:hover{background:#EE6AA4!impor
 html.mz-roze:root:root body .mz-kbns .m,html.mz-roze:root:root body .mz-kbns .m *{color:#fff!important}
 html.mz-roze:root:root body .mz-kbns .m a{text-decoration:underline!important;text-decoration-color:#fff!important;font-weight:800!important}
 html.mz-roze:root:root body #siteWrapper .mz-kbns .m a,html.mz-roze:root:root body #siteWrapper .mz-kbns .m a:visited{color:#fff!important;text-decoration:underline!important;text-decoration-color:#fff!important;border-bottom-color:#fff!important}
+html:root body #mzth .pb-vandaag li[data-reserve],html:root body #mzth .pb-vandaag li[hidden]{display:none!important}
+html:root:root body #mzth .pb-puz .pb-reeks{background:#fff!important;color:#2A339C!important;border:0!important;box-shadow:none!important;opacity:1!important;font-size:13px!important;font-weight:900!important;letter-spacing:.04em;padding:5px 10px!important}
+html.mz-still:root:root body #mzth .pb-puz .pb-reeks{background:#fff!important;color:#2A339C!important}
