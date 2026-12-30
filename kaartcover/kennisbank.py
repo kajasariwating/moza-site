@@ -5,7 +5,9 @@ import sys, html, json, re, pathlib, io
 from PIL import Image
 from playwright.sync_api import sync_playwright
 hier = pathlib.Path(__file__).resolve().parent; F = (hier.parent / 'dorp/static/fonts').as_uri()
-KL = {'geel': ('#FFDD57', '#1A1E45', '#2A339C', '#fff'), 'blauw': ('#2A339C', '#fff', '#FFDD57', '#1A1E45'), 'donker': ('#1A1E45', '#fff', '#FFDD57', '#1A1E45')}
+KL = {'geel': ('#FFDD57', '#1A1E45', '#2A339C', '#fff'), 'blauw': ('#2A339C', '#fff', '#FFDD57', '#1A1E45'), 'donker': ('#1A1E45', '#fff', '#FFDD57', '#1A1E45'),
+      # rustige stijl (30-12-2026): geen geel, roze spaarzaam
+      'rblauw': ('#2A339C', '#fff', '#F9C6DC', '#1A1E45'), 'rcreme': ('#FBF6EE', '#1A1E45', '#2A339C', '#fff'), 'rdonker': ('#1A1E45', '#fff', '#E4E7FA', '#1A1E45')}
 def pagina(thema, titel, kleur):
     bg, tekst, acc, rond = KL[kleur]
     t = re.sub(r'(\S+)\?', r'<span style="white-space:nowrap">\1<i>?</i></span>', html.escape(titel, quote=False))
