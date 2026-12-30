@@ -145,3 +145,6 @@ html.mz-roze:not(.moza-dark) body #mz-erk .chip.loopt{background:#E4E7FA!importa
 /* rondjes in de tekst: elk soort een eigen kleur. Boek = abrikoos, dorp = zacht groen */
 html:root.mz-roze body a.moza-book::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.k{background-color:#F7B267!important}
 html:root.mz-roze body a.mz-dorp::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.d{background-color:#8EE6C4!important}
+/* begrippen in het blauwe kort-antwoordblok: wit rondje met blauwe i (anders valt het weg) */
+html.mz-roze:root body .moza-kort .moza-term::after{background:#fff!important;color:#2A339C!important}
+html.mz-roze:root body .moza-kort :is(a.mz-dorp,.mz-jt,.mz-ti-jaar)::after{color:#1A1E45!important}
