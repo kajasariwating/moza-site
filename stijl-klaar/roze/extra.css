@@ -158,3 +158,6 @@ html.mz-roze:root body #mz-kbvd *{border:0!important;box-shadow:none!important}
 /* grote i van kort antwoord: blauw rondje met witte i (licht), wit rondje met blauwe i (nacht); ook in de sobere weergave */
 html.mz-roze:not(.moza-dark):root body .moza-kort .moza-kort-i{background:#2A339C!important;color:#fff!important}
 html.mz-roze.moza-dark:root body .moza-kort .moza-kort-i{background:#fff!important;color:#2A339C!important}
+/* links in de lopende tekst: blauw op licht, lichtblauw in de nachtmodus (nooit roze) */
+html.mz-roze:not(.moza-dark) body #siteWrapper .sqs-html-content :is(p,li) a:not([class]),html.mz-roze:not(.moza-dark) body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):visited{color:#2A339C!important;text-decoration-color:#2A339C!important;border-bottom-color:#2A339C!important}
+html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]),html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):visited{color:#C9CEF5!important;text-decoration-color:#C9CEF5!important;border-bottom-color:#C9CEF5!important}
