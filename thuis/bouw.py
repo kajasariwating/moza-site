@@ -254,17 +254,18 @@ def aanvullers(titels):
         ns = [nm.get(k) or k.replace('-', ' ').title() for _, k in a[:1]]
         return (f'Lezer vulde een familienaam aan bij {" en ".join(ns)}', f'https://live.moza.nu/{a[0][1]}/?utm_source=moza&utm_medium=voorpagina#h-fam')
     def bw():
-        # Belangrijke wijziging in een bestaand artikel: tag "bijgewerkt", eventueel met een tag "bijgewerkt: wat er nieuw is".
+        # Belangrijke wijziging in een bestaand artikel: tag "bijgewerkt". Altijd de titel van het artikel zelf, zodat de voorpagina nooit een oude tekst toont.
         a = []
         for c in ('kennisbank', 'lezen'):
             a += [x for x in js(W + f'/{c}?tag=bijgewerkt&format=json').get('items') or [] if nu - x.get('updatedOn', 0) < 48 * 36e5]
         if a:
             x = max(a, key=lambda x: x['updatedOn'])
-            z = next((t.split(':', 1)[1].strip() for t in x.get('tags') or [] if t.lower().startswith('bijgewerkt:') and t.split(':', 1)[1].strip()), '')
-            return (f'Bijgewerkt: {z[0].upper() + z[1:] if z else x["title"]}', x['fullUrl'])
+            return (f'Bijgewerkt: {x["title"]}', x['fullUrl'])
     for f in (bw, wk, fam, bb, ml, jb, mg): p(f)  # gewone agenda telt niet mee: die heeft een eigen blok
     try: r[1 if r and 'wijk' in r[0][0] else 0:1 if r and 'wijk' in r[0][0] else 0] = huis_nieuw()
     except Exception as x: print('huis nieuw', x)
+    # vandaag 10 keer of vaker gelezen: altijd bovenaan de aanvullers (script.js kijkt daarna live nog eens)
+    r.sort(key=lambda x: not x[0].startswith('Vandaag veel gelezen'))
     return r
 
 KEC_BEKEND = ('Leihitu', 'Leihitu Barat', 'Salahutu', 'Pulau Haruku', 'Saparua', 'Saparua Timur', 'Nusalaut', 'Teluk Ambon', 'Leitimur Selatan', 'Kairatu', 'Kairatu Barat', 'Amahai', 'Teon Nila Serua')

@@ -7,7 +7,9 @@ Het script doet alleen iets op de paden in `PADEN` (`/` en `/nieuwe-voorpagina`)
 Lokaal testen: `python3 thuis/bouw.py --uit /tmp/t` en daarna `python3 thuis/test.py /tmp/t` (telefoon) of `python3 thuis/test.py /tmp/t w1360` (desktop).
 
 ## Vandaag en sinds gisteren
-Volgorde: echt nieuw (artikel van de laatste 36 uur, Op deze dag), dan aanvullers in `aanvullers()`: nieuw bij organisaties, onderzoek of festivaloverzicht (`huis_nieuw`), artikelen met de tag `bijgewerkt` (met een tweede tag `bijgewerkt: wat er nieuw is` voor de tekst), aanvulling bij een Molukse wijk, familienaam bij een dorp, beeldbank, Uit Maluku, jaren geleden, meest gelezen. Het nieuwste kennisbankartikel staat er altijd onderaan bij. De agenda telt niet mee: die heeft een eigen blok.
+Volgorde: echt nieuw (artikel van de laatste 36 uur, Op deze dag), dan aanvullers in `aanvullers()`: nieuw bij organisaties, onderzoek of festivaloverzicht (`huis_nieuw`), artikelen met de tag `bijgewerkt` (toont altijd de titel van het artikel), aanvulling bij een Molukse wijk, familienaam bij een dorp, beeldbank, Uit Maluku, jaren geleden, meest gelezen. Het nieuwste kennisbankartikel staat er altijd onderaan bij. De agenda telt niet mee: die heeft een eigen blok.
+
+Minstens 5 regels op desktop en 4 op telefoon (`vul` in `script.js`). Een kennisbankartikel dat vandaag 10 keer of vaker is gelezen staat altijd bovenaan; `veel` in `script.js` haalt dat live op.
 
 ## Oude voorpagina terugzetten
 De vorige voorpagina heet **Klassiek** en is bewaard op 27-12-2026:

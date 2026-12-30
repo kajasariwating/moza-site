@@ -70,7 +70,7 @@ function proef(){
   a.innerHTML='<span class="pb-lr"><span class="pb-lb pb-lb-'+r[0]+'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[r[0]]+'</svg>'+LN[r[0]]+'</span>'+(r[2]?'<small class="pb-lw">'+esc(r[2])+'</small>':'')+'</span><span class="pb-lt">'+esc(r[1])+'</span>'})};
  labels();
  /* Veel gelezen niet dubbel: staat het al in het blok Meest gelezen, dan weg uit Vandaag */
- var zonderDubbel=function(){var g={};qa('.pb-gel a').forEach(function(a){g[a.getAttribute('href')]=1});qa('[data-pb-vd] li[data-l="gel"]').forEach(function(li){var a=li.querySelector('a');if(a&&g[a.getAttribute('href')])li.parentNode.removeChild(li)})};zonderDubbel();
+ var zonderDubbel=function(){var g={};qa('.pb-gel a').forEach(function(a){g[a.getAttribute('href')]=1});qa('[data-pb-vd] li[data-l="gel"]').forEach(function(li){if(/· vandaag$/.test((li.querySelector('.pb-lw')||{}).textContent||''))return;var a=li.querySelector('a');if(a&&g[a.getAttribute('href')])li.parentNode.removeChild(li)})};zonderDubbel();
  /* vandaag: wat de site vandaag zelf meldt (donatie, familienaam, vlucht, live, agenda, nieuws) komt bovenaan, max 4 regels */
  var ul=q('[data-pb-vd]');
  /* minstens 5 regels op desktop (4 op telefoon): vul aan uit de reserve, zonder dubbele met Meest gelezen */
@@ -81,8 +81,16 @@ function proef(){
  var ul=q('[data-pb-vd]');if(ul&&window.mzVandaagP)window.mzVandaagP.then(function(L){var al={};qa('[data-pb-vd] a').forEach(function(a){al[a.getAttribute('href')]=1});
   var h='';L.forEach(function(x){if(x.k==='agenda')return;if(x.u&&(al[x.u]||/live\.moza\.nu\/[a-z-]*(wijk|loosdrecht|zuidoost-molukse)/.test(x.u)))return;h+='<li data-k="'+esc(x.k||'')+'"><a href="'+esc(x.u||'#')+'">'+esc(x.t)+'</a></li>'});
   if(h){ul.insertAdjacentHTML('afterbegin',h);var nk=function(li){var a=li.querySelector('a');return [(a.textContent||'').toLowerCase().replace(/^(uit maluku|nieuw[^:]*):/,'').replace(/[^a-z0-9]/g,''),(a.getAttribute('href')||'').split('?')[0].replace(/^https?:\/\/[^/]+/,'').replace(/\/$/,'')]};var zien={};[].slice.call(ul.children).forEach(function(li){var k=nk(li);if(zien[k[0]]||(k[1]&&k[1].length>1&&zien['u'+k[1]]))ul.removeChild(li);else{zien[k[0]]=1;if(k[1])zien['u'+k[1]]=1}});while(ul.children.length>8){var w=[].slice.call(ul.children).reverse().filter(function(li){return !li.hasAttribute('data-vast')})[0];if(!w)break;ul.removeChild(w)}labels();zonderDubbel()}
-  vul();if(!ul.children.length)ul.parentNode.hidden=true});
- else if(ul){vul();if(!ul.children.length)ul.parentNode.hidden=true}
+  vul();if(!ul.children.length)ul.parentNode.hidden=true;veel()});
+ else if(ul){vul();if(!ul.children.length)ul.parentNode.hidden=true;veel()}
+ /* vandaag 10 keer of vaker gelezen in de kennisbank: live opgehaald en altijd bovenaan, ook als het al bij Meest gelezen staat */
+ function veel(){if(!window.fetch)return;fetch('https://moza-stats.frosty-darkness-0a9d.workers.dev/top?d=1').then(function(r){return r.json()}).then(function(L){
+  var x=(L||[]).filter(function(x){return x.n>=10&&/^\/kennisbank\/./.test(x.u||'')})[0];if(!x)return;
+  var zet=function(t){if(!t)return;qa('[data-pb-vd] a').forEach(function(a){if((a.getAttribute('href')||'').split('?')[0]===x.u){var li=a.parentNode;li.parentNode.removeChild(li)}});
+   ul.insertAdjacentHTML('afterbegin','<li><a href="'+esc(x.u)+'">Vandaag veel gelezen in de kennisbank: '+esc(t)+'</a></li>');labels();ul.parentNode.hidden=false;
+   while(ul.children.length>8){var w=[].slice.call(ul.children).reverse().filter(function(li){return !li.hasAttribute('data-vast')})[0];if(!w)break;ul.removeChild(w)}};
+  var s=qa('.pb-gel a').filter(function(a){return a.getAttribute('href')===x.u})[0];s=s&&s.querySelector('span');if(s)return zet(s.textContent.trim());
+  return fetch('https://live.moza.nu/kb.json').then(function(r){return r.json()}).then(function(K){zet((K.filter(function(k){return k.u===x.u})[0]||{}).t)})}).catch(function(){})}
  /* dorpsbalk: jouw dorpen (tot 3, bewaard op dit apparaat, veeg om te wisselen) of het dorp van vandaag */
  var dw=q('[data-pb-dorp]');if(dw){var dSl=dw.querySelector('[data-pb-dsl]'),dst=dw.querySelector('[data-pb-dstip]'),dTpl=dSl.querySelector('.pb-dorp').cloneNode(true),dMax=3;
   var dNaam=function(s){return s.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})};
