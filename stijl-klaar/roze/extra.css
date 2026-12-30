@@ -155,3 +155,6 @@ html.mz-roze:not(.moza-dark):root body :is(.mz-kbzoek,.mz-kbns){background:#fff!
 /* dagpuzzel-strook onder artikelen: zelfde breedte als de tekst, zonder lijnen */
 html.mz-roze:root body #mz-kbvd{max-width:none!important;margin-left:17px!important;margin-right:17px!important}
 html.mz-roze:root body #mz-kbvd *{border:0!important;box-shadow:none!important}
+/* grote i van kort antwoord: blauw rondje met witte i (licht), wit rondje met blauwe i (nacht); ook in de sobere weergave */
+html.mz-roze:not(.moza-dark):root body .moza-kort .moza-kort-i{background:#2A339C!important;color:#fff!important}
+html.mz-roze.moza-dark:root body .moza-kort .moza-kort-i{background:#fff!important;color:#2A339C!important}
