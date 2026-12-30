@@ -64,7 +64,10 @@ html.mz-roze:not(.moza-dark):root:root:root .moza-byline .mb-av.mb-pen{backgroun
 html.mz-roze.moza-dark:root:root:root .moza-byline .mb-av.mb-pen{background:#23265A!important;color:#FBF6EE!important}
 /* /store: paneel op crème, boekomslag zonder harde schaduw */
 html.mz-roze:not(.moza-dark) body .product-list #tk,html.mz-roze:not(.moza-dark) body #tk .tk-bar{background:#FBF6EE!important}
-html.mz-roze:not(.moza-dark) body #tk .tk-card .tk-cover{background:#fff!important}
+/* geen vlak meer rond de boeken (30-12-2026): omslag zo groot als de kolom, links en onder uitgelijnd met titel en knop */
+html.mz-roze body #tk .tk-card .tk-cover{background:transparent!important}
+html.mz-roze body #tk .tk-card .tk-cover img{inset:0!important;width:100%!important;height:100%!important;object-position:left bottom!important}
+html.mz-roze body #tk .tk-card:hover .tk-cover img{transform:translateY(-4px)!important}
 html.mz-roze body #tk .tk-card .tk-cover img{filter:none!important}
 html.mz-roze.moza-dark body .product-list #tk,html.mz-roze.moza-dark body #tk .tk-bar{background:#16183A!important}
 /* /store dag: rode prijs en voorraad donkerder, want rood op crème leest slecht */
@@ -132,3 +135,13 @@ html.mz-roze:root:root body a.mz-dorp::after,html.mz-roze:root:root body .mz-swp
 /* dagpuzzel: vraagvak heeft een lichte ondergrond, dus donkere tekst */
 html.mz-roze:not(.moza-dark) body #mzth #dagpuzzel .pb-pzv{background:#FBF6EE!important;color:#1A1E45!important}
 html.mz-roze:not(.moza-dark) body #mzth #dagpuzzel .pb-pzv :is(p,span,div,em,b,a):not(.vn){color:#1A1E45!important}
+/* productpagina met meer foto's (telefoon): teller "1 / 6" en pijltjes leesbaar op elke omslag en op het blauw */
+html.mz-roze body .product-detail .product-gallery-current-slide-indicator{top:auto!important;bottom:10px!important;right:auto!important;left:50%!important;transform:translateX(-50%);padding:5px 13px!important;background:#1A1E45!important;color:#fff!important;border-radius:99px;font:800 14px/1.3 "Hanken Grotesk",system-ui,sans-serif!important;white-space:nowrap;z-index:3}
+html.mz-roze body .product-detail .product-gallery-carousel-control{width:44px!important;height:44px!important;background:#fff!important;border-radius:50%!important}
+html.mz-roze body .product-detail .product-gallery-carousel-control:focus-visible{outline:3px solid #EE6AA4!important;outline-offset:2px}
+/* labels en rangnummers: geen lijntje eromheen (30-12-2026) */
+html.mz-roze body :is(.pb-lb,#mzth .lab,#mzth .pb-gel li i,.lz-cat,.mz-uitg-l,.mz-lft-b,.tk-badge,.mzf-kabar span,#mz-erk .label,#mz-erk .chip){border-color:transparent!important}
+html.mz-roze:not(.moza-dark) body #mz-erk .chip.loopt{background:#E4E7FA!important}
+/* rondjes in de tekst: elk soort een eigen kleur. Boek = abrikoos, dorp = zacht groen */
+html:root.mz-roze body a.moza-book::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.k{background-color:#F7B267!important}
+html:root.mz-roze body a.mz-dorp::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.d{background-color:#8EE6C4!important}
