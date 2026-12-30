@@ -1,0 +1,189 @@
+/* Aanvullingen op leesbaarheid voor paginacode die niet in de repo staat. Hoort als laatste in de header-injectie.
+   Per regel staat erbij uit welke pagina de fout komt. "html body" ervoor: paginacode komt later en moet verliezen. */
+
+/* overal: link "Doorgaan naar inhoud" (zichtbaar met Tab), donkere tekst op zwart */
+html body #header a.header-skip-link,html body #siteWrapper #header a.header-skip-link{color:#fff!important}
+
+/* /evenementen: wit op mint bij "t/m" en "Nu te zien" */
+html body #mzag .ev.today .dt,html body #mzag .ev.today .dt *,html body #mzag .ev .cat[style*="--rd"]{color:#1A1E45!important}
+
+/* rood als sieraad (schaduw achter de titel) wordt roze */
+html body #mzc{--r:#EE6AA4}        /* /contact */
+html body #mz-pg{--orange:#EE6AA4} /* /over-moza, /team, /verantwoording */
+html body #mzev{--rd:#EE6AA4}      /* /evenementen, los evenement */
+html body #mzoh{--rd:#EE6AA4}      /* /oral-history-scholenproject */
+html body #mzmal{--rd:#EE6AA4}     /* /nieuws/maluku */
+html body #mzt-v{--r:#EE6AA4}      /* /lezen, tagpagina's */
+html body #moza-lz,html body #moza-gl,html body #moza-kb,html body #moza-bp,html body #moza-pd{--echo2:#EE6AA4} /* /lezen, /begrippen, /weten, /boekenplank, /podium */
+html body #mz-werk{--blue:#2A339C;--yellow:#E4E7FA;--pink:#EE6AA4;--red:#EE6AA4;--bg:#FBF6EE;--fg:#1A1E45;--line:#1A1E45;--on-yellow:#1A1E45}  /* /vacatures: nieuwe kleuren (24-12-2026) */
+html body #mz-werk [style*="#111"],html body #mz-werk .eyebrow{border-color:rgba(122,130,190,.42)}
+html body #mz-sb{--o:#EE6AA4}      /* /spreekbeurt, focusrand */
+/* /tip-de-redactie, /store, /beeldbank: rode schaduw achter de titel en bij hover */
+html body #mzt h1,html body #tk .tk-hero h1,html body #bb .bb-hero h1{text-shadow:none}
+@media (max-width:640px){html body #mzt h1,html body #tk .tk-hero h1,html body #bb .bb-hero h1{text-shadow:none!important}}
+html body #mzt .way:hover{box-shadow:none}
+html body .mzk-main .mzt-tier .star{background:#EE6AA4;color:#1A1E45}
+
+/* /nieuws/maluku: wit op roze bij het label "nieuw" */
+html body #mzmal .meta i.new{color:#1A1E45}
+
+/* /podium: grote cijfers van de stappen zouden roze op wit zijn */
+html body #moza-pd .pd-step span{color:#2A339C}
+html.moza-dark body #moza-pd .pd-step span{color:#F9C6DC}
+
+/* /podium: gele titel op mint was onleesbaar; de kop wordt blauw, net als op de andere pagina's */
+html body #moza-pd .pd-hero{background:#2A339C}
+html body #moza-pd .pd-hero *{color:#fff!important}
+html body #moza-pd .pd-hero .pd-echo{color:#FFFFFF!important;text-shadow:none}
+html body #moza-pd .pd-hero a{background:#E4E7FA;color:#1A1E45!important}
+html body #moza-pd .pd-hero a:hover{background:#fff;color:#1A1E45!important}
+
+/* /podium, nachtstand: lijnen en knop vielen weg tegen de achtergrond */
+html.moza-dark body #moza-pd :is(.pd-step,.pd-card){border-color:rgba(122,130,190,.42)}
+html.moza-dark body #moza-pd a.pd-btn{background:#E4E7FA;color:#1A1E45!important}
+
+/* /spreekbeurt: pijltjes blauw op donker */
+html.moza-dark body #mz-sb .links a:after{color:#F9C6DC}
+html.moza-dark body #mz-sb .ouders .links a:after{color:#2A339C}
+
+/* /contact, nachtstand: pijltjes en randen in het blok "Volg MOZA" vielen weg */
+html.moza-dark body #mzc .soc{--bg:#F1F1EC;background:#23265A!important;color:#F1F1EC}
+
+/* /kaarten/luchtkwaliteit en /kaarten/rampen: oranje leek te veel op het nieuwe geel */
+.leaflet-container path[fill="#FFC94D" i]{fill:#F28C28}
+html body i[style*="#FFC94D" i]{background:#F28C28!important}
+
+/* overal: de oude Squarespace-footer (o.a. "tweewekelijkse nieuwsbrief") nooit tonen, ook niet als de sitecode niet laadt.
+   De nieuwe footer (footer.mzf) staat in #footer-sections maar is geen <section>; het nieuwsbriefformulier wordt er eerst in verplaatst.
+   Niet voor ingelogde beheerders (data-authenticated-account), zodat de footer in Squarespace te bewerken blijft. (24-12-2026) */
+html:not([data-authenticated-account]) body #footer-sections > section{display:none!important}
+
+/* ===== Rustige stijl (30-12-2026): welk blok krijgt welke kleur =====
+   Ondergrond crème/wit ±62%, blauw ±24%, donkerblauw ±9%, roze ±5%. Roze alleen voor wat je de lezer wilt laten doen: Doneer en één oproep per pagina. */
+/* ondergrond */
+html.mz-roze:not(.moza-dark),html.mz-roze:not(.moza-dark) body{background-color:#FBF6EE!important}
+html.mz-roze:not(.moza-dark) body .page-section:not([data-section-theme*="dark"]):not([data-section-theme*="black"])>.section-border,
+html.mz-roze:not(.moza-dark) body .page-section:not([data-section-theme*="dark"]):not([data-section-theme*="black"])>.section-border>.section-background{background-color:#FBF6EE!important}
+/* kop: Doneer roze, balk blauw */
+html.mz-roze body :is(#header,#mz-kop) :is(a[href="/doneer"],.don,#mz-ddon),html.mz-roze body #mzth-nep a[href="/doneer"]{background:#EE6AA4!important;color:#1A1E45!important;border-color:#EE6AA4!important}
+html.mz-roze body #header .header-nav-item a[href="/doneer"] *{color:#1A1E45!important}
+html.mz-roze body :is(#header .moza-toko,#mz-kop .r2){background:#2A339C!important;border-color:#2A339C!important;box-shadow:none!important}
+html.mz-roze body #header .moza-toko>*:not(.mt-search),html.mz-roze body #header .moza-toko>*:not(.mt-search) *,html.mz-roze body #mz-kop .r2 :is(.wx,.wx *,.zk){color:#fff!important}
+html.mz-roze body #mz-kop .r2 .zk{border-left-color:rgba(255,255,255,.35)}
+html.mz-roze body #header .moza-toko .mt-search input{border:0!important;box-shadow:none!important}
+/* voorpagina */
+html.mz-roze body #mzth #dagpuzzel{background:#2A339C!important;color:#fff!important;border:0!important}
+html.mz-roze body #mzth #dagpuzzel :is(h2,p,span,div){color:#fff!important}
+html.mz-roze body #mzth #dagpuzzel .pb-cel :is(a,span,b){color:#fff!important}
+html.mz-roze body #mzth #dagpuzzel .pb-cel a{background:transparent!important;border-color:rgba(255,255,255,.35)!important}
+html.mz-roze body #mzth #dagpuzzel .pb-go{background:#fff!important;color:#1A1E45!important}
+html.mz-roze body #mzth #dagpuzzel .pb-go *{color:#1A1E45!important}
+html.mz-roze:not(.moza-dark) body #mzth #pb-weet{background:#fff!important}
+html.mz-roze.moza-dark body #mzth #pb-weet{background:#23265A!important;color:#FBF6EE!important}
+html.mz-roze body #mzth .per a{background:#1A1E45!important;color:#fff!important;border-color:rgba(255,255,255,.2)!important}
+html.mz-roze body #mzth .per a *{color:#fff!important}
+/* oproep: MOZA-panel roze */
+html.mz-roze body :is(.mz-kbk.mzpk,aside.mzpc){background:#EE6AA4!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
+/* artikel: kort antwoord blauw, tips wit */
+html.mz-roze body .moza-kort{background:#2A339C!important;border-color:#2A339C!important;color:#fff!important}
+html.mz-roze body .moza-kort *:not(svg):not(svg *){color:#fff!important}
+html.mz-roze:not(.moza-dark) body .moza-tips{background:#fff!important;border-top-color:#2A339C!important}
+html.mz-roze:not(.moza-dark) body .moza-bronnen{background:#fff!important}
+/* voettekst en knoppen */
+html.mz-roze body #siteWrapper .mzf .mzf-nav a.mzf-dbtn.mzf-dbtn-v{background:#EE6AA4!important;color:#1A1E45!important;border-color:#EE6AA4!important}
+html.mz-roze body #siteWrapper .mzf .newsletter-form-button{background:#fff!important;border-color:#fff!important}
+html.mz-roze body #mz-kop .r2>*:not(input):not(:has(input)),html.mz-roze body #mz-kop .r2>*:not(:has(input)) *{color:#fff!important}
+/* tegel Agenda: roze blijft voor Doneer en de oproep */
+html.mz-roze body :is(#mztabs,#mz-onder) .ag{background:#E4E7FA!important;color:#1A1E45!important}
+/* telefoon: strook achter het zoekveld loopt door in de blauwe balk */
+html.mz-roze body #mz-kopz .zv-mw{background:#2A339C!important}
+/* /lezen, /weten, /podium: crème ondergrond */
+html.mz-roze:not(.moza-dark) body :is(#moza-lz,#moza-kb,#moza-pd){background-color:#FBF6EE!important}
+/* alle pagina's, telefoon: label LIVE in de blauwe balk (wit op lichtroze) */
+html.mz-roze body #mz-kop .r2 .mzt-m.mzt-live .lb.lb{color:#1A1E45!important}
+/* /lezen/...: In het kort was zandgeel (dag) en bruin (nacht) */
+html.mz-roze:not(.moza-dark):root:root .moza-intro{background:#E4E7FA!important}
+html.mz-roze.moza-dark:root:root .moza-intro{background:#23265A!important;border-top-color:#EE6AA4!important}
+html.mz-roze.moza-dark:root:root .moza-intro .mi-label,html.mz-roze.moza-dark:root:root .moza-intro .mi-label *{color:#F9C6DC!important}
+/* alle pagina's, telefoon nacht: strook achter het zoekveld was lichtblauw */
+html.mz-roze.moza-dark body #mz-kopz,html.mz-roze.moza-dark body #mz-kopz .zv-mw{background:#16183A!important}
+html.mz-roze.moza-dark body #mz-kopz::before{background:#16183A!important}
+/* /lezen, /weten, /podium, /nieuws/maluku, /lezen/...: witte ondergrond wordt crème, kaarten blijven wit */
+html.mz-roze:not(.moza-dark) body :is(#moza-lz,#moza-kb,#moza-pd,#mzmal){background-color:#FBF6EE!important}
+html.mz-roze.mz-lz-art:not(.moza-dark) body #sections>.page-section:has(.blog-item-wrapper)>:is(.section-background,.content-wrapper),
+html.mz-roze.mz-lz-art:not(.moza-dark) body #sections>.page-section .blog-item-wrapper{background-color:#FBF6EE!important}
+/* /jaartallen: periodebalk was wit op crème */
+html.mz-roze:not(.moza-dark) body #mz-tl .jt-tabs{background-color:#FBF6EE!important}
+/* /jaartallen nacht: blauwe stip In Nederland viel weg */
+html.mz-roze.moza-dark:root:root body #page #mz-tl .tl-row .pl .d.d{border-color:#ECECF1!important}
+/* /podium nacht: groot licht vlak Weerwoord */
+html.mz-roze.moza-dark body #moza-pd .pd-ww{background:#23265A!important}
+html.mz-roze.moza-dark body #moza-pd .pd-ww,html.mz-roze.moza-dark body #moza-pd .pd-ww *{color:#FBF6EE!important}
+/* /lezen/...: potlood naast Redactie MOZA (kort zichtbaar tijdens laden) was zandgeel (dag) en bruin (nacht) */
+html.mz-roze:not(.moza-dark):root:root:root .moza-byline .mb-av.mb-pen{background:#E4E7FA!important}
+html.mz-roze.moza-dark:root:root:root .moza-byline .mb-av.mb-pen{background:#23265A!important;color:#FBF6EE!important}
+/* /store: paneel op crème, boekomslag zonder harde schaduw */
+html.mz-roze:not(.moza-dark) body .product-list #tk,html.mz-roze:not(.moza-dark) body #tk .tk-bar{background:#FBF6EE!important}
+html.mz-roze:not(.moza-dark) body #tk .tk-card .tk-cover{background:#fff!important}
+html.mz-roze body #tk .tk-card .tk-cover img{filter:none!important}
+html.mz-roze.moza-dark body .product-list #tk,html.mz-roze.moza-dark body #tk .tk-bar{background:#16183A!important}
+/* /store dag: rode prijs en voorraad donkerder, want rood op crème leest slecht */
+html.mz-roze:not(.moza-dark) body #tk .tk-card :is(.tk-st.low,.tk-pr.sale,.tk-pr.sale>span){color:#C9341A!important}
+/* /store nacht: pijltje en vergrootglas terug in de velden */
+html.mz-roze.moza-dark body #tk .tk-bar select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FBF6EE' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important}
+html.mz-roze.moza-dark body #tk .tk-search input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FBF6EE' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important}
+/* /store/p: geen harde schaduw achter de omslag */
+html.mz-roze body .product-detail .product-gallery img.product-gallery-slides-item-image{filter:none!important}
+/* /store/p nacht: koopknop viel weg tegen de ondergrond */
+html.mz-roze.moza-dark body .product-detail .sqs-add-to-cart-button{background:#2A339C!important;color:#fff!important;border:2px solid #8F95C9!important}
+html.mz-roze.moza-dark body .product-detail .sqs-add-to-cart-button *{color:#fff!important}
+html.mz-roze.moza-dark body .product-detail .mz-advies{background:#23265A!important;border-color:rgba(122,130,190,.42)!important}
+/* /boekenplank: zandkleurig (nacht bruin) blok en wit eronder */
+html.mz-roze:not(.moza-dark) body #moza-bp{background:#FBF6EE!important}
+html.mz-roze:not(.moza-dark) body #moza-bp .bp-ed{background:#E4E7FA!important}
+html.mz-roze.moza-dark body #moza-bp .bp-ed{background:#23265A!important}
+html.mz-roze.moza-dark body #moza-bp .bp-ed-tekst a{border-bottom-color:#8F95C9!important}
+/* /evenementen en losse evenementen: crème ondergrond, kaarten wit */
+html.mz-roze:not(.moza-dark) body :is(#mzag,#mzev){background:#FBF6EE!important}
+html.mz-roze:not(.moza-dark) body #mzag .bar{background:#FBF6EE!important}
+/* /doneer: crème ondergrond, Doneer nu is de roze oproep */
+html.mz-roze:not(.moza-dark) body #moza-doneer{background:#FBF6EE!important}
+html.mz-roze:not(.moza-dark) body #moza-doneer .mdn-amt:not(.on):not(.is-on):not(.sel):not([aria-pressed="true"]){background-color:#fff}
+html.mz-roze body #moza-doneer .mdn-hero .mdn-ctas>a.mdn-btn:first-child{background:#EE6AA4!important;border-color:#EE6AA4!important;color:#1A1E45!important}
+/* /beeldbank nacht: pijltje terug in de keuzelijsten */
+html.mz-roze.moza-dark body #mzbb .balk select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FBF6EE' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important}
+/* kop op telefoon (alle pagina's): LIVE-label was wit op lichtroze */
+html.mz-roze body #mz-kop .r2 .mzt-live .lb{color:#1A1E45!important}
+/* ===== a3: voorpagina, kaarten, organisaties, peilingen, contact, reizen ===== */
+/* ondergrond: witte paginavlakken worden crème */
+html.mz-roze:not(.moza-dark) body #siteWrapper :is(#mzk,#mzm,#mzc,#mzorg){background-color:#FBF6EE!important}
+/* /peilingen en /reizen */
+html.mz-roze:not(.moza-dark) body:is(#collection-6adc655a666c682c5d7abdc6,#collection-6b10a7e5f7d3de347a6ad8c5) #siteWrapper main#page{background-color:#FBF6EE!important}
+/* voorpagina: één roze oproep (het panel), 'Lees over' wordt blauw; voortgang dagpuzzel en datum leesbaar in de nacht */
+html.mz-roze body #mzth .nt .hf.to a.btn.ro{background:#2A339C!important;color:#fff!important;border-color:#2A339C!important}
+html.mz-roze body #mzth #dagpuzzel .pb-pbar i:not(.vol){background:rgba(255,255,255,.35)!important}
+html.mz-roze body #mzth #dagpuzzel .pb-pbar i.vol{background:#fff!important}
+html.mz-roze.moza-dark body #mzth .pb-dh{color:#F9C6DC!important}
+/* MOZA-panel (voorpagina, artikel, /peilingen): keuzerondjes zichtbaar */
+html.mz-roze:not(.moza-dark) body .mzpk-o a i{border-top-color:#1A1E45!important;border-right-color:#1A1E45!important;border-bottom-color:#1A1E45!important;border-left-color:#1A1E45!important}
+html.mz-roze.moza-dark body .mzpk-o a i{border-top-color:#FBF6EE!important;border-right-color:#FBF6EE!important;border-bottom-color:#FBF6EE!important;border-left-color:#FBF6EE!important}
+/* losse kaartpagina's: legenda zonder harde schaduw (stipkleuren blijven), versiering zonder geel en mint */
+html.mz-roze body :is(#mzm,#mzb) .mapw .legend{box-shadow:none!important}
+html.mz-roze body :is(#mz-kchips a i,#mz-knext a i,#mz-kmore .km-b,#mztabs .ico,#mzf-wijs .mzw-i,.mzf-kabar span,a.mm-kabar)[style*="FFDD57" i]{background-color:#E4E7FA!important}
+html.mz-roze body :is(#mz-kchips a i,#mz-knext a i,#mz-kmore .km-b,#mztabs .ico,#mzf-wijs .mzw-i)[style*="8EE6C4" i]{background-color:#F9C6DC!important}
+html.mz-roze body .mzf .mzf-kabar span{box-shadow:none!important}
+/* overtochten: knop Speel af blauw */
+html.mz-roze body #mzm #mz51-p{background:#2A339C!important;color:#fff!important;border-color:#2A339C!important}
+/* menu en 'Zo werkt MOZA.nu' op kaartpagina's (daar rekent roze.js inline kleuren niet om) */
+html.mz-roze body .ow-mm-grid button i[style*="FFDD57" i]{background-color:#E4E7FA!important}
+html.mz-roze body .ow-mm-grid button i[style*="8EE6C4" i]{background-color:#F9C6DC!important}
+html.mz-roze body #mzf-wijs .mzw:nth-child(4) .mzw-i{background-color:#F9C6DC!important}
+/* /organisaties: filterbalk niet wit op crème (blijft dekkend, want hij is sticky) */
+html.mz-roze:not(.moza-dark) body #mzorg .bar{background-color:#FBF6EE!important}
+/* /reizen: lichtgele vlakken lichtblauw */
+html.mz-roze body :is(.mzrz-cks,.mzrz-sum){background-color:#E4E7FA!important}
+html.mz-roze:not(.moza-dark) body :is(.mzrz-g li a:hover,.mzrz-kmi li[aria-selected=true],.mzrz-kmi li:hover){background-color:#E4E7FA!important}
+/* formulieren: lichtgele aanwijskleur lichtblauw */
+html.mz-roze:not(.moza-dark) body .form-wrapper .form-item .option label:hover{background-color:#E4E7FA!important}
+/* winkelwagen nacht: afrekenknop altijd zichtbaar */
+html.mz-roze.moza-dark body :is(.cart-checkout-button,.checkout-button){background:#2A339C!important;color:#fff!important;border:2px solid #8F95C9!important}

@@ -4,8 +4,8 @@
 <style>
 [hidden]{display:none!important}
 :root{
-  --blauw:#2A339C;--geel:#FFDD57;--zwart:#1A1E45;--roze:#EE6AA4;--creme:#FBF6EE;
-  --bg:#FBF6EE;--vlak:#FFFFFF;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:#2A339C;
+  --blauw:#2A339C;--geel:#E4E7FA;--zwart:#1A1E45;--roze:#EE6AA4;--creme:#FBF6EE;
+  --bg:#FBF6EE;--vlak:#FFFFFF;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:transparent;
   --leeg:#FFFFFF;--toets:#E4E1D8;--toets-inkt:#1A1E45;
   --goed:#2A339C;--goed-inkt:#FFFFFF;
   --plek:#FFDD57;--plek-inkt:#1A1E45;
@@ -15,7 +15,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;
+    --bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:transparent;
     --leeg:#23265A;--toets:#23265A;--toets-inkt:#FBF6EE;
     --goed:#5A63C9;--goed-inkt:#FFFFFF;
     --plek:#FFDD57;--plek-inkt:#1A1E45;
@@ -25,7 +25,7 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;
+  --bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:transparent;
   --leeg:#23265A;--toets:#23265A;--toets-inkt:#FBF6EE;
   --goed:#5A63C9;--goed-inkt:#FFFFFF;
   --plek:#FFDD57;--plek-inkt:#1A1E45;
@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toets svg{width:22px;height:22px;fill:currentColor}
 .melding{
   position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:50;
-  background:var(--zwart);color:#fff;border:2px solid var(--rand);box-shadow:3px 3px 0 var(--roze);
+  background:var(--zwart);color:#fff;border:2px solid var(--rand);box-shadow:none;
   padding:10px 16px;font-weight:800;font-size:15px;max-width:calc(100vw - 32px);text-align:center;
   pointer-events:none;
 }
@@ -176,7 +176,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reset-vraag{border:2px solid var(--rand);padding:12px;margin-top:8px}
 .reset-vraag p{margin:0 0 10px}
 .deelrij{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-.deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--inkt);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--rand)}
+.deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--inkt);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:none}
 .deelrij .wa{background:#25D366;color:#1A1E45;border-color:#1A1E45}
 .deelrij .fb{background:#166FE5;color:#fff;border-color:#1A1E45}
 .deelrij .ig{background:linear-gradient(45deg,#D62976,#962FBF);color:#fff;border-color:#1A1E45}
@@ -725,7 +725,7 @@ function mzKaart(o){
     var L = 120;
     // label
     x.font = "900 34px " + H; var lbl = "MOZA"; var lw = x.measureText(lbl).width;
-    x.fillStyle = ZW; x.fillRect(L, 120, lw + 36, 58); x.fillStyle = GE; x.textBaseline = "middle"; x.fillText(lbl, L + 18, 150);
+    x.fillStyle = ZW; x.fillRect(L, 120, lw + 36, 58); x.fillStyle = "#fff"; x.textBaseline = "middle"; x.fillText(lbl, L + 18, 150);
     x.fillStyle = ZW; x.font = "800 30px " + H; x.fillText((o.label || "").toUpperCase().split("").join(String.fromCharCode(8202)), L + lw + 60, 150);
     // titel
     x.textBaseline = "alphabetic"; var fs = 96, ruimte = W - 2 * L - 40, tw, aw;

@@ -140,6 +140,7 @@ def bundels_maken(html):
 # dan zet header.js hem goed. Bijwerken van de pin: zet header.css en header.js samen op de nieuwe commit.
 CSS_WACHT = """
 try{(function(){var B=(cs.src||'').replace(/header\\.js(\\?.*)?$/,'');if(!B)return;var u=B+'header.css',l=document.querySelector('link[href*="/dist/header.css"]');
+ if(window.mzRoze){u=B+'roze/header.css';l=document.querySelector('link[href*="/dist/roze/header.css"]')} /* rustige stijl, zie stijl-klaar/roze */
  if(!l){l=document.createElement('link');l.rel='stylesheet';l.href=u;p.insertBefore(l,cs)}else if(l.href!==u&&!/live\.moza\.nu\/reserve\//.test(l.href)){l.href=u}})()}catch(e){}
 """
 
@@ -174,3 +175,8 @@ for naam in ('header', 'footer'):
     pathlib.Path(f'dist/{naam}.js').write_text(LOADER % {'naam': naam, 'html': js_string(html), 'extra': (CSS_WACHT + SCHAKELAAR + bundel_loader) if naam == 'header' else ''})
 pathlib.Path('dist/blijft-in-header.html').write_text('\n'.join(blijft) + '\n')
 print('klaar', [ (p.name, p.stat().st_size) for p in pathlib.Path('dist').iterdir()])
+
+# Rustige stijl (30-12-2026): dezelfde css nog eens, omgerekend naar blauw met roze accent, in dist/roze/
+import subprocess as _sp
+_r = _sp.run(['node', str(pathlib.Path(__file__).resolve().parent / 'stijl-klaar/roze/bouw.mjs')], capture_output=True, text=True)
+print('roze:', (_r.stdout or _r.stderr).strip())

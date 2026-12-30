@@ -693,6 +693,40 @@ def mozakop_desktop():
     return f'<div id="mzd" data-nosnippet>{r1}</div>'
 
 
+# Rustige stijl (30-12-2026). De rekenaar komt uit dist/roze/roze.js en staat als eerste script in de head, de blokkleuren
+# (static/roze.css) staan achter de eigen opmaak. Ontbreekt het bestand, dan blijft de oude stijl staan. Terug: zet ROZE op ''.
+try:
+    ROZE = (HIER.parent / 'dist' / 'roze' / 'roze.js').read_text(encoding='utf8').strip()
+    ROZE_CSS = (HIER / 'static' / 'roze.css').read_text(encoding='utf8')
+    if '</script' in ROZE.lower():
+        ROZE = ''
+except OSError:
+    ROZE = ROZE_CSS = ''
+ROZE_KOP = f'<script id="mz-roze-js">{ROZE}</script>\n' if ROZE else ''
+ROZE_STIJL = '<style id="mz-roze-live" data-kleur-vast>' + re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', ROZE_CSS, flags=re.S)) + '</style>\n' if ROZE else ''
+DORPCSS = '/dorp.css'
+
+
+def roze_css(uit):
+    """Zet een al omgerekende dorp.css in roze/, zodat bezoekers de oude kleuren niet eerst even zien.
+    Zonder node rekent roze.js het bestand in de browser om."""
+    global DORPCSS
+    if not ROZE:
+        return
+    import subprocess
+    try:
+        x = subprocess.run(['node', '-e', 'require(process.argv[1]);process.stdout.write(globalThis.css(require("fs").readFileSync(process.argv[2],"utf8")))',
+                            str((HIER.parent / 'dist' / 'roze' / 'roze.js').resolve()), str((HIER / 'static' / 'dorp.css').resolve())],
+                           capture_output=True, text=True, encoding='utf8', timeout=60, check=True).stdout
+        if len(x) < 10000:
+            raise ValueError('omgerekende css te kort')
+        (uit / 'roze').mkdir(exist_ok=True)
+        (uit / 'roze' / 'dorp.css').write_text(x, encoding='utf8')
+        DORPCSS = '/roze/dorp.css'
+    except Exception as ex:  # noqa
+        print('  dorp.css niet vooraf omgerekend:', ex)
+
+
 def pagina(titel, omschrijving, pad, body, extra_head='', robots='index,follow', deel=DEEL_STANDAARD, app_titel='Kabar',
            og='/og.png', og_alt='Kabar Maluku Live, powered by MOZA. Wat speelt er bij jouw dorp?'):
     return f'''<!doctype html>
@@ -700,7 +734,7 @@ def pagina(titel, omschrijving, pad, body, extra_head='', robots='index,follow',
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){{var d=document.documentElement,t=null;try{{t=localStorage.getItem('moza-theme')}}catch(e){{}}if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('moza-dark');
+{ROZE_KOP}<script>(function(){{var d=document.documentElement,t=null;try{{t=localStorage.getItem('moza-theme')}}catch(e){{}}if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('moza-dark');
 try{{if(localStorage.getItem('mzk-groot')==='1')d.classList.add('mzk-groot')}}catch(e){{}}
 window.mzGroot=function(){{var g=d.classList.toggle('mzk-groot');try{{localStorage.setItem('mzk-groot',g?'1':'0')}}catch(e){{}}}};
 window.mzThema=function(){{var dk=!d.classList.contains('moza-dark');d.classList.toggle('moza-dark',dk);try{{localStorage.setItem('moza-theme',dk?'dark':'light')}}catch(e){{}};var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#16183A':'#2A339C'}}}})();</script>
@@ -721,13 +755,13 @@ window.mzThema=function(){{var dk=!d.classList.contains('moza-dark');d.classList
 <meta name="theme-color" content="#2A339C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800;900&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dorp.css?v={VERSIE}">
+<link rel="stylesheet" href="{DORPCSS}?v={VERSIE}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#2A339C">
 <meta name="apple-mobile-web-app-title" content="{e(app_titel)}">
-{extra_head}{PLAUSIBLE}
+{extra_head}{ROZE_STIJL}{PLAUSIBLE}
 </head>
 <body>
 {MOZAKOP}
@@ -1284,7 +1318,7 @@ def dorp_html(d, ctx, nu):
     for i, p in enumerate(br[:9], 1):
         t = p['t'].astimezone(WIT)
         kop = f'{tijd_nl(t, nu)} · {T.afstand(p["km"])} naar {p["richting"]}'
-        lijst += (f'<li class="{"eerste" if i == 1 else ""}"><span class="nr" style="background:{"#8EE6C4" if i == 1 else "#EE6AA4"}">{i}</span>'
+        lijst += (f'<li class="{"eerste" if i == 1 else ""}"><span class="nr" data-kleur-vast style="background:{"#8EE6C4" if i == 1 else "#EE6AA4"}">{i}</span>'
                   f'<span><b>{e(kop)}</b><span class="t">{e(T.brand_plek(p))} {e(T.brand_zekerheid(p))}</span></span></li>')
     if br:
         brandkop = 'Waar brandt het?'
@@ -1296,7 +1330,7 @@ def dorp_html(d, ctx, nu):
     m.append(f'''<section aria-labelledby="h-brand">
 <p class="label"><span class="tag" style="background:var(--rood)">Brand</span></p>
 <h2 id="h-brand">{brandkop}</h2>{intro}
-<figure class="kaart">{svg}<figcaption>Het blauwe vlak is de grond van {e(naam)}. {'Het zwarte blokje is het dorp.' if d['echt'] else 'Het zwarte blokje is het midden van de grond van het dorp. Afstanden zijn vanaf dat punt.'} Je ziet alles tot ongeveer 5 kilometer rondom.</figcaption></figure>
+<figure class="kaart" data-kleur-vast>{svg}<figcaption>Het blauwe vlak is de grond van {e(naam)}. {'Het zwarte blokje is het dorp.' if d['echt'] else 'Het zwarte blokje is het midden van de grond van het dorp. Afstanden zijn vanaf dat punt.'} Je ziet alles tot ongeveer 5 kilometer rondom.</figcaption></figure>
 {f'<ol class="lijst">{lijst}</ol>' if lijst else ''}
 </section>''')
 
@@ -1798,7 +1832,8 @@ def main():
     uit.mkdir(parents=True)
     nu = datetime.now(WIT).replace(second=0, microsecond=0)
     import hashlib
-    VERSIE = hashlib.md5((HIER / 'static' / 'kop.js').read_bytes() + (HIER / 'static' / 'dorp.css').read_bytes() + (HIER / 'static' / 'onder.js').read_bytes() + (HIER / 'static' / 'aanvul.js').read_bytes() + (D.ATLAS / 'atlas-maluku.js').read_bytes()).hexdigest()[:10]
+    VERSIE = hashlib.md5((HIER / 'static' / 'kop.js').read_bytes() + (HIER / 'static' / 'dorp.css').read_bytes() + (HIER / 'static' / 'onder.js').read_bytes() + (HIER / 'static' / 'aanvul.js').read_bytes() + (D.ATLAS / 'atlas-maluku.js').read_bytes() + ROZE.encode()).hexdigest()[:10]
+    roze_css(uit)
 
     MZD = mozakop_desktop()
     rows, kust = D.dorpen()

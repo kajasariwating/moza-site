@@ -5,22 +5,22 @@
 <style>
 /* Layout: één kolom op telefoon; op breed scherm raster links, omschrijvingen rechts. MOZA-kaders: zwarte rand, geen ronding, harde schaduw. */
 :root{
-  --blauw:#2A339C; --geel:#FFDD57; --roze:#EE6AA4; --accent:#2A339C;
+  --blauw:#2A339C; --geel:#E4E7FA; --roze:#EE6AA4; --accent:#2A339C;
   --bg:#FBF6EE; --vlak:#FFFFFF; --ink:#1A1E45; --zacht:#5B5A55;
-  --rand:#1A1E45; --cel:#FFFFFF; --woord:#FFF3C4; --actief:#FFDD57;
+  --rand:#1A1E45; --cel:#FFFFFF; --woord:#E4E7FA; --actief:#F9C6DC;
   --vraag:#2A339C; --vraag-ink:#FFFFFF; --leeg:#E9E6DC; --hint:#2A339C; --fout:#C8281A;
-  --schaduw:#2A339C;
+  --schaduw:transparent;
   --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-accent:"Fraunces",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#16183A; --vlak:#23265A; --ink:#FBF6EE; --zacht:#B9C3F5; --rand:#8F95C9; --blauw:#5A63C9; --accent:#F9C6DC; --fout:#FF8A73;
-  --cel:#23265A; --woord:#3A3F7D; --actief:#FFDD57; --vraag:#3F49B8; --vraag-ink:#FFFFFF;
-  --leeg:#16183A; --hint:#B9C3F5; --schaduw:#EE6AA4; color-scheme:dark}}
+  --cel:#23265A; --woord:#3A3F7D; --actief:#F9C6DC; --vraag:#3F49B8; --vraag-ink:#FFFFFF;
+  --leeg:#16183A; --hint:#B9C3F5; --schaduw:transparent; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#16183A; --vlak:#23265A; --ink:#FBF6EE; --zacht:#B9C3F5; --rand:#8F95C9; --blauw:#5A63C9; --accent:#F9C6DC; --fout:#FF8A73;
-  --cel:#23265A; --woord:#3A3F7D; --actief:#FFDD57; --vraag:#3F49B8; --vraag-ink:#FFFFFF;
-  --leeg:#16183A; --hint:#B9C3F5; --schaduw:#EE6AA4; color-scheme:dark}
+  --cel:#23265A; --woord:#3A3F7D; --actief:#F9C6DC; --vraag:#3F49B8; --vraag-ink:#FFFFFF;
+  --leeg:#16183A; --hint:#B9C3F5; --schaduw:transparent; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
@@ -36,7 +36,7 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .reeks{font-weight:800;font-size:14px;border:2px solid var(--rand);background:var(--geel);color:#1A1E45;padding:6px 10px;box-shadow:3px 3px 0 var(--schaduw)}
 .intro{max-width:60ch;color:var(--zacht);margin:0 0 24px}
 .kader{border:3px solid var(--rand);background:var(--vlak);box-shadow:6px 6px 0 var(--schaduw)}
-.knop{border:2px solid var(--rand);background:var(--vlak);font-weight:800;padding:10px 14px;box-shadow:3px 3px 0 var(--rand);transition:transform .08s,box-shadow .08s}
+.knop{border:2px solid var(--rand);background:var(--vlak);font-weight:800;padding:10px 14px;box-shadow:none;transition:transform .08s,box-shadow .08s}
 .knop:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--rand)}
 .knop.blauw{background:var(--blauw);color:#fff}
 .knop.geel{background:var(--geel);color:#1A1E45}
@@ -103,7 +103,7 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .gereedschap .knop small{font-weight:400;color:var(--zacht)}
 .toets{display:none;flex-direction:column;gap:6px;margin-top:4px}
 .toets div{display:flex;gap:4px;justify-content:center}
-.toets button{flex:1;max-width:44px;height:46px;border:2px solid var(--rand);background:var(--vlak);font-weight:800;font-size:17px;padding:0;box-shadow:2px 2px 0 var(--rand)}
+.toets button{flex:1;max-width:44px;height:46px;border:2px solid var(--rand);background:var(--vlak);font-weight:800;font-size:17px;padding:0;box-shadow:none}
 .toets button.wis{max-width:72px;flex:1.6;background:var(--geel);color:#1A1E45}
 .toets button:active{transform:translate(2px,2px);box-shadow:none}
 @media (pointer:coarse),(max-width:700px){.toets{display:flex}}
@@ -147,7 +147,7 @@ button:focus-visible,.cel:focus-visible{outline:3px solid var(--roze);outline-of
 .weetje{border:2px solid var(--rand);background:var(--geel);color:#1A1E45;padding:10px 14px;font-size:15px}
 .weetje b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .weetje .weg{display:none}
-html.mz-app .weetje{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:6;box-shadow:4px 4px 0 var(--rand);padding:10px 40px 10px 12px;font-size:14px;line-height:1.4;animation:wIn .2s ease-out;cursor:pointer}
+html.mz-app .weetje{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:6;box-shadow:none;padding:10px 40px 10px 12px;font-size:14px;line-height:1.4;animation:wIn .2s ease-out;cursor:pointer}
 html.mz-app .weetje .weg{display:block;position:absolute;top:6px;right:6px;width:28px;height:28px;border:2px solid #1A1E45;background:#fff;color:#1A1E45;font-size:14px;font-weight:900;padding:0;line-height:1}
 @keyframes wIn{from{transform:translateY(8px);opacity:0}}
 @media (prefers-reduced-motion:reduce){html.mz-app .weetje{animation:none}}
@@ -165,7 +165,7 @@ html.mz-app .weetje .weg{display:block;position:absolute;top:6px;right:6px;width
 .thema .meta{font-size:14px;color:var(--zacht);font-variant-numeric:tabular-nums}
 .thema .meta b{color:var(--ink)}
 .deelrij{display:flex;gap:8px;flex-wrap:wrap}
-.deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--rand)}
+.deelrij .deel{flex:1 1 auto;text-align:center;border:2px solid var(--rand);background:var(--vlak);color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:9px 10px;text-decoration:none;cursor:pointer;box-shadow:none}
 .deelrij .wa{background:#25D366;color:#1A1E45;border-color:#1A1E45}
 .deelrij .fb{background:#166FE5;color:#fff;border-color:#1A1E45}
 .deelrij .ig{background:linear-gradient(45deg,#D62976,#962FBF);color:#fff;border-color:#1A1E45}
@@ -447,7 +447,7 @@ function mzKaart(o){
     var L = 120;
     // label
     x.font = "900 34px " + H; var lbl = "MOZA"; var lw = x.measureText(lbl).width;
-    x.fillStyle = ZW; x.fillRect(L, 120, lw + 36, 58); x.fillStyle = GE; x.textBaseline = "middle"; x.fillText(lbl, L + 18, 150);
+    x.fillStyle = ZW; x.fillRect(L, 120, lw + 36, 58); x.fillStyle = "#fff"; x.textBaseline = "middle"; x.fillText(lbl, L + 18, 150);
     x.fillStyle = ZW; x.font = "800 30px " + H; x.fillText((o.label || "").toUpperCase().split("").join(String.fromCharCode(8202)), L + lw + 60, 150);
     // titel
     x.textBaseline = "alphabetic"; var fs = 96, ruimte = W - 2 * L - 40, tw, aw;

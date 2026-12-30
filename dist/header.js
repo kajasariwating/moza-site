@@ -7,6 +7,7 @@ t.innerHTML="<script id=\"mz-debug\">(function(){window.__mzErr=[],window.addEve
   s.text=n.textContent;p.insertBefore(s,cs);}
  else{p.insertBefore(n,cs);}});
 try{(function(){var B=(cs.src||'').replace(/header\.js(\?.*)?$/,'');if(!B)return;var u=B+'header.css',l=document.querySelector('link[href*="/dist/header.css"]');
+ if(window.mzRoze){u=B+'roze/header.css';l=document.querySelector('link[href*="/dist/roze/header.css"]')} /* rustige stijl, zie stijl-klaar/roze */
  if(!l){l=document.createElement('link');l.rel='stylesheet';l.href=u;p.insertBefore(l,cs)}else if(l.href!==u&&!/live\.moza\.nu\/reserve\//.test(l.href)){l.href=u}})()}catch(e){}
 
 /* Live voor iedereen: menubalk onderin, rubriekkop en voorpagina (vaste versie). De css staat er direct in, zodat niets eerst in de oude vorm verschijnt. */

@@ -60,3 +60,12 @@ De opmaak van `/store/p/…` staat in de Page Header Code Injection van de pagin
 - De zoeker haalt beide lijsten op via `window.MZNS` (`bron/header.html`). De bewaarde lijst wordt na 5 minuten op de achtergrond ververst.
 - Nieuwe gebeurtenis: geef hem ook `lees` mee (een of twee kennisbankartikelen). Zonder `lees` zoekt de pagina zelf, maar alleen als een artikel er zeker bij past.
 - Onder elk kennisbankartikel staat het blok `mz-kbns` (`bron/footer.html`) met de onderstreepte begrippen en jaartallen uit dat artikel. `mz-vast` in de footer-injectie zet gewone links naar beide pagina's in de broncode.
+
+## Rustige stijl (sinds 30-12-2026)
+
+Blauw #2A339C als hoofdkleur, crème #FBF6EE als ondergrond, donkerblauw #1A1E45 voor tekst, roze #EE6AA4 alleen voor Doneer en één oproep per pagina. Zachte vlakken: #E4E7FA en #F9C6DC. Geen geel, mint, harde schaduwen of zwarte kaders meer.
+
+- `stijl-klaar/roze/roze.bron.js` rekent alle opmaak om (oude kleuren in de bron mogen dus blijven staan). `extra.css` bepaalt welk blok welke kleur krijgt. `bouw.py` maakt daaruit `dist/roze/`.
+- In de header-injectie: bovenaan `<script id="mz-roze-js" src="…@C/dist/roze/roze.js">` en de drie css-links wijzen naar `dist/roze/custom-link.css`, `dist/roze/header.css` en `dist/roze/correcties.css`. Zet die vier en `dist/header.js` samen op dezelfde commit van `dist-live`.
+- Terug naar de oude stijl: haal de scriptregel weg en zet de drie links terug naar `stijl-klaar/custom-link.css`, `dist/header.css` en `stijl-klaar/correcties.css`.
+- Kleuren met betekenis (kaarten, legenda's, spellen) blijven: gebruik `data-kleur-vast`.

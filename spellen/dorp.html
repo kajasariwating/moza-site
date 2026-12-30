@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Hanken+Grotesk:wght@400;800;900&display=swap">
 <style>
 [hidden]{display:none!important}
-:root{--blauw:#2A339C;--geel:#FFDD57;--roze:#EE6AA4;--mint:#8EE6C4;--bg:#FBF6EE;--vlak:#fff;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:#2A339C;--meld:#2A339C;--staaf:#55524C;--sluier:rgba(26,30,69,.55);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;--blauw:#5A63C9;--meld:#F9C6DC;--staaf:#4A4844;--sluier:rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:#EE6AA4;--blauw:#5A63C9;--meld:#F9C6DC;--staaf:#4A4844;--sluier:rgba(0,0,0,.7);color-scheme:dark}
+:root{--blauw:#2A339C;--geel:#E4E7FA;--mid:#FFDD57;--roze:#EE6AA4;--mint:#8EE6C4;--bg:#FBF6EE;--vlak:#fff;--inkt:#1A1E45;--zacht:#55524C;--rand:#1A1E45;--schaduw:transparent;--meld:#2A339C;--staaf:#55524C;--sluier:rgba(26,30,69,.55);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:transparent;--blauw:#5A63C9;--meld:#F9C6DC;--staaf:#4A4844;--sluier:rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#16183A;--vlak:#23265A;--inkt:#FBF6EE;--zacht:#B9C3F5;--rand:#8F95C9;--schaduw:transparent;--blauw:#5A63C9;--meld:#F9C6DC;--staaf:#4A4844;--sluier:rgba(0,0,0,.7);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;border-radius:0;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--inkt);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
@@ -69,7 +69,7 @@ a{color:inherit}
   .poging .pijl{width:34px;height:34px;display:grid;place-items:center;border:2px solid #1A1E45;background:#fff;color:#1A1E45}.poging .pijl svg{width:20px;height:20px;fill:currentColor}.poging.goed .pijl{background:var(--geel)}
   .poging.leeg{border-style:dashed;color:var(--zacht);font-weight:400}
   .poging.ver{background:var(--roze);color:#1A1E45}
-  .poging.mid{background:var(--geel);color:#1A1E45}
+  .poging.mid{background:var(--mid);color:#1A1E45}
   .poging.dicht{background:var(--mint);color:#1A1E45}
   .poging.goed{background:var(--blauw);color:#fff}
   .poging.ver small,.poging.mid small,.poging.dicht small,.poging.ver .nr,.poging.mid .nr,.poging.dicht .nr{color:#1A1E45}.poging.goed small,.poging.goed .nr{color:#fff}
@@ -123,7 +123,7 @@ html:has(.sluier:not([hidden])){overflow:hidden}
 .knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .knoppen .knop{flex:1 1 160px;height:auto;min-height:52px;padding:6px 14px;line-height:1.2;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
 .knoppen .knop.hoofd{color:#fff}
-.uitslag{display:flex;gap:8px;margin:10px 0}.blok{width:40px;height:40px;border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--schaduw);display:grid;place-items:center}.blok.ver{background:var(--roze)}.blok.mid{background:var(--geel)}.blok.dicht{background:var(--mint)}.blok.goed{background:var(--blauw);color:#fff}.blok svg{width:26px;height:26px;fill:currentColor}
+.uitslag{display:flex;gap:8px;margin:10px 0}.blok{width:40px;height:40px;border:2px solid #1A1E45;box-shadow:3px 3px 0 var(--schaduw);display:grid;place-items:center}.blok.ver{background:var(--roze)}.blok.mid{background:var(--mid)}.blok.dicht{background:var(--mint)}.blok.goed{background:var(--blauw);color:#fff}.blok svg{width:26px;height:26px;fill:currentColor}
 .eindfoto{border:2px solid var(--rand);margin:10px 0;display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:8px 0 14px}
 .stats b{display:block;font-size:30px;font-weight:900;line-height:1.1}
@@ -141,10 +141,10 @@ html:has(.sluier:not([hidden])){overflow:hidden}
 .rang .pl{font-weight:900;font-size:18px}
 .rang .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rang .sc{display:flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
-.rang .mini{width:18px;height:18px;border:2px solid #1A1E45}.mini.ver{background:var(--roze)}.mini.mid{background:var(--geel)}.mini.dicht{background:var(--mint)}.mini.goed{background:var(--blauw)}
+.rang .mini{width:18px;height:18px;border:2px solid #1A1E45}.mini.ver{background:var(--roze)}.mini.mid{background:var(--mid)}.mini.dicht{background:var(--mint)}.mini.goed{background:var(--blauw)}
 .rang .leeg{display:block;border-style:dashed;font-weight:400;color:var(--zacht)}
 .naamform{border-top:2px solid var(--rand);padding-top:10px;margin-top:6px}.naamform label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}.naamform input{flex:1;height:48px;font-size:16px;padding:0 12px;border:3px solid var(--rand);background:var(--vlak)}.naamform .knop{height:48px}
-.goedtel{font-weight:800;background:var(--mint);color:#1A1E45;border:2px solid #1A1E45;padding:6px 10px;display:inline-block}
+.goedtel{font-weight:800;background:#F9C6DC;color:#1A1E45;border:2px solid #1A1E45;padding:6px 10px;display:inline-block}
 .kaartje{margin:12px 0 4px;border:2px solid var(--rand);background:#B9DDF0}
 .kaartje svg{display:block;width:100%;aspect-ratio:4/3}
 .kaartje figcaption{padding:6px 8px;background:var(--vlak);border-top:2px solid var(--rand)}
@@ -154,8 +154,8 @@ html:has(.sluier:not([hidden])){overflow:hidden}
 .dorpinfo a{font-weight:800}
 .oproep{background:var(--geel);color:#1A1E45;border:3px solid #1A1E45;padding:14px;margin:14px 0 10px}
 .oproep a{color:#1A1E45;font-weight:800}
-.oproep .knop{display:flex;align-items:center;justify-content:center;text-align:center;height:auto;min-height:52px;padding:8px 14px;line-height:1.2;color:#fff;text-decoration:none;width:100%;margin-top:4px;box-shadow:4px 4px 0 #1A1E45}
-.plek{border:3px solid #1A1E45;background:var(--geel);color:#1A1E45;padding:12px 14px;margin:12px 0 4px;font-weight:800;box-shadow:5px 5px 0 #1A1E45}.plek b{font-weight:900;font-size:20px;display:block;line-height:1.15}.plek.een{background:var(--roze)}
+.oproep .knop{display:flex;align-items:center;justify-content:center;text-align:center;height:auto;min-height:52px;padding:8px 14px;line-height:1.2;color:#fff;text-decoration:none;width:100%;margin-top:4px}
+.plek{border:3px solid #1A1E45;background:var(--geel);color:#1A1E45;padding:12px 14px;margin:12px 0 4px;font-weight:800}.plek b{font-weight:900;font-size:20px;display:block;line-height:1.15}.plek.een{background:var(--roze)}
 .knop.groen{background:#25D366;color:#1A1E45}.knoppen a.knop.hoofd.groen{color:#1A1E45}
 .winnaar{border:2px solid var(--rand);background:var(--roze);color:#1A1E45;padding:8px 10px;margin:0 0 10px;font-weight:800}
 .rang .tijd{font-size:13px;color:var(--zacht);margin-left:4px}.rang li.ik .tijd{color:#333}
@@ -536,7 +536,7 @@ html:has(.sluier:not([hidden])){overflow:hidden}
     g.fillStyle = een ? "#EE6AA4" : "#2A339C"; g.fillRect(0, 0, 1080, 1920);
     function vak(x, y, w, h, kl, sch){ g.fillStyle = sch || "#1A1E45"; g.fillRect(x + 14, y + 14, w, h); g.fillStyle = kl; g.fillRect(x, y, w, h); g.lineWidth = 8; g.strokeStyle = "#1A1E45"; g.strokeRect(x, y, w, h); }
     vak(90, 300, 900, 1250, "#FBF6EE");
-    g.fillStyle = "#1A1E45"; g.fillRect(150, 370, 190, 64); g.fillStyle = "#FFDD57"; g.font = "900 40px 'Hanken Grotesk', sans-serif"; g.fillText("MOZA", 178, 417);
+    g.fillStyle = "#1A1E45"; g.fillRect(150, 370, 190, 64); g.fillStyle = "#fff"; g.font = "900 40px 'Hanken Grotesk', sans-serif"; g.fillText("MOZA", 178, 417);
     g.fillStyle = "#1A1E45"; g.font = "800 34px 'Hanken Grotesk', sans-serif"; g.fillText("RAAD HET DORP #" + (S.dag + 1), 365, 415);
     g.font = (een ? "900 78px" : "900 112px") + " 'Hanken Grotesk', sans-serif";
     var titel = een ? "Beste van vandaag!" : S.gewonnen ? "Geraden!" : "Bijna...";
@@ -553,7 +553,7 @@ html:has(.sluier:not([hidden])){overflow:hidden}
     g.fillStyle = "#1A1E45"; g.font = "800 44px 'Hanken Grotesk', sans-serif";
     g.fillText(pl ? "Plek " + pl[0] + " van " + pl[1] + " vandaag" : "Herken jij het dorp?", 150, 1400);
     g.font = "400 38px 'Hanken Grotesk', sans-serif"; g.fillText("Wie haalt mij in?", 150, 1460);
-    vak(90, 1650, 900, 150, "#FFDD57");
+    vak(90, 1650, 900, 150, "#E4E7FA");
     g.fillStyle = "#1A1E45"; g.font = "900 56px 'Hanken Grotesk', sans-serif"; g.textAlign = "center"; g.fillText("moza.nu/spellen", 540, 1745);
     return new Promise(function(ok){ c.toBlob(function(b){ ok(b); }, "image/png"); });
   }

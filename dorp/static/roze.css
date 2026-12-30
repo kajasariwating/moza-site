@@ -1,0 +1,25 @@
+/* Rustige stijl op live.moza.nu (30-12-2026). Komt als laatste in de head, achter dorp.css. Werkt alleen als roze.js draait (html.mz-roze).
+   roze.js rekent geel, mint, harde schaduwen en zwarte kaders om. Hier staat welk blok welke kleur krijgt. */
+html.mz-roze #mzd .d1,html.mz-roze .mzkop{border-bottom:1px solid rgba(122,130,190,.42)}
+/* logo: wit vlak met roze stip */
+html.mz-roze :is(.merk,.mzkb,#mzd .dlogo) .kb i{background:#EE6AA4}
+/* bovenstuk blauw met witte dorpsnaam */
+html.mz-roze .hero h1{color:#fff}
+/* Doneer roze */
+html.mz-roze :is(.mzdon,.vel .don,.mz-mm .mm-btn){background:#EE6AA4!important;border-color:#EE6AA4!important;color:#1A1E45!important}
+/* kaarten wit op crème */
+html.mz-roze:not(.moza-dark) :is(.blok:not(.warm),.vast){background:#fff}
+/* de ene oproep per pagina: deel met je familie */
+html.mz-roze .deelblok{background:#EE6AA4;border-color:#EE6AA4}
+/* kleuren met betekenis blijven: brand, beving, hitte (lucht en golven gebruiken blauw, roze en rood en veranderen niet) */
+html.mz-roze{--st-licht:#FFDD57;--st-stevig:#EE6AA4;--st-sterk:#8EE6C4}
+html.mz-roze :is(.badge,.drie span.heet){background:var(--st-sterk)}
+html.mz-roze :is(.rij,.verder,.bevkaart) .badge:is(.bv-geen,.bv-licht){background:var(--st-licht)}
+html.mz-roze :is(.rij,.verder,.bevkaart) .badge.bv-stevig{background:var(--st-stevig)}
+/* familienamen: rustig lichtblauw, geen veld vol roze */
+html.mz-roze .famlijst:not(.famgen) li,html.mz-roze .rij.rij-fam:not(.rij-gen){background:#E4E7FA;color:#1A1E45}
+/* kalender: knoppen waren in de nacht lichtroze op crème */
+html.mz-roze .kl a.kl-b{color:#1A1E45}
+/* zandkleurige vlakken (bos, "dat is normaal") worden lichtblauw, het jaar met de meeste boskap roze */
+html.mz-roze{--zand:#E4E7FA}
+html.mz-roze .staaf i.max{background:#EE6AA4}
