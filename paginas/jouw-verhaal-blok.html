@@ -1,0 +1,37 @@
+<script id="mz-jouwverhaal-js">
+/* Vaste blokken onder columns en Podium-stukken (30-12-2026). Je typt gewone tekst in het artikel, dit maakt er een blok van:
+   1. Kop 3 "Jouw verhaal hier?" of "Schrijf ook voor Podium" plus de alinea's eronder -> blauw blok met knop naar /podium-insturen
+   2. Alinea "De foto's in de collage ... gemaakt door A, B en C. Dank ..." -> blok met de fotografen */
+(function(){
+if(!/^\/lezen\/./.test(location.pathname))return;
+var B='https://images.squarespace-cdn.com/content/v1/628d431ddfd99d21e74e153d/';
+var F=[B+'1797867134401-RBO42UVM1LLOYGQ5AZQ4/IMGL3991.jpg',B+'1797937836774-1GXSBET2IXTWF7SPFNZ2/DSCF9220.jpg',B+'1797938312300-JJAVFC6PBBVWRPPMGLFB/DSCF7656.jpg'];
+var CSS='.mzjv,.mzfg{box-sizing:border-box;margin:44px 0 0;font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.5}.mzjv *,.mzfg *{box-sizing:border-box}'
++'.mzjv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#2A339C;color:#fff}'
++'.mzjv-t{padding:34px 30px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}'
++'.mzjv-k,.mzfg-k{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.mzjv-k{background:#F9C6DC;color:#1A1E45;padding:4px 10px}'
++'.mzjv-h{font-size:38px;line-height:1.02;font-weight:900;letter-spacing:-.02em;color:#fff}.mzjv-p{font-size:18px;color:#fff}'
++'html body .mzjv a.mzjv-b{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:6px;padding:12px 22px;background:#fff!important;color:#2A339C!important;font-size:18px;font-weight:900;text-decoration:none!important;border:0!important}html body .mzjv a.mzjv-b:hover{background:#F9C6DC!important;color:#1A1E45!important}.mzjv a:focus-visible,.mzfg a:focus-visible{outline:3px solid #EE6AA4;outline-offset:3px}'
++'.mzjv-f{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;min-height:270px}.mzjv-f i{display:flex;align-items:center;justify-content:center;background:#1A1E45 center/cover;font-style:normal;min-width:0}'
++'.mzjv-f i.jij{background:#EE6AA4;color:#1A1E45;font-size:34px;font-weight:900;letter-spacing:-.02em}'
++'.mzfg{background:#E4E7FA;color:#1A1E45;padding:28px 30px 30px;margin-top:20px}.mzfg-k{color:#2A339C}.mzfg-h{margin:6px 0 8px;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.01em;color:#1A1E45}.mzfg-p{font-size:17px;color:#1A1E45}'
++'.mzfg ul{list-style:none!important;margin:18px 0 20px!important;padding:0!important;display:flex;flex-wrap:wrap;gap:8px}.mzfg li{margin:0!important;padding:7px 13px!important;background:#fff;color:#1A1E45;font-size:16px;font-weight:800;line-height:1.3}.mzfg li:before{display:none!important}'
++'html body .mzfg a{color:#2A339C!important;font-size:17px;font-weight:900;text-decoration:underline!important;text-underline-offset:4px;background:none!important;border:0!important}'
++'html.moza-dark .mzfg{background:#23265A;color:#fff}html.moza-dark .mzfg-h,html.moza-dark .mzfg-p{color:#fff}html.moza-dark .mzfg-k,html.moza-dark body .mzfg a{color:#C9CEF5!important}'
++'@media(max-width:640px){.mzjv{grid-template-columns:minmax(0,1fr)}.mzjv-f{order:-1;min-height:0;grid-template-columns:repeat(4,1fr);grid-template-rows:86px}.mzjv-f i.jij{font-size:24px}.mzjv-t{padding:24px 20px 28px}.mzjv-h{font-size:32px}.mzfg{padding:24px 20px 26px}}';
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+function css(){if(document.getElementById('mz-jouwverhaal-css'))return;var s=document.createElement('style');s.id='mz-jouwverhaal-css';s.textContent=CSS;document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function zet(){
+ var i,L=document.querySelectorAll('.sqs-html-content>p,.sqs-html-content>h3'),n=0;
+ for(i=0;i<L.length;i++){var p=L[i],t=p.textContent.trim(),m;
+  if(p.tagName==='P'&&(m=/^De foto[’']?s in de(?:ze)? collage[\s\S]*?gemaakt door ([\s\S]+?)\.\s*Dank/.exec(t))){css();
+   var N=m[1].split(/,\s*|\s+en\s+/).map(function(x){return x.trim()}).filter(Boolean),j=/afgelopen ([\d,]+ jaar)/.exec(t);
+   p.replaceWith(el('<div class="mzfg" data-kleur-vast><div class="mzfg-k">De fotografen</div><div class="mzfg-h">Zij legden het vast</div><div class="mzfg-p">Alle foto’s in de collage komen uit de beeldbank van MOZA.nu.'+(j?' Ze zijn gemaakt in de afgelopen '+esc(j[1])+'.':'')+' Dank jullie wel.</div><ul>'+N.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a href="/beeldbank">Bekijk de beeldbank →</a></div>'));n++}
+  else if(p.tagName==='H3'&&/^(Jouw verhaal hier\?|Schrijf ook voor Podium)$/i.test(t)){css();
+   var q=p.nextElementSibling;while(q&&q.tagName==='P'&&!/^De foto/.test(q.textContent.trim())){var w=q.nextElementSibling;q.remove();q=w}
+   p.replaceWith(el('<div class="mzjv" data-kleur-vast><div class="mzjv-t"><div class="mzjv-k">Podium</div><div class="mzjv-h">Jouw verhaal hier?</div><div class="mzjv-p">MOZA.nu geeft iedereen een podium. Heb je iets meegemaakt, gezien of uitgezocht? Of heb je een mening die gehoord mag worden? Schrijf een gastbijdrage.</div><a class="mzjv-b" href="/podium-insturen">Stuur een voorstel →</a></div><div class="mzjv-f" aria-hidden="true">'+F.map(function(u){return '<i style="background-image:url('+u+'?format=500w)"></i>'}).join('')+'<i class="jij">Jij?</i></div></div>'));n++}}
+ return n}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',zet);else zet();
+})();
+</script>
