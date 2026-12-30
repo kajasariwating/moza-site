@@ -187,3 +187,8 @@ html.mz-roze:not(.moza-dark) body :is(.mzrz-g li a:hover,.mzrz-kmi li[aria-selec
 html.mz-roze:not(.moza-dark) body .form-wrapper .form-item .option label:hover{background-color:#E4E7FA!important}
 /* winkelwagen nacht: afrekenknop altijd zichtbaar */
 html.mz-roze.moza-dark body :is(.cart-checkout-button,.checkout-button){background:#2A339C!important;color:#fff!important;border:2px solid #8F95C9!important}
+/* dorpsicoontje blijft mintgroen (Kaja 30-12-2026); rgb met spaties zodat roze.js het niet omrekent */
+html.mz-roze body a.mz-dorp::after,html.mz-roze body .mz-swp .mz-swi .ic.d,html.mz-roze body .ic.d,html.mz-roze body .mz-swp .mz-swi-dots i.d{background-color:rgb(142 230 196)!important}
+/* dagpuzzel: vraagvak heeft een lichte ondergrond, dus donkere tekst */
+html.mz-roze:not(.moza-dark) body #mzth #dagpuzzel .pb-pzv{background:#FBF6EE!important;color:#1A1E45!important}
+html.mz-roze:not(.moza-dark) body #mzth #dagpuzzel .pb-pzv :is(p,span,div,em,b,a):not(.vn){color:#1A1E45!important}
