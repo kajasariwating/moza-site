@@ -301,11 +301,14 @@ const NIEUW = {'1F3BD1':'2A339C','E9F25A':'FFDD57','FF7AB6':'EE6AA4','F4F2EC':'F
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8').replace(/#([0-9a-f]{6}|111)(?![0-9a-f])/gi, (m, h) => NIEUW[h.toUpperCase()] ? '#' + NIEUW[h.toUpperCase()] : m));
 const outDir = process.argv[3];
 const RECTS={};
+// Rustige stijl (31-12-2026): de opmaak gaat door roze.bron.js (geel wordt lichtblauw, mint lichtroze, harde schaduwen weg, zwarte kaders een dunne lijn). OUDE=1 slaat dat over.
+const RZ=(()=>{if(process.env.OUDE)return null;const vm=require('vm'),c={};c.globalThis=c;vm.runInNewContext(fs.readFileSync(path.join(DIR,'../../stijl-klaar/roze/roze.bron.js'),'utf8'),c);return c.css})();
+const rustig=h=>!RZ?h:h.replace(/2\.5px solid/g,'2px solid').replace(/<style>([\s\S]*?)<\/style>/g,(m,s)=>'<style>'+RZ(s)+'</style>').replace(/style="([^"]*)"/g,(m,s)=>'style="'+RZ('x{'+s+'}').slice(2,-1)+'"').replace(/style='([^']*)'/g,(m,s)=>"style='"+RZ('x{'+s+'}').slice(2,-1)+"'");
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 600, height: 400 }, deviceScaleFactor: 2 });
   for (const j of jobs) {
-    const html = `<!doctype html><meta charset="utf-8"><style>${base}${j.hole?':root{--pg:transparent}':''}</style><div id="c">${T[j.t](j)}</div>`;
+    const html = `<!doctype html><meta charset="utf-8"><style>${base}${j.hole?':root{--pg:transparent}':''}</style><div id="c">${T[j.t](j)}</div>`.replace(/<div id="c">[\s\S]*$/,m=>{const r=rustig(m);const r2=(RZ&&j.t!=='stand')?r.replace(/#EE6AA4(?![0-9a-f])/gi,'#F9C6DC'):r;return (RZ&&j.t==='social'&&j.img)?r2.replace('</style>','.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(26,30,69,0),rgba(26,30,69,.78))}.ph h2,.ph .cr{z-index:2}</style>'):r2});
     await p.setContent(html, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     const el = await p.$('#c');

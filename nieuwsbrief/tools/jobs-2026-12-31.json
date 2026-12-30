@@ -1,0 +1,253 @@
+[
+{
+"t": "head",
+"f": "head",
+"date": "31 december 2026"
+},
+{
+"t": "social",
+"f": "s0",
+"img": "../2026-12-31/bron/mg.jpg",
+"pos": "center",
+"h": 300,
+"l1": "Terugblik",
+"l2": "2026",
+"sticker": "Top<br>10",
+"sts": 22,
+"sty": 60,
+"title": "Het meest gelezen van <em>2026</em>",
+"fs": 36,
+"hr": 130,
+"credit": "Beeld: MOZA.nu",
+"sub": "De kennisbank werd het vaakst gelezen. Maar deze tien nieuwsstukken laten zien wat Molukkers dit jaar bezighield.",
+"link": "Lees de top 10"
+},
+{
+"t": "row",
+"f": "r0",
+"label": "TERUGBLIK|2026",
+"box": "#E4E7FA",
+"title": "De excuses, de graven en de rook boven Ambon: het meest gelezen van 2026",
+"sub": "Met een eerlijke vergelijking: wat werd het snelst gelezen?"
+},
+{
+"t": "row",
+"f": "rw",
+"label": "DIT|WEEKEND",
+"box": "#F9C6DC",
+"title": "De laatste dag van Toko Limburg, Henk Mual in Arnhem en de Molukse wijk van Alphen",
+"sub": "Een rustig eerste weekend van 2027, met vier exposities."
+},
+{
+"t": "social",
+"f": "s1",
+"img": "../2026-12-31/bron/la.jpg",
+"pos": "center",
+"h": 300,
+"l1": "Column",
+"l2": "Levend archief",
+"title": "Een column voor het <em>nieuwe jaar</em>",
+"fs": 34,
+"hr": 130,
+"sub": "In 2060 zoekt iemand op hoe Molukkers leefden in 2027. Een nieuwjaarscolumn over excuses en moties, over de keukentafel en over het archief dat we samen maken.",
+"link": "Lees de column"
+},
+{
+"t": "row",
+"f": "r1",
+"label": "COLUMN",
+"title": "In 2060 zoekt iemand op hoe Molukkers leefden in 2027",
+"sub": "Over het archief dat we met elkaar maken."
+},
+{
+"t": "social",
+"f": "s2",
+"img": "../2026-12-31/bron/lw.jpg",
+"pos": "center 45%",
+"h": 300,
+"l1": "Nieuw jaar",
+"l2": "Leeswijzer",
+"title": "",
+"sub": "Hoop, praten over thuis of goed voor je ouders zorgen: vijf boeken uit de Toko Buku voor een nieuwe start in 2027.",
+"link": "Lees de Leeswijzer"
+},
+{
+"t": "row",
+"f": "r2",
+"label": "LEESWIJZER",
+"title": "Nieuw jaar, nieuwe start: vijf boeken om 2027 mee te beginnen",
+"sub": "Van Ooit, ergens tot Reisgids mantelzorg."
+},
+{
+"t": "pop",
+"f": "p1",
+"n": 1,
+"title": "Kabinet zet volgende stap na excuses: KITLV begint aan onderzoeksagenda"
+},
+{
+"t": "pop",
+"f": "p2",
+"n": 2,
+"title": "Bekende Molukse sporters: van Tahamata tot Wattimena"
+},
+{
+"t": "pop",
+"f": "p3",
+"n": 3,
+"title": "Wat is het verschil tussen Molukkers en Indo's?"
+},
+{
+"t": "stand",
+"f": "stand",
+"text": "MOZA.nu wordt gemaakt voor en door Molukkers en is afhankelijk van donaties. Sinds november kun je Vriend van MOZA.nu worden. Er zijn er al meer dan 25. Dank je wel! We zoeken minimaal 100 donateurs die ons willen steunen. Begin 2027 goed: maak MOZA.nu mogelijk en doneer."
+},
+{
+"t": "toen",
+"f": "m5",
+"l1": "OP DEZE DAG",
+"l2": "VANDAAG 227 JAAR GELEDEN",
+"jaar": "1799",
+"datum": "31 december 1799",
+"titel": "Einde van de VOC: Nederland zelf wordt de baas",
+"tekst": "De VOC is failliet. Eind 1799 loopt haar vergunning af en het bedrijf houdt op te bestaan. Alle bezittingen in Azië, ook de Molukken, worden eigendom van de Nederlandse staat. Op Ambon zitten op dat moment wel de Britten.",
+"link": "Lees over 1799",
+"act": "1512",
+"per": [
+[
+"1512",
+"Koloniale tijd"
+],
+[
+"1942",
+"Oorlog en dekolonisatie"
+],
+[
+"1951",
+"Aankomst en eerste jaren"
+],
+[
+"1970",
+"De jaren zeventig"
+],
+[
+"1980",
+"Werk en herinnering"
+],
+[
+"2010",
+"Overleg en excuses"
+]
+]
+},
+{
+"t": "ev",
+"f": "e1",
+"day": "31",
+"mon": "DEC",
+"wd": "DONDERDAG",
+"cat": "EXPOSITIE",
+"title": "Laatste dag: Maluku Queer & Pride, foto's van Debbie Helaha",
+"where": "Wereldmuseum Leiden"
+},
+{
+"t": "ev",
+"f": "e2",
+"day": "3",
+"mon": "JAN",
+"wd": "ZONDAG",
+"cat": "EXPOSITIE",
+"title": "Laatste dag: Toko Limburg, Indische en Molukse eetcultuur",
+"where": "11.00 – 17.00 · Limburgs Museum, Venlo"
+},
+{
+"t": "ev",
+"f": "e3",
+"day": "6",
+"mon": "JAN",
+"wd": "WOENSDAG",
+"cat": "LEZING",
+"title": "Geschiedenis van de Zuidoost-Molukse gemeenschap in Nistelrode",
+"where": "20:00 · Maxend 3, Nistelrode"
+},
+{
+"t": "ev",
+"f": "e4",
+"day": "9",
+"mon": "JAN",
+"wd": "ZATERDAG",
+"cat": "FEEST",
+"title": "Nieuwjaarsbal Typisch Moluks",
+"where": "21:00 · GIGANT, Apeldoorn"
+},
+{
+"t": "archief",
+"f": "fa",
+"label": "LEVEND ARCHIEF",
+"title": "Wat nu gebeurt, is later onze <em>geschiedenis</em>",
+"jaar": "2027",
+"fotos": [
+[
+"../2026-12-31/bron/a1.jpg",
+"Jonge Molukkers op Ambon",
+"2026"
+],
+[
+"../2026-12-31/bron/a2.jpg",
+"Kora-kora-race op Banda",
+"2026"
+],
+[
+"../2026-12-31/bron/a3.jpg",
+"Eerbetoon in Breda",
+"2024"
+]
+],
+"text": "<strong>Wat niemand vastlegt, is later weg.</strong> Wij zijn er niet altijd bij. Jij wel: bij een kumpulan, een concert of een feest in de wijk. In de beeldbank kan iedereen jouw foto zien, met jouw naam erbij. Het hoeft geen perfecte foto te zijn. Vraag wel even of de mensen op de foto het goed vinden.",
+"bk": "<b>Nieuwjaarsbal Typisch Moluks</b> in GIGANT Apeldoorn, 9 januari. Ben je erbij? Leg het vast.",
+"link": "Stuur een foto voor de beeldbank"
+},
+{
+"t": "kb",
+"f": "kn1",
+"bg": "#E4E7FA",
+"dot": "rgba(26,30,69,.12)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Portugese woorden in het Moluks Maleis: van kadera tot ose",
+"text": "Ose, seng, capeu en pastiu: het Moluks Maleis heeft tientallen woorden uit het Portugees. Welke zijn het en hoe kwamen ze in de taal?",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn2",
+"bg": "#F9C6DC",
+"dot": "rgba(26,30,69,.12)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Wat is de Molukse Evangelische Kerk (GIM)?",
+"text": "De GIM (Geredja Indjili Maluku) is de grootste Molukse kerk in Nederland. Legerpredikanten richtten haar op 25 november 1952 op.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn3",
+"bg": "#2A339C",
+"dot": "rgba(255,255,255,.22)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "Molukse vrouwen na 1951: welke rol speelden zij?",
+"text": "Wat deden Molukse vrouwen in de woonoorden en wijken? Over het gezin, eigen verenigingen, Westkapelle in 1956 en de Molukse vrouwenbeweging.",
+"link": "Lees het artikel"
+},
+{
+"t": "kb",
+"f": "kn4",
+"bg": "#E4E7FA",
+"dot": "rgba(26,30,69,.12)",
+"label": "KENNISBANK · NIEUW",
+"icon": "<svg width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='#1A1E45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='16' height='18'/><path d='M8 7h8M8 11h8M8 15h5'/></svg>",
+"title": "De schepen van 1951 in de kennisbank",
+"text": "Van de Kota Inten tot de Skaubryn: in de kennisbank staan nu artikelen over de schepen die Molukse gezinnen in 1951 naar Nederland brachten.",
+"link": "Bekijk de schepen"
+}
+]
