@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dorp/**', 'data/vluchten-melding.json', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', 'vraag/vraag.js', '.github/workflows/dorp.yml']
+    paths: ['dorp/**', 'data/vluchten-melding.json', 'kaarten/atlas-maluku/**', 'preacher-man/**', 'thuis/**', 'dist/**', 'nieuw/**', 'stijl-klaar/*.css', 'spellen/**', 'vraag/vraag.js', 'beeld/2027/**', '.github/workflows/dorp.yml']
 
 permissions:
   contents: read
@@ -41,6 +41,8 @@ jobs:
         run: python3 thuis/bouw.py --uit _site || echo "thuis overgeslagen"
       - name: Linkpagina (moza.nu/instagram) meenemen
         run: python3 thuis/linkpagina/bouw.py --uit _site || echo "linkpagina overgeslagen"
+      - name: Omslagen en infographics in de rustige stijl (beeld/2027)
+        run: mkdir -p _site/beeld && cp -r beeld/2027 _site/beeld/2027 && rm -rf _site/beeld/2027/concepten/_contactblad.webp
       - name: Vraag het MOZA meenemen
         run: cp vraag/vraag.js _site/vraag.js
       - name: Klein productlijstje voor de winkel
