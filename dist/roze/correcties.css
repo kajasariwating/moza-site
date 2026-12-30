@@ -225,3 +225,12 @@ html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([clas
 html.mz-roze:not(.moza-dark):root body :is(.mz-ctx,.mzc-boek){background:#fff!important}
 html.mz-roze.moza-dark:root body :is(.mz-ctx,.mz-kbzoek,.mz-kbns){background:#23265A!important}
 html.mz-roze.mz-still:not(.moza-dark):root body :is(.mz-ctx,.mz-kbzoek,.mz-kbns,.mz-ask,.mzd-vr,.moza-tips,.moza-bronnen,.mzc-uit,.mzc-boek,.mz-am,#mzth .pb-gel,#mzth .pb-m,#mzth #pb-weet){background:rgb(217, 220, 245)!important}
+/* begrippen en tijdlijn onder artikelen: blauw vlak met witte knoppen die uitnodigen om te klikken (Kaja 30-12-2026) */
+html.mz-roze:root:root body .mz-kbns{background:#2A339C!important;color:#fff!important;padding:22px 24px!important;border:0!important}
+html.mz-roze:root:root body .mz-kbns .k{color:#fff!important;font-size:12px!important;font-weight:800!important;letter-spacing:.12em!important;opacity:1!important}
+html.mz-roze:root:root body .mz-kbns :is(.c,.j){display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:8px 0 16px!important}
+html.mz-roze:root:root body .mz-kbns :is(.c,.j) a{background:#fff!important;color:#2A339C!important;border:0!important;border-radius:999px!important;padding:8px 14px!important;font-size:14px!important;font-weight:800!important;line-height:1.25!important;text-decoration:none!important;box-shadow:none!important;transition:background .15s,color .15s,transform .15s!important}
+html.mz-roze:root:root body .mz-kbns .j a{background:#E4E7FA!important;border-radius:12px!important}
+html.mz-roze:root:root body .mz-kbns :is(.c,.j) a:hover{background:#EE6AA4!important;color:#1A1E45!important;transform:translateY(-1px)}
+html.mz-roze:root:root body .mz-kbns .m,html.mz-roze:root:root body .mz-kbns .m *{color:#fff!important}
+html.mz-roze:root:root body .mz-kbns .m a{text-decoration:underline!important;text-decoration-color:#fff!important;font-weight:800!important}
