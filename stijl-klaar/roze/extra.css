@@ -179,3 +179,19 @@ html:root body #mzth .pb-vandaag li[data-reserve],html:root body #mzth .pb-vanda
 html:root:root body #mzth .pb-puz .pb-reeks{background:#fff!important;color:#2A339C!important;border:0!important;box-shadow:none!important;opacity:1!important;font-size:13px!important;font-weight:900!important;letter-spacing:.04em;padding:5px 10px!important}
 html.mz-still:root:root body #mzth .pb-puz .pb-reeks{background:#fff!important;color:#2A339C!important}
 html:root:root body #mzth#mzth .pb-puz .pb-reeks.pb-reeks[data-pz-reeks]{color:#2A339C!important;-webkit-text-fill-color:#2A339C!important;background:#fff!important;opacity:1!important;border:0!important}
+/* jaaroverzicht festivals (31-12-2026): rustige stijl, geen kaders */
+html:root:root body #mz-festival .mzfest-live{border:0!important;box-shadow:none!important;background:#fff!important;padding:28px 26px 22px!important;position:relative}
+html:root:root body #mz-festival .mzfest-pill{border:0!important;background:#E4E7FA!important;color:#2A339C!important;padding:5px 10px!important;font-weight:800!important}
+html:root:root body #mz-festival .mzfest-month{border:0!important;color:#2A339C!important}
+html:root:root body #mz-festival .mzfest-month::after{display:none!important}
+html:root:root body #mz-festival .mzfest-date{border:0!important;box-shadow:none!important;background:#2A339C!important;color:#fff!important}
+html:root:root body #mz-festival .mzfest-date *{color:#fff!important}
+html:root:root body #mz-festival :is(.mzfest-chip,.mzfest-chips span,.mzfest-chips a){border:0!important;box-shadow:none!important;background:#F9C6DC!important;color:#1A1E45!important}
+html:root:root body #mz-festival :is(.mzfest-more,.mzfest-ev a,.mzfest-live>a){color:#2A339C!important}
+html:root:root body #mz-festival :is(.mzfest-tw,.mzfest-st,.mzfest-mal){border:0!important;box-shadow:none!important}
+html.moza-dark:root:root body #mz-festival .mzfest-live{background:#23265A!important}
+html.moza-dark:root:root body #mz-festival .mzfest-pill{background:#2A339C!important;color:#fff!important}
+html.moza-dark:root:root body #mz-festival .mzfest-month{color:#C9CEF5!important}
+html.moza-dark:root:root body #mz-festival .mzfest-date{background:#fff!important}
+html.moza-dark:root:root body #mz-festival .mzfest-date *{color:#2A339C!important}
+html.moza-dark:root:root body #mz-festival :is(.mzfest-more,.mzfest-ev a,.mzfest-live>a){color:#C9CEF5!important}
