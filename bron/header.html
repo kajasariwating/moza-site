@@ -5119,7 +5119,7 @@ var n=0;(function go(){var h=document.querySelector('.blog-item-content .sqs-htm
  var tags=[].map.call(document.querySelectorAll('a[href*="tag="],a[href*="/tag/"],a[href*="category="]'),function(a){return a.textContent}).join(' ');
  var p=pick(document.title+' '+tags+' '+h.textContent.slice(0,1500));if(!p)return;if(p.panel&&art&&document.querySelector('.mzpk'))return;
  var ps=[].filter.call(h.children,function(c){return c.tagName==='P'&&!c.classList.contains('moza-dup')&&c.textContent.trim().length>40&&c.getClientRects().length});if(ps.length<2)return;
- var at=ps[Math.min(2,ps.length-1)];at.parentNode.insertBefore(card(p,art?'artikel':'kennis'),at.nextSibling);if(kb)document.documentElement.classList.add('mzpc-kb')})();
+ /* niet vlak na het steunblok (na alinea 2): minstens drie alinea's ertussen */var at=ps[ps.length>=7?5:ps.length>=5?ps.length-1:Math.min(2,ps.length-1)];at.parentNode.insertBefore(card(p,art?'artikel':'kennis'),at.nextSibling);if(kb)document.documentElement.classList.add('mzpc-kb')})();
 })();
 </script>
 <!-- Eén kop op alle pagina's: weer in de gele balk; op de telefoon de wisselende tip als eigen regel (01-11-2026) -->
