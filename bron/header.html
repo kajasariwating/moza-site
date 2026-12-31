@@ -6166,3 +6166,67 @@ kijk(document.documentElement);
 new MutationObserver(function(M){for(var a=0;a<M.length;a++){var q=M[a];if(q.type==='attributes'){if(q.target.tagName==='IMG')zet(q.target)}else for(var b=0;b<q.addedNodes.length;b++)kijk(q.addedNodes[b])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:A});
 })();
 </script>
+
+<!-- ===== mz-variant (31-12-2026): keuzeknoppen (bijv. Nieuw / Licht beschadigd) boven de koopknop, in MOZA-stijl, prijs en voorraad volgen de keuze ===== -->
+<style id="mz-variant-css">
+html:root body .product-detail .product-variants.mz-var{margin:6px 0 16px!important;padding:0!important;width:100%!important;max-width:none!important;order:0}
+html:root body .product-detail .mz-var .form-wrapper,html:root body .product-detail .mz-var .form-inner-wrapper,html:root body .product-detail .mz-var .field-list,html:root body .product-detail .mz-var fieldset{margin:0!important;padding:0!important;border:0!important;width:100%!important}
+html:root body .product-detail .mz-var .variant-option-title{font:800 12px/1.2 'Hanken Grotesk',system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#1A1E45!important;margin:0 0 8px!important}
+html:root body .product-detail .mz-var .variant-radiobtn-wrapper{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px!important;margin:0!important}
+html:root body .product-detail .mz-var .option{margin:0!important;padding:0!important;width:auto!important}
+html:root body .product-detail .mz-var label.radio-button-outer-label{display:block!important;margin:0!important;cursor:pointer;position:relative}
+html:root body .product-detail .mz-var .radio-button-input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;pointer-events:none}
+html:root body .product-detail .mz-var .radio-label{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;box-sizing:border-box;width:100%!important;min-height:64px;margin:0!important;padding:11px 14px!important;border:2px solid #C9CEF5!important;border-radius:0!important;background:#fff!important;color:#1A1E45!important;font:800 15px/1.2 'Hanken Grotesk',system-ui,sans-serif!important;text-align:left!important;box-shadow:none!important;transition:border-color .15s,background .15s}
+html:root body .product-detail .mz-var .radio-label small{font:600 13px/1.25 'Hanken Grotesk',system-ui,sans-serif;color:#2A339C}
+html:root body .product-detail .mz-var .radio-label:hover{border-color:#2A339C!important}
+html:root body .product-detail .mz-var .radio-button-input:checked+.radio-label{border-color:#2A339C!important;background:#2A339C!important;color:#fff!important}
+html:root body .product-detail .mz-var .radio-button-input:checked+.radio-label small{color:#E4E7FA}
+html:root body .product-detail .mz-var .radio-button-input:focus-visible+.radio-label{outline:3px solid #EE6AA4;outline-offset:2px}
+html:root body .product-detail .mz-var .radio-label.is-op{opacity:.45;cursor:not-allowed}
+html.moza-dark:root body .product-detail .mz-var .variant-option-title{color:#ECECF1!important}
+html.moza-dark:root body .product-detail .mz-var .radio-label{background:#23265A!important;color:#ECECF1!important;border-color:#454A8F!important}
+html.moza-dark:root body .product-detail .mz-var .radio-label small{color:#C9CEF5}
+html.moza-dark:root body .product-detail .mz-var .radio-button-input:checked+.radio-label{background:#fff!important;color:#2A339C!important;border-color:#fff!important}
+html.moza-dark:root body .product-detail .mz-var .radio-button-input:checked+.radio-label small{color:#2A339C}
+</style>
+<script id="mz-variant-js">
+(function(){
+  if(!/^\/store\/p\/[^\/]+\/?$/.test(location.pathname))return;
+  function q(s,r){return (r||document).querySelector(s);}
+  function eur(v){var n=parseFloat(v);return isNaN(n)?'':'€ '+n.toFixed(2).replace('.',',');}
+  var item=null,klaar=false;
+  fetch(location.pathname.replace(/\/$/,'')+'?format=json').then(function(r){return r.json();}).then(function(j){item=j.item||null;zet();}).catch(function(){});
+  function vind(waarde){if(!item)return null;var naam=(item.variantOptionOrdering||[])[0];return (item.variants||[]).filter(function(v){return v.attributes&&v.attributes[naam]===waarde;})[0]||null;}
+  function info(v){if(!v)return '';if(v.unlimited)return 'Op bestelling';var n=v.qtyInStock||0;return n>0?(n===1?'Nog 1 op voorraad':'Nog '+n+' op voorraad'):'Uitverkocht';}
+  function toon(){
+    var pv=q('.product-detail .mz-var');if(!pv)return;var gek=q('.radio-button-input:checked',pv);var v=gek&&vind(gek.value);
+    if(!v)return;var p=eur(v.onSale&&v.salePriceMoney?v.salePriceMoney.value:(v.priceMoney&&v.priceMoney.value));
+    var pr=q('.product-detail .product-price-value');if(pr&&p&&pr.textContent.replace(/\s/g,' ').trim()!==p)pr.textContent=p;
+    var sp=q('.moza-sticky .st-p');if(sp&&p&&sp.textContent!==p)sp.textContent=p;
+    var st=q('.moza-buyline .moza-stock');if(st&&!/is-pre/.test(st.className)){var t=info(v);var gr=v.unlimited?'#2A339C':((v.qtyInStock||0)>0?'#2BA36B':'#C0392B');if(st.textContent.trim()!==t)st.innerHTML='<i style="background:'+gr+'"></i>'+t;}
+  }
+  function zet(){
+    var n=0;(function stap(){
+      var pv=q('.product-detail .product-variants'),ac=q('.product-detail .product-add-to-cart');
+      if(!pv||!ac||!item){if(++n<60)setTimeout(stap,200);return;}
+      if(!(item.variants||[]).length||item.variants.length<2)return;
+      pv.classList.add('mz-var');pv.setAttribute('data-nodk','');
+      if(pv.nextElementSibling!==ac)ac.parentNode.insertBefore(pv,ac);
+      [].forEach.call(pv.querySelectorAll('[data-dkfix]'),function(e){e.removeAttribute('style');e.removeAttribute('data-dkfix');});
+      [].forEach.call(pv.querySelectorAll('.radio-button-input'),function(i){
+        var lb=i.nextElementSibling,v=vind(i.value);if(!lb||!v||lb.querySelector('small'))return;
+        var p=eur(v.priceMoney&&v.priceMoney.value),s=document.createElement('small');s.textContent=p+' · '+info(v).toLowerCase();lb.appendChild(s);
+        if(!v.unlimited&&!(v.qtyInStock>0)){lb.classList.add('is-op');i.disabled=true;}
+        lb.removeAttribute('role');lb.removeAttribute('tabindex');
+      });
+      if(!klaar){klaar=true;
+        pv.addEventListener('change',function(){setTimeout(toon,30);setTimeout(toon,400);});
+        /* standaard de eerste keuze die te koop is */
+        if(!q('.radio-button-input:checked',pv)){var eerste=[].filter.call(pv.querySelectorAll('.radio-button-input'),function(i){return !i.disabled;})[0];if(eerste){eerste.checked=true;eerste.dispatchEvent(new Event('change',{bubbles:true}));eerste.click();}}
+        var k=0,iv=setInterval(function(){toon();[].forEach.call(pv.querySelectorAll('[data-dkfix]'),function(e){e.removeAttribute('style');e.removeAttribute('data-dkfix');});if(++k>25)clearInterval(iv);},400);
+      }
+      toon();
+    })();
+  }
+})();
+</script>
