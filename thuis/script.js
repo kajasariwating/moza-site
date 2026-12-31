@@ -143,7 +143,7 @@ function proef(){
    vr.innerHTML='<p class="vq">'+(k==='w'?'Wat betekent <em lang="ms">'+esc(x.q)+'</em>?':'In welk jaar? <b>'+esc(x.q)+'</b>')+'</p><div class="vo">'+x.a.map(function(a,i){return '<button type="button" data-i="'+i+'">'+esc(String(a))+'</button>'}).join('')+'</div><p class="vu" hidden></p>';
    var B=[].slice.call(vr.querySelectorAll('.vo button')),U=vr.querySelector('.vu');
    var klaar=function(gok){B.forEach(function(b,i){b.disabled=true;if(i===x.k)b.classList.add('goed');else if(i===gok)b.classList.add('fout')});
-    var nk=['w','j'].filter(function(z){return S[z]===null})[0];U.hidden=false;U.innerHTML=(gok===x.k?'<b>Goed!</b> ':'<b>Helaas.</b> ')+'<a href="'+x.u+'">Lees meer →</a>'+(nk?' <button type="button" class="vn">Volgende vraag</button>':dorp()===null?' <a class="vn" href="'+DL+'">Nu het dorp →</a>':'');
+    var nk=['w','j'].filter(function(z){return S[z]===null})[0];U.hidden=false;U.innerHTML=(S[k]===1?'<b>Goed!</b> ':'<b>Helaas.</b> ')+'<a href="'+x.u+'">Lees meer →</a>'+(nk?' <button type="button" class="vn">Volgende vraag</button>':dorp()===null?' <a class="vn" href="'+DL+'">Nu het dorp →</a>':'');
     var vn=U.querySelector('button.vn');if(vn)vn.addEventListener('click',function(){vraag(nk)})};
    if(al)klaar(-1);else B.forEach(function(b){b.addEventListener('click',function(){var g=+b.getAttribute('data-i');S[k]=g===x.k?1:0;ls(K,S);ev('Dagpuzzel antwoord',{vraag:k,goed:String(S[k])});klaar(g);teken()})});
    vr.scrollIntoView({block:'nearest',behavior:'smooth'})};
