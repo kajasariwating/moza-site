@@ -228,14 +228,17 @@ html.moza-dark #mzth .pb-vriend{background:#FFDD57;color:#1A1E45}
 #mzth .pb-pzv .vo{display:flex;flex-direction:column;gap:6px}
 #mzth .pb-pzv .vo button{font:inherit;font-size:15px;font-weight:700;text-align:left;min-height:44px;padding:8px 12px;border:2px solid var(--z);background:#fff;color:#1A1E45;cursor:pointer}
 #mzth .pb-pzv .vo button:hover:not(:disabled){background:var(--y)}
-#mzth .pb-pzv .vo button.goed{background:var(--m)}
 #mzth .pb-pzv .vo button.fout{background:var(--r)}
 #mzth .pb-pzv .vo button:disabled{cursor:default}
 #mzth .pb-pzv .vu{font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #mzth .pb-pzv .vu a{text-decoration:underline;text-underline-offset:3px;font-weight:800}
 #mzth .pb-pzv .vn{font:inherit;font-size:14px;font-weight:900;border:2px solid var(--z);background:var(--z);color:var(--y);padding:6px 12px;cursor:pointer;text-decoration:none!important}
 html.moza-dark #mzth .pb-pzv .vo button{background:#23265A;color:#FBF6EE}
-html.moza-dark #mzth .pb-pzv .vo button.goed{background:#8EE6C4;color:#1A1E45}
+/* goed = groen met vinkje, fout = roze met kruisje. Bewust geen #8EE6C4: de rustige stijl (roze.bron.js) maakt daar roze van en dan lijkt goed op fout. */
+html:root body #mzth .pb-pzv .vo button.goed{background:#CFEBDA!important;border-color:#1F7A4D!important;color:#1A1E45!important;opacity:1!important}
+#mzth .pb-pzv .vo button:is(.goed,.fout){display:flex;justify-content:space-between;align-items:center;gap:12px}
+#mzth .pb-pzv .vo button.goed::after{content:"\2713";color:#1F7A4D;font-weight:900}
+#mzth .pb-pzv .vo button.fout::after{content:"\2717";font-weight:900}
 html.moza-dark #mzth .pb-pzv .vo button.fout{background:#EE6AA4;color:#1A1E45}
 html.moza-dark #mzth .pb-pbar i{background:#3a3d70}
 html.moza-dark #mzth .pb-pbar i.vol{background:#FFDD57}
