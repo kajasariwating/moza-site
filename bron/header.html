@@ -5737,6 +5737,7 @@ html.moza-dark #mzmm .tabs{border-bottom-color:#ECECF1}
 #mzmm .tab{flex:0 0 auto;padding:18px 14px 15px;font-weight:800;font-size:16px;border-bottom:5px solid transparent;margin-bottom:-3px;white-space:nowrap}
 #mzmm .tab:hover{border-bottom-color:var(--y)}
 #mzmm .tab[aria-current]{color:var(--b);border-bottom-color:var(--b)}
+#mzmm .tab[data-uitlog]{margin-left:auto;color:var(--mute,#5A5F86)}
 html.moza-dark #mzmm .tab[aria-current]{color:var(--y);border-bottom-color:var(--y)}
 /* hero */
 #mzmm .hero{background:var(--b);color:#fff;position:relative;overflow:hidden}
@@ -5851,6 +5852,10 @@ function adressen(j){var gezien={},L=[];zoek(j,function(o){return (o.address1||o
 function profiel(j){var p={};zoek(j,function(o){if(!p.voor&&typeof o.firstName==='string')p.voor=o.firstName;if(!p.achter&&typeof o.lastName==='string')p.achter=o.lastName;if(!p.mail&&typeof o.email==='string'&&/@/.test(o.email))p.mail=o.email;return false},0);return p}
 function paneel(pad){try{if(window.UserAccountApi&&UserAccountApi.openAccountScreen){UserAccountApi.openAccountScreen(pad);bewaak();return}}catch(e){}location.href='/account'+pad}
 var bw=0;function bewaak(){if(bw)return;bw=1;var was=false,iv=setInterval(function(){var f=document.querySelector('iframe[src*="/account/frame"]');var open=!!(f&&f.offsetParent!==null);if(open)was=true;else if(was){clearInterval(iv);bw=0;if(location.pathname!=='/mijn-moza')try{history.replaceState(null,'','/mijn-moza'+location.hash)}catch(e){}laad()}},500);setTimeout(function(){if(!was){clearInterval(iv);bw=0}},15000)}
+/* uitloggen: zelfde verzoek als de knop Uitloggen in het accountpaneel van Squarespace (DELETE op de sessie) */
+function uitloggen(knop){if(knop.dataset.bezig)return;knop.dataset.bezig='1';knop.textContent='Even geduld…';
+ function weg(){return fetch('/api/site-users/account/session?cloneCart=false',{method:'DELETE',credentials:'same-origin',headers:crumb()}).then(function(r){return r.json().catch(function(){return {}})}).catch(function(){return {}})}
+ weg().then(function(d){return d&&d.crumbFail?weg():d}).then(function(){setTimeout(function(){if(inl()){paneel('');knop.textContent='Uitloggen';delete knop.dataset.bezig}else{try{localStorage.removeItem('mz-fn')}catch(e){}location.href='/mijn-moza'}},300)})}
 function view(){var v=(location.hash||'').replace('#','');return /^(bestellingen|adressen|gegevens)$/.test(v)?v:'overzicht'}
 var KOP={bestellingen:'Bestellingen',adressen:'Adressen',gegevens:'Persoonlijke gegevens'};
 function actie(ic,t,pad){return '<a class="tegel actie" href="/account'+pad+'" data-paneel="'+pad+'">'+ic+'<div><div class="t"><span>'+t+'</span><span aria-hidden="true">→</span></div></div></a>'}
@@ -5859,10 +5864,10 @@ function direct(){return '<aside class="direct"><h2>Direct naar</h2>'+[['Nieuwsb
 function bouw(st){
  var nB=bewaard(),ing=st.in,v=ing?view():'overzicht';
  var tabs=[['Overzicht','#','overzicht'],['Bestellingen','#bestellingen','bestellingen'],['Adressen','#adressen','adressen'],['Gegevens','#gegevens','gegevens'],['Opgeslagen','/opgeslagen','']];
- var h='<nav class="tabs" aria-label="Mijn MOZA"><div class="w">'+tabs.map(function(t){var href=t[1]==='#'?'/mijn-moza':t[1].charAt(0)==='#'?(ing?'/mijn-moza'+t[1]:'/account/login'):t[1];return '<a class="tab" href="'+href+'"'+(t[2]===v?' aria-current="page"':'')+(t[2]&&ing?' data-view="'+t[2]+'"':'')+'>'+t[0]+'</a>'}).join('')+'</div></nav>';
+ var h='<nav class="tabs" aria-label="Mijn MOZA"><div class="w">'+tabs.map(function(t){var href=t[1]==='#'?'/mijn-moza':t[1].charAt(0)==='#'?(ing?'/mijn-moza'+t[1]:'/account/login'):t[1];return '<a class="tab" href="'+href+'"'+(t[2]===v?' aria-current="page"':'')+(t[2]&&ing?' data-view="'+t[2]+'"':'')+'>'+t[0]+'</a>'}).join('')+(ing?'<a class="tab" href="#uitloggen" data-uitlog>Uitloggen</a>':'')+'</div></nav>';
  h+='<section class="hero'+(v!=='overzicht'?' klein':'')+'"><div class="w"><span class="lbl">Mijn MOZA</span>';
  if(!ing)h+='<h1>Welkom bij Mijn MOZA</h1><p class="accent">Log in om je bestellingen, facturen en track &amp; trace te zien.</p><div class="knoppen"><a class="btn" href="/account/login">Inloggen →</a><a class="btn wit" href="/account/create">Account maken</a></div>';
- else if(v==='overzicht')h+='<p class="groet">'+groet()+'</p><h1>'+esc(st.naam||'welkom')+'!</h1><p class="accent">Fijn dat je er bent. Hier vind je je bestellingen, gegevens en wat je bewaard hebt.</p>';
+ else if(v==='overzicht')h+='<p class="groet">'+groet()+'</p><h1>'+esc(st.naam||'welkom')+'!</h1><p class="accent">Fijn dat je er bent. Hier vind je je bestellingen, gegevens en wat je bewaard hebt.</p><div class="knoppen"><a class="btn wit" href="#uitloggen" data-uitlog>Uitloggen</a></div>';
  else h+='<h1>'+KOP[v]+'</h1>';
  h+='</div><div class="streep" aria-hidden="true"><i></i><i></i><i></i></div></section><div class="w">';
  var nOrd=st.ord?st.ord.length:0;
@@ -5901,6 +5906,7 @@ function bouw(st){
  }
  h+='</div>';
  var r=document.getElementById('mzmm');if(!r){r=document.createElement('div');r.id='mzmm';var sp=document.querySelector('main .system-page')||document.querySelector('main');if(!sp)return false;if(sp.tagName==='MAIN')sp.prepend(r);else sp.parentNode.insertBefore(r,sp);
+  r.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('[data-uitlog]');if(u){e.preventDefault();uitloggen(u);return}});
   r.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-paneel]');if(a&&st.in&&!e.metaKey&&!e.ctrlKey){e.preventDefault();paneel(a.getAttribute('data-paneel'))}})}
  r.innerHTML=h;top();return true}
 function top(){var r=document.getElementById('mzmm'),hd=document.querySelector('#header');if(!r||!hd)return;var b=/fixed|sticky/.test(getComputedStyle(hd).position)?Math.max(0,Math.round(hd.getBoundingClientRect().bottom)):0;r.style.setProperty('--mzmm-top',b+'px')}
