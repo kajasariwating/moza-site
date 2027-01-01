@@ -10,18 +10,20 @@ B,C,N,P,Z,L='#2A339C','#FBF6EE','#1A1E45','#EE6AA4','#F9C6DC','#E4E7FA'
 
 COVERS={
 'dit-weekend':dict(bg=P,tekst=N,woordkl=C,kop='Ergens in het land<br>begint het al.',woord='Pesta',uitleg='Moluks Maleis: feest.',svg=f'''
-<rect y="720" width="1500" height="280" fill="{N}"/>
-<g transform="translate(1060 470) rotate(-14)">
- <path d="M-95 -260 L95 -260 C95 -150 52 -70 52 20 C52 120 110 190 110 250 L-110 250 C-110 190 -52 120 -52 20 C-52 -70 -95 -150 -95 -260Z" fill="{N}"/>
- <rect x="-105" y="-290" width="210" height="44" rx="22" fill="{B}"/>
- <ellipse cx="0" cy="-290" rx="105" ry="30" fill="{C}"/>
- <g fill="none" stroke="{Z}" stroke-width="9" stroke-linejoin="round"><path d="M-88 -235 L-58 -170 L-28 -235 L2 -170 L32 -235 L62 -170 L88 -235"/></g>
- <g fill="{P}"><path d="M-40 -60 L0 -120 L40 -60Z"/><path d="M-40 0 L0 -60 L40 0Z" fill="{Z}"/><path d="M-40 60 L0 0 L40 60Z"/></g>
- <rect x="-110" y="236" width="220" height="30" rx="15" fill="{B}"/>
+<rect y="740" width="1500" height="260" fill="{N}"/>
+<g transform="translate(1060 500) rotate(-10) scale(0.78)">
+ <path d="M-62 -330 L62 -330 L54 300 L-54 300Z" fill="{N}"/>
+ <path d="M54 -160 C140 -150 140 20 52 30" fill="none" stroke="{N}" stroke-width="26"/>
+ <rect x="-70" y="-350" width="140" height="34" rx="10" fill="{B}"/>
+ <ellipse cx="0" cy="-350" rx="70" ry="18" fill="{C}"/>
+ <g fill="{Z}"><path d="M-62 -312 L-46 -272 L-30 -312Z"/><path d="M-16 -312 L0 -272 L16 -312Z"/><path d="M30 -312 L46 -272 L62 -312Z"/></g>
+ <rect x="-60" y="-220" width="118" height="14" fill="{Z}"/>
+ <rect x="-57" y="120" width="110" height="14" fill="{Z}"/>
+ <g fill="{P}"><path d="M-40 170 L-20 230 L0 170Z"/><path d="M8 170 L28 230 L48 170Z" fill="{C}"/><path d="M-40 250 L-20 290 L0 250Z" fill="{C}"/><path d="M8 250 L28 290 L48 250Z"/></g>
 </g>
 <g fill="none" stroke="{C}" stroke-width="14" stroke-linecap="round">
- <path d="M920 250 C885 210 885 160 920 120"/><path d="M870 290 C810 220 810 150 870 80"/>
- <path d="M1130 110 C1165 140 1165 190 1130 220"/><path d="M1180 60 C1240 110 1240 220 1180 270"/>
+ <path d="M960 270 C930 240 930 200 960 170"/><path d="M910 300 C860 250 860 180 910 130"/>
+ <path d="M1130 190 C1165 200 1185 230 1185 270"/><path d="M1160 135 C1230 155 1260 220 1250 280"/>
 </g>'''),
 'leeswijzer':dict(bg=L,tekst=B,woordkl=P,kop='Elk boek is<br>een overtocht.',woord='Baca',uitleg='Moluks Maleis: lezen.',svg=f'''
 <rect y="680" width="1500" height="320" fill="{N}"/>
@@ -75,9 +77,9 @@ def html(c):
 @font-face{{font-family:H;font-weight:800;src:url(data:font/woff2;base64,{b('hanken-grotesk-latin-800-normal.woff2')})}}
 @font-face{{font-family:H;font-weight:700;src:url(data:font/woff2;base64,{b('hanken-grotesk-latin-700-normal.woff2')})}}
 body{{margin:0}}.c{{width:1500px;height:1000px;position:relative;background:{c["bg"]};overflow:hidden;font-family:H}}
-.kop{{position:absolute;left:90px;top:80px;color:{c["tekst"]};font-weight:800;font-size:76px;line-height:1.0;letter-spacing:-.02em}}
-.woord{{position:absolute;left:92px;top:268px;color:{c["woordkl"]};font-weight:800;font-size:46px}}
-.uitleg{{position:absolute;left:94px;top:326px;color:{c["tekst"]};font-weight:700;font-size:24px}}
+.kop{{position:absolute;left:130px;top:175px;color:{c["tekst"]};font-weight:800;font-size:70px;line-height:1.0;letter-spacing:-.02em}}
+.woord{{position:absolute;left:132px;top:360px;color:{c["woordkl"]};font-weight:800;font-size:46px}}
+.uitleg{{position:absolute;left:134px;top:416px;color:{c["tekst"]};font-weight:700;font-size:24px}}
 </style></head><body><div class="c" id="s"><svg width="1500" height="1000" viewBox="0 0 1500 1000" style="position:absolute;left:0;top:0">{c["svg"]}</svg>
 <div class="kop">{c["kop"]}</div><div class="woord">{c["woord"]}</div><div class="uitleg">{c["uitleg"]}</div></div></body></html>'''
 if __name__=='__main__':
