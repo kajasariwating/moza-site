@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><defs><pattern id="m" width="240" height="240" patternUnits="userSpaceOnUse"><rect width="240" height="240" fill="#EE6AA4"/>
+<g transform="translate(60 62) rotate(-18)">
+ <line x1="0" y1="8" x2="0" y2="42" stroke="#1A1E45" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="0" cy="-10" r="12" fill="#1A1E45"/>
+ <path d="M-18 4 L-6 -4 L-10 12Z M18 4 L6 -4 L10 12Z" fill="#1A1E45"/>
+</g>
+<g transform="translate(180 60)" fill="none" stroke="#FBF6EE" stroke-width="9" stroke-linecap="round">
+ <path d="M-34 -6 q17 -14 34 0 q17 14 34 0"/><path d="M-34 14 q17 -14 34 0 q17 14 34 0"/>
+</g>
+<circle cx="180" cy="180" r="24" fill="#2A339C"/>
+<path d="M28 190 L44 166 L60 190 L76 166 L92 190" fill="none" stroke="#FBF6EE" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="120" cy="120" r="6" fill="#1A1E45"/><circle cx="0" cy="0" r="6" fill="#1A1E45"/><circle cx="240" cy="0" r="6" fill="#1A1E45"/><circle cx="0" cy="240" r="6" fill="#1A1E45"/><circle cx="240" cy="240" r="6" fill="#1A1E45"/></pattern></defs><rect width="240" height="240" fill="url(#m)"/></svg>
