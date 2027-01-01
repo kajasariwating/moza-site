@@ -261,3 +261,30 @@ html:root:root body #mz-festival .mzfest-tw th{background:#E4E7FA!important;colo
 html.moza-dark:root:root body #mz-festival .mzfest-tw table{background:#23265A!important}
 html.moza-dark:root:root body #mz-festival .mzfest-tw :is(th,td){border-bottom-color:#33377A!important}
 html.moza-dark:root:root body #mz-festival .mzfest-tw th{background:#2A339C!important;color:#fff!important}
+/* Vaste huisstijl hard en fel (Kaja 2-1-2027): volle vlakken, witte tekst, echte kopjes */
+html:root:root body :is(.lbl,.hn-l,.kbz-l,.moza-kort-label,.mb-t,.mzf-h,.mzr-tile>span,.mz-kbns>.k,.mzw-h,.mm-l){text-transform:none!important;letter-spacing:-.005em!important;font-weight:800!important;font-size:18px!important;opacity:1!important}
+html:root:root body .mzr-tile>span{font-size:15px!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips){background:#2A339C!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) :is(p,li,span,h2,h3,h4,b,strong,em,div,label,small){color:#fff!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) a:not([class*="btn"]):not(button){color:#fff!important;text-decoration-color:#fff!important;border-bottom-color:#fff!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) :is(button,a[class*="btn"],input[type=submit]){background:#fff!important;color:#2A339C!important;border:0!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) :is(button,a[class*="btn"]) *{color:#2A339C!important}
+html:root:root body .mz-kbzoek input:not([type=submit]){background:#fff!important;color:#1A1E45!important;border:0!important}
+html:root:root body .moza-kort .moza-kort-i{background:#fff!important;color:#2A339C!important}
+html:root:root body .moza-bronnen{background:#1A1E45!important;color:#fff!important;border:0!important}
+html:root:root body .moza-bronnen :is(p,li,span,button,summary,div){color:#fff!important}
+html:root:root body .moza-bronnen a{color:#F9C6DC!important}
+/* Lees hierna */
+html:root:root body #mz-hn a{border:0!important;box-shadow:none!important}
+html:root:root body #mz-hn a:not(.hn-1){background:#1A1E45!important;color:#fff!important}
+html:root:root body #mz-hn a:not(.hn-1) *{color:#fff!important}
+html:root:root body #mz-hn .hn-l{color:#F9C6DC!important;background:transparent!important;padding:0!important}
+/* Verder op MOZA.nu: volle tegels, geen kader */
+html:root:root body section.mzr-more{border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;background:transparent!important}
+html:root:root body .mzr-tile{border:0!important;box-shadow:none!important}
+html:root:root body .mzr-tile.t-kaart,html:root:root body .mzr-tile.t-begrip{background:#2A339C!important}
+html:root:root body .mzr-tile.t-foto{background:#1A1E45!important}
+html:root:root body .mzr-tile.t-boek{background:#EE6AA4!important}
+html:root:root body .mzr-tile:is(.t-kaart,.t-begrip,.t-foto),html:root:root body .mzr-tile:is(.t-kaart,.t-begrip,.t-foto) *{color:#fff!important}
+html:root:root body .mzr-tile.t-boek,html:root:root body .mzr-tile.t-boek *{color:#1A1E45!important}
+html:root:root body .mzr-tile:hover{filter:brightness(1.12)}
