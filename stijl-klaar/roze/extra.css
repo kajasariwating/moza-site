@@ -302,4 +302,4 @@ html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzh-wrap:not(#x){border:0!important}
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{-webkit-text-fill-color:#1A1E45!important;color:#1A1E45!important}
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) *{-webkit-text-fill-color:#fff!important}
-html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-label:not(#x){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-label:not(#x):not(#y):not(#z){color:#fff!important;-webkit-text-fill-color:#fff!important}
