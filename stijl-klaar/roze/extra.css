@@ -266,3 +266,4 @@ html:root:root body .moza-kort.moza-kort.moza-kort :is(button,[class*="knop"],[c
 html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go:not(#x),html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go:not(#x) *{color:#1A1E45!important}
 html:root:root body .mzwa.mzwa.mzwa :is(textarea,input,select):not(#x),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek input:not(#x){color:#1A1E45!important}
 html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-i:not(#x){color:#2A339C!important}
+html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek .kbz-go:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important}

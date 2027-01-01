@@ -270,3 +270,16 @@ html:root body #mzth#mzth .pb-vriend :is(.pb-ky,.bd,.n,.go,.ld,a){color:#1A1E45!
 html:root body #mzth#mzth .pb-vriend .ld{border-color:#1A1E45!important}
 html:root body #mzth#mzth .pb-verder .pb-ky{color:#2A339C!important}
 html.moza-dark:root body #mzth#mzth .pb-verder .pb-ky{color:#F9C6DC!important}
+/* Harde stijl (2-1-2027): agenda en peiling als vol blauw vlak */
+html:root body #mzth#mzth .pb-week,html:root body #mzth#mzth .pb-peil{background:#2A339C!important;color:#fff!important;border:0!important;box-shadow:none!important;padding:20px!important;--z:#fff}
+html:root body #mzth#mzth :is(.pb-week,.pb-peil) :is(h2,h3,p,span,small,a,b,strong,em,div,q){color:#fff!important}
+html:root body #mzth#mzth .pb-week .pb-ky,html:root body #mzth#mzth .pb-peil .pb-ky{color:#fff!important}
+html:root body #mzth#mzth .pb-wkn button{color:#fff!important;border-bottom:3px solid transparent!important}
+html:root body #mzth#mzth .pb-wkn button[aria-pressed=true]{border-bottom-color:#EE6AA4!important}
+html:root body #mzth#mzth .pb-dagen button{background:#fff!important;color:#2A339C!important;border:0!important}
+html:root body #mzth#mzth .pb-dagen button.nu{background:#fff!important;box-shadow:inset 0 -4px 0 #2A339C!important}
+html:root body #mzth#mzth .pb-dagen button[aria-pressed=true]{background:#EE6AA4!important;color:#1A1E45!important;box-shadow:none!important}
+html:root body #mzth#mzth .pb-dagen button *{color:inherit!important}
+html:root body #mzth#mzth .pb-lijst,html:root body #mzth#mzth .pb-lijst a,html:root body #mzth#mzth .pb-lijst .niets{border-color:rgba(255,255,255,.45)!important}
+html:root body #mzth#mzth .pb-lijst .pb-dh{color:#F9C6DC!important;font-size:15px!important}
+html:root body #mzth#mzth .pb-peil :is(.pb-go,a.pb-knop,button){background:#EE6AA4!important;color:#1A1E45!important;border:0!important}
