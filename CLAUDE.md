@@ -69,3 +69,7 @@ Blauw #2A339C als hoofdkleur, crème #FBF6EE als ondergrond, donkerblauw #1A1E45
 - In de header-injectie: bovenaan `<script id="mz-roze-js" src="…@C/dist/roze/roze.js">` en de drie css-links wijzen naar `dist/roze/custom-link.css`, `dist/roze/header.css` en `dist/roze/correcties.css`. Zet die vier en `dist/header.js` samen op dezelfde commit van `dist-live`.
 - Terug naar de oude stijl: haal de scriptregel weg en zet de drie links terug naar `stijl-klaar/custom-link.css`, `dist/header.css` en `stijl-klaar/correcties.css`.
 - Kleuren met betekenis (kaarten, legenda's, spellen) blijven: gebruik `data-kleur-vast`.
+
+## Plausible-cijfers (sinds 01-01-2027)
+
+Noem cijfers altijd zonder Kaja's eigen bezoek: zet het filter `["is_not","visit:city",["2749290"]]` (Opijnen) in elke query, zoals het segment "Zonder eigen bezoek". Zeg erbij dat het zonder eigen bezoek is.
