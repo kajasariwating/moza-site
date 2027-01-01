@@ -73,3 +73,7 @@ Blauw #2A339C als hoofdkleur, crème #FBF6EE als ondergrond, donkerblauw #1A1E45
 ## Plausible-cijfers (sinds 01-01-2027)
 
 Noem cijfers altijd zonder Kaja's eigen bezoek: zet het filter `["is_not","visit:city",["2749290"]]` (Opijnen) in elke query, zoals het segment "Zonder eigen bezoek". Zeg erbij dat het zonder eigen bezoek is.
+
+## Omslag nieuw kennisbankartikel (sinds 01-01-2027)
+
+Elk nieuw kennisbankartikel krijgt standaard een omslag in de vaste stijl (zoals k703 Jakarta): `python3 tools/kb-omslag/maak.py "Titel?" THEMA slug`. Dat maakt `beeld/2027/concepten/<slug>.webp` en `-1080.webp` (commit en push) en een `.png` (niet in git) om als uitgelichte afbeelding in Squarespace te uploaden. Bekijk de png voor je hem gebruikt. THEMA is het thema van het artikel (bijv. Reizen, Geschiedenis, Eten, Taal).
