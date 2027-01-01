@@ -258,3 +258,15 @@ html.moza-dark #mzth .pb-pbar i.vol{background:#FFDD57}
 #mzth .pb-pex a{height:auto}
 html.moza-dark #mzth .pb-go{background:#0F1130;color:#FFDD57;border-top:2px solid #FBF6EE}html.moza-dark #mzth .pb-cel{border-top-color:#FBF6EE}html.moza-dark #mzth .pb-cel a+a{border-left-color:#FBF6EE}
 #mzth .pb-vandaag li[data-reserve],#mzth .pb-vandaag li[hidden]{display:none!important}
+/* Kaja 2-1-2027: labels worden gewone kopjes; Reizen en Vrienden krijgen een vol vlak */
+html:root body #mzth#mzth .pb-ky{font-size:19px!important;font-weight:800!important;letter-spacing:-.01em!important;text-transform:none!important;line-height:1.2!important}
+html:root body #mzth#mzth .pb-reis{background:#2A339C!important;color:#fff!important;--z:rgba(255,255,255,.35)}
+html:root body #mzth#mzth .pb-reis :is(h2,a,span,.pb-ky){color:#fff!important}
+html:root body #mzth#mzth .pb-reis h2 em{color:#F9C6DC!important}
+html:root body #mzth#mzth .pb-reis .pb-a{border-color:#fff!important;text-decoration-color:#fff!important}
+html:root body #mzth#mzth .pb-reis :is(ul,a:not(.pb-a)){border-color:rgba(255,255,255,.35)!important}
+html:root body #mzth#mzth .pb-vriend{background:#EE6AA4!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
+html:root body #mzth#mzth .pb-vriend :is(.pb-ky,.bd,.n,.go,.ld,a){color:#1A1E45!important}
+html:root body #mzth#mzth .pb-vriend .ld{border-color:#1A1E45!important}
+html:root body #mzth#mzth .pb-verder .pb-ky{color:#2A339C!important}
+html.moza-dark:root body #mzth#mzth .pb-verder .pb-ky{color:#F9C6DC!important}
