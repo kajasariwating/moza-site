@@ -10,14 +10,18 @@ B,C,N,P,Z,L='#2A339C','#FBF6EE','#1A1E45','#EE6AA4','#F9C6DC','#E4E7FA'
 
 COVERS={
 'dit-weekend':dict(bg=P,tekst=N,woordkl=C,kop='Ergens in het land<br>begint het al.',woord='Pesta',uitleg='Moluks Maleis: feest.',svg=f'''
-<rect y="700" width="1500" height="300" fill="{N}"/>
-<g transform="translate(1040 0)">
- <path d="M-170 380 L170 380 L140 700 L-140 700Z" fill="{N}"/>
- <ellipse cx="0" cy="380" rx="170" ry="48" fill="{C}"/>
- <path d="M-160 430 L-120 640 L-80 430 L-40 640 L0 430 L40 640 L80 430 L120 640 L160 430" fill="none" stroke="{Z}" stroke-width="12" stroke-linejoin="round"/>
- <g stroke="{B}" stroke-width="26" stroke-linecap="round"><line x1="-250" y1="170" x2="-70" y2="330"/><line x1="250" y1="170" x2="70" y2="330"/></g>
- <circle cx="-262" cy="158" r="32" fill="{B}"/><circle cx="262" cy="158" r="32" fill="{B}"/>
- <g stroke="{C}" stroke-width="10" stroke-linecap="round"><line x1="-40" y1="300" x2="-60" y2="250"/><line x1="0" y1="290" x2="0" y2="235"/><line x1="40" y1="300" x2="60" y2="250"/></g>
+<rect y="720" width="1500" height="280" fill="{N}"/>
+<g transform="translate(1060 470) rotate(-14)">
+ <path d="M-95 -260 L95 -260 C95 -150 52 -70 52 20 C52 120 110 190 110 250 L-110 250 C-110 190 -52 120 -52 20 C-52 -70 -95 -150 -95 -260Z" fill="{N}"/>
+ <rect x="-105" y="-290" width="210" height="44" rx="22" fill="{B}"/>
+ <ellipse cx="0" cy="-290" rx="105" ry="30" fill="{C}"/>
+ <g fill="none" stroke="{Z}" stroke-width="9" stroke-linejoin="round"><path d="M-88 -235 L-58 -170 L-28 -235 L2 -170 L32 -235 L62 -170 L88 -235"/></g>
+ <g fill="{P}"><path d="M-40 -60 L0 -120 L40 -60Z"/><path d="M-40 0 L0 -60 L40 0Z" fill="{Z}"/><path d="M-40 60 L0 0 L40 60Z"/></g>
+ <rect x="-110" y="236" width="220" height="30" rx="15" fill="{B}"/>
+</g>
+<g fill="none" stroke="{C}" stroke-width="14" stroke-linecap="round">
+ <path d="M920 250 C885 210 885 160 920 120"/><path d="M870 290 C810 220 810 150 870 80"/>
+ <path d="M1130 110 C1165 140 1165 190 1130 220"/><path d="M1180 60 C1240 110 1240 220 1180 270"/>
 </g>'''),
 'leeswijzer':dict(bg=L,tekst=B,woordkl=P,kop='Elk boek is<br>een overtocht.',woord='Baca',uitleg='Moluks Maleis: lezen.',svg=f'''
 <rect y="680" width="1500" height="320" fill="{N}"/>
