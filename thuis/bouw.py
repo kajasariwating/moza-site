@@ -417,7 +417,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     EXTRA = [('Onrustige jaarwisseling in Culemborgse wijk Terweijde', '/kennisbank/molukse-wijk-culemborg-geschiedenis', '2027-01-02')]
     KOPU = {u for k, u, tot in EXTRA if NU.strftime('%Y-%m-%d') <= tot}
     for k, u, tot in reversed(EXTRA):
-        if NU.strftime('%Y-%m-%d') <= tot and u not in {x[1] for x in vd}: vd.insert(0, (k, u))
+        if NU.strftime('%Y-%m-%d') <= tot: vd = [(k, u)] + [x for x in vd if x[1] != u]
     # eigen kop voor een artikel bij een nieuwsmoment (tot en met de datum), bijv. kennisbankartikel bij sportnieuws
     KOPPEN = {'/kennisbank/jermaine-wattimena-darter-molukse-roots': ('Darter Jermaine Wattimena strandt in achtste finales WK', '2027-01-02')}
     vd = [((KOPPEN[x[1]][0],) + tuple(x[1:])) if x[1] in KOPPEN and NU.strftime('%Y-%m-%d') <= KOPPEN[x[1]][1] else x for x in vd]
