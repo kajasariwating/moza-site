@@ -336,3 +336,6 @@ html:root:root body :is(.mzh-btn.md-btn,.mz-save.md-btn,.mzd-sh):not(#x){backgro
 html:root:root body :is(.mzh-btn.md-btn,.mz-save.md-btn,.mzd-sh):not(#x) *{color:#fff!important;stroke:#fff!important}
 html:root:root body a.mzd-wa:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
 html:root:root body a.mzd-wa:not(#x) *{color:#1A1E45!important;stroke:#1A1E45!important}
+/* Bronnen: alleen onderstrepen als de lezer "Links onderstrepen" aanzet */
+html:root:root:not(.mz-links) body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x){text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;background-image:none!important}
+html.mz-links:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x){text-decoration:underline!important;text-decoration-color:#EE6AA4!important;text-underline-offset:3px}
