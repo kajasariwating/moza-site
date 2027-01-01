@@ -85,3 +85,7 @@ Kaja wil speelse, platte vormen, zoals het donatieblok "Vriend van MOZA.nu" en h
 ## Teksten voor lezers (sinds 02-01-2027)
 
 Noem naar lezers nooit hoeveel kennisbankartikelen er in korte tijd bijkwamen (zoals "242 nieuwe artikelen"): daar schrikken mensen van. Schrijf "veel nieuwe vragen met een helder antwoord" of noem één of twee artikelen.
+
+## Vaste huisstijl: hard, fel, uitgesproken (sinds 02-01-2027)
+
+Kaja wil dit overal zonder het steeds te zeggen. Voorbeeld: het blok "Begrippen uit dit artikel" (`mz-kbns`): een vol blauw vlak (#2A339C), witte tekst, een kop in dikke letters, witte knoppen met blauwe tekst en roze (#EE6AA4) voor de actieve of belangrijkste knop. Geen bleke vlakken meer (#E4E7FA, #F9C6DC of wit als blokkleur), geen kleine grijze labels: maak er een echt kopje van. Dit gaat vóór de "Rustige stijl" hierboven. Geldt voor de site, de voorpagina, het dashboard, covers, flyers en socials. Check altijd dag- en nachtmodus en telefoon.
