@@ -349,3 +349,12 @@ html.mz-still:root:root body .moza-bronnen .moza-bronnen a:not(#x),html.mz-still
 /* dorpslinks in de tekst altijd leesbaar */
 html:not(.moza-dark):root:root body a.mz-dorp:not(#x){color:#2A339C!important;-webkit-text-fill-color:#2A339C}
 html.moza-dark:root:root body a.mz-dorp:not(#x){color:#C9CEF5!important;-webkit-text-fill-color:#C9CEF5}
+/* Knoppenbalk: sterker dan de oude regel met #siteWrapper #page */
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap):not(#x){border:0!important;background:transparent!important;gap:4px!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x){background:#2A339C!important;background-color:#2A339C!important;color:#fff!important;border:0!important;-webkit-text-fill-color:#fff}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) *{color:#fff!important;-webkit-text-fill-color:#fff}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) svg *{stroke:#fff!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important;-webkit-text-fill-color:#1A1E45}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{color:#1A1E45!important;-webkit-text-fill-color:#1A1E45}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) svg *{stroke:#1A1E45!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh,.mzd-wa):not(#x):hover{filter:brightness(1.12)}
