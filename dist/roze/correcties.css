@@ -363,3 +363,10 @@ html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzh-wrap
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{-webkit-text-fill-color:#1A1E45!important;color:#1A1E45!important}
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) *{-webkit-text-fill-color:#fff!important}
 html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-label:not(#x):not(#y):not(#z){color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* Uitleg-rondjes en het i-teken in blauwe blokken: wit rondje, blauwe i (ook sober en nacht) */
+html:root:root body :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips) .moza-term:not(#x):not(#y):not(#z)::after{background-color:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+html:root:root body .moza-kort .moza-kort-i:not(#x):not(#y):not(#z){background:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+/* Sobere weergave: WhatsApp wit met blauw (alleen blauw en wit) */
+html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y),html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y) *{background-color:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y) *{background-color:transparent!important}
+html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y) svg *{stroke:#2A339C!important}
