@@ -2,7 +2,11 @@
 """Omslag voor een nieuw kennisbankartikel van MOZA.nu, in de vaste stijl (zoals k703 Jakarta).
 
 Gebruik:
-  python3 tools/kb-omslag/maak.py "Titel van het artikel?" THEMA slug
+  python3 tools/kb-omslag/maak.py "Titel van het artikel?" THEMA slug [tekening.svg]
+
+tekening.svg (aanrader, sinds 1-1-2027 de standaard): een eenvoudige platte tekening van een
+voorwerp dat bij het onderwerp past (zoals een deur, een draagstok, een boomstronk), in de
+MOZA-kleuren. Hij komt rechts op de omslag, 760 x 760.
 
 Maakt:
   beeld/2027/concepten/<slug>.webp       (2400 x 1260)
@@ -23,7 +27,7 @@ REPO = os.path.dirname(os.path.dirname(HIER))
 def font(naam):
     return base64.b64encode(open(os.path.join(HIER, 'fonts', naam), 'rb').read()).decode()
 
-def pagina(titel, thema):
+def pagina(titel, thema, tekening=''):
     t = html.escape(titel.strip())
     if t.endswith('?'):
         t = t[:-1] + '<span class="vr">?</span>'
@@ -41,22 +45,27 @@ html,body{{margin:0}}
 .thema{{color:#F9C6DC;font-weight:700;font-size:34px;letter-spacing:.09em;text-transform:uppercase}}
 h1{{position:absolute;left:168px;right:560px;top:50%;transform:translateY(-44%);margin:0;font-weight:800;font-size:{maat}px;line-height:1.07;letter-spacing:-.01em}}
 .vr{{font-family:F;font-style:italic;font-weight:700;color:#F9C6DC;margin-left:.06em;font-size:1.08em}}
+.tek{{position:absolute;right:120px;top:270px;width:760px;height:760px}}
+.tek svg,.tek img{{width:100%;height:100%}}
 .voet{{position:absolute;left:168px;bottom:152px;font-weight:700;font-size:30px}}
 </style></head><body><div class="c">
 <div class="kop"><div class="merk"><div class="rond">MOZA</div>KENNISBANK</div><div class="thema">{html.escape(thema)}</div></div>
-<h1>{t}</h1><div class="voet">moza.nu/kennisbank</div></div></body></html>'''
+<h1>{t}</h1><div class="voet">moza.nu/kennisbank</div>{tekening}</div></body></html>'''
 
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         print(__doc__); sys.exit(1)
-    titel, thema, slug = sys.argv[1:]
+    titel, thema, slug = sys.argv[1:4]
+    tekening = ''
+    if len(sys.argv) == 5:
+        tekening = '<style>h1{right:960px !important}</style><div class="tek">' + open(sys.argv[4]).read() + '</div>'
     uit = os.path.join(REPO, 'beeld', '2027', 'concepten')
     os.makedirs(uit, exist_ok=True)
     png = os.path.join(uit, slug + '.png')
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': 2400, 'height': 1260})
-        pg.set_content(pagina(titel, thema))
+        pg.set_content(pagina(titel, thema, tekening))
         pg.evaluate('document.fonts.ready')
         pg.wait_for_timeout(300)
         pg.locator('.c').screenshot(path=png)
