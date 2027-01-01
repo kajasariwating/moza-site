@@ -61,7 +61,7 @@ function proef(){
   if(m=/^Lezer vulde info aan over (.+)$/.exec(t))return ['lezer','Nieuwe informatie over '+m[1],'Kennisbank · Molukse wijken'];
   if(m=/^(Vandaag veel gelezen|Meest gelezen) in de kennisbank[^:]*: (.+)$/.exec(t))return ['gel',m[2],(waarU(u)||'MOZA.nu')+' · '+(m[1][0]==='V'?'vandaag':'deze week')];
   if(m=/^Uit Maluku: (.+)$/.exec(t))return ['live',m[1].charAt(0).toUpperCase()+m[1].slice(1),'Kabar Maluku'];
-  if(k==='kop')return ['nws',t,'Nieuws'];
+  if(k==='kop')return ['nws',t,waarU(u)||'MOZA.nu'];
   if(k==='doneer')return ['lezer',t,'Doneer'];
   if(k==='vlucht'||/vlucht/.test(t)&&/uitgevallen/.test(t))return ['live',t,'Vluchten Ambon'];
   if(k==='live'||/live\.moza\.nu\//.test(u)&&!/#h-fam/.test(u))return ['live',t,'Kabar Maluku'];
