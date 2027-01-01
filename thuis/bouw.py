@@ -415,6 +415,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     if kb: vd.append((f'Nieuw: {kb["title"]}', kb['fullUrl'], 1))
     # extra regel bij een nieuwsmoment: (kop, adres, tot en met datum), komt bovenaan 'Vandaag en sinds gisteren'
     EXTRA = [('Onrustige jaarwisseling in Culemborgse wijk Terweijde', '/kennisbank/molukse-wijk-culemborg-geschiedenis', '2027-01-02')]
+    KOPU = {u for k, u, tot in EXTRA if NU.strftime('%Y-%m-%d') <= tot}
     for k, u, tot in reversed(EXTRA):
         if NU.strftime('%Y-%m-%d') <= tot and u not in {x[1] for x in vd}: vd.insert(0, (k, u))
     # eigen kop voor een artikel bij een nieuwsmoment (tot en met de datum), bijv. kennisbankartikel bij sportnieuws
@@ -434,7 +435,7 @@ def proef(h, lijst, nb, ft, wd, bk, wk, odd, av=(), dv=None, meer='', desk=None)
     o = ['<div class="pb" data-proef>']
     o.append(f'<div class="pb-groet" data-b="groet">{ky("<span data-pb-datum>&nbsp;</span>")}<h1 data-pb-groet><em>Selamat datang</em></h1><p>Hier is je dag.</p></div>')
     o.append(dorpbalk(dv) if dv else '')
-    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + ''.join(f'<li data-reserve hidden><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in res) + '</ul></section>')
+    o.append(f'<section class="pb-vandaag" data-b="vandaag" aria-label="Vandaag en sinds gisteren">{ky("Vandaag en sinds gisteren")}<ul data-pb-vd data-n="{len(vd)}">' + ''.join(f'<li{" data-vast" if len(x) > 2 else ""}{" data-k=\"kop\"" if x[1] in KOPU else ""}><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in vd) + ''.join(f'<li data-reserve hidden><a href="{e(x[1])}">{e(x[0])}</a></li>' for x in res) + '</ul></section>')
     o.append((desk or {}).get('gel', ''))
     pz = (desk or {}).get('puz')
     o.append('<section class="pb-puz" id="dagpuzzel" data-b="dagpuzzel" aria-label="De dagpuzzel"' + (f" data-puz='{e(json.dumps(pz, ensure_ascii=False))}'" if pz else '') + '><div class="bo">' + ky('De dagpuzzel') + '<span class="pb-reeks" data-pz-reeks hidden></span><h2>Drie vragen, één minuut</h2><span class="pb-pbar" aria-hidden="true"><i></i><i></i><i></i></span><span class="st" data-pz-st>Eerst een woord, dan een jaartal, en als laatste raad je het dorp.</span></div>'

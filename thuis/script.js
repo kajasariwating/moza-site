@@ -61,6 +61,7 @@ function proef(){
   if(m=/^Lezer vulde info aan over (.+)$/.exec(t))return ['lezer','Nieuwe informatie over '+m[1],'Kennisbank · Molukse wijken'];
   if(m=/^(Vandaag veel gelezen|Meest gelezen) in de kennisbank[^:]*: (.+)$/.exec(t))return ['gel',m[2],(waarU(u)||'MOZA.nu')+' · '+(m[1][0]==='V'?'vandaag':'deze week')];
   if(m=/^Uit Maluku: (.+)$/.exec(t))return ['live',m[1].charAt(0).toUpperCase()+m[1].slice(1),'Kabar Maluku'];
+  if(k==='kop')return ['nws',t,'Nieuws'];
   if(k==='doneer')return ['lezer',t,'Doneer'];
   if(k==='vlucht'||/vlucht/.test(t)&&/uitgevallen/.test(t))return ['live',t,'Vluchten Ambon'];
   if(k==='live'||/live\.moza\.nu\//.test(u)&&!/#h-fam/.test(u))return ['live',t,'Kabar Maluku'];
@@ -86,6 +87,7 @@ function proef(){
  /* vandaag 10 keer of vaker gelezen in de kennisbank: live opgehaald en altijd bovenaan, ook als het al bij Meest gelezen staat */
  function veel(){if(!window.fetch)return;fetch('https://moza-stats.frosty-darkness-0a9d.workers.dev/top?d=1').then(function(r){return r.json()}).then(function(L){
   var x=(L||[]).filter(function(x){return x.n>=10&&/^\/kennisbank\/./.test(x.u||'')})[0];if(!x)return;
+  if(qa('[data-pb-vd] li[data-k="kop"] a').some(function(a){return (a.getAttribute('href')||'').split('?')[0]===x.u}))return;
   var zet=function(t){if(!t)return;qa('[data-pb-vd] a').forEach(function(a){if((a.getAttribute('href')||'').split('?')[0]===x.u){var li=a.parentNode;li.parentNode.removeChild(li)}});
    ul.insertAdjacentHTML('afterbegin','<li><a href="'+esc(x.u)+'">Vandaag veel gelezen in de kennisbank: '+esc(t)+'</a></li>');labels();ul.parentNode.hidden=false;
    while(ul.children.length>8){var w=[].slice.call(ul.children).reverse().filter(function(li){return !li.hasAttribute('data-vast')})[0];if(!w)break;ul.removeChild(w)}};
