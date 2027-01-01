@@ -4,7 +4,7 @@
 Gebruik:
   python3 tools/kb-omslag/maak.py "Titel van het artikel?" THEMA slug [tekening.svg]
 
-tekening.svg (aanrader, sinds 1-1-2027 de standaard): een eenvoudige platte tekening van een
+tekening.svg (niet gebruiken voor kennisbankartikelen: Kaja wil daar de vaste stijl zonder tekening): een eenvoudige platte tekening van een
 voorwerp dat bij het onderwerp past (zoals een deur, een draagstok, een boomstronk), in de
 MOZA-kleuren. Hij komt rechts op de omslag, 760 x 760.
 
