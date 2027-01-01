@@ -323,3 +323,11 @@ html body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y
 html.mz-still body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z):is(:hover,:focus-visible),html.mz-still.mz-links body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:currentColor!important}
 html body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:transparent!important}
 html body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) a:not([class]):not(#x):not(#y):not(#z):hover,html.mz-links body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:#EE6AA4!important}
+/* "In het kort" bij artikelen in Lezen (.moza-intro): vol blauw, witte tekst, echt kopje, uitleg-rondjes wit met blauwe i */
+html:root:root body .moza-intro.moza-intro.moza-intro:not(#x){background:#2A339C!important;background-color:#2A339C!important;border:0!important;box-shadow:none!important;color:#fff!important}
+html:root:root body .moza-intro.moza-intro.moza-intro:not(#x) *{color:#fff!important;-webkit-text-fill-color:#fff}
+html:root:root body .moza-intro.moza-intro.moza-intro:not(#x) svg *{stroke:#fff!important}
+html:root:root body .moza-intro.moza-intro.moza-intro .mi-label:not(#x):not(#y){font-size:20px!important;font-weight:800!important;letter-spacing:-.01em!important;text-transform:none!important;opacity:1!important}
+html:root:root body .moza-intro .moza-term:not(#x):not(#y):not(#z){text-decoration-color:#fff!important;border-bottom-color:#fff!important}
+html:root:root body .moza-intro .moza-term:not(#x):not(#y):not(#z)::after{background-color:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+html:root:root body .moza-intro a:not([class]):not(#x):not(#y):not(#z){color:#fff!important;-webkit-text-fill-color:#fff}
