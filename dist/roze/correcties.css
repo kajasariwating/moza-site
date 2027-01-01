@@ -358,3 +358,8 @@ html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:n
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{color:#1A1E45!important;-webkit-text-fill-color:#1A1E45}
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) svg *{stroke:#1A1E45!important}
 html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh,.mzd-wa):not(#x):hover{filter:brightness(1.12)}
+/* Knoppenbalk: geen scheidingslijn, WhatsApp-tekst donkerblauw; label In het kort wit */
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzh-wrap:not(#x){border:0!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{-webkit-text-fill-color:#1A1E45!important;color:#1A1E45!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) *{-webkit-text-fill-color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-label:not(#x){color:#fff!important;-webkit-text-fill-color:#fff!important}
