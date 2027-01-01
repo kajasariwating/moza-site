@@ -1,0 +1,613 @@
+[
+ {
+  "van": "2027-01-01",
+  "tot": "2027-01-07",
+  "moment": "Nieuws: noodbevel Terweijde, Molukse wijk Culemborg",
+  "soort": "nieuws",
+  "artikelen": [
+   "/kennisbank/molukse-wijk-culemborg-geschiedenis"
+  ],
+  "laag": 30,
+  "midden": 100,
+  "hoog": 300,
+  "basis": "Opgepakt door nieuws op 1 jan 2027: 22 weergaven op 1 jan (daarvoor 1 per dag).",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-01-01",
+  "tot": "2027-01-03",
+  "moment": "WK darts 2026/27, laatste dagen",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 20,
+  "midden": 40,
+  "hoog": 80,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-01-19",
+  "tot": "2027-02-11",
+  "moment": "Filmtour Vergeet ons niet (agenda)",
+  "soort": "verwacht",
+  "artikelen": [
+   "/evenementen/vergeet-ons-niet-voorpremiere-amsterdam-2027",
+   "/evenementen/vergeet-ons-niet-film-rotterdam-2027"
+  ],
+  "laag": 50,
+  "midden": 200,
+  "hoog": 500,
+  "basis": "Nieuwe tour, geen vorige jaren. In dec 2026 al 36 weergaven op de agendapagina's.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "36 (dec)",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-01-27",
+  "tot": "2027-01-31",
+  "moment": "World Masters darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 5,
+  "midden": 20,
+  "hoog": 80,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-03-01",
+  "tot": "2027-03-12",
+  "moment": "Idul Fitri (10 maart) en reizen naar de Molukken",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/idul-fitri-in-de-molukken-hoe-wordt-het-gevierd",
+   "/kennisbank/hoe-vieren-molukse-moslims-ramadan-en-idul-fitri",
+   "/kennisbank/rond-kerst-of-idul-fitri-naar-de-molukken-waar-let-je-op"
+  ],
+  "laag": 30,
+  "midden": 100,
+  "hoog": 250,
+  "basis": "Artikelen zijn nieuw (okt-dec 2026), geen vorige jaren. Aanname: kleine piek.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-03-18",
+  "tot": "2027-03-24",
+  "moment": "Kota Inten komt aan (21 maart 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-kota-inten-molukkers-1951",
+   "/kennisbank/de-schepen-waarmee-de-molukse-militairen-en-hun-gezinnen-in-1951-naar-nederland-zijn-vervoerd"
+  ],
+  "laag": 50,
+  "midden": 150,
+  "hoog": 400,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "170 (mrt)",
+  "vorig_2026": "408 (mrt)",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-03-22",
+  "tot": "2027-03-24",
+  "moment": "Atlantis komt aan (23 maart 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-atlantis-molukkers-1951"
+  ],
+  "laag": 10,
+  "midden": 30,
+  "hoog": 80,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-03-20",
+  "tot": "2027-03-27",
+  "moment": "Sama Sama Maluku Live in 013 (27 maart)",
+  "soort": "vast",
+  "artikelen": [
+   "/evenementen/sama-sama-maluku-concert-tilburg-2027",
+   "/kennisbank/wat-is-het-sama-sama-maluku-festival"
+  ],
+  "laag": 30,
+  "midden": 100,
+  "hoog": 250,
+  "basis": "Sama Sama-pagina's: 2024 mei-jul 1.827, 2025 mei-jul 471, 2026 bijna niets (41 in dec). Concert is kleiner dan het festival.",
+  "vorig_2024": "1827 (mei-jul)",
+  "vorig_2025": "471 (mei-jul)",
+  "vorig_2026": "41 (dec)",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-03-01",
+  "tot": "2027-04-12",
+  "moment": "Peringatan Ride Out (10 april), aanloop en rit",
+  "soort": "vast",
+  "artikelen": [
+   "/evenementen/peringatan-ride-out-2027",
+   "/lezen/peringatan-ride-out-succesvol-volbracht"
+  ],
+  "laag": 100,
+  "midden": 1200,
+  "hoog": 3000,
+  "basis": "Ride Out-pagina's: 2024 april 2.239 (gepost); 2025 jan-mrt 396 en april 2.940 (gepost); 2026 april 58 (niet gepost, geen eigen agendapagina). In dec 2026 al 49 weergaven op de save the date 2027: er wordt nu al gezocht.",
+  "vorig_2024": "2239 (apr)",
+  "vorig_2025": "396 (jan-mrt) + 2940 (apr)",
+  "vorig_2026": "58 (apr)",
+  "gepost": "2024 ja, 2025 ja, 2026 nee",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-04-06",
+  "tot": "2027-04-09",
+  "moment": "Roma komt aan (8 april 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-roma-molukkers-1951"
+  ],
+  "laag": 10,
+  "midden": 30,
+  "hoog": 80,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-04-14",
+  "tot": "2027-04-18",
+  "moment": "Onthulling Moluks monument Ridderkerk (17 april)",
+  "soort": "vast",
+  "artikelen": [
+   "/evenementen/onthulling-moluks-monument-ridderkerk-2027"
+  ],
+  "laag": 30,
+  "midden": 100,
+  "hoog": 300,
+  "basis": "Eenmalig, geen vorige jaren. Aanname.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-04-15",
+  "tot": "2027-04-28",
+  "moment": "RMS-dag 25 april (agenda en artikelen)",
+  "soort": "vast",
+  "artikelen": [
+   "/evenementen/rms-dag-2027",
+   "/kennisbank/wat-gebeurde-er-op-25-april-1950"
+  ],
+  "laag": 100,
+  "midden": 1500,
+  "hoog": 3500,
+  "basis": "RMS-dag/25 april-pagina's: 2024 apr-mei 479; 2025 mrt 270 en apr 3.291; 2026 apr 18. Hele site rond 25 april: 2025 +2.666 boven een gewone dag, 2026 geen piek (agenda lag toen stil). Nu staat er weer een save the date.",
+  "vorig_2024": "479 (apr-mei)",
+  "vorig_2025": "270 (mrt) + 3291 (apr)",
+  "vorig_2026": "18 (apr)",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-04-23",
+  "tot": "2027-04-25",
+  "moment": "Castelbianco komt aan (24 april 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-castelbianco-molukkers-1951"
+  ],
+  "laag": 10,
+  "midden": 30,
+  "hoog": 80,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-04-28",
+  "tot": "2027-04-30",
+  "moment": "New Australia komt aan (29 april 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-new-australia-molukkers-1951"
+  ],
+  "laag": 10,
+  "midden": 40,
+  "hoog": 100,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-05-01",
+  "tot": "2027-07-31",
+  "moment": "Festivals en pasar malams (seizoen)",
+  "soort": "verwacht",
+  "artikelen": [
+   "/lezen/jaaroverzicht-molukse-festivals-en-pasar-malams",
+   "/kennisbank/wat-is-een-pasar-malam-molukse-festivals",
+   "/evenementen"
+  ],
+  "laag": 200,
+  "midden": 1500,
+  "hoog": 4000,
+  "basis": "Festival- en pasar-malampagina's: 2024 apr-mei 7.315; 2025 mrt-jul 3.876; 2026 nauwelijks boven normaal (agenda lag stil). Agenda in 2025: apr 8.347, mei 3.268, jul 1.957; 2026: 90-160 per maand, nu weer 1.000-1.500.",
+  "vorig_2024": "7315 (apr-mei)",
+  "vorig_2025": "3876 (mrt-jul)",
+  "vorig_2026": "ca. 0 extra",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-05-09",
+  "tot": "2027-05-11",
+  "moment": "Skaubryn komt aan (10 mei 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-skaubryn-molukkers-1951"
+  ],
+  "laag": 10,
+  "midden": 30,
+  "hoog": 80,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-05-11",
+  "tot": "2027-05-17",
+  "moment": "Groote Beer, Somersetshire en Asturias (12-16 mei 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-groote-beer-molukkers-1951",
+   "/kennisbank/het-schip-somersetshire-molukkers-1951",
+   "/kennisbank/het-schip-asturias-molukkers-1951"
+  ],
+  "laag": 30,
+  "midden": 100,
+  "hoog": 250,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-05-10",
+  "tot": "2027-05-16",
+  "moment": "Hari Pattimura (15 mei)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/hari-pattimura-15-mei",
+   "/kennisbank/wie-is-pattimura"
+  ],
+  "laag": 60,
+  "midden": 200,
+  "hoog": 400,
+  "basis": "Pattimura-pagina's in mei: 2025 231 (normaal ca. 25), 2026 97.",
+  "vorig_2024": "",
+  "vorig_2025": "231 (mei)",
+  "vorig_2026": "97 (mei)",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-05-15",
+  "tot": "2027-05-17",
+  "moment": "Idul Adha (16 mei)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/hoe-vieren-molukse-moslims-ramadan-en-idul-fitri"
+  ],
+  "laag": 10,
+  "midden": 40,
+  "hoog": 100,
+  "basis": "Geen vorige jaren. Aanname.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-05-20",
+  "tot": "2027-06-12",
+  "moment": "50 jaar treinkaping De Punt (23 mei - 11 juni 1977)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/herdenking-de-punt-11-juni"
+  ],
+  "laag": 200,
+  "midden": 800,
+  "hoog": 2500,
+  "basis": "Artikel is nieuw (30 dec 2026). Geen vorige jaren; 50 jaar krijgt landelijk aandacht. Aanname.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-06-04",
+  "tot": "2027-06-22",
+  "moment": "Fairsea, Goya en Kota Inten (5, 15 en 21 juni 1951)",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/het-schip-fairsea-molukkers-1951",
+   "/kennisbank/het-schip-goya-molukkers-1951",
+   "/kennisbank/het-schip-kota-inten-molukkers-1951"
+  ],
+  "laag": 30,
+  "midden": 100,
+  "hoog": 250,
+  "basis": "schip-pagina's per maart/april/mei: 2025 170/136/203, 2026 (75 jaar) 408/358/312, gewone maand ca. 140. Per schip een klein deel van de extra.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-06-10",
+  "tot": "2027-06-13",
+  "moment": "World Cup of Darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 5,
+  "midden": 30,
+  "hoog": 100,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-06-26",
+  "tot": "2027-07-04",
+  "moment": "Sama Sama Maluku Festival Alphen (3 juli)",
+  "soort": "vast",
+  "artikelen": [
+   "/evenementen/sama-sama-maluku-festival-alphen-2027",
+   "/kennisbank/wat-is-het-sama-sama-maluku-festival"
+  ],
+  "laag": 100,
+  "midden": 400,
+  "hoog": 1100,
+  "basis": "Sama Sama-pagina's in juli: 2024 1.101, 2025 267, 2026 niets.",
+  "vorig_2024": "1101 (jul)",
+  "vorig_2025": "267 (jul)",
+  "vorig_2026": "0",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-07-17",
+  "tot": "2027-07-25",
+  "moment": "World Matchplay darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 10,
+  "midden": 50,
+  "hoog": 200,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-06-15",
+  "tot": "2027-08-31",
+  "moment": "Zomerreis naar Ambon (vakantie)",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/wat-is-de-beste-reistijd-voor-ambon-en-de-molukken",
+   "/kennisbank/wat-kost-een-reis-naar-ambon-en-de-molukken",
+   "/kennisbank/bagage-naar-ambon-hoeveel-mag-je-meenemen"
+  ],
+  "laag": 0,
+  "midden": 500,
+  "hoog": 1500,
+  "basis": "Reispagina's: 2025 juni 370 (normaal ca. 100). Nu veel meer reisartikelen (nov-dec 2026 1.200-1.800 per maand).",
+  "vorig_2024": "",
+  "vorig_2025": "370 (jun)",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-08-13",
+  "tot": "2027-08-16",
+  "moment": "15 augustus (einde Tweede Wereldoorlog in Azië)",
+  "soort": "vast",
+  "artikelen": [],
+  "laag": 20,
+  "midden": 80,
+  "hoog": 250,
+  "basis": "Geen meting: moza.nu had nog geen pagina hierover. Aanname.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-09-27",
+  "tot": "2027-10-03",
+  "moment": "World Grand Prix darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 5,
+  "midden": 30,
+  "hoog": 120,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-10-26",
+  "tot": "2027-10-31",
+  "moment": "European Championship darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 5,
+  "midden": 30,
+  "hoog": 120,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-11-06",
+  "tot": "2027-11-14",
+  "moment": "Grand Slam of Darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 5,
+  "midden": 30,
+  "hoog": 120,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-11-26",
+  "tot": "2027-11-28",
+  "moment": "Players Championship Finals darts",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 5,
+  "midden": 20,
+  "hoog": 80,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-12-01",
+  "tot": "2027-12-26",
+  "moment": "Kerst en reizen naar Ambon en Jakarta",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/kerst-in-de-molukken-hoe-wordt-het-gevierd",
+   "/kennisbank/wat-eten-molukkers-met-kerst-en-oud-en-nieuw",
+   "/kennisbank/rond-kerst-of-idul-fitri-naar-de-molukken-waar-let-je-op"
+  ],
+  "laag": 100,
+  "midden": 350,
+  "hoog": 800,
+  "basis": "Kerstpagina's dec 2026: 187 (nov 37).",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "187 (dec)",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-12-10",
+  "tot": "2027-12-31",
+  "moment": "WK darts 2027/28",
+  "soort": "verwacht",
+  "artikelen": [
+   "/kennisbank/jermaine-wattimena-darter-molukse-roots"
+  ],
+  "laag": 30,
+  "midden": 150,
+  "hoog": 400,
+  "basis": "Wattimena-artikel haalde op 31 dec en 1 jan 10 en 12 weergaven (WK 2026/27). Piek alleen als hij ver komt en op tv is.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ },
+ {
+  "van": "2027-12-28",
+  "tot": "2027-12-31",
+  "moment": "Jaarwisseling",
+  "soort": "vast",
+  "artikelen": [
+   "/kennisbank/wat-eten-molukkers-met-kerst-en-oud-en-nieuw"
+  ],
+  "laag": 0,
+  "midden": 30,
+  "hoog": 100,
+  "basis": "Rond oud en nieuw 2025/26 geen weergaven op zulke pagina's. Aanname.",
+  "vorig_2024": "",
+  "vorig_2025": "",
+  "vorig_2026": "",
+  "gepost": "",
+  "gemeten": ""
+ }
+]

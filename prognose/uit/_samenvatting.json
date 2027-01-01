@@ -1,0 +1,27 @@
+{
+"laag": 164540,
+"midden": 223600,
+"hoog": 320057,
+"januari_midden": 16753,
+"januari_laag": 12807,
+"januari_hoog": 21369,
+"bezoekers_midden": 88316,
+"bezoekers_laag": 64989,
+"bezoekers_hoog": 126415,
+"overlap_kennisbank": 0.112,
+"seizoen": {
+"01": 1.08,
+"02": 1.02,
+"03": 1.31,
+"04": 1.36,
+"05": 1.21,
+"06": 1.29,
+"07": 1.12,
+"08": 1.1,
+"09": 1.05,
+"10": 1.05,
+"11": 0.97,
+"12": 0.98
+},
+"bijgewerkt": "2027-01-01 20:17"
+}
