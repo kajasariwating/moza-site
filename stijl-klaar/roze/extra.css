@@ -267,3 +267,12 @@ html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go:not(#x),html:root:roo
 html:root:root body .mzwa.mzwa.mzwa :is(textarea,input,select):not(#x),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek input:not(#x){color:#1A1E45!important}
 html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-i:not(#x){color:#2A339C!important}
 html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek .kbz-go:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important}
+/* Bronnen: links wit en goed leesbaar */
+html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x),html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x) *{color:#fff!important;text-decoration-color:#EE6AA4!important;border-bottom-color:#EE6AA4!important}
+html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x):hover{color:#F9C6DC!important}
+/* Knoppenbalk boven artikelen (Lezen, Bewaar, WhatsApp, Delen): vol blauw, WhatsApp roze */
+html:root:root body div:has(>.mz-save.md-btn):not(#x){border:0!important;background:transparent!important;box-shadow:none!important;gap:4px}
+html:root:root body :is(.mzh-btn.md-btn,.mz-save.md-btn,.mzd-sh):not(#x){background:#2A339C!important;background-color:#2A339C!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html:root:root body :is(.mzh-btn.md-btn,.mz-save.md-btn,.mzd-sh):not(#x) *{color:#fff!important;stroke:#fff!important}
+html:root:root body a.mzd-wa:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
+html:root:root body a.mzd-wa:not(#x) *{color:#1A1E45!important;stroke:#1A1E45!important}
