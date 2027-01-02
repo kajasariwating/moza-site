@@ -339,3 +339,4 @@ html:root:root body .mzwa.mzwa.mzwa :is(textarea,input,select):not(#x):not(#y),h
 html:root:root body .mzwa.mzwa.mzwa button.mzwa-go:not(#x):not(#y),html:root:root body .mzwa.mzwa.mzwa button.mzwa-go:not(#x):not(#y) *,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek .kbz-go:not(#x):not(#y){-webkit-text-fill-color:#1A1E45!important}
 html:root:root body .moza-kort .moza-kort-i:not(#x):not(#y):not(#z){-webkit-text-fill-color:#2A339C!important}
 html:root:root body .mz-kbns.mz-kbns.mz-kbns :is(a[class],button,.c a,.j a):not(#x):not(#y),html:root:root body .mz-kbns.mz-kbns.mz-kbns :is(.c a,.j a):not(#x):not(#y) *{-webkit-text-fill-color:#2A339C!important}
+html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek .kbz-go:not(#x):not(#y):not(#z){-webkit-text-fill-color:#1A1E45!important;color:#1A1E45!important}
