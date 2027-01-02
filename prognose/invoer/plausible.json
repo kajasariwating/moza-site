@@ -1,35 +1,400 @@
 {
-  "gemeten_op": "2027-01-01",
-  "filters": "zonder eigen bezoek (visit:city is_not 2749290) en alleen hostname moza.nu (zonder Kabar Maluku Live)",
-  "maanden_kolommen": ["maand", "bezoekers", "weergaven", "kennisbank_weergaven", "nieuwsbrief_bezoekers", "nieuwsbrief_weergaven", "vaste_lezers_bezoekers", "vaste_lezers_weergaven"],
-  "maanden": [
-    ["2024-11",1734,3148,805,0,0,null,null],["2024-12",2429,5075,796,0,0,null,null],
-    ["2025-01",2095,4168,896,0,0,null,null],["2025-02",1869,3658,741,0,0,null,null],["2025-03",3663,8568,1559,0,0,null,null],["2025-04",8919,15450,1964,0,0,null,null],["2025-05",7082,14897,1684,0,0,null,null],["2025-06",4031,8498,1304,0,0,null,null],["2025-07",3920,7543,1573,0,0,null,null],["2025-08",2891,5277,1435,0,0,null,null],["2025-09",2387,4372,1293,0,0,null,null],["2025-10",2096,3914,1057,0,0,null,null],["2025-11",1691,3327,872,0,0,null,null],["2025-12",1640,2977,906,0,0,null,null],
-    ["2026-01",2152,4407,1413,0,0,233,801],["2026-02",1873,3776,1271,0,0,194,468],["2026-03",2426,4590,1772,0,0,248,578],["2026-04",2487,4530,1588,0,0,249,617],["2026-05",1824,3589,1188,0,0,159,407],["2026-06",2803,5437,1939,0,0,281,1267],["2026-07",1453,3171,889,0,0,227,729],["2026-08",1666,3708,948,0,0,274,986],["2026-09",1410,2755,843,0,0,288,586],["2026-10",4762,11745,2328,0,0,1106,3803],["2026-11",5410,15542,4740,464,2202,1312,4031],["2026-12",5816,14725,6114,781,3126,908,2446]
+ "gemeten_op": "2027-01-02",
+ "filters": "zonder eigen bezoek (visit:city is_not 2749290) en alleen hostname moza.nu (zonder Kabar Maluku Live)",
+ "maanden_kolommen": [
+  "maand",
+  "bezoekers",
+  "weergaven",
+  "kennisbank_weergaven",
+  "nieuwsbrief_bezoekers",
+  "nieuwsbrief_weergaven",
+  "vaste_lezers_bezoekers",
+  "vaste_lezers_weergaven"
+ ],
+ "maanden": [
+  [
+   "2024-11",
+   1734,
+   3148,
+   805,
+   0,
+   0,
+   null,
+   null
   ],
-  "overlap_kennisbank": {
-    "uitleg": "weergaven op /kennisbank/ in bezoeken via de nieuwsbrief (nb) en van vaste lezers (vl)",
-    "2026-11": {"nb": 343, "vl": 236},
-    "2026-12": {"nb": 487, "vl": 197}
+  [
+   "2024-12",
+   2429,
+   5075,
+   796,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-01",
+   2095,
+   4168,
+   896,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-02",
+   1869,
+   3658,
+   741,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-03",
+   3663,
+   8568,
+   1559,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-04",
+   8919,
+   15450,
+   1964,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-05",
+   7082,
+   14897,
+   1684,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-06",
+   4031,
+   8498,
+   1304,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-07",
+   3920,
+   7543,
+   1573,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-08",
+   2891,
+   5277,
+   1435,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-09",
+   2387,
+   4372,
+   1293,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-10",
+   2096,
+   3914,
+   1057,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-11",
+   1691,
+   3327,
+   872,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2025-12",
+   1640,
+   2977,
+   906,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   "2026-01",
+   2152,
+   4407,
+   1413,
+   0,
+   0,
+   233,
+   801
+  ],
+  [
+   "2026-02",
+   1873,
+   3776,
+   1271,
+   0,
+   0,
+   194,
+   468
+  ],
+  [
+   "2026-03",
+   2426,
+   4590,
+   1772,
+   0,
+   0,
+   248,
+   578
+  ],
+  [
+   "2026-04",
+   2487,
+   4530,
+   1588,
+   0,
+   0,
+   249,
+   617
+  ],
+  [
+   "2026-05",
+   1824,
+   3589,
+   1188,
+   0,
+   0,
+   159,
+   407
+  ],
+  [
+   "2026-06",
+   2803,
+   5437,
+   1939,
+   0,
+   0,
+   281,
+   1267
+  ],
+  [
+   "2026-07",
+   1453,
+   3171,
+   889,
+   0,
+   0,
+   227,
+   729
+  ],
+  [
+   "2026-08",
+   1666,
+   3708,
+   948,
+   0,
+   0,
+   274,
+   986
+  ],
+  [
+   "2026-09",
+   1410,
+   2755,
+   843,
+   0,
+   0,
+   288,
+   586
+  ],
+  [
+   "2026-10",
+   4762,
+   11745,
+   2328,
+   0,
+   0,
+   1106,
+   3803
+  ],
+  [
+   "2026-11",
+   5410,
+   15542,
+   4740,
+   464,
+   2202,
+   1312,
+   4031
+  ],
+  [
+   "2026-12",
+   5816,
+   14725,
+   6114,
+   781,
+   3126,
+   908,
+   2446
+  ]
+ ],
+ "overlap_kennisbank": {
+  "uitleg": "weergaven op /kennisbank/ in bezoeken via de nieuwsbrief (nb) en van vaste lezers (vl)",
+  "2026-11": {
+   "nb": 343,
+   "vl": 236
   },
-  "vaste_lezers_extra": {
-    "uitleg": "bezoekers uit zichzelf (bron Direct / None of beginscherm, niet binnengekomen op /kennisbank/ of /peiling), begonnen op de voorpagina; en bezoekers via beginscherm",
-    "voorpagina": {"2026-01":76,"2026-02":61,"2026-03":79,"2026-04":64,"2026-05":48,"2026-06":86,"2026-07":48,"2026-08":62,"2026-09":79,"2026-10":121,"2026-11":303,"2026-12":250},
-    "beginscherm": {"2026-11":11,"2026-12":23}
+  "2026-12": {
+   "nb": 487,
+   "vl": 197
+  }
+ },
+ "vaste_lezers_extra": {
+  "uitleg": "bezoekers uit zichzelf (bron Direct / None of beginscherm, niet binnengekomen op /kennisbank/ of /peiling), begonnen op de voorpagina; en bezoekers via beginscherm",
+  "voorpagina": {
+   "2026-01": 76,
+   "2026-02": 61,
+   "2026-03": 79,
+   "2026-04": 64,
+   "2026-05": 48,
+   "2026-06": 86,
+   "2026-07": 48,
+   "2026-08": 62,
+   "2026-09": 79,
+   "2026-10": 121,
+   "2026-11": 303,
+   "2026-12": 250
   },
-  "nieuwsbrief_edities": {
-    "uitleg": "weergaven via bron nieuwsbrief op de verzenddag (donderdag) en de dag erna",
-    "2026-11-12": 563, "2026-11-19": 528, "2026-11-26": 591, "2026-12-03": 676, "2026-12-10": 348, "2026-12-17": 422, "2026-12-24": 300, "2026-12-31": 335
+  "beginscherm": {
+   "2026-11": 11,
+   "2026-12": 23
+  }
+ },
+ "nieuwsbrief_edities": {
+  "uitleg": "weergaven via bron nieuwsbrief op de verzenddag (donderdag) en de dag erna",
+  "2026-11-12": 563,
+  "2026-11-19": 528,
+  "2026-11-26": 591,
+  "2026-12-03": 676,
+  "2026-12-10": 348,
+  "2026-12-17": 422,
+  "2026-12-24": 300,
+  "2026-12-31": 335
+ },
+ "reeksen": {
+  "uitleg": "weergaven per artikel per dag; maand 1 = dag 0-29 na plaatsing, maand 2 = dag 30-59, maand 3 = dag 60-89; laatste 28 dagen = 5 dec 2026 t/m 1 jan 2027 (reeks 2026-12: nog de meting van 1 jan, per dag online). Alleen dagen tot en met 1-1-2027.",
+  "voor 2026": {
+   "artikelen": 44,
+   "zonder": 0,
+   "m1": null,
+   "m2": null,
+   "m3": null,
+   "l28": 0.79
   },
-  "reeksen": {
-    "uitleg": "weergaven per artikel per dag; maand 1 = dag 0-29 na plaatsing, maand 2 = dag 30-59, maand 3 = dag 60-89; laatste 28 dagen = 4-31 dec 2026. Alleen dagen tot en met 31-12-2026.",
-    "voor 2026": {"artikelen": 44, "zonder": 0, "m1": null, "m2": null, "m3": null, "l28": 0.78},
-    "2026-10": {"artikelen": 123, "zonder": 0, "m1": 0.79, "m2": 0.85, "m3": 0.78, "l28": 0.78,
-                "per_week": [0.68,0.83,0.75,0.89,0.89,0.86,0.82,0.89,0.66,0.71,1.0]},
-    "2026-11": {"artikelen": 55, "zonder": 11, "m1": 0.42, "m2": 0.40, "m3": null, "l28": 0.29,
-                "per_week": [0.56,0.45,0.31,0.35,0.37,0.6,0.33,0.3]},
-    "2026-12": {"artikelen": 242, "zonder": 65, "m1": 0.39, "m2": null, "m3": null, "l28": 0.39,
-                "per_week": [0.47,0.43,0.28,0.26]}
+  "2026-10": {
+   "artikelen": 123,
+   "zonder": 0,
+   "m1": 0.79,
+   "m2": 0.85,
+   "m3": 0.78,
+   "l28": 0.78,
+   "per_week": [
+    0.68,
+    0.83,
+    0.75,
+    0.89,
+    0.89,
+    0.86,
+    0.82,
+    0.89,
+    0.66,
+    0.71,
+    1.0
+   ]
   },
-  "werkelijk_2027": {}
+  "2026-11": {
+   "artikelen": 55,
+   "zonder": 11,
+   "m1": 0.42,
+   "m2": 0.4,
+   "m3": null,
+   "l28": 0.28,
+   "per_week": [
+    0.56,
+    0.45,
+    0.31,
+    0.35,
+    0.37,
+    0.6,
+    0.33,
+    0.3
+   ]
+  },
+  "2026-12": {
+   "artikelen": 242,
+   "zonder": 57,
+   "m1": 0.39,
+   "m2": null,
+   "m3": null,
+   "l28": 0.39,
+   "per_week": [
+    0.47,
+    0.43,
+    0.28,
+    0.26
+   ]
+  }
+ },
+ "werkelijk_2027": {
+  "uitleg": "hostname moza.nu, zonder eigen bezoek; lopende maand t/m gisteren",
+  "2027-01": {
+   "weergaven": 649,
+   "bezoekers": 202,
+   "tm": "2027-01-01"
+  }
+ },
+ "laatste_7_dagen": {
+  "periode": "2026-12-26 t/m 2027-01-01",
+  "per_artikel_per_dag": {
+   "voor 2026": 0.75,
+   "2026-10": 0.87,
+   "2026-11": 0.24,
+   "2026-12": 0.35
+  }
+ }
 }

@@ -3,10 +3,10 @@
   "datum": "2027-01-01",
   "wat": "Reeks 2026-11 (55 artikelen)",
   "verwacht": "0,42 per artikel per dag (maand 1)",
-  "gemeten": "0,29 (laatste 28 dagen)",
-  "afwijking": "-31%",
-  "verklaring": "Deels de rustige kerstweken. Maar 11 van de 55 artikelen hebben nog geen enkele weergave.",
-  "actie": "Kijk in Google Search Console of die 11 artikelen gevonden worden (geïndexeerd). Zet er een link naar in een verwant artikel.",
+  "gemeten": "0,24 (7 dagen t/m 1 jan); 0,28 laatste 28 dagen",
+  "afwijking": "-43%",
+  "verklaring": "Deels de rustige kerstweken. Maar 11 van de 55 artikelen (vooral natuur, weer en rampen) hebben nog geen enkele weergave.",
+  "actie": "Kijk in Google Search Console of die 11 artikelen gevonden worden (geïndexeerd). Voorstel v20270102-1 zet links naar 4 ervan vanuit goed gelezen artikelen.",
   "status": "checken"
  },
  {
