@@ -89,3 +89,7 @@ Noem naar lezers nooit hoeveel kennisbankartikelen er in korte tijd bijkwamen (z
 ## Vaste huisstijl: hard, fel, uitgesproken (sinds 02-01-2027)
 
 Kaja wil dit overal zonder het steeds te zeggen. Voorbeeld: het blok "Begrippen uit dit artikel" (`mz-kbns`): een vol blauw vlak (#2A339C), witte tekst, een kop in dikke letters, witte knoppen met blauwe tekst en roze (#EE6AA4) voor de actieve of belangrijkste knop. Geen bleke vlakken meer (#E4E7FA, #F9C6DC of wit als blokkleur), geen kleine grijze labels: maak er een echt kopje van. Dit gaat vóór de "Rustige stijl" hierboven. Geldt voor de site, de voorpagina, het dashboard, covers, flyers en socials. Check altijd dag- en nachtmodus en telefoon.
+
+## Dossierpagina's bewerken (Fluid Engine-codeblok)
+
+De dossierpagina's (zoals /erkenning, kopie in `tools/erkenning-dossier.html`) zijn één codeblok op een gewone pagina. Lezen kan met `GET /api/pages/by-collection-ids?collectionIds=<collectionId>` (pad: `sections[0].fluidEngineContext.gridContents[0].content.value.value.html`). Opslaan gaat via de editor: open de pagina in /config/pages, klik Edit, dubbelklik het blok, zoek de CodeMirror 6-view (eigenschap met `.state` en `.dispatch` op `.cm-content`), controleer dat de inhoud gelijk is aan wat de API gaf, vervang met `view.dispatch({changes:{from:0,to:view.state.doc.length,insert:nieuw}})`, druk Escape en klik Save. Controleer daarna opnieuw met de API en werk de kopie in de repo bij.
