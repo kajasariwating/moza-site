@@ -85,8 +85,12 @@ html.mz-roze body #mzth .per a *{color:#fff!important}
 /* oproep: MOZA-panel roze */
 html.mz-roze body :is(.mz-kbk.mzpk,aside.mzpc){background:#EE6AA4!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
 /* artikel: kort antwoord blauw, tips wit */
-html.mz-roze body .moza-kort{background:#2A339C!important;border-color:#2A339C!important;color:#fff!important}
-html.mz-roze body .moza-kort *:not(svg):not(svg *){color:#fff!important}
+html.mz-roze:not(.moza-dark) body .moza-kort{background:#E4E7FA!important;color:#1A1E45!important}
+html.mz-roze:not(.moza-dark) body .moza-kort *:not(svg):not(svg *){color:#1A1E45!important}
+html.mz-roze:not(.moza-dark) body .moza-kort .moza-term::after{background:#2A339C!important;color:#fff!important}
+html.mz-roze.moza-dark body .moza-kort{background:#2A339C!important;color:#fff!important}
+html.mz-roze.moza-dark body .moza-kort *:not(svg):not(svg *){color:#fff!important}
+html.mz-roze.moza-dark body .moza-kort .moza-term::after{background:#fff!important;color:#2A339C!important}
 html.mz-roze:not(.moza-dark) body .moza-tips{background:#fff!important;border-top-color:#2A339C!important}
 html.mz-roze:not(.moza-dark) body .moza-bronnen{background:#fff!important}
 /* voettekst en knoppen */
@@ -205,3 +209,193 @@ html.mz-roze:not(.moza-dark) body #mz-erk .chip.loopt{background:#E4E7FA!importa
 /* rondjes in de tekst: elk soort een eigen kleur. Boek = abrikoos, dorp = zacht groen */
 html:root.mz-roze body a.moza-book::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.k{background-color:#F7B267!important}
 html:root.mz-roze body a.mz-dorp::after,html.mz-roze body :is(.mz-swi,.mz-swp) i.d{background-color:#8EE6C4!important}
+/* geen lijntjes om blokken (Kaja 30-12-2026): vlakken onderscheiden zich alleen door hun kleur */
+html.mz-roze:root body :is(.moza-kort,.moza-tips,.moza-bronnen,.mzd-vr,.mz-ctx,.mzc-mid,.mzc-boek,.mz-kbns,.mzc-uit,.mz-kbzoek,.mz-ask,.mz-am,.mz-nbcta,#mzth .pb-gel,#mzth .pb-m,#mzth #pb-weet,#mzth .pb-peilk,#mzth .pb-vandaag){border:0!important;box-shadow:none!important;outline:0!important}
+html.mz-roze:not(.moza-dark):root body :is(.mz-kbzoek,.mz-kbns){background:#fff!important}
+/* dagpuzzel-strook onder artikelen: zelfde breedte als de tekst, zonder lijnen */
+html.mz-roze:root body #mz-kbvd{max-width:none!important;margin-left:17px!important;margin-right:17px!important}
+html.mz-roze:root body #mz-kbvd *{border:0!important;box-shadow:none!important}
+/* grote i van kort antwoord: blauw rondje met witte i (licht), wit rondje met blauwe i (nacht); ook in de sobere weergave */
+html.mz-roze:not(.moza-dark):root body .moza-kort .moza-kort-i{background:#2A339C!important;color:#fff!important}
+html.mz-roze.moza-dark:root body .moza-kort .moza-kort-i{background:#fff!important;color:#2A339C!important}
+/* links in de lopende tekst: blauw op licht, lichtblauw in de nachtmodus (nooit roze) */
+html.mz-roze:not(.moza-dark) body #siteWrapper .sqs-html-content :is(p,li) a:not([class]),html.mz-roze:not(.moza-dark) body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):visited{color:#2A339C!important;text-decoration-color:#2A339C!important;border-bottom-color:#2A339C!important}
+html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]),html.mz-roze.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):visited{color:#C9CEF5!important;text-decoration-color:#C9CEF5!important;border-bottom-color:#C9CEF5!important}
+/* blokken zonder lijn moeten wel een vlak hebben: wit op crème, donkerblauw in de nacht, lichtblauw in de sobere weergave (daar is de pagina wit) */
+html.mz-roze:not(.moza-dark):root body :is(.mz-ctx,.mzc-boek){background:#fff!important}
+html.mz-roze.moza-dark:root body :is(.mz-ctx,.mz-kbzoek,.mz-kbns){background:#23265A!important}
+html.mz-roze.mz-still:not(.moza-dark):root body :is(.mz-ask,.mzc-uit,.mz-am,#mzth .pb-gel,#mzth .pb-m){background:rgb(217, 220, 245)!important}
+/* begrippen en tijdlijn onder artikelen: blauw vlak met witte knoppen die uitnodigen om te klikken (Kaja 30-12-2026) */
+html.mz-roze:root:root body .mz-kbns{background:#2A339C!important;color:#fff!important;padding:22px 24px!important;border:0!important}
+html.mz-roze:root:root body .mz-kbns .k{color:#fff!important;font-size:12px!important;font-weight:800!important;letter-spacing:.12em!important;opacity:1!important}
+html.mz-roze:root:root body .mz-kbns :is(.c,.j){display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:8px 0 16px!important}
+html.mz-roze:root:root body .mz-kbns :is(.c,.j) a{background:#fff!important;color:#2A339C!important;border:0!important;border-radius:0!important;padding:8px 14px!important;font-size:14px!important;font-weight:800!important;line-height:1.25!important;text-decoration:none!important;box-shadow:none!important;transition:background .15s,color .15s,transform .15s!important}
+html.mz-roze:root:root body .mz-kbns .j a{background:#E4E7FA!important;border-radius:0!important}
+html.mz-roze:root:root body .mz-kbns :is(.c,.j) a:hover{background:#EE6AA4!important;color:#1A1E45!important;transform:translateY(-1px)}
+html.mz-roze:root:root body .mz-kbns .m,html.mz-roze:root:root body .mz-kbns .m *{color:#fff!important}
+html.mz-roze:root:root body .mz-kbns .m a{text-decoration:underline!important;text-decoration-color:#fff!important;font-weight:800!important}
+html.mz-roze:root:root body #siteWrapper .mz-kbns .m a,html.mz-roze:root:root body #siteWrapper .mz-kbns .m a:visited{color:#fff!important;text-decoration:underline!important;text-decoration-color:#fff!important;border-bottom-color:#fff!important}
+html:root body #mzth .pb-vandaag li[data-reserve],html:root body #mzth .pb-vandaag li[hidden]{display:none!important}
+html:root:root body #mzth .pb-puz .pb-reeks{background:#fff!important;color:#2A339C!important;border:0!important;box-shadow:none!important;opacity:1!important;font-size:13px!important;font-weight:900!important;letter-spacing:.04em;padding:5px 10px!important}
+html.mz-still:root:root body #mzth .pb-puz .pb-reeks{background:#fff!important;color:#2A339C!important}
+html:root:root body #mzth#mzth .pb-puz .pb-reeks.pb-reeks[data-pz-reeks]{color:#2A339C!important;-webkit-text-fill-color:#2A339C!important;background:#fff!important;opacity:1!important;border:0!important}
+/* jaaroverzicht festivals (31-12-2026): rustige stijl, geen kaders */
+html:root:root body #mz-festival .mzfest-live{border:0!important;box-shadow:none!important;background:#fff!important;padding:28px 26px 22px!important;position:relative}
+html:root:root body #mz-festival .mzfest-pill{border:0!important;background:#E4E7FA!important;color:#2A339C!important;padding:5px 10px!important;font-weight:800!important}
+html:root:root body #mz-festival .mzfest-month{border:0!important;color:#2A339C!important}
+html:root:root body #mz-festival .mzfest-month::after{display:none!important}
+html:root:root body #mz-festival .mzfest-date{border:0!important;box-shadow:none!important;background:#2A339C!important;color:#fff!important}
+html:root:root body #mz-festival .mzfest-date *{color:#fff!important}
+html:root:root body #mz-festival :is(.mzfest-chip,.mzfest-chips span,.mzfest-chips a){border:0!important;box-shadow:none!important;background:#F9C6DC!important;color:#1A1E45!important}
+html:root:root body #mz-festival :is(.mzfest-more,.mzfest-ev a,.mzfest-live>a){color:#2A339C!important}
+html:root:root body #mz-festival :is(.mzfest-tw,.mzfest-st,.mzfest-mal){border:0!important;box-shadow:none!important}
+html.moza-dark:root:root body #mz-festival .mzfest-live{background:#23265A!important}
+html.moza-dark:root:root body #mz-festival .mzfest-pill{background:#2A339C!important;color:#fff!important}
+html.moza-dark:root:root body #mz-festival .mzfest-month{color:#C9CEF5!important}
+html.moza-dark:root:root body #mz-festival .mzfest-date{background:#fff!important}
+html.moza-dark:root:root body #mz-festival .mzfest-date *{color:#2A339C!important}
+html.moza-dark:root:root body #mz-festival :is(.mzfest-more,.mzfest-ev a,.mzfest-live>a){color:#C9CEF5!important}
+html:root:root body #mz-festival .mzfest-tw table{border:0!important;border-collapse:collapse!important;background:#fff!important;box-shadow:none!important}
+html:root:root body #mz-festival .mzfest-tw :is(th,td){border:0!important;border-bottom:1px solid #E4E7FA!important;background:transparent!important;padding:14px 16px!important;vertical-align:top}
+html:root:root body #mz-festival .mzfest-tw th{background:#E4E7FA!important;color:#2A339C!important;border-bottom:0!important}
+html.moza-dark:root:root body #mz-festival .mzfest-tw table{background:#23265A!important}
+html.moza-dark:root:root body #mz-festival .mzfest-tw :is(th,td){border-bottom-color:#33377A!important}
+html.moza-dark:root:root body #mz-festival .mzfest-tw th{background:#2A339C!important;color:#fff!important}
+/* Vaste huisstijl hard en fel (Kaja 2-1-2027): volle vlakken, witte tekst, echte kopjes */
+html:root:root body :is(.lbl,.hn-l,.kbz-l,.moza-kort-label,.mb-t,.mzf-h,.mzr-tile>span,.mz-kbns>.k,.mzw-h,.mm-l){text-transform:none!important;letter-spacing:-.005em!important;font-weight:800!important;font-size:18px!important;opacity:1!important}
+html:root:root body .mzr-tile>span{font-size:15px!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips){background:#2A339C!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) :is(p,li,span,h2,h3,h4,b,strong,em,div,label,small){color:#fff!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) a:not([class*="btn"]):not(button){color:#fff!important;text-decoration-color:#fff!important;border-bottom-color:#fff!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) :is(button,a[class*="btn"],input[type=submit]){background:#fff!important;color:#2A339C!important;border:0!important}
+html:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips) :is(button,a[class*="btn"]) *{color:#2A339C!important}
+html:root:root body .mz-kbzoek input:not([type=submit]){background:#fff!important;color:#1A1E45!important;border:0!important}
+html:root:root body .moza-kort .moza-kort-i{background:#fff!important;color:#2A339C!important}
+html:root:root body .moza-bronnen{background:#1A1E45!important;color:#fff!important;border:0!important}
+html:root:root body .moza-bronnen :is(p,li,span,button,summary,div){color:#fff!important}
+html:root:root body .moza-bronnen a{color:#F9C6DC!important}
+/* Lees hierna */
+html:root:root body #mz-hn a{border:0!important;box-shadow:none!important}
+html:root:root body #mz-hn a:not(.hn-1){background:#1A1E45!important;color:#fff!important}
+html:root:root body #mz-hn a:not(.hn-1) *{color:#fff!important}
+html:root:root body #mz-hn .hn-l{color:#F9C6DC!important;background:transparent!important;padding:0!important}
+/* Verder op MOZA.nu: volle tegels, geen kader */
+html:root:root body section.mzr-more{border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;background:transparent!important}
+html:root:root body .mzr-tile{border:0!important;box-shadow:none!important}
+html:root:root body .mzr-tile.t-kaart,html:root:root body .mzr-tile.t-begrip{background:#2A339C!important}
+html:root:root body .mzr-tile.t-foto{background:#1A1E45!important}
+html:root:root body .mzr-tile.t-boek{background:#EE6AA4!important}
+html:root:root body .mzr-tile:is(.t-kaart,.t-begrip,.t-foto),html:root:root body .mzr-tile:is(.t-kaart,.t-begrip,.t-foto) *{color:#fff!important}
+html:root:root body .mzr-tile.t-boek,html:root:root body .mzr-tile.t-boek *{color:#1A1E45!important}
+html:root:root body .mzr-tile:hover{filter:brightness(1.12)}
+
+/* Harde stijl: sterkere regels, anders wint de oude donkere tekst */
+html:root:root body .moza-kort.moza-kort.moza-kort,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek,html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta,html:root:root body .mzc-mid.mzc-mid.mzc-mid,html:root:root body .mzd-vr.mzd-vr.mzd-vr,html:root:root body .mz-ctx.mz-ctx.mz-ctx,html:root:root body .mzc-boek.mzc-boek.mzc-boek,html:root:root body .moza-tips.moza-tips.moza-tips{background:#2A339C!important;background-color:#2A339C!important;border:0!important;box-shadow:none!important}
+html:root:root body .moza-kort.moza-kort.moza-kort :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4),html:root:root body .moza-tips.moza-tips.moza-tips :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4){color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort a:not([class*="btn"]):not([class*="knop"]),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek a:not([class*="btn"]):not([class*="knop"]),html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta a:not([class*="btn"]):not([class*="knop"]),html:root:root body .mzc-mid.mzc-mid.mzc-mid a:not([class*="btn"]):not([class*="knop"]),html:root:root body .mzd-vr.mzd-vr.mzd-vr a:not([class*="btn"]):not([class*="knop"]),html:root:root body .mz-ctx.mz-ctx.mz-ctx a:not([class*="btn"]):not([class*="knop"]),html:root:root body .mzc-boek.mzc-boek.mzc-boek a:not([class*="btn"]):not([class*="knop"]),html:root:root body .moza-tips.moza-tips.moza-tips a:not([class*="btn"]):not([class*="knop"]){color:#fff!important;text-decoration-color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(button,input[type=submit],[class*="knop"],[class*="btn"]),html:root:root body .moza-tips.moza-tips.moza-tips :is(button,input[type=submit],[class*="knop"],[class*="btn"]){background:#fff!important;color:#2A339C!important;border:0!important}
+html:root:root body .moza-kort.moza-kort.moza-kort :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(button,[class*="knop"],[class*="btn"]) *,html:root:root body .moza-tips.moza-tips.moza-tips :is(button,[class*="knop"],[class*="btn"]) *{color:#2A339C!important}
+html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek input:not([type=submit]){background:#fff!important;color:#1A1E45!important}
+html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-i{background:#fff!important;color:#2A339C!important}
+html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen :is(div,p,li,span,button,summary,strong){color:#fff!important}
+html:root:root body #mz-kbvd>div>div>a+a{background:#fff!important;border:0!important}
+html:root:root body #mz-kbvd>div>div>a+a *{color:#2A339C!important}
+html:root:root body #mz-kbvd>div>div>a:first-child,html:root:root body #mz-kbvd>div>div>a:first-child *{color:#1A1E45!important}
+html:root:root body #mz-kbvd>div>a{background:#1A1E45!important;border:0!important}
+html:root:root body #mz-kbvd>div>a,html:root:root body #mz-kbvd>div>a *{color:#fff!important}
+html:root:root body #mz-kbvd>div>a:last-child{background:#EE6AA4!important}
+html:root:root body #mz-kbvd>div>a:last-child,html:root:root body #mz-kbvd>div>a:last-child *{color:#1A1E45!important}
+
+/* Harde stijl: reactieblok (Weet jij meer) en peiling in de zijkolom */
+html:root:root body .mzwa.mzwa.mzwa{background:#2A339C!important;border:0!important;box-shadow:none!important;color:#fff!important}
+html:root:root body .mzwa.mzwa.mzwa :is(div,p,span,strong,em,b,li,label,small,h2,h3,h4,legend){color:#fff!important}
+html:root:root body .mzwa.mzwa.mzwa a:not([class*="knop"]):not([class*="btn"]){color:#fff!important}
+html:root:root body .mzwa.mzwa.mzwa :is(textarea,input:not([type=submit]):not([type=checkbox]):not([type=radio]),select){background:#fff!important;background-color:#fff!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
+html:root:root body .mzwa.mzwa.mzwa :is(textarea,input)::placeholder{color:#5A5F8C!important;opacity:1!important}
+html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go,html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go:hover{background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important;opacity:1!important}
+html:root:root body .mkb-poll.mkb-poll.mkb-poll{background:#2A339C!important;border:0!important;box-shadow:none!important}
+html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(div,p,span,strong,em,b,li,h2,h3,h4,label){color:#fff!important}
+html:root:root body .mkb-poll.mkb-poll.mkb-poll a:not([class]){color:#fff!important}
+html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(a[class],button){background:#fff!important;color:#2A339C!important;border:0!important;box-shadow:none!important}
+html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(a[class],button) *{color:#2A339C!important}
+
+/* Harde stijl: alle tekst wit, ook ongewone tags zoals q */
+html:root:root body .moza-kort.moza-kort.moza-kort *,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek *,html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta *,html:root:root body .mzc-mid.mzc-mid.mzc-mid *,html:root:root body .mzd-vr.mzd-vr.mzd-vr *,html:root:root body .mz-ctx.mz-ctx.mz-ctx *,html:root:root body .mzc-boek.mzc-boek.mzc-boek *,html:root:root body .moza-tips.moza-tips.moza-tips *,html:root:root body .mzwa.mzwa.mzwa *,html:root:root body .mkb-poll.mkb-poll.mkb-poll *,html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen *{color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .moza-tips.moza-tips.moza-tips :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x),html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x){color:#2A339C!important}
+html:root:root body .moza-kort.moza-kort.moza-kort :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .moza-tips.moza-tips.moza-tips :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *,html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x) *{color:#2A339C!important}
+html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go:not(#x),html:root:root body .mzwa.mzwa.mzwa button.mzwa-go.mzwa-go:not(#x) *{color:#1A1E45!important}
+html:root:root body .mzwa.mzwa.mzwa :is(textarea,input,select):not(#x),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek input:not(#x){color:#1A1E45!important}
+html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-i:not(#x){color:#2A339C!important}
+html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek .kbz-go:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important}
+/* Bronnen: links wit en goed leesbaar */
+html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x),html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x) *{color:#fff!important;text-decoration-color:#EE6AA4!important;border-bottom-color:#EE6AA4!important}
+html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x):hover{color:#F9C6DC!important}
+/* Knoppenbalk boven artikelen (Lezen, Bewaar, WhatsApp, Delen): vol blauw, WhatsApp roze */
+html:root:root body div:has(>.mz-save.md-btn):not(#x){border:0!important;background:transparent!important;box-shadow:none!important;gap:4px}
+html:root:root body :is(.mzh-btn.md-btn,.mz-save.md-btn,.mzd-sh):not(#x){background:#2A339C!important;background-color:#2A339C!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html:root:root body :is(.mzh-btn.md-btn,.mz-save.md-btn,.mzd-sh):not(#x) *{color:#fff!important;stroke:#fff!important}
+html:root:root body a.mzd-wa:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important;box-shadow:none!important}
+html:root:root body a.mzd-wa:not(#x) *{color:#1A1E45!important;stroke:#1A1E45!important}
+/* Bronnen: alleen onderstrepen als de lezer "Links onderstrepen" aanzet */
+html:root:root:not(.mz-links) body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x){text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;background-image:none!important}
+html.mz-links:root:root body .moza-bronnen.moza-bronnen.moza-bronnen a:not(#x){text-decoration:underline!important;text-decoration-color:#EE6AA4!important;text-underline-offset:3px}
+
+/* Sobere weergave (alleen blauw en wit): de harde blokken blijven vol blauw met wit */
+html.mz-still:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips,.mzwa,.mkb-poll,.mz-kbns,.moza-bronnen):not(#x){background:#2A339C!important;background-color:#2A339C!important}
+html.mz-still:root:root body :is(.moza-kort,.mz-kbzoek,.mz-nbcta,.mzc-mid,.mzd-vr,.mz-ctx,.mzc-boek,.moza-tips,.mzwa,.mkb-poll,.mz-kbns,.moza-bronnen):not(#x) :is(*:not(a[class]):not(button):not(input):not(textarea):not(select)){color:#fff!important;-webkit-text-fill-color:#fff}
+html.mz-still:root:root body :is(.moza-kort,.mz-kbzoek,.mz-kbns,.mzwa,.mkb-poll,.mzc-boek,.mz-ctx) :is(a[class],button,.kbz-go,.mzwa-go):not(#x){background:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C}
+html.mz-still:root:root body :is(.moza-kort,.mz-kbzoek,.mz-kbns,.mzwa,.mkb-poll,.mzc-boek,.mz-ctx) :is(a[class],button,.kbz-go,.mzwa-go):not(#x) *{color:#2A339C!important;-webkit-text-fill-color:#2A339C}
+html.mz-still:root:root body .moza-bronnen .moza-bronnen a:not(#x),html.mz-still:root:root body .moza-bronnen a:not(#x){color:#fff!important;-webkit-text-fill-color:#fff}
+/* dorpslinks in de tekst altijd leesbaar */
+html:not(.moza-dark):root:root body a.mz-dorp:not(#x){color:#2A339C!important;-webkit-text-fill-color:#2A339C}
+html.moza-dark:root:root body a.mz-dorp:not(#x){color:#C9CEF5!important;-webkit-text-fill-color:#C9CEF5}
+/* Knoppenbalk: sterker dan de oude regel met #siteWrapper #page */
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap):not(#x){border:0!important;background:transparent!important;gap:4px!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x){background:#2A339C!important;background-color:#2A339C!important;color:#fff!important;border:0!important;-webkit-text-fill-color:#fff}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) *{color:#fff!important;-webkit-text-fill-color:#fff}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) svg *{stroke:#fff!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x){background:#EE6AA4!important;background-color:#EE6AA4!important;color:#1A1E45!important;border:0!important;-webkit-text-fill-color:#1A1E45}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{color:#1A1E45!important;-webkit-text-fill-color:#1A1E45}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) svg *{stroke:#1A1E45!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh,.mzd-wa):not(#x):hover{filter:brightness(1.12)}
+/* Knoppenbalk: geen scheidingslijn, WhatsApp-tekst donkerblauw; label In het kort wit */
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzh-wrap:not(#x){border:0!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x) *{-webkit-text-fill-color:#1A1E45!important;color:#1A1E45!important}
+html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x),html body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) :is(.mzh-btn,.mz-save,.mzd-sh):not(#x) *{-webkit-text-fill-color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort .moza-kort-label:not(#x):not(#y):not(#z){color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* Uitleg-rondjes en het i-teken in blauwe blokken: wit rondje, blauwe i (ook sober en nacht) */
+html:root:root body :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips) .moza-term:not(#x):not(#y):not(#z)::after{background-color:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+html:root:root body .moza-kort .moza-kort-i:not(#x):not(#y):not(#z){background:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+/* Sobere weergave: WhatsApp wit met blauw (alleen blauw en wit) */
+html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y),html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y) *{background-color:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y) *{background-color:transparent!important}
+html.mz-still body #siteWrapper #page .blog-item-content > div:has(> .mzh-wrap) .mzd-wa:not(#x):not(#y) svg *{stroke:#2A339C!important}
+/* Links in de lopende tekst (2-1-2027, Kaja): blauw en halfvet, geen streep. Roze streep alleen bij aanwijzen of als "Links onderstrepen" aan staat. */
+html body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y),html body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):visited{color:#2A339C!important;-webkit-text-fill-color:#2A339C;font-weight:600;text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;background-image:none!important;padding:0!important}
+html.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y),html.moza-dark body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):visited{color:#C9CEF5!important;-webkit-text-fill-color:#C9CEF5}
+html body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):is(:hover,:focus-visible),html.mz-links body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y){text-decoration:underline!important;text-decoration-color:#EE6AA4!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+html.mz-still body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):is(:hover,:focus-visible),html.mz-still.mz-links body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y){text-decoration-color:currentColor!important}
+/* in de blauwe blokken blijven de witte links */
+html body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y),html body #siteWrapper .sqs-html-content :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) :is(p,li) a:not([class]):not(#x):not(#y){color:#fff!important;-webkit-text-fill-color:#fff}
+/* Streep zonder verspringen: hij staat er altijd, onzichtbaar; bij aanwijzen wordt alleen de kleur roze */
+html body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z){text-decoration:underline!important;text-decoration-color:transparent!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important;transition:none!important}
+html body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z):is(:hover,:focus-visible),html.mz-links body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:#EE6AA4!important}
+html.mz-still body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z):is(:hover,:focus-visible),html.mz-still.mz-links body #siteWrapper .sqs-html-content :is(p,li) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:currentColor!important}
+html body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:transparent!important}
+html body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) a:not([class]):not(#x):not(#y):not(#z):hover,html.mz-links body #siteWrapper :is(.moza-kort,.mz-kbns,.mzwa,.mkb-poll,.mz-ctx,.mzc-boek,.mzd-vr,.mz-nbcta,.mzc-mid,.moza-tips,.moza-bronnen) a:not([class]):not(#x):not(#y):not(#z){text-decoration-color:#EE6AA4!important}
+/* "In het kort" bij artikelen in Lezen (.moza-intro): vol blauw, witte tekst, echt kopje, uitleg-rondjes wit met blauwe i */
+html:root:root body .moza-intro.moza-intro.moza-intro:not(#x){background:#2A339C!important;background-color:#2A339C!important;border:0!important;box-shadow:none!important;color:#fff!important}
+html:root:root body .moza-intro.moza-intro.moza-intro:not(#x) *{color:#fff!important;-webkit-text-fill-color:#fff}
+html:root:root body .moza-intro.moza-intro.moza-intro:not(#x) svg *{stroke:#fff!important}
+html:root:root body .moza-intro.moza-intro.moza-intro .mi-label:not(#x):not(#y){font-size:20px!important;font-weight:800!important;letter-spacing:-.01em!important;text-transform:none!important;opacity:1!important}
+html:root:root body .moza-intro .moza-term:not(#x):not(#y):not(#z){text-decoration-color:#fff!important;border-bottom-color:#fff!important}
+html:root:root body .moza-intro .moza-term:not(#x):not(#y):not(#z)::after{background-color:#fff!important;color:#2A339C!important;-webkit-text-fill-color:#2A339C!important}
+html:root:root body .moza-intro a:not([class]):not(#x):not(#y):not(#z){color:#fff!important;-webkit-text-fill-color:#fff}
+
+/* Tekstvulkleur mee: sommige oude regels zetten -webkit-text-fill-color donker, waardoor tekst op blauw onleesbaar werd */
+html:root:root body .moza-kort.moza-kort.moza-kort *:not(#x),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek *:not(#x),html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta *:not(#x),html:root:root body .mzc-mid.mzc-mid.mzc-mid *:not(#x),html:root:root body .mzd-vr.mzd-vr.mzd-vr *:not(#x),html:root:root body .mz-ctx.mz-ctx.mz-ctx *:not(#x),html:root:root body .mzc-boek.mzc-boek.mzc-boek *:not(#x),html:root:root body .moza-tips.moza-tips.moza-tips *:not(#x),html:root:root body .mzwa.mzwa.mzwa *:not(#x),html:root:root body .mkb-poll.mkb-poll.mkb-poll *:not(#x),html:root:root body .moza-bronnen.moza-bronnen.moza-bronnen *:not(#x),html:root:root body .moza-intro.moza-intro.moza-intro *:not(#x),html:root:root body .mz-kbns.mz-kbns.mz-kbns *:not(#x){-webkit-text-fill-color:#fff!important}
+html:root:root body .moza-kort.moza-kort.moza-kort :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .moza-kort.moza-kort.moza-kort :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mz-nbcta.mz-nbcta.mz-nbcta :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mzc-mid.mzc-mid.mzc-mid :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mzd-vr.mzd-vr.mzd-vr :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mz-ctx.mz-ctx.mz-ctx :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mzc-boek.mzc-boek.mzc-boek :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .moza-tips.moza-tips.moza-tips :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .moza-tips.moza-tips.moza-tips :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *,html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y),html:root:root body .mkb-poll.mkb-poll.mkb-poll :is(button,[class*="knop"],[class*="btn"],a[class]):not(#x):not(#y) *{-webkit-text-fill-color:#2A339C!important}
+html:root:root body .mzwa.mzwa.mzwa :is(textarea,input,select):not(#x):not(#y),html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek input:not(#x):not(#y){-webkit-text-fill-color:#1A1E45!important}
+html:root:root body .mzwa.mzwa.mzwa button.mzwa-go:not(#x):not(#y),html:root:root body .mzwa.mzwa.mzwa button.mzwa-go:not(#x):not(#y) *,html:root:root body .mz-kbzoek.mz-kbzoek.mz-kbzoek .kbz-go:not(#x):not(#y){-webkit-text-fill-color:#1A1E45!important}
+html:root:root body .moza-kort .moza-kort-i:not(#x):not(#y):not(#z){-webkit-text-fill-color:#2A339C!important}
+html:root:root body .mz-kbns.mz-kbns.mz-kbns :is(a[class],button,.c a,.j a):not(#x):not(#y),html:root:root body .mz-kbns.mz-kbns.mz-kbns :is(.c a,.j a):not(#x):not(#y) *{-webkit-text-fill-color:#2A339C!important}
